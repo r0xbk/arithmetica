@@ -308,4 +308,63 @@ is not settled here.
 )
 An empty cell means the same outcome as the level to its left.
 
+= K3 surfaces <sec-k3>
+
+The twelve problems III.14, III.17, III.18, IV.18, IV.26--28, V.1, V.2, VI.17, VI.19 and VI.22 define
+K3 surfaces (inventory, §2.2). III.17 and IV.18 are in the preprint.
+
+A K3 surface is not unirational: it has a nonzero holomorphic 2-form, which a dominant rational map
+from $PP^2$ would pull back to a nonzero 2-form on a rational surface, and rational surfaces have
+none. So at every level the image of Diophantus' construction is a curve or a set of points, and the
+question becomes which curves he finds. In eleven of the twelve problems his construction has exactly
+one free parameter, and the image is a rational curve (Comp.); in VI.17 it is a single point.
+
+== The constructions
+
+- _III.17 (Heath, p. 165; preprint, §5)._ The numbers $x$, $4x - 1$ make the product plus the first a
+  square, $4x^2$; the remaining double equation has the difference $x = 4x dot 1\/4$, and
+  $x = 65\/224$. In general the second number is $t^2 x - 1$ (rule (ii)); the split of the difference is
+  then forced (it must cancel the $x^2$ terms), so $t$ is the only parameter. The curve is a section of
+  the elliptic fibration $v\/A = t$ (Comp.), and the preprint shows that it has infinite order, so its
+  multiples are Zariski dense (level M).
+- _III.18 (Heath, pp. 165--166)._ The same with the numbers $x + 1$, $4x$; in general $x + 1$, $t^2 x$.
+  Diophantus' numbers $9\/4$, $5$.
+- _IV.18 (Heath, pp. 177--178; preprint, §6)._ Fixing $u$, the square $v = x^3 + u^3$ needs $4u^3$ to be
+  a square, so $u = t^2$ (stated), and $x = 1\/(2t^3)$.
+- _IV.26 and IV.27 (Heath, pp. 185--187)._ The first number is "of the form $m^3 x$" (IV.26), resp.
+  $m^3 x + 1$ (IV.27, after a first attempt that gives a negative value), the second $x^2 - 1$, resp.
+  $x^2$, and the last cube is $(m x - 1)^3$; so $x = (m^3 + 3m)\/(3m^2 + 1)$, with $m$ free.
+- _IV.28 (Heath, pp. 187--188)._ The cubes are taken on the sides $z plus.minus 1$, and the square
+  $(3z^2 - 6z + 1)^2$ gives $z = 9\/8$. In general the sides are $z plus.minus k$ (the symmetric choice
+  is needed for the constant term to be a square), and $z = 9\/(8k^2)$.
+- _V.1 and V.2 (Heath, pp. 200--201)._ A square $s_0^2$ exceeding $a$ (V.1), or falling short of it
+  (V.2), by a square, generically by II.10; the numbers $s_0^2$, $s_0 x$, $x^2$; the double equation has
+  the factors $x$, $x - s_0$, and only this split gives a linear equation. In V.2 Diophantus' first
+  square gives a negative value ("absurd"), and he backtracks to a square $s_0^2 > 4a$: $(9 1\/2)^2$.
+- _III.14 (Heath, p. 161)._ The numbers $x$, $4x + 4$, $1$ make two conditions squares. This choice is
+  forced: both squares of linear forms need a leading coefficient $alpha$ with $alpha^3 = 8$. The last
+  condition $x + (4x + 4)^2 = (4x + nu)^2$ has $nu$ free (Diophantus: $-5$).
+- _VI.19 (Heath, pp. 242--243)._ The triangle formed from the odd number $2x + 1$ and divided by
+  $x + 1$ has area plus leg $2x + 1$ and perimeter $4x + 2$; so a cube that is twice a square is
+  needed ("of course 8"), generically $(2k^2)^3 = 2(2k^3)^2$.
+- _VI.22 (Heath, pp. 244--245)._ The perimeter is a number that is both a square and a cube, $k^6$
+  ($64$); the area $m$ comes from a double equation, whose first split gives an impossible area, and
+  the second (chosen so that the constants agree) gives $m = 39424\/225$.
+- _VI.17 (Heath, pp. 241--242)._ Area $x$, hypotenuse $s^2 - x$ and legs $2$, $x$ (the $2$ is forced:
+  $x$ must cancel from the perimeter, which becomes $s^2 + 2$). Then $s^2 + 2$ must be a cube, and
+  Diophantus' substitution $(m + 1)^2 + 2 = (m - 1)^3$ factors as $(m - 4)(m^2 + 1) = 0$: $s = 5$, cube
+  $27$, and $x = 621\/50$. The curve $s^2 + 2 = c^3$ has rank 1 (Comp.), but within the _Arithmetica_
+  only its point $(5, 3)$ is found. So the construction gives a single point; the other rational
+  points of that curve, by the chord-and-tangent method, are level M.
+
+== Summary for the K3 surfaces <sec-k3-summary>
+
+#table(columns: (auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Outcome (levels L and R)*],
+  [III.14, III.17, III.18, IV.18, IV.26, IV.27, IV.28, V.1, V.2, VI.19, VI.22], [a rational curve],
+  [VI.17], [a single point],
+)
+At level T a curve is still the most one can get. Whether another method of the _Arithmetica_ gives more
+points of $s^2 + 2 = c^3$ in VI.17 has not been examined.
+
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

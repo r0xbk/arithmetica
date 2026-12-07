@@ -23,6 +23,24 @@ VI.4, level R: degree 4 (exact, generic point, a symbolic)   [8 ms]
 VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
 VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
-VI.5, level R: degree 4 (exact, generic point, a symbolic)   [12 ms]
+VI.5, level R: degree 4 (exact, generic point, a symbolic)   [10 ms]
 VI.5, level L (a = 10): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [16] give [2/129]
+--- K3 surfaces ---
+III.17: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [65/224, 9/56]
+III.17: the curve is a section of the elliptic fibration v/A = t: yes
+III.18: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [9/4, 5]
+IV.18: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [1/16, 262143/4096]
+IV.26: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [112/13, 27/169]
+IV.27: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [125/13, 196/169]
+IV.28: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [91/64, 27/8]
+V.1: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+V.1: Diophantus' (a, ka) = (12, 12) give [169/4, 361/16, 130321/10816]
+V.2: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+V.2: Diophantus' (a, ka) = (20, 1) give [361/4, 41/16, 1681/23104]
+III.14: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [-5] give [9/73, 328/73]
+VI.17: Diophantus' point [2, 621/50, 629/50] lies on X: yes
+VI.17: s^2 = c^3 - 2: rank between 1 and 1, torsion []; (3, 5) on it: 1
+VI.19: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [8/5, 3]
+VI.22: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+VI.22: Diophantus' k = 2 gives the area 39424/225 and the triangle [448/25, 176/9, 5968/225]
 fibredeg test on II.20: degree 1

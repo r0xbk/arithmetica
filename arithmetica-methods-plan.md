@@ -60,10 +60,22 @@ Status: ✓ done, ◐ in progress, ☐ to do. "(pre)" = in the preprint, used as
 | IV.32 (pre) | ✓ | degree 2 | | |
 | VI.3, VI.4, VI.5 | ✓ | a curve (only for a in one square class) | degree 4 | |
 
-### Batch 2: K3 surfaces ◐
+### Batch 2: K3 surfaces ✓
 
-III.14 (smooth), III.17 (pre), III.18, IV.18 (pre), IV.26, IV.27, IV.28, V.1, V.2, VI.17, VI.19, VI.22.
-Main question: a curve (or curves) on X, or more? V.1 against III.17 (same singularities, different surfaces).
+A K3 surface is not unirational, so every outcome is a curve or points.
+
+| Problem | Status | Levels L and R |
+|---|---|---|
+| III.14 (smooth; the second number 4x + 4 is forced) | ✓ | a rational curve |
+| III.17 (pre), III.18 | ✓ | a rational curve (for III.17 a section of an elliptic fibration) |
+| IV.18 (pre) | ✓ | a rational curve |
+| IV.26, IV.27, IV.28 | ✓ | a rational curve |
+| V.1, V.2 | ✓ | a rational curve |
+| VI.19, VI.22 | ✓ | a rational curve |
+| VI.17 | ✓ | a single point (s² + 2 = c³ has rank 1, Diophantus finds only (5, 3)) |
+
+Not yet examined: level T for VI.17 (another method of the *Arithmetica* for s² + 2 = c³?); level-M facts
+beyond III.17 (infinite order of the sections).
 
 ### Batch 3: other surfaces ☐
 

@@ -13,7 +13,7 @@
 
 \\ variables: the problem's unknowns, then the parameters
 \\ zs2, zs1 (the unknown parameters of a fibre) come first: highest priority; zg1, zg2 (a generic point) last
-VARS0 = [zs2, zs1, A, B, C, p, b, h, r, z, u, v, w, x, la, mu, nu, s, t, k, m, n, ka, si, ta, a, zg1, zg2];
+VARS0 = [zs2, zs1, A, B, C, p, b, h, r, z, u, v, w, c, x, y, la, mu, nu, s, t, k, m, n, ka, si, ta, a, zg1, zg2];
 
 \\ E(phi) = 0?
 onX(E, vars, phi) = substvec(E, vars, phi) == vector(#E);
@@ -238,6 +238,142 @@ fibreVI(kind) =
     \\ level L: Diophantus' a and first coefficient kept, the second coefficient free: a curve
     my(phiL = substvec(phi, [a, pars[1]], [d[1], d[2]]));
     report(Str("VI.", kd, ", level L (a = ", d[1], ")"), substvec(E, [a], [d[1]]), vars, phiL, [pars[2]], 2, 0, [d[3]], tri[1..1]));
+}
+
+\\ ================================================================ Batch 2: K3 surfaces
+\\ A K3 surface is not unirational, so every map from a rational parameter space has image of dimension <= 1.
+print("--- K3 surfaces ---");
+
+\\ III.17: AB + A + B, AB + A, AB + B squares (u, v, w).  Diophantus: A = x, B = 4x - 1 (AB + A = 4x^2); the double
+\\ equation 4x^2 + 4x - 1, 4x^2 + 3x - 1 with difference x = 4x . 1/4 gives x = 65/224: numbers 65/224, 9/56.
+\\ Level L: B = t^2 x - 1 (the stated condition AB + A = square), v = t x; the split u + w = 2t x, u - w = 1/(2t) is
+\\ the one that cancels x^2 (forced).  (The preprint, Section 5.)
+{
+  my(E = [A*B + A + B - u^2, A*B + A - v^2, A*B + B - w^2], vars = [A, B, u, v, w]);
+  my(x0 = (16*t^2 + 1)/(16*t^4 - 8*t^2));
+  my(phi = [x0, t^2*x0 - 1, t*x0 + 1/(4*t), t*x0, t*x0 - 1/(4*t)]);
+  report("III.17", E, vars, phi, [t], 2, 0, [2], [65/224, 9/56]);
+  printf("III.17: the curve is a section of the elliptic fibration v/A = t: %s\n", if (substvec(v/A, vars, phi) == t, "yes", "NO"));
+}
+
+\\ III.18: AB - A, AB - B, AB - A - B squares (v, w, u).  Diophantus: A = x + 1, B = 4x (AB - B = 4x^2); difference
+\\ 4x = 4x . 1 gives x = 5/4: numbers 9/4, 5.
+\\ Level L: B = t^2 x, w = t x; the split v + u = 2t x, v - u = t/2 (forced, as in III.17).
+{
+  my(E = [A*B - A - v^2, A*B - B - w^2, A*B - A - B - u^2], vars = [A, B, u, v, w]);
+  my(x0 = (16 + t^2)/(8*t^2 - 16));
+  my(phi = [x0 + 1, t^2*x0, t*x0 - t/4, t*x0 + t/4, t*x0]);
+  report("III.18", E, vars, phi, [t], 2, 0, [2], [9/4, 5]);
+}
+
+\\ IV.18: x^3 + y = u^3, x + y^2 = v^2.  Diophantus fixes u, takes v = x^3 + u^3, and needs 4u^3 a square, so u = t^2
+\\ (the stated condition); then x = 1/(2t^3).  He has u = 4, t = 2.  (The preprint, Section 6.)
+{
+  my(E = [x^3 + y - u^3, x + y^2 - v^2], vars = [x, y, u, v]);
+  my(x0 = 1/(2*t^3));
+  my(phi = [x0, t^6 - x0^3, t^2, x0^3 + t^6]);
+  report("IV.18", E, vars, phi, [t], 2, 0, [2], [1/16, 262143/4096]);
+}
+
+\\ IV.26: AB + A, AB + B cubes.  Diophantus: A = m^3 x ("of the form m^3 x", m = 2), B = x^2 - 1 (AB + A = m^3 x^3);
+\\ AB + B = (m x - 1)^3 gives 13x^2 = 14x, x = 14/13: numbers 112/13, 27/169.  Level L: m free.
+{
+  my(E = [A*B + A - u^3, A*B + B - v^3], vars = [A, B, u, v]);
+  my(x0 = (m^3 + 3*m)/(3*m^2 + 1));
+  my(phi = [m^3*x0, x0^2 - 1, m*x0, m*x0 - 1]);
+  report("IV.26", E, vars, phi, [m], 2, 0, [2], [112/13, 27/169]);
+}
+
+\\ IV.27: AB - A, AB - B cubes.  Diophantus first tries 8x, x^2 - 1 ("impossible": a negative value), then A = m^3 x + 1,
+\\ B = x^2 (AB - B = m^3 x^3); AB - A = (m x - 1)^3, x = 14/13: numbers 125/13, 196/169.  Level L: m free.
+{
+  my(E = [A*B - A - v^3, A*B - B - u^3], vars = [A, B, u, v]);
+  my(x0 = (m^3 + 3*m)/(3*m^2 + 1));
+  my(phi = [m^3*x0 + 1, x0^2, m*x0, m*x0 - 1]);
+  report("IV.27", E, vars, phi, [m], 2, 0, [2], [125/13, 196/169]);
+}
+
+\\ IV.28: AB + (A + B), AB - (A + B) cubes.  Diophantus: the cubes on z + 1, z - 1; (1/4 difference)^2 - 1/2 sum must be
+\\ a square: 9z^4 - 4z^3 + 6z^2 - 12z + 1 = (3z^2 - 6z + 1)^2, z = 9/8; then sum and product, and the numbers.
+\\ Level L: sides z + k, z - k (the symmetric choice is needed for the constant term to be a square); the square
+\\ (3k z^2 - 6z/k + k^3)^2 is the one that leaves a linear equation, z = 9/(8k^2).
+{
+  my(E = [A*B + A + B - u^3, A*B - A - B - v^3], vars = [A, B, u, v]);
+  my(z0 = 9/(8*k^2), c1 = (z0 + k)^3, c2 = (z0 - k)^3, S = (c1 - c2)/2, d = (3*k*z0^2 - 6*z0/k + k^3)/2);
+  my(phi = [S/2 + d, S/2 - d, z0 + k, z0 - k]);
+  report("IV.28", E, vars, phi, [k], 2, 0, [1], [91/64, 27/8]);
+}
+
+\\ V.1: A, B, C in geometric progression (AC = B^2), each minus a a square.  Diophantus (a = 12): a square exceeding 12
+\\ by a square, 42 1/4 (II.10); A = 42 1/4, C = x^2, B = 6 1/2 x; the double equation x^2 - 12, 6 1/2 x - 12 with the
+\\ factors x, x - 6 1/2 gives 6 1/2 x - 12 = 169/16, x = 361/104.
+\\ Level L: s0^2 - a = r0^2 generically (II.10): s0 = (ka + a/ka)/2; the split is forced; x = (s0^2/4 + a)/s0.
+{
+  my(E = [A*C - B^2, A - a - r^2, B - a - s^2, C - a - w^2], vars = [A, B, C, r, s, w]);
+  my(s0 = (ka + a/ka)/2, r0 = (ka - a/ka)/2, x0 = (s0^2/4 + a)/s0);
+  my(phi = [s0^2, s0*x0, x0^2, r0, s0/2, x0 - s0/2]);
+  report("V.1", E, vars, phi, [ka], 2, 0, 0, 0);
+  printf("V.1: Diophantus' (a, ka) = (12, 12) give %s\n", Str(substvec(phi, [a, ka], [12, 12])[1..3]));
+}
+
+\\ V.2: the same with + a.  Diophantus (a = 20): 16 + 20 = 36 gives 4x + 20 = 4, "absurd" (the 4 must exceed 20);
+\\ he backtracks to a square s0^2 > 4a with s0^2 + 20 a square: (m + 9)^2 + 20 = (m - 11)^2, m = 1/2, s0 = 19/2, so the
+\\ numbers are 90 1/4, 9 1/2 x, x^2, and 9 1/2 x + 20 = (19/4)^2 gives x = 41/152.
+\\ Level L: s0^2 + a = r0^2 generically: s0 = (a/ka - ka)/2 (Diophantus' ka = r0 - s0 = 1); x = (s0^2/4 - a)/s0.
+\\ (The condition s0^2 > 4a is a positivity condition, recorded but not used.)
+{
+  my(E = [A*C - B^2, A + a - r^2, B + a - s^2, C + a - w^2], vars = [A, B, C, r, s, w]);
+  my(s0 = (a/ka - ka)/2, r0 = (a/ka + ka)/2, x0 = (s0^2/4 - a)/s0);
+  my(phi = [s0^2, s0*x0, x0^2, r0, s0/2, x0 - s0/2]);
+  report("V.2", E, vars, phi, [ka], 2, 0, 0, 0);
+  printf("V.2: Diophantus' (a, ka) = (20, 1) give %s\n", Str(substvec(phi, [a, ka], [20, 1])[1..3]));
+}
+
+\\ III.14: AB + C^2, BC + A^2, CA + B^2 squares (homogeneous; C = 1).  Diophantus: A = x, B = 4x + 4, C = 1 make two
+\\ conditions squares, (2x + 1)^2 and (x + 2)^2; then x + (4x + 4)^2 = (4x - 5)^2, x = 9/73: numbers 9, 328, 73.
+\\ The second number is forced (both squares of linear forms need al^3 = 8); level L: the last square (4x + nu)^2.
+{
+  my(E = [A*B + 1 - u^2, B + A^2 - v^2, A + B^2 - w^2], vars = [A, B, u, v, w]);
+  my(x0 = (nu^2 - 16)/(33 - 8*nu));
+  my(phi = [x0, 4*x0 + 4, 2*x0 + 1, x0 + 2, 4*x0 + nu]);
+  report("III.14", E, vars, phi, [nu], 2, 0, [-5], [9/73, 328/73]);
+}
+
+\\ VI.17: a right triangle with area + hypotenuse a square and perimeter a cube.  Diophantus: area x, hypotenuse
+\\ s^2 - x, legs 2, x (the leg 2 is forced: the x must cancel in the perimeter, which becomes s^2 + 2); s^2 + 2 a cube:
+\\ (m + 1)^2 + 2 = (m - 1)^3 gives m = 4, s = 5, cube 27; then (25 - x)^2 = x^2 + 4, x = 621/50.
+\\ s^2 + 2 = c^3 is an elliptic curve of rank 1; Diophantus' method gives only (s, c) = (5, 3).  So a single point.
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + h - u^2, p + b + h - c^3], vars = [p, b, h, u, c]);
+  my(x0 = 621/50, P = [2, x0, 25 - x0, 5, 3]);
+  printf("VI.17: Diophantus' point %s lies on X: %s\n", Str(P[1..3]), if (substvec(E, vars, P) == vector(3), "yes", "NO"));
+  my(Ec = ellinit([0, 0, 0, 0, -2]), rk = ellrank(Ec));
+  printf("VI.17: s^2 = c^3 - 2: rank between %d and %d, torsion %s; (3, 5) on it: %s\n", rk[1], rk[2], Str(elltors(Ec)[2]), ellisoncurve(Ec, [3, 5]));
+}
+
+\\ VI.19: area + one leg a square, perimeter a cube.  Diophantus: the triangle formed from the odd number 2x + 1, divided
+\\ by x + 1: legs (2x + 1)/(x + 1), 2x, hypotenuse (2x^2 + 2x + 1)/(x + 1); area + leg = 2x + 1, perimeter = 4x + 2;
+\\ a cube double of a square, "of course 8", so 4x + 2 = 8, x = 3/2.  Level L: the cube (2k^2)^3 = 2 (2k^3)^2.
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + p - u^2, p + b + h - c^3], vars = [p, b, h, u, c]);
+  my(x0 = 2*k^6 - 1/2);
+  my(phi = [(2*x0 + 1)/(x0 + 1), 2*x0, (2*x0^2 + 2*x0 + 1)/(x0 + 1), 2*k^3, 2*k^2]);
+  report("VI.19", E, vars, phi, [k], 2, 0, [1], [8/5, 3]);
+}
+
+\\ VI.22: perimeter a cube, perimeter + area a square.  Diophantus: perimeter P = 64 (both a square and a cube), area m;
+\\ the triangle is rational iff m^2 - (3/2) P^2 m + P^4/16 is a square, and m + P must be a square.  The double
+\\ equation (the second multiplied by P^3/16) has difference m (m - K), K = (3/2) P^2 + P^3/16; the split with factors
+\\ m, m - K gives m = 7680, impossible; the split mu m, (m - K)/mu with mu = 2K/P^2 (so that the constants agree) gives
+\\ the area.  Level L: P = k^6 (the stated condition); Diophantus has k = 2.
+{
+  my(E = [p^2 + b^2 - h^2, p + b + h - c^3, p + b + h + p*b/2 - u^2], vars = [p, b, h, c, u]);
+  my(P = k^6, K = 3/2*P^2 + P^3/16, mu0 = 2*K/P^2, de = (mu0 - 1/mu0)/2);
+  my(m0 = (P^3/16 - P^2/2*de)/de^2, u2 = de*m0 + P^2/4, u1 = (mu0*m0 + (m0 - K)/mu0)/2);
+  my(S2 = (P^2 + 4*m0)/(2*P), rt = 2*u1/P);
+  my(phi = [(S2 + rt)/2, (S2 - rt)/2, (P^2 - 4*m0)/(2*P), k^2, 4*u2/k^9]);
+  report("VI.22", E, vars, phi, [k], 2, 0, 0, 0);
+  printf("VI.22: Diophantus' k = 2 gives the area %s and the triangle %s\n", Str(substvec(m0, [k], [2])), Str(substvec(phi, [k], [2])[1..3]));
 }
 
 \\ test of fibredeg on II.20 (birational, so degree 1)
