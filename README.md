@@ -7,7 +7,8 @@ the "Arithmetica"* ([arXiv:1509.06138](https://arxiv.org/abs/1509.06138)).
 
 ## The note
 
-`arithmetica-inventory.typ` (`.pdf`): every problem of Books I–VI as equations, with its type.
+`arithmetica-inventory.typ` (`.pdf`, references in `arithmetica-inventory.bib`): every problem of
+Books I–VI as equations, with its type.
 Among them are 12 quartic del Pezzo surfaces, 12 K3 surfaces, elliptic surfaces of Kodaira dimension 1
 and a surface of general type in Book VI, smooth cubic threefolds (V.15–17), Calabi–Yau threefolds
 (V.3–4, V.21–26, IV.16–17, IV.22–23), the Kummer threefold of V.7 and its quotient V.8, threefolds

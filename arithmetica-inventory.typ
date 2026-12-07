@@ -30,18 +30,19 @@
   and the algebro-geometric type of each system]
   #v(1mm)
   #text(size: 9pt, style: "italic")[companion files: `arithmetica-inventory.sing` (with
-  `arithmetica-inventory.lib`) and `arithmetica-inventory.gp`; output in
-  `results/arithmetica-inventory-sing.txt` and `results/arithmetica-inventory-gp.txt`]
+  `arithmetica-inventory.lib`) and `arithmetica-inventory.gp`; certificates written by
+  `arithmetica-inventory-cert.sing` and `arithmetica-inventory-types.sing` and checked by
+  `arithmetica-inventory-cert.gp` and `arithmetica-inventory-types.gp`; output in `results/` (§11)]
 ]
 
 #v(3mm)
 
 This note goes through every problem of Books I--VI of the _Arithmetica_ (the six books that
-survive in Greek), including the lemmas and corollaries, in the numbering of Heath (1910), which
-follows Tannery. For each problem it writes the problem as a system of equations and says what
+survive in Greek), including the lemmas and corollaries, in the numbering of Heath @heath, which
+follows Tannery @tannery. For each problem it writes the problem as a system of equations and says what
 the variety is: a point, a line, a conic, a curve of genus one, a del Pezzo, K3 or elliptic
 surface, a Fano or Calabi--Yau threefold, and so on. It continues the preprint _Diophantus
-revisited_ (arXiv:1509.06138), which treated II.20, II.31, III.17, IV.18, IV.32 and V.29. Its
+revisited_ @preprint, which treated II.20, II.31, III.17, IV.18, IV.32 and V.29. Its
 claims that III.17 and IV.18 are K3 surfaces, with singularities $2A_3 + 9A_1$ and $2D_4$, are
 confirmed here (Cert. A and Lemma 3.16).
 
@@ -92,7 +93,7 @@ I.34 and I.38. Book II has 35 problems; Tannery and Heath consider II.1--7 possi
 Book III has 21 problems, of which III.20 repeats II.15 and III.21 repeats II.14. Book IV has 40
 problems, with lemmas to IV.34, IV.35 and IV.36. Book V has 30 problems, with Lemmas I and II to
 V.7. Book VI has 24 problems, with Lemmas I and II to VI.12 and a lemma to VI.15. These are the
-problem numbers of the preprint as well. The texts were read from the scan of Heath (1910) on the
+problem numbers of the preprint as well. The texts were read from the scan of Heath @heath on the
 Internet Archive.
 
 *Equations.* "$X$ is a square" becomes $X = u^2$ with a new unknown, and similarly for cubes.
@@ -118,8 +119,8 @@ better model where the closure is bad (§3.6).
 #table(columns: (auto, 1fr), stroke: none, inset: 2pt,
   [el.], [elementary: immediate from the equations shown (linear, conic, quadric, product, ...).],
   [Comp. X], [computer-assisted proof: exact computation over $QQ$ and number fields (no
-    sampling, no reduction mod $p$), in Part X of `arithmetica-inventory.sing` (Singular) or
-    Part $n$ of `arithmetica-inventory.gp` (PARI/GP, written G$n$). What is trusted is the
+    sampling, no reduction mod $p$), in Part X of `arithmetica-inventory.sing` (Singular @singular) or
+    Part $n$ of `arithmetica-inventory.gp` (PARI/GP @pari, written G$n$). What is trusted is the
     implementation of Gröbner bases, primary decomposition, `classify.lib` and `bfct`
     (Singular) and of polynomial arithmetic (PARI).],
   [Cert.], [a computation that outputs a certificate, checked by an independent program:
@@ -132,7 +133,7 @@ better model where the closure is bad (§3.6).
   [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
     never used as a step in a proof.],
   [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
-  [Pre], [treated in the preprint arXiv:1509.06138 (classification as stated there).],
+  [Pre], [treated in the preprint @preprint (classification as stated there).],
   [Claim], [conditional: the hypothesis is stated in the row or in §3.],
   [Conj.], [expected, not proved.],
 )
@@ -194,7 +195,7 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
 
 #table(columns: (10em, 1fr, auto), stroke: 0.4pt + luma(170), inset: 3pt,
   [*Problems*], [*Type*], [*Status*],
-  [V.15, V.16, V.17], [smooth cubic threefolds: unirational over $QQ$, not rational (Clemens--Griffiths)], [L 3.5],
+  [V.15, V.16, V.17], [smooth cubic threefolds: unirational over $QQ$, not rational (Clemens--Griffiths @clemens-griffiths)], [L 3.5],
   [V.21--V.26], [Calabi--Yau, birational to $E^3\/(ZZ\/2)^2$, $E: y^2 = x^3 plus.minus x$], [L 3.3],
   [V.3, V.4], [Calabi--Yau with 24 nodes, $(ZZ\/2)^3$-cover of $(PP^1)^3$], [C 3.7],
   [V.7, Lemma II to V.7], [Kummer threefold $E^3\/{plus.minus 1}$, $E: y^2 = x^3 - x$; $kappa = 0$, $2K = 0$], [L 3.4],
@@ -337,7 +338,7 @@ which has order 8. Each of $sigma, tau$ has four fixed points, and $sigma tau$ h
 $sigma tau$ is translation by a 2-torsion point. With the origin at a fixed point of $sigma$ we
 get $sigma = [-1]$ and $tau = [-1] + T$, so $(sigma, sigma, sigma) = -1 in H$. The elements of
 $H$ with fixed points are $(sigma, sigma, sigma)$, of age $3\/2$, and the three
-$(tau, tau, 1)$-type elements, of age $1$. By Reid--Tai the quotient has canonical
+$(tau, tau, 1)$-type elements, of age $1$. By Reid--Tai @reid @tai the quotient has canonical
 singularities, and the $H$-invariant pluricanonical forms are the even powers of
 $d z_1 and d z_2 and d z_3$. #h(1fr) $square$
 
@@ -347,8 +348,7 @@ $E^3\/{plus.minus 1} --> E^3\/H$ of degree 4. Its rational points are exactly th
 for which the ratios $P_i \/ P_j$ are squares.
 
 *The sign in V.8.* The OCR of both Heath scans prints only "+" in the statement of V.8. The
-Greek text settles it: Tannery's edition (_Diophanti Alexandrini opera omnia_ I, Teubner 1893,
-p. 330) has "ἐάν τε προσλάβῃ τὸν συγκείμενον ἐκ τῶν τριῶν, ἐάν τε λείψῃ" ("whether it takes
+Greek text settles it: Tannery's edition @tannery (p. 330) has "ἐάν τε προσλάβῃ τὸν συγκείμενον ἐκ τῶν τριῶν, ἐάν τε λείψῃ" ("whether it takes
 in addition the sum of the three, or loses it"), and his Latin (p. 331) reads "Invenire tres
 numeros ita ut binorum quorumvis productus, sive plus sive minus summa trium, faciat
 quadratum". So V.8 asks for both signs, as V.7 does, and as the solution with
@@ -361,7 +361,7 @@ del Pezzo surface; Cert. C, D).
 #thm[Lemma 3.5 (V.15--V.17).][V.15 is the cubic threefold
 $u^3 + v^3 + w^3 = 3 s^3 + s t^2$ in $PP^4$, V.16 is $u^3 + v^3 + w^3 = 3s^3 - s t^2$ and V.17
 is $u^3 + v^3 + w^3 = s t^2 - 3 s^3$. All three are smooth, hence unirational over $QQ$ (they
-contain the point $(1 : -1 : 0 : 0 : 1)$) but not rational over $CC$ (Clemens--Griffiths).]
+contain the point $(1 : -1 : 0 : 0 : 1)$) but not rational over $CC$ (Clemens--Griffiths @clemens-griffiths).]
 
 _Proof._ V.15 asks for $s^3 + x = u^3$ etc., so $x = u^3 - s^3$ and $s = x + y + z$ is the
 displayed cubic. The partial derivatives in $u, v, w$ force $u = v = w = 0$. Then
@@ -446,7 +446,7 @@ is invariant and nowhere zero, so $3 K_S tilde 0$. The group has $3 dot 3 = 9$ f
 type $frac(1,3)(1,1)$. On the minimal resolution $tilde(S)$ each is replaced by a $(-3)$-curve $C_i$ with
 discrepancy $-1\/3$. So $3 K_(tilde(S)) tilde -sum C_i$, which is anti-effective and nonzero, and no
 multiple of $K_(tilde(S))$ is effective: $kappa(tilde(S)) = -infinity$. With $q = 0$, Castelnuovo's
-criterion makes $tilde(S)$ rational. (With the action $(rho, rho^(-1))$ instead, $S$ would be a K3
+criterion (@beauville, Thm. V.1) makes $tilde(S)$ rational. (With the action $(rho, rho^(-1))$ instead, $S$ would be a K3
 surface; the signs above matter.) #h(1fr) $square$
 
 *Computation 3.9 (VI.12--15).* The singular points are $8 A_1$ and one point $(0 : 0 : 0 : 1 : 0 : 0)$
@@ -475,7 +475,7 @@ germ is $x y z = t^4$, and $(0 : 0 : 1 : 0 : 0)$, where six branches meet.
 
 All singularities are canonical. The tool is the minimal exponent $tilde(alpha)_p$ of a
 hypersurface germ: the smallest root of $b_p (-s)\/(s + 1)$, where $b_p$ is the local
-Bernstein--Sato polynomial. By Saito's theorem $tilde(alpha)_p > 1$ if and only if the singularity
+Bernstein--Sato polynomial. By Saito's theorem @saito $tilde(alpha)_p > 1$ if and only if the singularity
 is rational, and rational Gorenstein singularities are canonical. $b_p$ is unchanged by analytic
 coordinate changes and by multiplying by units. If an operator $P(s)$ satisfies
 $P(s) F^(s + 1) = b(s) F^s$, then $b_p$ divides $b(s)$ at every point $p$ of $F = 0$. Such
@@ -512,8 +512,7 @@ $D = t (x + y + z)(x^2 + y t)(y^2 + z t)(z^2 + x t)$: two planes and three quadr
 vertices at $(0:0:1:0)$, $(1:0:0:0)$, $(0:1:0:0)$. Each component is a simple factor of one of
 the four branch quadrics, so $K_X = pi^*(K_(PP^3) + D\/2) = pi^* cal(O)(-4 + 4) = 0$, as
 adjunction also says. $X$ is singular along a curve ($dim "Sing" X = 1$, Cert. D), so it is normal, and it is
-Gorenstein with $h^1(cal(O)_X) = h^2(cal(O)_X) = 0$ (a complete intersection). By Kollár--Mori
-5.20, $X$ is klt if and only if $(PP^3, D\/2)$ is klt, i.e. $"lct"_P (D) > 1\/2$ at every point
+Gorenstein with $h^1(cal(O)_X) = h^2(cal(O)_X) = 0$ (a complete intersection). By Kollár--Mori @kollar-mori (Prop. 5.20), $X$ is klt if and only if $(PP^3, D\/2)$ is klt, i.e. $"lct"_P (D) > 1\/2$ at every point
 $P$; and a klt Gorenstein variety is canonical.
 
 Where $D$ has multiplicity $2$ this always holds. By the splitting lemma $D$ is locally
@@ -566,7 +565,7 @@ computes the Weierstrass models and their fibres:
   $A_7^2 + A_3 + A_1$.
 
 Both root lattices have rank 18, so both fibrations are extremal: $rho = 2 + 18 = 20$, and the
-Mordell--Weil group $M W$ is finite. By Shioda--Tate,
+Mordell--Weil group $M W$ is finite. By Shioda--Tate @shioda,
 $|"disc" "NS"| = product_v "disc"(R_v) \/ |M W|^2$, which is $2^8 \/ |M W|^2$ for III.17 and
 $2^9 \/ |M W|^2$ for V.1. So $|M W|$ is a power of 2, and $|"disc" "NS"|$ is an even power of 2
 for III.17 and an odd power of 2 for V.1. An isomorphism would induce an isometry of the
@@ -599,7 +598,7 @@ Hence $T("III.17") tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 8 chevron.
 seen by counting points. Two caveats shape the argument. First, the surfaces are compared over
 $overline(QQ)$, so the point counts over one finite field may differ even for isomorphic
 surfaces (twists). Second, the models are singular, and blowing up a rational point adds $q$
-points. Both are handled by looking at $\#X(FF_q)$ modulo $q$: by Ekedahl's theorem it is a
+points. Both are handled by looking at $\#X(FF_q)$ modulo $q$: by Ekedahl's theorem @ekedahl it is a
 birational invariant of smooth projective varieties over $FF_q$. For a K3 surface it equals
 $1 + "HW"$, where $"HW"$ is the Hasse--Witt invariant, so the reduction is ordinary if and only if
 $\#X(FF_p) equiv.not 1 mod p$, and this does not change under twists. On a model with rational
@@ -611,7 +610,7 @@ characteristic 0 (Cert. A). So their minimal resolutions are K3 surfaces with go
 (after a finite extension). Comp. G7 counts $\#"V.1"(FF_(11)) = 141 equiv 9$ and
 $\#"III.17"(FF_(11)) = 155 equiv 1 mod 11$: V.1 is ordinary at 11, III.17 is supersingular.
 If the surfaces were birational over $overline(QQ)$, the birational map would be defined over a
-number field. By Matsusaka--Mumford, the reductions at a prime above 11 would then be birational,
+number field. By Matsusaka--Mumford @matsusaka-mumford, the reductions at a prime above 11 would then be birational,
 and their minimal resolutions isomorphic. This is impossible.
 
 This fits Computation 3.12: $T("III.17")$ has CM by $QQ(i)$ and $T("V.1")$ by $QQ(sqrt(-2))$, so
@@ -621,7 +620,7 @@ too. Both models again have $2A_3 + 9A_1$ modulo 5 (Cert. J), and Comp. G7 count
 $\#"V.1"(FF_5) = 41 equiv 1$ and $\#"III.17"(FF_5) = 45 equiv 0 mod 5$. So V.1 is supersingular at 5
 and III.17 is ordinary. Counting modulo $p^k$ instead gives nothing
 new: for a smooth model Hensel's lemma gives $\#X(ZZ\/p^k) = p^(2(k - 1)) \#X(FF_p)$. For singular
-models the counts depend on the model (Igusa), so they are not invariants.
+models the counts depend on the model (Igusa @igusa), so they are not invariants.
 
 #thm[Lemma 3.6 (Lemma I to VI.12).][The surface of Lemma I to VI.12 is birational to
 $C times PP^1$, where $C: sigma^2 = 2t(1 + 2t - t^2)$ has genus 1. So it is an elliptic ruled
@@ -632,7 +631,7 @@ $A + p = (t^2 - 1) k (k t + 1)$. If $b - p$ and $b$ are squares, so is their pro
 $2 k^2 t (1 + 2t - t^2)$, which gives a point $(t, sigma)$ of $C$. Then $b = 2 k t = sq$ means
 $k = 2 t mu^2$, and the third condition becomes the conic
 $nu^2 = 2 t (t^2 - 1)(2 t^2 mu^2 + 1)$ over the function field of $C$. Conversely $(t, sigma)$
-and a point of the conic give back $k$ and the three squares. By Tsen's theorem the conic has a
+and a point of the conic give back $k$ and the three squares. By Tsen's theorem @tsen the conic has a
 point over $overline(QQ)(C)$, so the surface is birational to $C times PP^1$. The curve $C$ is a
 smooth plane cubic: $2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square$
 
@@ -650,7 +649,7 @@ since the six $f_(i j)$ are independent modulo squares. It is branched along $D_
 of bidegree $(1,1)$, and along $H_i = {x_i = infinity}$, where $f_(i j)$ has a simple pole for
 each of the three $j != i$. So $K_(W') = pi^*(K_Y + B\/2) = pi^* cal(O)(-2 + 2, dots) = 0$. In
 fact the form $d x_1 d x_2 d x_3 d x_4 \/ product t_(i j)$, with $t_(i j)^2 = f_(i j)$, is regular and
-nowhere zero. By Kollár--Mori 5.20, a divisor $F$ over $W'$ that lies over a divisor $E$ over $Y$
+nowhere zero. By Kollár--Mori @kollar-mori (Prop. 5.20), a divisor $F$ over $W'$ that lies over a divisor $E$ over $Y$
 has discrepancy $r(a(E, Y, B\/2) + 1) - 1$. Here $r in {1, 2}$ is its ramification index, and
 $r = 2$ if and only if some $f_(i j)$ has odd order along $E$.
 
@@ -704,7 +703,7 @@ of genus 25 (Comp. G6). The map $(P, Q) |-> (r_1, r_2)$ is generically finite (J
 $P Q - 1$). A curve of genus 25 determines its $(ZZ\/2)^5$-quotients, hence the branch
 configuration, up to finitely many choices, so the family has maximal variation, $"Var" = 2$.
 By Kollár's theorem $C^+_(n,m)$ for fibres of general type over a base with $kappa >= 0$
-(Kollár 1987), $kappa("V.5") >= kappa(F) + max(kappa("K3"), "Var") = 1 + 2 = 3$.
+@kollar87, $kappa("V.5") >= kappa(F) + max(kappa("K3"), "Var") = 1 + 2 = 3$.
 
 _V.6._ The analogous quotients of V.6 are rational or ruled, so here the singularities are
 analysed directly. On $Y = (PP^1)^3$ the branch divisor $B$ consists of the planes
@@ -784,7 +783,7 @@ which gives a conic bundle $S_lambda -> PP^1_K$. Its four singular fibres lie ov
 $mu = plus.minus (1 plus.minus lambda)\/2$. Over $mu = (1 + lambda)\/2$ one finds
 $A = (p + lambda q)^2\/4$, so that fibre is a pair of lines defined over $K$ (Comp. G8).
 Contracting one of them turns the quartic del Pezzo surface into a quintic one, and del Pezzo
-surfaces of degree 5 are rational over every field (Enriques, Swinnerton-Dyer). So $S_lambda$
+surfaces of degree 5 are rational over every field (Enriques @enriques, Swinnerton-Dyer @swinnerton-dyer). So $S_lambda$
 is $K$-rational, and $X_(24)$ is rational. The construction uses $i$ and, for V.27, $sqrt(a)$.
 
 _Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
@@ -792,7 +791,7 @@ give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
 (`arithmetica-inventory-count.c`). This fits a small resolution with Picard number 11 and
 $H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So there is no
 intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
-Prokhorov's non-rational ones, which have class groups of rank at most 3.
+Prokhorov's non-rational ones @prokhorov1 @prokhorov2, which have class groups of rank at most 3.
 
 == The K3 criterion <sec-k3crit>
 
@@ -807,7 +806,7 @@ $s^2 = B(0, 0, 0) = 0$ forces $s = 0$. So in both cases $X$ is a complete inters
 smooth part of a (weighted) projective space. It is Cohen--Macaulay with isolated singularities,
 so it satisfies $S_2$ and $R_1$ and is normal by Serre's criterion. The Koszul resolution of
 $cal(O)_X$, together with $H^i (cal(O)(m)) = 0$ for $0 < i < $ the dimension of the ambient space
-(which also holds in weighted projective space), gives $H^0 (X, cal(O)_X) = k$ and
+(which also holds in weighted projective space @dolgachev), gives $H^0 (X, cal(O)_X) = k$ and
 $H^1 (X, cal(O)_X) = 0$. Adjunction gives $omega_X tilde.equiv cal(O)_X (sum d_i - n - 1) = cal(O)_X$,
 resp. $cal(O)_X (6 - 1 - 1 - 1 - 3) = cal(O)_X$. So $X_(overline(k))$ is connected and normal, hence
 integral. Rational double points are rational Gorenstein singularities, and the minimal
@@ -1136,7 +1135,7 @@ dimension. The surfaces in the singular loci are Veronese surfaces, checked in P
 equations vanish on the parametrization, an explicit vector kills the Jacobian matrix along it,
 and the parametrization has a Jacobian of rank 3. At a singular point the checker works with exact truncated power series over
 $K$. It solves $c - 1$ of the equations by the implicit function theorem and splits off the
-nondegenerate part of the quadratic form (splitting lemma). Then it reads the type from the
+nondegenerate part of the quadratic form (splitting lemma; see @agv @gls). Then it reads the type from the
 residual function. Corank 1 and order $k + 1$ give $A_k$. Corank 2 and a cubic with three distinct
 factors give $D_4$, which is 3-determined. Corank 2, a zero cubic and a quartic with four distinct
 factors give $tilde(E)_7$, which is 4-determined. If the Jacobian matrix has rank below $c - 1$, it
@@ -1144,3 +1143,5 @@ reports the embedding dimension. In characteristic $p$ (Cert. J) the normal form
 $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of every model with its
 own transcription, so that an error in reading them into Singular would be noticed. Nine tampered
 certificates are all rejected.
+
+#bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
