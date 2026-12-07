@@ -2,8 +2,8 @@
 
 The problems of Diophantus' *Arithmetica* (the six books that survive in Greek) read as algebraic
 varieties: every problem written as a system of equations and classified by its algebro-geometric
-type. The work continues the preprint *Diophantus revisited: on rational surfaces and K3 surfaces in
-the "Arithmetica"* ([arXiv:1509.06138](https://arxiv.org/abs/1509.06138)).
+type. The work continues the preprint by R. Pannekoek, *Diophantus revisited: on rational surfaces and
+K3 surfaces in the "Arithmetica"* ([arXiv:1509.06138](https://arxiv.org/abs/1509.06138)).
 
 ## The note
 
