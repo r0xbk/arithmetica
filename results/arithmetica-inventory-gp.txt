@@ -73,6 +73,7 @@ V.6 L (oo,oo,oo)   x1  ["IX", "IY", "IZ", "H3", "H1", "H2"] arrangement min disc
 V.6 count (coefficients of n^3): sections 27/8, conditions <= 9/16 (lines) + 121/48 (points) = 37/12, so P_n >= 7/24 n^3 + O(n^2)
 === Part 7: V.1 and III.17 modulo p ===
 p = 11:  #V.1(F_11) = 141 = 9 mod 11 (ordinary);  #III.17(F_11) = 155 = 1 mod 11 (supersingular)
+p = 5:  #V.1(F_5) = 41 = 1 mod 5 (supersingular);  #III.17(F_5) = 45 = 0 mod 5 (ordinary)
 === Part 8: the Fano threefolds of degree 8 ===
 II.32: the plane lies on X: 1;  det of the inverse system = Mat([t8^3 - 8*c8*b8*a8, 1]);  the inverse lands on X: 1
 III.12: 8(xy+zt), 8(xz+yt), 8(xt+yz) = [A8^2 + (B8^2 + (-C8^2 - D8^2)), A8^2 + (-B8^2 + (C8^2 - D8^2)), A8^2 + (-B8^2 + (-C8^2 + D8^2))]  (A, B, C, D = A8, B8, C8, D8)

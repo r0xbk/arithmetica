@@ -1,0 +1,380 @@
+// Companion to arithmetica-inventory.typ: certificates for the singular loci of the models of Parts A-E
+// and J of arithmetica-inventory.sing.  They are checked, and the singular points classified, by
+// arithmetica-inventory-types.gp (PARI/gp), which does not use Singular.
+// Run from the repository root (a few seconds):
+//     Singular -q arithmetica-inventory-types.sing
+// Output: results/arithmetica-inventory-types-data.gp.
+//
+// For F = 0 with c equations, S = F + (c x c minors of the Jacobian) cuts out the singular locus.  The
+// certificates, stratum by stratum (x_1 = .. = x_{k-1} = 0, x_k = 1 in P^{n-1}, or one affine chart):
+//  - "empty": cofactors with 1 = sum c_j S_j;
+//  - "points": a linear form L and m(a) with m(L) = sum c_j S_j; for each irreducible factor q of m,
+//    over K = Q[a]/q the point p with L(p) = a, and cofactors with (x_i - p_i)^e in S + (L - a);
+//  - "grid": for every variable a squarefree m_i(x_i) with m_i^e in S (the points lie on a finite grid);
+//  - pieces (V.3, V.4): products of variables, one from each piece, with a power in S, so that Sing lies
+//    in the union of the coordinate subspaces of the pieces, and a certificate for each piece;
+//  - curves: Sing = V(P_1) u ... u V(P_r), from S c P_i, g^e in S for g in G = P_1 n ... n P_r, and
+//    every product of generators of P_1, ..., P_r in (G);
+//  - dim Sing = 1 (IV.16, IV.17): 1 in S_k + (l1, l2) on every stratum, and S c P for the ideal P of a line;
+//  - tangent cones: a matrix M such that the initial forms of M * (equations) cut out the cone, and a
+//    certificate that the projectivized cone is smooth.
+// The global int CHAR is the characteristic (0, or 11 and 5 in Part J).
+LIB "primdec.lib"; LIB "elim.lib";
+system("--ticks-per-sec", 1);
+int CHAR = 0;
+string OUT = "results/arithmetica-inventory-types-data.gp";
+write(":w " + OUT, "\\\\ Singular-locus certificates written by arithmetica-inventory-types.sing; read by arithmetica-inventory-types.gp.");
+write(":a " + OUT, "typecerts = List(); conecerts = List(); curvecerts = List(); dimcerts = List();");
+proc cofs(ideal I, poly g)
+{
+  matrix C = lift(I, g); string cs = "[";
+  for (int j = 1; j <= ncols(I); j++) { if (j > 1) { cs = cs + ","; } cs = cs + string(C[j,1]); }
+  return(cs + "]");
+}
+// one orbit: over K = Q[a]/q, the unique point of Sk with L = a, and certificates (x_i - p_i)^e in Sk + (L - a)
+proc orbitcert(string vars, ideal Sk, poly L, int k, string q)
+{
+  def R0 = basering;
+  execute("ring RK = (" + string(CHAR) + ",a),(" + vars + "),dp;"); short = 0;
+  execute("minpoly = " + q + ";");
+  ideal J = imap(R0, Sk); J[ncols(J) + 1] = imap(R0, L) - a;
+  ideal Jr = std(radical(J));
+  if (vdim(Jr) != 1) { setring R0; return(""); }
+  ideal sJ = std(J);
+  int n = nvars(RK); string pt = "["; string ce = "["; int ii, e;
+  for (ii = 1; ii <= n; ii++) {
+    poly pc = reduce(var(ii), Jr);
+    if (ii > 1) { pt = pt + ","; } pt = pt + "\"" + string(pc) + "\"";
+    if (ii > k) {
+      poly g = var(ii) - pc; e = 1;
+      while (reduce(g^e, sJ) != 0) { e++; }
+      if (ii > k + 1) { ce = ce + ","; }
+      ce = ce + "[" + string(e) + ", \"" + cofs(J, g^e) + "\"]";
+      kill g;
+    }
+    kill pc;
+  }
+  string res = "[\"" + q + "\", " + pt + "], " + ce + "], \"[" + string(J) + "]\"]";
+  setring R0;
+  return(res);
+}
+// grid certificate: for every variable a squarefree univariate m_i with m_i^e in Sk
+proc gridcert(ideal Sk)
+{
+  ideal sSk = std(Sk); string done = "\"grid\", ["; int i, tr, e; int n = nvars(basering);
+  for (i = 1; i <= n; i++) {
+    poly mi = eliminate(Sk, product(maxideal(1)) / var(i))[1];
+    list fa = factorize(mi, 1); poly r = 1; for (tr = 1; tr <= size(fa[1]); tr++) { if (deg(fa[1][tr]) > 0) { r = r * fa[1][tr]; } }
+    e = 1; while (reduce(r^e, sSk) != 0 && e < 40) { e++; }
+    if (i > 1) { done = done + ","; }
+    done = done + "[\"" + string(r) + "\", " + string(e) + ", " + cofs(Sk, r^e) + "]";
+    kill mi, fa, r;
+  }
+  return(done + "]]");
+}
+// dim Sing = 1: V(S) does not meet the codimension-2 space l1 = l2 = 0 (1 in S_k + (l1, l2) on every
+// stratum), so dim Sing <= 1; and S c P for the ideal P of a line, so Sing contains that line.
+proc dimcert(string name, string vars, string eqs, int c, string line)
+{
+  int t0 = rtimer;
+  execute("ring R = 0,(" + vars + "),dp;"); short = 0;
+  execute("ideal F = " + eqs + ";"); execute("ideal P = " + line + ";");
+  ideal S = F + minor(jacob(F), c);
+  int n = nvars(R); int i, j, k, tr; poly l1, l2;
+  string rec; int ok;
+  for (tr = 0; tr < 20; tr++) {
+    l1 = 0; l2 = 0;
+    for (i = 1; i <= n; i++) { l1 = l1 + (i * i + 3 * tr + 1) * var(i); l2 = l2 + (-1)^i * (i * i * i - 2 * i + tr + 5) * var(i); }
+    rec = "listput(dimcerts, [\"" + name + "\", [" + vars + "], [" + string(F) + "], " + string(c) + ", [" + string(S) + "], [" + string(l1) + ", " + string(l2) + "], [";
+    ok = 1;
+    for (k = 1; k <= n && ok; k++) {
+      ideal img = maxideal(1); for (i = 1; i < k; i++) { img[i] = 0; } img[k] = 1;
+      map psi = R, img; ideal Sk = simplify(psi(S), 2);
+      for (i = 1; i <= k; i++) { Sk[ncols(Sk) + 1] = var(i); }
+      Sk[ncols(Sk) + 1] = psi(l1); Sk[ncols(Sk) + 1] = psi(l2); kill psi, img;
+      if (std(Sk)[1] != 1) { ok = 0; }
+      else { if (k > 1) { rec = rec + ","; } rec = rec + "[" + string(k) + ", [" + string(Sk) + "], " + cofs(Sk, 1) + "]"; }
+      kill Sk;
+    }
+    if (ok) { break; }
+  }
+  if (!ok) { "ERROR: " + name + ": no codimension-2 linear space found that misses Sing"; return(); }
+  rec = rec + "], [[" + string(P) + "], [";
+  for (j = 1; j <= ncols(S); j++) { if (j > 1) { rec = rec + ","; } rec = rec + cofs(P, S[j]); }
+  write(":a " + OUT, rec + "]]]);");
+  "  " + name + ": dim Sing <= 1 and Sing contains V(" + string(P) + ")   [" + string(rtimer - t0) + " s]";
+}
+// Singular points of F = 0 (c equations), over the prime field of characteristic CHAR (a global int).  mode "proj": all strata x_1 = .. = x_{k-1} = 0, x_k = 1 of P^{n-1};
+// "dc": the same for a plane curve (the verifier classifies s^2 - B); "aff": one affine chart.  For "aff" the
+// optional arguments are: a string of variable indices set to zero (a stratum of the chart), e.g. "1,3", and a
+// list of pieces (strings of variable indices, e.g. "4,5"): Sing is covered by the coordinate subspaces of the
+// pieces (certified by powers of products in S), and each piece gets its own point certificate.
+proc singcert(string name, string vars, string eqs, int c, string mode, list #)
+{
+  string zs = ""; if (size(#) > 0) { zs = #[1]; }
+  list pcs; if (size(#) > 1) { pcs = #[2]; }
+  int t0 = rtimer;
+  execute("ring R = " + string(CHAR) + ",(" + vars + "),dp;"); short = 0;
+  execute("ideal F = " + eqs + ";");
+  ideal S = F + minor(jacob(F), c);
+  int n = nvars(R); int j, k, i, tr, norb, e;
+  list Ks, SKs; string modestr = "\"" + mode + "\"";
+  if (mode == "aff") {
+    ideal SZ = S;
+    if (zs != "") { execute("intvec Z = " + zs + ";"); for (i = 1; i <= size(Z); i++) { SZ[ncols(SZ) + 1] = var(Z[i]); } kill Z; }
+    string cover = "[]";
+    if (size(pcs) == 0) { Ks = list(0); SKs = list(SZ); }
+    else {
+      // covering: every product of one variable from each piece has a power in SZ
+      list PI; for (j = 1; j <= size(pcs); j++) { execute("intvec PJ = " + pcs[j] + ";"); PI[j] = PJ; kill PJ; }
+      ideal sSZ = std(SZ); cover = "[[" + string(SZ) + "], [";
+      list idx; for (j = 1; j <= size(PI); j++) { idx[j] = 1; }
+      int more = 1; int first = 1; poly pr;
+      while (more) {
+        pr = 1; string tup = "["; for (j = 1; j <= size(PI); j++) { pr = pr * var(PI[j][idx[j]]); if (j > 1) { tup = tup + ","; } tup = tup + string(idx[j]); }
+        e = 1; while (reduce(pr^e, sSZ) != 0 && e < 40) { e++; }
+        if (e == 40) { "ERROR: " + name + ": the pieces do not cover Sing"; return(); }
+        if (!first) { cover = cover + ","; } first = 0;
+        cover = cover + "[" + tup + "], " + string(e) + ", " + cofs(SZ, pr^e) + "]";
+        kill tup;
+        j = 1; more = 0;
+        while (j <= size(PI) && !more) { if (idx[j] < size(PI[j])) { idx[j] = idx[j] + 1; more = 1; } else { idx[j] = 1; j++; } }
+      }
+      cover = cover + "]]";
+      for (j = 1; j <= size(PI); j++) {
+        ideal Sj = SZ; for (i = 1; i <= size(PI[j]); i++) { Sj[ncols(Sj) + 1] = var(PI[j][i]); }
+        Ks = Ks + list(0); SKs = SKs + list(Sj); kill Sj;
+      }
+      kill PI, idx, more, first, pr, sSZ;
+    }
+    modestr = "[[" + zs + "], ["; for (j = 1; j <= size(pcs); j++) { if (j > 1) { modestr = modestr + ","; } modestr = modestr + "[" + pcs[j] + "]"; }
+    modestr = modestr + "], " + cover + "]";
+  } else {
+    for (k = 1; k <= n; k++) {
+      ideal img = maxideal(1); for (i = 1; i < k; i++) { img[i] = 0; } img[k] = 1;
+      map psi = R, img; ideal Sk = simplify(psi(S), 2); kill psi, img;
+      for (i = 1; i <= k; i++) { Sk[ncols(Sk) + 1] = var(i); }   // x_1..x_k: 0 in the record (x_k stands for 1)
+      Ks = Ks + list(k); SKs = SKs + list(Sk); kill Sk;
+    }
+  }
+  string rec = "listput(typecerts, [\"" + name + "\", [" + vars + "], [" + string(F) + "], " + string(c) + ", " + modestr + ", [";
+  for (j = 1; j <= size(Ks); j++) {
+    k = Ks[j]; ideal Sk = SKs[j];
+    if (j > 1) { rec = rec + ","; }
+    rec = rec + "[" + string(k) + ", [" + string(Sk) + "], ";
+    if (std(Sk)[1] == 1) { rec = rec + "\"empty\", " + cofs(Sk, 1) + "]"; }
+    else { if (k == n) {
+      // the single point (0:...:0:1) is singular: it is one rational orbit, nothing more to certify
+      string pz = "["; for (i = 1; i <= n; i++) { if (i > 1) { pz = pz + ","; } pz = pz + "\"0\""; }
+      rec = rec + "\"points\", [\"0\", \"a\", \"" + cofs(Sk, 0) + "\"], [[\"a\", " + pz + "], [], \"[]\"]]]";
+      norb++; kill pz;
+    } else {
+    if (dim(std(Sk)) > 0) { "ERROR: " + name + ": positive-dimensional singular locus in stratum " + string(k); return(); }
+    string done = "";
+    if (mode == "aff") { done = gridcert(Sk); "    piece " + string(j) + ": grid certificate   [" + string(rtimer - t0) + " s]"; }
+    // separating linear forms: first the single variables, then small combinations of all free variables
+    for (tr = 0; tr < 40 && done == ""; tr++) {
+      poly L = 0;
+      if (tr < n - k) { L = var(k + 1 + tr); }
+      else { for (i = k+1; i <= n; i++) { L = L + (((i + 3) * (tr + 5) + i * i) % 9 - 4) * var(i); } }
+      if (L != 0) {
+      execute("ring RE = " + string(CHAR) + ",(" + vars + ",a),dp;"); short = 0;
+      ideal SE = imap(R, Sk); poly LE = imap(R, L);
+      poly m = eliminate(SE + ideal(a - LE), product(maxideal(1)) / a)[1];
+      string mstr = string(m); int dm = deg(m);
+      poly mL = subst(m, a, LE);
+      list fac = factorize(m, 1); list qs;
+      for (i = 1; i <= size(fac[1]); i++) { if (deg(fac[1][i]) > 0) { qs = qs + list(string(fac[1][i])); } }
+      setring R;
+      poly mLR = imap(RE, mL); kill RE;
+      string orbs = ""; int ok = 1;
+      for (i = 1; i <= size(qs) && ok; i++) {
+        string o = orbitcert(vars, Sk, L, k, qs[i]);
+        if (o == "") { ok = 0; } else { if (i > 1) { orbs = orbs + ","; } orbs = orbs + o; }
+        kill o;
+      }
+      if (ok) {
+        string mc = cofs(Sk, mLR);
+        done = "\"points\", [\"" + string(L) + "\", \"" + mstr + "\", \"" + mc + "\"], [" + orbs + "]]";
+        norb = norb + size(qs);
+        "    stratum " + string(k) + ", piece " + string(j) + ": L = " + string(L) + ", eliminant of degree " + string(dm) + ", certificate of " + string(size(mc)) + " characters   [" + string(rtimer - t0) + " s]";
+        kill mc;
+      }
+      kill mstr, qs, mLR, orbs, ok, dm;
+      }
+      kill L;
+    }
+    if (done == "") { done = gridcert(Sk); "    stratum " + string(k) + ": no separating linear form, grid certificate   [" + string(rtimer - t0) + " s]"; }
+    rec = rec + done;
+    kill done;
+    } }
+    kill Sk;
+  }
+  write(":a " + OUT, rec + "], " + string(CHAR) + "]);");
+  "  " + name + ": " + string(norb) + " orbits of singular points   [" + string(rtimer - t0) + " s]";
+}
+
+// Singular locus of positive dimension, all components curves: certificates that Sing = V(P_1) u ... u V(P_r).
+//  (1) S c P_i (cofactors), (2) for each g in G = P_1 n ... n P_r and each stratum k: g^e in S_k (cofactors),
+//  (3) each product of generators g_1...g_r (g_i in P_i) lies in (G) (cofactors).
+proc curvecert(string name, string vars, string eqs, int c)
+{
+  int t0 = rtimer;
+  execute("ring R = 0,(" + vars + "),dp;"); short = 0;
+  execute("ideal F = " + eqs + ";");
+  ideal S = F + minor(jacob(F), c);
+  list P = minAssGTZ(S);
+  int n = nvars(R); int i, j, k, e; int r = size(P);
+  ideal G = 1; for (i = 1; i <= r; i++) {
+    if (dim(std(P[i])) != 2) { "ERROR: " + name + ": a component of Sing is not a curve"; return(); }
+    P[i] = interred(P[i]); G = intersect(G, P[i]); }
+  G = interred(G);
+  string rec = "listput(curvecerts, [\"" + name + "\", [" + vars + "], [" + string(F) + "], " + string(c) + ", [" + string(S) + "], [";
+  // (1)
+  for (i = 1; i <= r; i++) { if (i > 1) { rec = rec + ","; }
+    rec = rec + "[[" + string(P[i]) + "], ["; ideal Pi = P[i];
+    for (j = 1; j <= ncols(S); j++) { if (j > 1) { rec = rec + ","; } rec = rec + cofs(Pi, S[j]); }
+    rec = rec + "]]"; kill Pi; }
+  rec = rec + "], [" + string(G) + "], [";
+  "  " + name + ": " + string(r) + " curve(s), I(Sing) with " + string(ncols(G)) + " generators   [" + string(rtimer - t0) + " s]";
+  // (2)
+  for (k = 1; k <= n; k++) {
+    ideal img = maxideal(1); for (i = 1; i < k; i++) { img[i] = 0; } img[k] = 1;
+    map psi = R, img; ideal Sk = simplify(psi(S), 2); ideal Gk = psi(G); kill psi, img;
+    for (i = 1; i <= k; i++) { Sk[ncols(Sk) + 1] = var(i); }
+    ideal sSk = std(Sk);
+    if (k > 1) { rec = rec + ","; }
+    rec = rec + "[" + string(k) + ", [" + string(Sk) + "], [";
+    for (j = 1; j <= ncols(G); j++) {
+      e = 1; while (reduce(Gk[j]^e, sSk) != 0 && e < 40) { e++; }
+      if (e == 40) { "ERROR: " + name + ": no power of a generator of I(Sing) in stratum " + string(k); return(); }
+      if (j > 1) { rec = rec + ","; }
+      rec = rec + "[" + string(e) + ", " + cofs(Sk, Gk[j]^e) + "]";
+    }
+    rec = rec + "]]";
+    "    stratum " + string(k) + " done   [" + string(rtimer - t0) + " s]";
+    kill Sk, Gk, sSk;
+  }
+  rec = rec + "], [";
+  // (3): all products of generators, one from each component
+  list idx; for (i = 1; i <= r; i++) { idx[i] = 1; }
+  int more = 1; int first = 1; poly pr;
+  while (more) {
+    pr = 1; string tup = "["; for (i = 1; i <= r; i++) { pr = pr * P[i][idx[i]]; if (i > 1) { tup = tup + ","; } tup = tup + string(idx[i]); }
+    if (!first) { rec = rec + ","; } first = 0;
+    rec = rec + "[" + tup + "], " + cofs(G, pr) + "]";
+    kill tup;
+    i = 1; more = 0;
+    while (i <= r && !more) { if (idx[i] < ncols(P[i])) { idx[i] = idx[i] + 1; more = 1; } else { idx[i] = 1; i++; } }
+  }
+  write(":a " + OUT, rec + "]]);");
+  "  " + name + ": done   [" + string(rtimer - t0) + " s]";
+}
+
+"######## Part A: surfaces (complete intersections) ########";
+singcert("II.20", "x,y,z,u,v", "x2+y*z-u2, y2+x*z-v2", 2, "proj");
+singcert("II.21", "x,y,z,u,v", "x2-y*z-u2, y2-x*z-v2", 2, "proj");
+singcert("II.22", "x,y,z,u,v", "x2+(x+y)*z-u2, y2+(x+y)*z-v2", 2, "proj");
+singcert("II.23", "x,y,z,u,v", "x2-(x+y)*z-u2, y2-(x+y)*z-v2", 2, "proj");
+singcert("II.24", "x,y,z,u,v", "(x+y)^2+x*z-u2, (x+y)^2+y*z-v2", 2, "proj");
+singcert("II.25", "x,y,z,u,v", "(x+y)^2-x*z-u2, (x+y)^2-y*z-v2", 2, "proj");
+singcert("II.30", "x,y,z,u,v", "x*y+(x+y)*z-u2, x*y-(x+y)*z-v2", 2, "proj");
+singcert("IV.13", "u,v,z,w,t", "u2+v2-z2-w2, u2-v2+z2-t2", 2, "proj");
+singcert("IV.32 a=6", "x,y,z,u,v", "x*y+6*z2-(x+y)*z-u2, x*y-6*z2+(x+y)*z-v2", 2, "proj");
+singcert("IV.32 a=11", "x,y,z,u,v", "x*y+11*z2-(x+y)*z-u2, x*y-11*z2+(x+y)*z-v2", 2, "proj");
+singcert("VI.3", "p,b,h,z,u", "p2+b2-h2, p*b+10*z2-2*u2", 2, "proj");
+singcert("VI.4", "p,b,h,z,u", "p2+b2-h2, p*b-12*z2-2*u2", 2, "proj");
+singcert("VI.5", "p,b,h,z,u", "p2+b2-h2, 20*z2-p*b-2*u2", 2, "proj");
+singcert("II.31", "x,y,z,u,v,w", "(x+y)*z-w2, x*y+(x+y)*z-u2, x*y-(x+y)*z-v2", 3, "proj");
+singcert("III.14", "x,y,z,u,v,w", "x*y+z2-u2, y*z+x2-v2, z*x+y2-w2", 3, "proj");
+singcert("III.17", "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, "proj");
+singcert("III.18", "x,y,z,u,v,w", "x*y-x*z-u2, x*y-y*z-v2, x*y-x*z-y*z-w2", 3, "proj");
+singcert("VI.12", "p,b,h,z,u,v", "p2+b2-h2, p*b+2*p*z-2*u2, p*b+2*b*z-2*v2", 3, "proj");
+singcert("VI.13", "p,b,h,z,u,v", "p2+b2-h2, p*b-2*p*z-2*u2, p*b-2*b*z-2*v2", 3, "proj");
+singcert("VI.14", "p,b,h,z,u,v", "p2+b2-h2, p*b-2*h*z-2*u2, p*b-2*p*z-2*v2", 3, "proj");
+singcert("VI.15", "p,b,h,z,u,v", "p2+b2-h2, p*b+2*h*z-2*u2, p*b+2*p*z-2*v2", 3, "proj");
+singcert("IV.18", "x,y,z,u,v", "x3+y*z2-u3, y2+x*z-v2", 2, "proj");
+singcert("V.1 a=12", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 1, "proj");
+singcert("V.1 a=7", "u,v,w,t", "(u2+7*t2)*(w2+7*t2)-(v2+7*t2)^2", 1, "proj");
+singcert("V.2 a=20", "u,v,w,t", "(u2-20*t2)*(w2-20*t2)-(v2-20*t2)^2", 1, "proj");
+singcert("VI.24", "u,v,w,z", "u6+(v3-v*z2)^2-(w3+w*z2)^2", 1, "proj");
+"######## Part B: double planes s^2 = B (the singular points of the branch curve) ########";
+singcert("IV.26", "u,v,z", "(z3+v3-u3)^2+4*u3*z3", 1, "dc");
+singcert("IV.28", "u,v,z", "(u3-v3)^2-8*(u3+v3)*z3", 1, "dc");
+singcert("V.29", "u,v,z", "u4+v4+z4", 1, "dc");
+
+"######## Part C: threefolds (complete intersections, isolated singular points) ########";
+string V7 = "x,y,z,t,u,v,w";
+singcert("II.32", V7, "x2+y*t-u2, y2+z*t-v2, z2+x*t-w2", 3, "proj");
+singcert("II.33", V7, "x2-y*t-u2, y2-z*t-v2, z2-x*t-w2", 3, "proj");
+singcert("II.34", V7, "x2+(x+y+z)*t-u2, y2+(x+y+z)*t-v2, z2+(x+y+z)*t-w2", 3, "proj");
+singcert("II.35", V7, "x2-(x+y+z)*t-u2, y2-(x+y+z)*t-v2, z2-(x+y+z)*t-w2", 3, "proj");
+singcert("III.1", V7, "(x+y+z)*t-x2-u2, (x+y+z)*t-y2-v2, (x+y+z)*t-z2-w2", 3, "proj");
+singcert("III.12", V7, "x*y+z*t-u2, y*z+x*t-v2, z*x+y*t-w2", 3, "proj");
+singcert("III.13", V7, "x*y-z*t-u2, y*z-x*t-v2, z*x-y*t-w2", 3, "proj");
+singcert("V.8", V7, "x*y+(x+y+z)*t-u2, y*z+(x+y+z)*t-v2, z*x+(x+y+z)*t-w2", 3, "proj");
+singcert("V.27 a=15", V7, "x2+y2+15*t2-u2, y2+z2+15*t2-v2, z2+x2+15*t2-w2", 3, "proj");
+singcert("V.28 a=13", V7, "x2+y2-13*t2-u2, y2+z2-13*t2-v2, z2+x2-13*t2-w2", 3, "proj");
+string V8 = "x,y,z,t,s,u,v,w";
+string V5 = "u,v,w,s,t";
+singcert("V.15", V5, "u3+v3+w3-3*s3-s*t2", 1, "proj");
+singcert("V.16", V5, "u3+v3+w3-3*s3+s*t2", 1, "proj");
+singcert("V.17", V5, "u3+v3+w3+3*s3-s*t2", 1, "proj");
+"######## Part D: tangent cones at the points (0:0:0:1:0:0:0) of embedding dimension 5 ########";
+// conecert(model, k, M, T): in the chart x_k = 1 the initial forms of M * (chart equations at the point
+// e_k) are T; the certificate shows that Proj of the cone T has empty singular locus.
+proc conecert(string model, int k, string M, string vars, string T)
+{
+  write(":a " + OUT, "listput(conecerts, [\"" + model + "\", " + string(k) + ", " + M + ", \"" + model + " cone\"]);");
+  singcert(model + " cone", vars, T, 3, "proj");
+}
+conecert("II.34", 4, "[1,0,0;-1,1,0;-1,0,1]", "x,y,z,u,v,w", "x+y+z, y2-x2-v2+u2, z2-x2-w2+u2");
+conecert("II.35", 4, "[1,0,0;-1,1,0;-1,0,1]", "x,y,z,u,v,w", "-x-y-z, y2-x2-v2+u2, z2-x2-w2+u2");
+conecert("III.1", 4, "[1,0,0;-1,1,0;-1,0,1]", "x,y,z,u,v,w", "x+y+z, x2+u2-y2-v2, x2+u2-z2-w2");
+conecert("V.8", 4, "[1,0,0;-1,1,0;-1,0,1]", "x,y,z,u,v,w", "x+y+z, y*z-x*y-v2+u2, z*x-x*y-w2+u2");
+"######## Part D: the threefolds singular along curves ########";
+curvecert("III.2", V7, "(x+y+z)^2+x*t-u2, (x+y+z)^2+y*t-v2, (x+y+z)^2+z*t-w2", 3);
+curvecert("III.3", V7, "(x+y+z)^2-x*t-u2, (x+y+z)^2-y*t-v2, (x+y+z)^2-z*t-w2", 3);
+curvecert("III.4", V7, "x*t-(x+y+z)^2-u2, y*t-(x+y+z)^2-v2, z*t-(x+y+z)^2-w2", 3);
+curvecert("III.10 a=12", V7, "x*y+12*t2-u2, y*z+12*t2-v2, z*x+12*t2-w2", 3);
+curvecert("III.11 a=10", V7, "x*y-10*t2-u2, y*z-10*t2-v2, z*x-10*t2-w2", 3);
+curvecert("III.15", V7, "x*y+(x+y)*t-u2, y*z+(y+z)*t-v2, z*x+(z+x)*t-w2", 3);
+curvecert("III.16", V7, "x*y-(x+y)*t-u2, y*z-(y+z)*t-v2, z*x-(z+x)*t-w2", 3);
+curvecert("IV.19", V7, "x*y+t2-u2, y*z+t2-v2, z*x+t2-w2", 3);
+string V8 = "x,y,z,t,s,u,v,w";
+dimcert("IV.16", V8, "(x+y+z)*t-s2, x2+y*t-u2, y2+z*t-v2, z2+x*t-w2", 4, "w,s,t,z,y+v,x+u");
+dimcert("IV.17", V8, "(x+y+z)*t-s2, x2-y*t-u2, y2-z*t-v2, z2-x*t-w2", 4, "w,s,t,z,y+v,x+u");
+"######## Part E: V.3 and V.4 as (Z/2)^3-covers of (P^1)^3, stratum by stratum ########";
+// chart c1c2c3: c_i = 1 means the coordinate at infinity (X = 1, S = x_i); the stratum sets those x_i = 0
+proc Fb(poly X, poly SX, poly Y, poly SY, int a, int e)
+{
+  return((X^2 - e*a*SX^2)*(Y^2 - e*a*SY^2) + e*a*SX^2*SY^2);
+}
+proc coverall(string name, int a, int e)
+{
+  int c1, c2, c3;
+  for (c1 = 0; c1 <= 1; c1++) { for (c2 = 0; c2 <= 1; c2++) { for (c3 = 0; c3 <= 1; c3++) {
+    ring RC = 0,(x1,x2,x3,u,v,w),dp; short = 0;
+    poly X1, S1, X2, S2, X3, S3;
+    if (c1 == 0) { X1 = x1; S1 = 1; } else { X1 = 1; S1 = x1; }
+    if (c2 == 0) { X2 = x2; S2 = 1; } else { X2 = 1; S2 = x2; }
+    if (c3 == 0) { X3 = x3; S3 = 1; } else { X3 = 1; S3 = x3; }
+    ideal I = Fb(X1,S1,X2,S2,a,e) - u^2, Fb(X2,S2,X3,S3,a,e) - v^2, Fb(X3,S3,X1,S1,a,e) - w^2;
+    string zs = ""; if (c1) { zs = "1"; } if (c2) { if (zs != "") { zs = zs + ","; } zs = zs + "2"; }
+    if (c3) { if (zs != "") { zs = zs + ","; } zs = zs + "3"; }
+    singcert(name + " chart " + string(c1) + string(c2) + string(c3), "x1,x2,x3,u,v,w", string(I), 3, "aff", zs, list("4,5", "5,6", "6,4"));
+    kill RC;
+  }}}
+}
+coverall("V.3 a=5", 5, 1);
+coverall("V.4 a=6", 6, -1);
+coverall("V.3 a=2", 2, 1);
+"######## Part J: V.1 and III.17 modulo 11 and 5 ########";
+CHAR = 11;
+singcert("V.1 a=12 mod 11", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 1, "proj");
+singcert("III.17 mod 11", "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, "proj");
+CHAR = 5;
+singcert("V.1 a=12 mod 5", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 1, "proj");
+singcert("III.17 mod 5", "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, "proj");
+CHAR = 0;
+quit;

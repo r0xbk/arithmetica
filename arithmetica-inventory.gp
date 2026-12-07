@@ -9,7 +9,7 @@
 \\ Part 4: extremal elliptic fibrations on V.1 and III.17 (Computation 3.12).
 \\ Part 5: IV.20 as a (Z/2)^6-cover of (P^1)^4: canonicity and h^q(O) (Computation 3.13).
 \\ Part 6: V.5 and V.6 are of general type (Computation 3.14).
-\\ Part 7: V.1 and III.17 modulo 11: point counts (Remark after Computation 3.12).
+\\ Part 7: V.1 and III.17 modulo 11 and 5: point counts (Remark after Computation 3.12).
 \\ Part 8: rationality of the degree-8 Fano threefolds II.32, III.12, V.27 (Computation 3.15).
 
 \\ ---------------------------------------------------------------- Part 1
@@ -356,9 +356,9 @@ cntIII17(p) =
   n;
 }
 {
-  my(p = 11, a = cntV1(p), b = cntIII17(p));
-  printf("p = 11:  #V.1(F_11) = %d = %d mod 11 (%s);  #III.17(F_11) = %d = %d mod 11 (%s)\n",
-    a, a % p, if (a % p == 1, "supersingular", "ordinary"), b, b % p, if (b % p == 1, "supersingular", "ordinary"));
+  foreach([11, 5], p, my(a = cntV1(p), b = cntIII17(p));
+    printf("p = %d:  #V.1(F_%d) = %d = %d mod %d (%s);  #III.17(F_%d) = %d = %d mod %d (%s)\n", p,
+      p, a, a % p, p, if (a % p == 1, "supersingular", "ordinary"), p, b, b % p, p, if (b % p == 1, "supersingular", "ordinary")));
 }
 
 \\ ---------------------------------------------------------------- Part 8
