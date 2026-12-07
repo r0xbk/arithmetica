@@ -454,9 +454,15 @@ $q(Y) = 0$, $Y$ is rational.
 *Computation 3.10 (IV.22, IV.23).* IV.22 asks for $x y z + x = sq$ etc. Put $p = x y z$ and
 $x = a^2 - p$, $y = b^2 - p$, $z = c^2 - p$. Then the variety is
 $(a^2 - p)(b^2 - p)(c^2 - p) = p t^4$, a sextic in $PP(1,1,1,1,2)$ avoiding the singular point
-of the weighted space, with $K = cal(O)(0)$. It is singular along curves (Comp. F):
-- at infinity, the curves $t = 0$, $a^2 = b^2 = p$, of transversal type $A_3$;
-- in the finite part, the curves $p = b = 0$, $a^2 c^2 + t^4 = 0$, of transversal type $A_1$.
+of the weighted space, with $K = cal(O)(0)$. Its singular locus consists exactly of the following
+curves and their images under permuting $a, b, c$ (Cert. F):
+- at infinity, the conics $t = 0$, $a = plus.minus b$, $b^2 = p$, of transversal type $A_3$;
+- in the finite part, the curves $p = b = 0$, $a^2 c^2 + t^4 = 0$ (two conics over $QQ(i)$), of
+  transversal type $A_1$.
+
+The transversal types are computed at the generic point of each curve, exactly over $QQ(s)$ resp.
+$QQ(i)(s)$, so they hold at all but finitely many points. For IV.23 the same holds with
+$a^2 c^2 - t^4$.
 
 The curves meet in special points, e.g. $(1 : plus.minus 1 : plus.minus 1 : 0 : 1)$, where the
 germ is $x y z = t^4$, and $(0 : 0 : 1 : 0 : 0)$, where six branches meet.
@@ -1065,7 +1071,7 @@ written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
 `results/arithmetica-inventory-cert.txt`). The check needs only differentiation and polynomial
 arithmetic.
 
-*Singularity certificates (Cert. A--E, J).* `Singular -q arithmetica-inventory-types.sing` (a
+*Singularity certificates (Cert. A--F, J).* `Singular -q arithmetica-inventory-types.sing` (a
 few seconds) writes `results/arithmetica-inventory-types-data.gp`, and
 `gp -q -s 4G arithmetica-inventory-types.gp < /dev/null` (a few seconds) checks it and classifies
 the singular points; output in `results/arithmetica-inventory-types.txt`. For a model $F = 0$ with
@@ -1086,11 +1092,15 @@ into three pieces, and the checker verifies that no point lies in two of them. F
 singular along curves, three facts give $"Sing" = union.big V(P_i)$: $S subset P_i$; $g^e in (S)$ on
 each stratum for the generators $g$ of $G = inter.big P_i$; and every product of generators of the
 $P_i$ lies in $(G)$. For IV.16 and IV.17, $1 in (S, l_1, l_2)$ on each stratum for two linear forms
-gives $dim "Sing" <= 1$. At a singular point the checker works with exact truncated power series over
+gives $dim "Sing" <= 1$. For IV.22 and IV.23 in $PP(1,1,1,1,2)$, powers of products of generators
+lie in $(S)$: first a power of $t p$, which splits the singular locus into the pieces $t = 0$ and
+$p = 0$, and then within each piece the same for its three components. At a singular point the checker works with exact truncated power series over
 $K$. It solves $c - 1$ of the equations by the implicit function theorem and splits off the
 nondegenerate part of the quadratic form (splitting lemma). Then it reads the type from the
 residual function. Corank 1 and order $k + 1$ give $A_k$. Corank 2 and a cubic with three distinct
 factors give $D_4$, which is 3-determined. Corank 2, a zero cubic and a quartic with four distinct
 factors give $tilde(E)_7$, which is 4-determined. If the Jacobian matrix has rank below $c - 1$, it
 reports the embedding dimension. In characteristic $p$ (Cert. J) the normal form $A_k$ needs
-$p != 2$ and $p divides.not k + 1$. Six tampered certificates are all rejected.
+$p != 2$ and $p divides.not k + 1$. The checker also compares the equations of every model with its
+own transcription, so that an error in reading them into Singular would be noticed. Seven tampered
+certificates are all rejected.

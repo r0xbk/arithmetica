@@ -20,9 +20,11 @@
 \\ In characteristic p the A_k normal form needs p != 2 and p not dividing k + 1.
 
 \\ All variables must exist before the number-field generator aa, which must have the lowest priority.
-VARS0 = [x, y, z, t, u, v, w, p, b, h, s, x1, x2, x3, a, tt8, ss8, s8];
+VARS0 = [x, y, z, t, u, v, w, p, b, h, s, x1, x2, x3, a, c, tt8, ss8, s8];
 YY8 = [yy8_1, yy8_2, yy8_3, yy8_4, yy8_5, yy8_6, yy8_7, yy8_8];
 AAV = varlower("aa");
+\\ the parameter of a curve (generic points): lower still
+SV = varlower("sv", AAV);
 read("results/arithmetica-inventory-types-data.gp");
 
 \\ Local classification of an isolated singular point of a complete intersection, over a number field
@@ -44,7 +46,9 @@ linpart(g, vars) = vector(#vars, i, polcoef(hpart(g, vars, 1), 1, vars[i]));
 quadmat(g, vars) =
 {
   my(q = hpart(g, vars, 2), n = #vars);
-  matrix(n, n, i, j, if (i == j, polcoef(polcoef(q, 2, vars[i]), 0), polcoef(polcoef(q, 1, vars[i]), 1, vars[j]) / 2));
+  \\ q is homogeneous of degree 2, so these coefficients are constants (no polcoef without a variable here:
+  \\ the constants may be polynomials in the curve parameter sv)
+  matrix(n, n, i, j, if (i == j, polcoef(q, 2, vars[i]), polcoef(polcoef(q, 1, vars[i]), 1, vars[j]) / 2));
 }
 \\ solve the system G = 0 (k equations, linear parts independent in the variables sol) for the variables
 \\ sol as power series in the remaining variables, by fixed-point iteration, up to degree N
@@ -286,6 +290,130 @@ checkdim(R) =
   if (!QUIET, printf("%-11s certificates %s;  dim Sing = 1, and Sing contains the line V(%s)\n", name, if (bad, "FAILED", "verified"), strjoin(apply(g -> Str(g), P), ", ")));
   bad;
 }
+\\ The models, transcribed independently of Singular (name, variables, equations).  Every certificate must
+\\ be about one of these (or about a V.3/V.4 chart or a tangent cone, which are checked separately).
+{
+MODELS = [
+  ["II.20", [x,y,z,u,v], [x^2+y*z-u^2, y^2+x*z-v^2]],
+  ["II.21", [x,y,z,u,v], [x^2-y*z-u^2, y^2-x*z-v^2]],
+  ["II.22", [x,y,z,u,v], [x^2+(x+y)*z-u^2, y^2+(x+y)*z-v^2]],
+  ["II.23", [x,y,z,u,v], [x^2-(x+y)*z-u^2, y^2-(x+y)*z-v^2]],
+  ["II.24", [x,y,z,u,v], [(x+y)^2+x*z-u^2, (x+y)^2+y*z-v^2]],
+  ["II.25", [x,y,z,u,v], [(x+y)^2-x*z-u^2, (x+y)^2-y*z-v^2]],
+  ["II.30", [x,y,z,u,v], [x*y+(x+y)*z-u^2, x*y-(x+y)*z-v^2]],
+  ["IV.13", [u,v,z,w,t], [u^2+v^2-z^2-w^2, u^2-v^2+z^2-t^2]],
+  ["IV.32 a=6", [x,y,z,u,v], [x*y+6*z^2-(x+y)*z-u^2, x*y-6*z^2+(x+y)*z-v^2]],
+  ["IV.32 a=11", [x,y,z,u,v], [x*y+11*z^2-(x+y)*z-u^2, x*y-11*z^2+(x+y)*z-v^2]],
+  ["VI.3", [p,b,h,z,u], [p^2+b^2-h^2, p*b+10*z^2-2*u^2]],
+  ["VI.4", [p,b,h,z,u], [p^2+b^2-h^2, p*b-12*z^2-2*u^2]],
+  ["VI.5", [p,b,h,z,u], [p^2+b^2-h^2, 20*z^2-p*b-2*u^2]],
+  ["II.31", [x,y,z,u,v,w], [(x+y)*z-w^2, x*y+(x+y)*z-u^2, x*y-(x+y)*z-v^2]],
+  ["III.14", [x,y,z,u,v,w], [x*y+z^2-u^2, y*z+x^2-v^2, z*x+y^2-w^2]],
+  ["III.17", [x,y,z,u,v,w], [x*y+x*z+y*z-u^2, x*y+x*z-v^2, x*y+y*z-w^2]],
+  ["III.18", [x,y,z,u,v,w], [x*y-x*z-u^2, x*y-y*z-v^2, x*y-x*z-y*z-w^2]],
+  ["VI.12", [p,b,h,z,u,v], [p^2+b^2-h^2, p*b+2*p*z-2*u^2, p*b+2*b*z-2*v^2]],
+  ["VI.13", [p,b,h,z,u,v], [p^2+b^2-h^2, p*b-2*p*z-2*u^2, p*b-2*b*z-2*v^2]],
+  ["VI.14", [p,b,h,z,u,v], [p^2+b^2-h^2, p*b-2*h*z-2*u^2, p*b-2*p*z-2*v^2]],
+  ["VI.15", [p,b,h,z,u,v], [p^2+b^2-h^2, p*b+2*h*z-2*u^2, p*b+2*p*z-2*v^2]],
+  ["IV.18", [x,y,z,u,v], [x^3+y*z^2-u^3, y^2+x*z-v^2]],
+  ["V.1 a=12", [u,v,w,t], [(u^2+12*t^2)*(w^2+12*t^2)-(v^2+12*t^2)^2]],
+  ["V.1 a=7", [u,v,w,t], [(u^2+7*t^2)*(w^2+7*t^2)-(v^2+7*t^2)^2]],
+  ["V.2 a=20", [u,v,w,t], [(u^2-20*t^2)*(w^2-20*t^2)-(v^2-20*t^2)^2]],
+  ["VI.24", [u,v,w,z], [u^6+(v^3-v*z^2)^2-(w^3+w*z^2)^2]],
+  ["IV.26", [u,v,z], [(z^3+v^3-u^3)^2+4*u^3*z^3]],
+  ["IV.28", [u,v,z], [(u^3-v^3)^2-8*(u^3+v^3)*z^3]],
+  ["V.29", [u,v,z], [u^4+v^4+z^4]],
+  ["II.32", [x,y,z,t,u,v,w], [x^2+y*t-u^2, y^2+z*t-v^2, z^2+x*t-w^2]],
+  ["II.33", [x,y,z,t,u,v,w], [x^2-y*t-u^2, y^2-z*t-v^2, z^2-x*t-w^2]],
+  ["II.34", [x,y,z,t,u,v,w], [x^2+(x+y+z)*t-u^2, y^2+(x+y+z)*t-v^2, z^2+(x+y+z)*t-w^2]],
+  ["II.35", [x,y,z,t,u,v,w], [x^2-(x+y+z)*t-u^2, y^2-(x+y+z)*t-v^2, z^2-(x+y+z)*t-w^2]],
+  ["III.1", [x,y,z,t,u,v,w], [(x+y+z)*t-x^2-u^2, (x+y+z)*t-y^2-v^2, (x+y+z)*t-z^2-w^2]],
+  ["III.12", [x,y,z,t,u,v,w], [x*y+z*t-u^2, y*z+x*t-v^2, z*x+y*t-w^2]],
+  ["III.13", [x,y,z,t,u,v,w], [x*y-z*t-u^2, y*z-x*t-v^2, z*x-y*t-w^2]],
+  ["V.8", [x,y,z,t,u,v,w], [x*y+(x+y+z)*t-u^2, y*z+(x+y+z)*t-v^2, z*x+(x+y+z)*t-w^2]],
+  ["V.27 a=15", [x,y,z,t,u,v,w], [x^2+y^2+15*t^2-u^2, y^2+z^2+15*t^2-v^2, z^2+x^2+15*t^2-w^2]],
+  ["V.28 a=13", [x,y,z,t,u,v,w], [x^2+y^2-13*t^2-u^2, y^2+z^2-13*t^2-v^2, z^2+x^2-13*t^2-w^2]],
+  ["V.15", [u,v,w,s,t], [u^3+v^3+w^3-3*s^3-s*t^2]],
+  ["V.16", [u,v,w,s,t], [u^3+v^3+w^3-3*s^3+s*t^2]],
+  ["V.17", [u,v,w,s,t], [u^3+v^3+w^3+3*s^3-s*t^2]],
+  ["III.2", [x,y,z,t,u,v,w], [(x+y+z)^2+x*t-u^2, (x+y+z)^2+y*t-v^2, (x+y+z)^2+z*t-w^2]],
+  ["III.3", [x,y,z,t,u,v,w], [(x+y+z)^2-x*t-u^2, (x+y+z)^2-y*t-v^2, (x+y+z)^2-z*t-w^2]],
+  ["III.4", [x,y,z,t,u,v,w], [x*t-(x+y+z)^2-u^2, y*t-(x+y+z)^2-v^2, z*t-(x+y+z)^2-w^2]],
+  ["III.10 a=12", [x,y,z,t,u,v,w], [x*y+12*t^2-u^2, y*z+12*t^2-v^2, z*x+12*t^2-w^2]],
+  ["III.11 a=10", [x,y,z,t,u,v,w], [x*y-10*t^2-u^2, y*z-10*t^2-v^2, z*x-10*t^2-w^2]],
+  ["III.15", [x,y,z,t,u,v,w], [x*y+(x+y)*t-u^2, y*z+(y+z)*t-v^2, z*x+(z+x)*t-w^2]],
+  ["III.16", [x,y,z,t,u,v,w], [x*y-(x+y)*t-u^2, y*z-(y+z)*t-v^2, z*x-(z+x)*t-w^2]],
+  ["IV.19", [x,y,z,t,u,v,w], [x*y+t^2-u^2, y*z+t^2-v^2, z*x+t^2-w^2]],
+  ["IV.16", [x,y,z,t,s,u,v,w], [(x+y+z)*t-s^2, x^2+y*t-u^2, y^2+z*t-v^2, z^2+x*t-w^2]],
+  ["IV.17", [x,y,z,t,s,u,v,w], [(x+y+z)*t-s^2, x^2-y*t-u^2, y^2-z*t-v^2, z^2-x*t-w^2]],
+  ["IV.22", [a,b,c,t,p], [(a^2-p)*(b^2-p)*(c^2-p)-p*t^4]],
+  ["IV.23", [a,b,c,t,p], [(p-a^2)*(p-b^2)*(p-c^2)-p*t^4]],
+  ["V.1 a=12 mod 11", [u,v,w,t], [(u^2+12*t^2)*(w^2+12*t^2)-(v^2+12*t^2)^2]],
+  ["III.17 mod 11", [x,y,z,u,v,w], [x*y+x*z+y*z-u^2, x*y+x*z-v^2, x*y+y*z-w^2]],
+  ["V.1 a=12 mod 5", [u,v,w,t], [(u^2+12*t^2)*(w^2+12*t^2)-(v^2+12*t^2)^2]],
+  ["III.17 mod 5", [x,y,z,u,v,w], [x*y+x*z+y*z-u^2, x*y+x*z-v^2, x*y+y*z-w^2]]
+];
+}
+
+\\ every record's model must be the transcribed one (the variables, and the equations up to order and scalars)
+checkmodels() =
+{
+  my(bad = 0, nchk = 0, M = Map(), recs = List());
+  foreach(MODELS, m, mapput(M, m[1], m));
+  foreach(typecerts, R, listput(recs, [R[1], R[2], R[3], if (#R >= 7, R[7], 0)]));
+  foreach([curvecerts, dimcerts, unioncerts], L, foreach(L, R, listput(recs, [R[1], R[2], R[3], 0])));
+  foreach(recs, r, my(m, nm = r[1], parts = strsplit(nm, " "));
+    if (#parts >= 3 && parts[#parts - 1] == "chart", next);       \\ V.3/V.4 charts: recomputed in the summary
+    if (parts[#parts] == "cone", next);                            \\ tangent cones: checked against initial forms
+    if (!mapisdefined(M, nm, &m), bad++; failp("  FAILED: no transcribed model for ", nm); next);
+    CHARP = r[4]; nchk++;
+    if (r[2] != m[2] || !samegens(red(r[3]), red(m[3])), bad++; failp("  FAILED: the equations of ", nm, " differ from the transcription")));
+  CHARP = 0;
+  printf("Model equations: %d records agree with the independent transcription%s.\n", nchk, if (bad, " -- FAILED", ""));
+  bad;
+}
+
+\\ Sing = union of V(H_j + C_jl): (1) S c (H_j, C_jl); (2) products of one generator from each H_j have a power
+\\ in (S); (3) for each j, products of one generator from each C_jl have a power in (S, H_j).  The identities
+\\ are global (no strata): pi^e = sum c_i S_i forces pi = 0 on V(S).
+checkunion(R) =
+{
+  my(name = R[1], vars = R[2], F = R[3], cc = R[4], Srec = R[5], pcs = R[6], lev = R[7], bad = 0);
+  my(Sing = singideal(F, vars, cc));
+  if (!samegens(Srec, Sing), bad++; failp("  FAILED: S differs from F + minors"));
+  foreach(pcs, P, foreach(P[2], C, my(Q = concat(P[1], C[1]));
+    for (i = 1, #Srec, if (Srec[i] != sum(m = 1, #Q, C[2][i][m] * Q[m]), bad++; failp("  FAILED: S not in a component")))));
+  if (#lev != 1 + #pcs, bad++; failp("  FAILED: levels missing"));
+  for (lv = 1, #lev, my(T = lev[lv][1], L, ntup);
+    L = if (lv == 1, apply(P -> P[1], pcs), apply(C -> C[1], pcs[lv - 1][2]));
+    if (!samegens(T, if (lv == 1, Srec, concat(Srec, pcs[lv - 1][1]))), bad++; failp("  FAILED: level ideal"));
+    ntup = prod(i = 1, #L, #L[i]);
+    if (#lev[lv][2] != ntup || #Set(apply(E -> E[1], lev[lv][2])) != ntup, bad++; failp("  FAILED: products missing"));
+    foreach(lev[lv][2], E, my(pr = prod(i = 1, #L, L[i][E[1][i]]));
+      if (pr^E[2] != sum(m = 1, #T, E[3][m] * T[m]), bad++; failp("  FAILED: product not in the radical"))));
+  if (!QUIET,
+    printf("%-11s certificates %s;  Sing = union of the following, by pieces:\n", name, if (bad, "FAILED", "verified"));
+    foreach(pcs, P, foreach(P[2], C, printf("      V(%s)\n", strjoin(apply(g -> Str(g), concat(P[1], C[1])), ", ")))));
+  bad;
+}
+
+\\ Transversal type along a curve of singular points, at its generic point: F in the chart vars[k] = 1, the
+\\ point P (over Q(sv) or Q(i)(sv)) on the curve, and the slice vars' = P' through it, transversal to the curve.
+\\ The computation is exact over the function field, so the type holds at all but finitely many points.
+transtype(name, F, vars, k, P, sl, expect) =
+{
+  my(n = #vars, chartv = vector(n - 1, i, if (i < k, vars[i], vars[i + 1])), f = substvec(F, [vars[k]], [1]), bad = 0, t);
+  \\ P is a singular point
+  if (substvec(f, chartv, P) != 0 || substvec(vector(n - 1, i, deriv(f, chartv[i])), chartv, P) != vector(n - 1), bad++);
+  \\ the slice is transversal: the tangent of the curve has a nonzero component sl
+  if (deriv(lift(P[sl]), SV) == 0, bad++);
+  my(rest = select(v -> v != chartv[sl], chartv), Pr = vector(n - 2, i, P[if (i < sl, i, i + 1)]));
+  my(g = substvec(f, [chartv[sl]], [P[sl]]));
+  t = classify_ci([g], rest, Pr, 4); if (t[1] == "?", t = classify_ci([g], rest, Pr, 14));
+  if (t[1] != expect, bad++);
+  printf("%-6s transversal type at the generic point of the curve through %s: %s (%s)%s\n", name, Str(P), t[1], t[2], if (bad, " -- FAILED", ""));
+  bad;
+}
 \\ Singular locus = a union of curves V(P_1) u ... u V(P_r)
 checkcurves(R) =
 {
@@ -334,6 +462,17 @@ checkcurves(R) =
   if (type(conecerts) == "t_LIST", foreach(conecerts, C, badc += checkcone(C, RES)));
   if (type(curvecerts) == "t_LIST", foreach(curvecerts, R, badc += checkcurves(R)));
   if (type(dimcerts) == "t_LIST", foreach(dimcerts, R, badc += checkdim(R)));
+  if (type(unioncerts) == "t_LIST", foreach(unioncerts, R, badc += checkunion(R)));
+  \\ IV.22, IV.23 in the chart c = 1, coordinates (a, b, t, p): the curves t = 0, a = b, b^2 = p at infinity, and
+  \\ p = b = 0, a c = i t^2 (IV.22) resp. a c = t^2 (IV.23); the other curves follow by the symmetries
+  \\ a, b, c -> permutations and sign changes, and i -> -i
+  my(I = Mod(AAV, AAV^2 + 1), F22 = (a^2-p)*(b^2-p)*(c^2-p)-p*t^4, F23 = (p-a^2)*(p-b^2)*(p-c^2)-p*t^4);
+  badc += transtype("IV.22", F22, [a,b,c,t,p], 3, [SV, SV, 0, SV^2], 1, "A3");
+  badc += transtype("IV.22", F22, [a,b,c,t,p], 3, [I*SV^2, 0, SV, 0], 3, "A1");
+  badc += transtype("IV.23", F23, [a,b,c,t,p], 3, [SV, SV, 0, SV^2], 1, "A3");
+  badc += transtype("IV.23", F23, [a,b,c,t,p], 3, [SV^2, 0, SV, 0], 3, "A1");
+  badc += checkmodels();
+  printf("All checks: %s\n", if (badc, "FAILED", "passed (each record above reports its own certificates)"));
 }
 \\ Negative tests: tampered certificates must be rejected.
 {
@@ -351,6 +490,8 @@ checkcurves(R) =
   R = select(r -> r[1] == "III.10 a=12", Vec(curvecerts))[1]; R[6] = R[6][1..2]; ntest++; ok += (checkcurves(R) > 0);
   \\ 6. a stratum generator changed (the checker recomputes F and the minors)
   R = i17; R[6][2][2][1] = R[6][2][2][1] + y; ntest++; ok += (checkmodel(R)[1] > 0);
+  \\ 7. a component left out of the union for IV.22 (the curves p = c = 0, a^2 b^2 + t^4 = 0)
+  R = select(r -> r[1] == "IV.22", Vec(unioncerts))[1]; R[6][2][2] = R[6][2][2][1..2]; ntest++; ok += (checkunion(R) > 0);
   QUIET = 0;
   printf("Negative tests: %d of %d tampered certificates rejected.\n", ok, ntest);
 }

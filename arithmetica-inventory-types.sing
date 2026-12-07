@@ -1,4 +1,4 @@
-// Companion to arithmetica-inventory.typ: certificates for the singular loci of the models of Parts A-E
+// Companion to arithmetica-inventory.typ: certificates for the singular loci of the models of Parts A-F
 // and J of arithmetica-inventory.sing.  They are checked, and the singular points classified, by
 // arithmetica-inventory-types.gp (PARI/gp), which does not use Singular.
 // Run from the repository root (a few seconds):
@@ -15,6 +15,8 @@
 //    in the union of the coordinate subspaces of the pieces, and a certificate for each piece;
 //  - curves: Sing = V(P_1) u ... u V(P_r), from S c P_i, g^e in S for g in G = P_1 n ... n P_r, and
 //    every product of generators of P_1, ..., P_r in (G);
+//  - Sing = a union of curves given by pieces and components (IV.22, IV.23): products of generators,
+//    one from each piece, with a power in (S), and within each piece the same for its components;
 //  - dim Sing = 1 (IV.16, IV.17): 1 in S_k + (l1, l2) on every stratum, and S c P for the ideal P of a line;
 //  - tangent cones: a matrix M such that the initial forms of M * (equations) cut out the cone, and a
 //    certificate that the projectivized cone is smooth.
@@ -24,7 +26,7 @@ system("--ticks-per-sec", 1);
 int CHAR = 0;
 string OUT = "results/arithmetica-inventory-types-data.gp";
 write(":w " + OUT, "\\\\ Singular-locus certificates written by arithmetica-inventory-types.sing; read by arithmetica-inventory-types.gp.");
-write(":a " + OUT, "typecerts = List(); conecerts = List(); curvecerts = List(); dimcerts = List();");
+write(":a " + OUT, "typecerts = List(); conecerts = List(); curvecerts = List(); dimcerts = List(); unioncerts = List();");
 proc cofs(ideal I, poly g)
 {
   matrix C = lift(I, g); string cs = "[";
@@ -103,6 +105,53 @@ proc dimcert(string name, string vars, string eqs, int c, string line)
   for (j = 1; j <= ncols(S); j++) { if (j > 1) { rec = rec + ","; } rec = rec + cofs(P, S[j]); }
   write(":a " + OUT, rec + "]]]);");
   "  " + name + ": dim Sing <= 1 and Sing contains V(" + string(P) + ")   [" + string(rtimer - t0) + " s]";
+}
+// smallest e with g^e in I (I a standard basis), up to 40
+proc powin(poly g, ideal sI) { int e = 1; while (reduce(g^e, sI) != 0 && e < 40) { e++; } return(e); }
+// Sing = union over pieces j and components l of V(H_j + C_jl), for weighted homogeneous S:
+//  (1) S c (H_j, C_jl); (2) every product of one generator from each H_j has a power in (S);
+//  (3) for each j, every product of one generator from each C_jl has a power in (S, H_j).
+proc unioncert(string name, string vars, string eqs, int cc, list pcs)
+{
+  int t0 = rtimer;
+  execute("ring R = 0,(" + vars + "),dp;"); short = 0;
+  execute("ideal F = " + eqs + ";");
+  ideal S = F + minor(jacob(F), cc); ideal sS = std(S);
+  int i, j, l, e; int np = size(pcs);
+  list H, C; for (j = 1; j <= np; j++) { execute("H[j] = ideal(" + pcs[j][1] + ");"); list Cj;
+    for (l = 1; l <= size(pcs[j][2]); l++) { execute("Cj[l] = ideal(" + pcs[j][2][l] + ");"); } C[j] = Cj; kill Cj; }
+  string rec = "listput(unioncerts, [\"" + name + "\", [" + vars + "], [" + string(F) + "], " + string(cc) + ", [" + string(S) + "], [";
+  for (j = 1; j <= np; j++) { if (j > 1) { rec = rec + ","; } rec = rec + "[[" + string(H[j]) + "], [";
+    for (l = 1; l <= size(C[j]); l++) { if (l > 1) { rec = rec + ","; }
+      ideal Q = H[j] + C[j][l]; rec = rec + "[[" + string(C[j][l]) + "], [";
+      for (i = 1; i <= ncols(S); i++) { if (i > 1) { rec = rec + ","; } rec = rec + cofs(Q, S[i]); }
+      rec = rec + "]]"; kill Q; }
+    rec = rec + "]]"; }
+  rec = rec + "], ";
+  "  " + name + ": S lies in every component   [" + string(rtimer - t0) + " s]";
+  // (2), (3): products over a list of ideals L, powers in the ideal T
+  list lev = list(list(H, S));
+  for (j = 1; j <= np; j++) { ideal Sj = S; for (i = 1; i <= ncols(H[j]); i++) { Sj[ncols(Sj) + 1] = H[j][i]; } lev = lev + list(list(C[j], Sj)); kill Sj; }
+  string prs = "[";
+  for (int lv = 1; lv <= size(lev); lv++) {
+    list L = lev[lv][1]; ideal T = lev[lv][2]; ideal sT = std(T);
+    list idx; for (i = 1; i <= size(L); i++) { idx[i] = 1; }
+    int more = 1; int first = 1; poly pr; string one = "[[" + string(T) + "], [";
+    while (more) {
+      pr = 1; string tup = "["; for (i = 1; i <= size(L); i++) { pr = pr * L[i][idx[i]]; if (i > 1) { tup = tup + ","; } tup = tup + string(idx[i]); }
+      e = powin(pr, sT); if (e == 40) { "ERROR: " + name + ": no power of a product in level " + string(lv); return(); }
+      if (!first) { one = one + ","; } first = 0;
+      one = one + "[" + tup + "], " + string(e) + ", " + cofs(T, pr^e) + "]";
+      kill tup;
+      i = 1; more = 0;
+      while (i <= size(L) && !more) { if (idx[i] < ncols(L[i])) { idx[i] = idx[i] + 1; more = 1; } else { idx[i] = 1; i++; } }
+    }
+    if (lv > 1) { prs = prs + ","; } prs = prs + one + "]]";
+    "    level " + string(lv) + ": products certified   [" + string(rtimer - t0) + " s]";
+    kill L, T, sT, idx, more, first, pr, one;
+  }
+  write(":a " + OUT, rec + prs + "]]);");
+  "  " + name + ": done   [" + string(rtimer - t0) + " s]";
 }
 // Singular points of F = 0 (c equations), over the prime field of characteristic CHAR (a global int).  mode "proj": all strata x_1 = .. = x_{k-1} = 0, x_k = 1 of P^{n-1};
 // "dc": the same for a plane curve (the verifier classifies s^2 - B); "aff": one affine chart.  For "aff" the
@@ -369,6 +418,12 @@ proc coverall(string name, int a, int e)
 coverall("V.3 a=5", 5, 1);
 coverall("V.4 a=6", 6, -1);
 coverall("V.3 a=2", 2, 1);
+"######## Part F: IV.22 and IV.23, sextics in P(1,1,1,1,2), singular along curves ########";
+// X misses (0:0:0:0:1), so it lies in the smooth part of the weighted space, where Sing X = V(F, dF).
+unioncert("IV.22", "a,b,c,t,p", "(a2-p)*(b2-p)*(c2-p)-p*t4", 1,
+  list(list("t", list("a2-p, b2-p", "b2-p, c2-p", "a2-p, c2-p")), list("p", list("b, a2*c2+t4", "a, b2*c2+t4", "c, a2*b2+t4"))));
+unioncert("IV.23", "a,b,c,t,p", "(p-a2)*(p-b2)*(p-c2)-p*t4", 1,
+  list(list("t", list("a2-p, b2-p", "b2-p, c2-p", "a2-p, c2-p")), list("p", list("b, a2*c2-t4", "a, b2*c2-t4", "c, a2*b2-t4"))));
 "######## Part J: V.1 and III.17 modulo 11 and 5 ########";
 CHAR = 11;
 singcert("V.1 a=12 mod 11", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 1, "proj");
