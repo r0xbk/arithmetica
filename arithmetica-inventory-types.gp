@@ -20,7 +20,7 @@
 \\ In characteristic p the A_k normal form needs p != 2 and p not dividing k + 1.
 
 \\ All variables must exist before the number-field generator aa, which must have the lowest priority.
-VARS0 = [x, y, z, t, u, v, w, p, b, h, s, x1, x2, x3, a, c, tt8, ss8, s8];
+VARS0 = [x, y, z, t, u, v, w, p, b, h, s, x1, x2, x3, x4, a, c, d, r, q, o, u1, u2, u3, u4, u5, u6, v1, v2, v3, v4, al8, be8, ga8, tt8, ss8, s8];
 YY8 = [yy8_1, yy8_2, yy8_3, yy8_4, yy8_5, yy8_6, yy8_7, yy8_8];
 AAV = varlower("aa");
 \\ the parameter of a curve (generic points): lower still
@@ -348,6 +348,12 @@ MODELS = [
   ["IV.17", [x,y,z,t,s,u,v,w], [(x+y+z)*t-s^2, x^2-y*t-u^2, y^2-z*t-v^2, z^2-x*t-w^2]],
   ["IV.22", [a,b,c,t,p], [(a^2-p)*(b^2-p)*(c^2-p)-p*t^4]],
   ["IV.23", [a,b,c,t,p], [(p-a^2)*(p-b^2)*(p-c^2)-p*t^4]],
+  ["IV.20 naive", [a,b,c,d,t,u1,u2,u3,u4,u5,u6], [a*b+t^2-u1^2, a*c+t^2-u2^2, a*d+t^2-u3^2, b*c+t^2-u4^2, b*d+t^2-u5^2, c*d+t^2-u6^2]],
+  ["V.3 naive", [x,y,z,t,r,q,o,u,v,w], [x*t+5*t^2-r^2, y*t+5*t^2-q^2, z*t+5*t^2-o^2, x*y+5*t^2-u^2, y*z+5*t^2-v^2, z*x+5*t^2-w^2]],
+  ["III.19 naive", [x1,x2,x3,x4,t,u1,u2,u3,u4,v1,v2,v3,v4], [(x1+x2+x3+x4)^2+x1*t-u1^2, (x1+x2+x3+x4)^2-x1*t-v1^2, (x1+x2+x3+x4)^2+x2*t-u2^2, (x1+x2+x3+x4)^2-x2*t-v2^2, (x1+x2+x3+x4)^2+x3*t-u3^2, (x1+x2+x3+x4)^2-x3*t-v3^2, (x1+x2+x3+x4)^2+x4*t-u4^2, (x1+x2+x3+x4)^2-x4*t-v4^2]],
+  ["V.7 naive", [x,y,z,t,u1,u2,u3,v1,v2,v3], [x^2+(x+y+z)*t-u1^2, x^2-(x+y+z)*t-v1^2, y^2+(x+y+z)*t-u2^2, y^2-(x+y+z)*t-v2^2, z^2+(x+y+z)*t-u3^2, z^2-(x+y+z)*t-v3^2]],
+  ["V.8 naive", [x,y,z,t,u1,u2,u3,v1,v2,v3], [x*y+(x+y+z)*t-u1^2, x*y-(x+y+z)*t-v1^2, y*z+(x+y+z)*t-u2^2, y*z-(x+y+z)*t-v2^2, z*x+(x+y+z)*t-u3^2, z*x-(x+y+z)*t-v3^2]],
+  ["V.4 naive", [x,y,z,t,r,q,o,u,v,w], [x*t-6*t^2-r^2, y*t-6*t^2-q^2, z*t-6*t^2-o^2, x*y-6*t^2-u^2, y*z-6*t^2-v^2, z*x-6*t^2-w^2]],
   ["V.1 a=12 mod 11", [u,v,w,t], [(u^2+12*t^2)*(w^2+12*t^2)-(v^2+12*t^2)^2]],
   ["III.17 mod 11", [x,y,z,u,v,w], [x*y+x*z+y*z-u^2, x*y+x*z-v^2, x*y+y*z-w^2]],
   ["V.1 a=12 mod 5", [u,v,w,t], [(u^2+12*t^2)*(w^2+12*t^2)-(v^2+12*t^2)^2]],
@@ -361,7 +367,7 @@ checkmodels() =
   my(bad = 0, nchk = 0, M = Map(), recs = List());
   foreach(MODELS, m, mapput(M, m[1], m));
   foreach(typecerts, R, listput(recs, [R[1], R[2], R[3], if (#R >= 7, R[7], 0)]));
-  foreach([curvecerts, dimcerts, unioncerts], L, foreach(L, R, listput(recs, [R[1], R[2], R[3], 0])));
+  foreach([curvecerts, dimcerts, unioncerts, misscerts], L, foreach(L, R, listput(recs, [R[1], R[2], R[3], 0])));
   foreach(recs, r, my(m, nm = r[1], parts = strsplit(nm, " "));
     if (#parts >= 3 && parts[#parts - 1] == "chart", next);       \\ V.3/V.4 charts: recomputed in the summary
     if (parts[#parts] == "cone", next);                            \\ tangent cones: checked against initial forms
@@ -397,6 +403,33 @@ checkunion(R) =
   bad;
 }
 
+
+\\ dim X <= m - 1: every variable outside the coordinate subspace Z (m coordinates) has a power in (F, Z), so
+\\ V(F) does not meet V(Z).  Krull: every component has dimension >= N - (number of equations).
+checkmiss(R) =
+{
+  my(name = R[1], vars = R[2], F = R[3], Z = R[4], ent = R[5], bad = 0, J = concat(F, Z), N = #vars - 1);
+  my(others = select(i -> !setsearch(Set(Z), vars[i]), [1..#vars]));
+  if (apply(E -> E[1], ent) != others, bad++; failp("  FAILED: variables missing"));
+  foreach(ent, E, if (vars[E[1]]^E[2] != sum(j = 1, #J, E[3][j] * J[j]), bad++; failp("  FAILED: power of ", vars[E[1]])));
+  my(dmax = #Z - 1, dmin = N - #F);
+  if (!QUIET, printf("%-11s certificates %s;  X misses V(%s), so dim X <= %d; Krull gives >= %d%s\n", name,
+    if (bad, "FAILED", "verified"), strjoin(apply(g -> Str(g), Z), ", "), dmax, dmin, if (dmax == dmin, ": a complete intersection", "")));
+  bad + (dmax != dmin);
+}
+
+\\ a surface in Sing X: phi = a map A^3 -> A^(N+1) in al8, be8, ga8 (here a Veronese map) with F(phi) = 0, a nonzero
+\\ vector v with v * J(phi) = 0 (so the Jacobian has rank < number of equations along the image), and a Jacobian
+\\ of phi of rank 3 (so the image of P^2 is a surface)
+surfinsing(name, F, vars, phi) =
+{
+  my(bad = 0, AB = [al8, be8, ga8], J = matrix(#F, #vars, i, j, substvec(deriv(F[i], vars[j]), vars, phi)), K, v);
+  if (substvec(F, vars, phi) != vector(#F), bad++);
+  K = matker(J~); if (#K == 0, bad++, v = K[, 1]~; if (v == 0 || v * J != vector(#vars), bad++));
+  if (matrank(matrix(#phi, 3, i, j, deriv(phi[i], AB[j]))) != 3, bad++);
+  if (!QUIET, printf("%-11s Sing X contains the surface %s: %s\n", name, Str(phi), if (bad, "FAILED", "verified")));
+  bad;
+}
 \\ Transversal type along a curve of singular points, at its generic point: F in the chart vars[k] = 1, the
 \\ point P (over Q(sv) or Q(i)(sv)) on the curve, and the slice vars' = P' through it, transversal to the curve.
 \\ The computation is exact over the function field, so the type holds at all but finitely many points.
@@ -471,6 +504,13 @@ checkcurves(R) =
   badc += transtype("IV.22", F22, [a,b,c,t,p], 3, [I*SV^2, 0, SV, 0], 3, "A1");
   badc += transtype("IV.23", F23, [a,b,c,t,p], 3, [SV, SV, 0, SV^2], 1, "A3");
   badc += transtype("IV.23", F23, [a,b,c,t,p], 3, [SV^2, 0, SV, 0], 3, "A1");
+  if (type(misscerts) == "t_LIST", foreach(misscerts, R, badc += checkmiss(R)));
+  \\ Veronese surfaces in the singular loci of the naive models (for V.3 and V.4 at infinity, t = 0)
+  my(M = Map()); foreach(MODELS, m, mapput(M, m[1], m));
+  my(m20 = mapget(M, "IV.20 naive"), m3 = mapget(M, "V.3 naive"), m4 = mapget(M, "V.4 naive"));
+  badc += surfinsing("IV.20 naive", m20[3], m20[2], [al8^2, be8^2, ga8^2, 0, 0, al8*be8, al8*ga8, 0, -be8*ga8, 0, 0]);
+  badc += surfinsing("V.3 naive", m3[3], m3[2], [al8^2, be8^2, ga8^2, 0, 0, 0, 0, al8*be8, be8*ga8, -ga8*al8]);
+  badc += surfinsing("V.4 naive", m4[3], m4[2], [al8^2, be8^2, ga8^2, 0, 0, 0, 0, al8*be8, be8*ga8, -ga8*al8]);
   badc += checkmodels();
   printf("All checks: %s\n", if (badc, "FAILED", "passed (each record above reports its own certificates)"));
 }
@@ -492,6 +532,11 @@ checkcurves(R) =
   R = i17; R[6][2][2][1] = R[6][2][2][1] + y; ntest++; ok += (checkmodel(R)[1] > 0);
   \\ 7. a component left out of the union for IV.22 (the curves p = c = 0, a^2 b^2 + t^4 = 0)
   R = select(r -> r[1] == "IV.22", Vec(unioncerts))[1]; R[6][2][2] = R[6][2][2][1..2]; ntest++; ok += (checkunion(R) > 0);
+  \\ 8. a coordinate left out of the subspace that X should miss
+  R = select(r -> r[1] == "V.3 naive", Vec(misscerts))[1]; R[4] = R[4][1..3]; ntest++; ok += (checkmiss(R) > 0);
+  \\ 9. a surface that does not lie on X
+  my(m3 = select(m -> m[1] == "V.3 naive", MODELS)[1]);
+  ntest++; ok += (surfinsing("", m3[3], m3[2], [al8^2 + be8^2, be8^2, ga8^2, 0, 0, 0, 0, al8*be8, be8*ga8, -ga8*al8]) > 0);
   QUIET = 0;
   printf("Negative tests: %d of %d tampered certificates rejected.\n", ok, ntest);
 }

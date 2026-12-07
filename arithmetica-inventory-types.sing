@@ -1,4 +1,4 @@
-// Companion to arithmetica-inventory.typ: certificates for the singular loci of the models of Parts A-F
+// Companion to arithmetica-inventory.typ: certificates for the singular loci of the models of Parts A-G
 // and J of arithmetica-inventory.sing.  They are checked, and the singular points classified, by
 // arithmetica-inventory-types.gp (PARI/gp), which does not use Singular.
 // Run from the repository root (a few seconds):
@@ -18,6 +18,7 @@
 //  - Sing = a union of curves given by pieces and components (IV.22, IV.23): products of generators,
 //    one from each piece, with a power in (S), and within each piece the same for its components;
 //  - dim Sing = 1 (IV.16, IV.17): 1 in S_k + (l1, l2) on every stratum, and S c P for the ideal P of a line;
+//  - dim X (IV.20, V.3, V.4, naive models): a power of every other variable in (F, x_i : i in zs);
 //  - tangent cones: a matrix M such that the initial forms of M * (equations) cut out the cone, and a
 //    certificate that the projectivized cone is smooth.
 // The global int CHAR is the characteristic (0, or 11 and 5 in Part J).
@@ -26,7 +27,7 @@ system("--ticks-per-sec", 1);
 int CHAR = 0;
 string OUT = "results/arithmetica-inventory-types-data.gp";
 write(":w " + OUT, "\\\\ Singular-locus certificates written by arithmetica-inventory-types.sing; read by arithmetica-inventory-types.gp.");
-write(":a " + OUT, "typecerts = List(); conecerts = List(); curvecerts = List(); dimcerts = List(); unioncerts = List();");
+write(":a " + OUT, "typecerts = List(); conecerts = List(); curvecerts = List(); dimcerts = List(); unioncerts = List(); misscerts = List();");
 proc cofs(ideal I, poly g)
 {
   matrix C = lift(I, g); string cs = "[";
@@ -152,6 +153,28 @@ proc unioncert(string name, string vars, string eqs, int cc, list pcs)
   }
   write(":a " + OUT, rec + prs + "]]);");
   "  " + name + ": done   [" + string(rtimer - t0) + " s]";
+}
+// dim X <= m - 1: V(F) misses the coordinate subspace x_i = 0 (i in zs, m of them), because every other
+// variable has a power in (F, x_i : i in zs).  With Krull's bound this makes X a complete intersection.
+proc misscert(string name, string vars, string eqs, string zs)
+{
+  int t0 = rtimer;
+  execute("ring R = 0,(" + vars + "),dp;"); short = 0;
+  execute("ideal F = " + eqs + ";"); execute("ideal Z = " + zs + ";");
+  ideal J = F; int i, e;
+  for (i = 1; i <= ncols(Z); i++) { J[ncols(J) + 1] = Z[i]; }
+  ideal sJ = std(J);
+  string rec = "listput(misscerts, [\"" + name + "\", [" + vars + "], [" + string(F) + "], [" + string(Z) + "], [";
+  int first = 1;
+  for (i = 1; i <= nvars(R); i++) {
+    if (reduce(var(i), std(Z)) != 0) {
+      e = powin(var(i), sJ); if (e == 40) { "ERROR: " + name + ": the coordinate subspace meets X"; return(); }
+      if (!first) { rec = rec + ","; } first = 0;
+      rec = rec + "[" + string(i) + ", " + string(e) + ", " + cofs(J, var(i)^e) + "]";
+    }
+  }
+  write(":a " + OUT, rec + "]]);");
+  "  " + name + ": X misses V(" + zs + "), so dim X <= " + string(ncols(Z) - 1) + "   [" + string(rtimer - t0) + " s]";
 }
 // Singular points of F = 0 (c equations), over the prime field of characteristic CHAR (a global int).  mode "proj": all strata x_1 = .. = x_{k-1} = 0, x_k = 1 of P^{n-1};
 // "dc": the same for a plane curve (the verifier classifies s^2 - B); "aff": one affine chart.  For "aff" the
@@ -424,6 +447,14 @@ unioncert("IV.22", "a,b,c,t,p", "(a2-p)*(b2-p)*(c2-p)-p*t4", 1,
   list(list("t", list("a2-p, b2-p", "b2-p, c2-p", "a2-p, c2-p")), list("p", list("b, a2*c2+t4", "a, b2*c2+t4", "c, a2*b2+t4"))));
 unioncert("IV.23", "a,b,c,t,p", "(p-a2)*(p-b2)*(p-c2)-p*t4", 1,
   list(list("t", list("a2-p, b2-p", "b2-p, c2-p", "a2-p, c2-p")), list("p", list("b, a2*c2-t4", "a, b2*c2-t4", "c, a2*b2-t4"))));
+"######## Part G: the naive complete-intersection models of IV.20, V.3, V.4 (and III.19, V.7, V.8) ########";
+// that Sing X contains a Veronese surface is checked in arithmetica-inventory-types.gp alone
+misscert("IV.20 naive", "a,b,c,d,t,u1,u2,u3,u4,u5,u6", "a*b+t2-u1^2, a*c+t2-u2^2, a*d+t2-u3^2, b*c+t2-u4^2, b*d+t2-u5^2, c*d+t2-u6^2", "a,b,c,d,t");
+misscert("V.3 naive", "x,y,z,t,r,q,o,u,v,w", "x*t+5*t2-r2, y*t+5*t2-q2, z*t+5*t2-o2, x*y+5*t2-u2, y*z+5*t2-v2, z*x+5*t2-w2", "x,y,z,t");
+misscert("III.19 naive", "x1,x2,x3,x4,t,u1,u2,u3,u4,v1,v2,v3,v4", "(x1+x2+x3+x4)^2+x1*t-u1^2, (x1+x2+x3+x4)^2-x1*t-v1^2, (x1+x2+x3+x4)^2+x2*t-u2^2, (x1+x2+x3+x4)^2-x2*t-v2^2, (x1+x2+x3+x4)^2+x3*t-u3^2, (x1+x2+x3+x4)^2-x3*t-v3^2, (x1+x2+x3+x4)^2+x4*t-u4^2, (x1+x2+x3+x4)^2-x4*t-v4^2", "x1,x2,x3,x4,t");
+misscert("V.7 naive", "x,y,z,t,u1,u2,u3,v1,v2,v3", "x2+(x+y+z)*t-u1^2, x2-(x+y+z)*t-v1^2, y2+(x+y+z)*t-u2^2, y2-(x+y+z)*t-v2^2, z2+(x+y+z)*t-u3^2, z2-(x+y+z)*t-v3^2", "x,y,z,t");
+misscert("V.8 naive", "x,y,z,t,u1,u2,u3,v1,v2,v3", "x*y+(x+y+z)*t-u1^2, x*y-(x+y+z)*t-v1^2, y*z+(x+y+z)*t-u2^2, y*z-(x+y+z)*t-v2^2, z*x+(x+y+z)*t-u3^2, z*x-(x+y+z)*t-v3^2", "x,y,z,t");
+misscert("V.4 naive", "x,y,z,t,r,q,o,u,v,w", "x*t-6*t2-r2, y*t-6*t2-q2, z*t-6*t2-o2, x*y-6*t2-u2, y*z-6*t2-v2, z*x-6*t2-w2", "x,y,z,t");
 "######## Part J: V.1 and III.17 modulo 11 and 5 ########";
 CHAR = 11;
 singcert("V.1 a=12 mod 11", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 1, "proj");

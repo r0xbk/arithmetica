@@ -278,8 +278,8 @@ $v_i = s V(theta_i)$. Then $x_i = s^2 phi(theta_i)\/2$, and the remaining condit
 $s = sum x_i$ gives $s = 2 \/ sum phi(theta_i)$. So $(theta_1, dots, theta_4)$ are rational
 coordinates. #h(1fr) $square$
 
-The complete-intersection model of III.19 (eight quadrics in $PP^(12)$) has
-$K = cal(O)(3)$, which shows how misleading that model is (§3.6).
+The complete-intersection model of III.19 (eight quadrics in $PP^(12)$, a complete intersection
+by Cert. G) has $K = cal(O)(3)$, which shows how misleading that model is (§3.6).
 
 == Calabi--Yau and Kummer threefolds from elliptic curves <sec-cy>
 
@@ -400,9 +400,11 @@ Computation 3.15.
 == The pitfall of the naive model <sec-pitfall>
 
 For several problems the projective closure is far from a good model. In III.19 (eight
-quadrics in $PP^(12)$), V.7 and V.8 (six quadrics in $PP^9$), adjunction gives $K = cal(O)(3)$,
-$cal(O)(2)$ and $cal(O)(2)$. The varieties are in fact rational, Kummer, and of Kodaira
-dimension 0. In V.3 and V.4 the closure in $PP^9$ is singular along a surface at infinity, so non-normal (Comp. G).
+quadrics in $PP^(12)$), V.7 and V.8 (six quadrics in $PP^9$), the closures are complete
+intersections (Cert. G), and adjunction gives $K = cal(O)(3)$, $cal(O)(2)$ and $cal(O)(2)$. The varieties are in fact rational, Kummer, and of Kodaira
+dimension 0. In V.3 and V.4 the closure in $PP^9$ is a complete intersection, singular along the Veronese
+surface $t = r = q = o = 0$, $(x, y, z, u, v, w) = (alpha^2, beta^2, gamma^2, alpha beta, beta gamma, -gamma alpha)$
+at infinity. So it is not normal, by Serre's criterion (Cert. G).
 In IV.20 (six quadrics in $PP^(10)$) adjunction gives $K = cal(O)(1)$, but the variety is a
 Calabi--Yau fourfold (Computation 3.13).
 For this reason V.3--V.8, IV.20 and IV.22--23 are classified on cover models.
@@ -637,8 +639,10 @@ smooth plane cubic: $2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square
 *Computation 3.13 (IV.20).* IV.20 asks for four numbers with $x_i x_j + 1 = sq$ for all six
 pairs (Diophantine quadruples). It is birational to a Calabi--Yau fourfold $W'$: $W'$ has
 canonical singularities, $K_(W') tilde 0$, and $h^q (cal(O)_(W')) = 0$ for $q = 1, 2, 3$. In particular
-$kappa = 0$. Its complete-intersection model (six quadrics in $PP^(10)$) has $K = cal(O)(1)$ and
-is singular along a surface (Comp. G), which is misleading here.
+$kappa = 0$. Its closure (six quadrics in $PP^(10)$) is a complete intersection with $K = cal(O)(1)$,
+singular along the Veronese surface $d = t = u_3 = u_5 = u_6 = 0$,
+$(a, b, c, u_1, u_2, u_4) = (alpha^2, beta^2, gamma^2, alpha beta, alpha gamma, -beta gamma)$
+(Cert. G), which is misleading here.
 
 _The model._ Let $W'$ be the normalization of $Y = (PP^1)^4$ in
 $QQ(x_1, dots, x_4)(sqrt(f_(i j)))$, with $f_(i j) = x_i x_j + 1$. This is a $(ZZ\/2)^6$-cover,
@@ -1102,7 +1106,7 @@ written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
 `results/arithmetica-inventory-cert.txt`). The check needs only differentiation and polynomial
 arithmetic.
 
-*Singularity certificates (Cert. A--F, J).* `Singular -q arithmetica-inventory-types.sing` (a
+*Singularity certificates (Cert. A--G, J).* `Singular -q arithmetica-inventory-types.sing` (a
 few seconds) writes `results/arithmetica-inventory-types-data.gp`, and
 `gp -q -s 4G arithmetica-inventory-types.gp < /dev/null` (a few seconds) checks it and classifies
 the singular points; output in `results/arithmetica-inventory-types.txt`. For a model $F = 0$ with
@@ -1125,7 +1129,12 @@ each stratum for the generators $g$ of $G = inter.big P_i$; and every product of
 $P_i$ lies in $(G)$. For IV.16 and IV.17, $1 in (S, l_1, l_2)$ on each stratum for two linear forms
 gives $dim "Sing" <= 1$. For IV.22 and IV.23 in $PP(1,1,1,1,2)$, powers of products of generators
 lie in $(S)$: first a power of $t p$, which splits the singular locus into the pieces $t = 0$ and
-$p = 0$, and then within each piece the same for its three components. At a singular point the checker works with exact truncated power series over
+$p = 0$, and then within each piece the same for its three components. For the naive models of
+Part G, a power of every remaining variable lies in $(F, x_i : i in Z)$ for a set $Z$ of coordinates.
+So $X$ misses the linear space $V(x_i : i in Z)$, and $dim X <= |Z| - 1$, which is the expected
+dimension. The surfaces in the singular loci are Veronese surfaces, checked in PARI/gp alone. The
+equations vanish on the parametrization, an explicit vector kills the Jacobian matrix along it,
+and the parametrization has a Jacobian of rank 3. At a singular point the checker works with exact truncated power series over
 $K$. It solves $c - 1$ of the equations by the implicit function theorem and splits off the
 nondegenerate part of the quadratic form (splitting lemma). Then it reads the type from the
 residual function. Corank 1 and order $k + 1$ give $A_k$. Corank 2 and a cubic with three distinct
@@ -1133,5 +1142,5 @@ factors give $D_4$, which is 3-determined. Corank 2, a zero cubic and a quartic 
 factors give $tilde(E)_7$, which is 4-determined. If the Jacobian matrix has rank below $c - 1$, it
 reports the embedding dimension. In characteristic $p$ (Cert. J) the normal form $A_k$ needs
 $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of every model with its
-own transcription, so that an error in reading them into Singular would be noticed. Seven tampered
+own transcription, so that an error in reading them into Singular would be noticed. Nine tampered
 certificates are all rejected.
