@@ -50,22 +50,40 @@ value only for ease of exposition, since his notation allows only one unknown at
 given number is a parameter of the variety: $X$ becomes a family $X_a$, and we also record any
 condition on $a$ that the construction needs.
 
-*Outcomes.* For $X$ of dimension $d$:
+*Faithfulness.* The _Arithmetica_ is a textbook: Diophantus expects his readers to learn from his
+examples. So applying his own ideas where he does not tell us to stays faithful to the work, but
+adding ideas of our own does not. The rules leave room for interpretation, and how much of it is
+acceptable is not settled here. Instead every problem is read at up to four levels, and the outcome
+is reported at each level where it differs:
+
+#table(columns: (auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Level*], [*What is allowed*],
+  [L (literal)], [Diophantus' steps in their general form. A number is a parameter (rule (i)) if his
+    later steps work for every value of it, and a condition that the text states is solved
+    generically (rule (ii)). Any other number keeps his value.],
+  [R (implicit)], [as L, and rule (ii) also for a condition that his steps need but the text does
+    not state.],
+  [T (transferred)], [as R, and a step may be replaced by one of Diophantus' own methods from another
+    problem, which is cited.],
+  [M (modern)], [anything beyond the _Arithmetica_, such as the group law on an elliptic curve or
+    Fermat's iteration. Reported separately, and never credited to Diophantus.],
+)
+
+*Outcomes.* For each level, with $X$ of dimension $d$:
 
 #table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Outcome*], [*Meaning*], [*In the preprint*],
   [birational], [$phi$ is dominant and birational, so $X$ is rational over $QQ$ and $phi$ reaches all
     rational points of a dense open subset], [II.20, II.31],
   [degree $n$], [$phi$ is dominant of degree $n > 1$: the points obtained are dense but form a thin set], [IV.32 ($n = 2$)],
-  [dense via a section], [the image is a section of a fibration, of infinite order on the generic
-    fibre, so its multiples are Zariski dense], [III.17],
-  [subvariety], [the image is a proper subvariety, such as a rational curve], [IV.18, V.29],
+  [subvariety], [the image is a proper subvariety, such as a rational curve], [III.17, IV.18, V.29],
   [failure], [the construction works only for special values; we record where Diophantus' own
     way out leads], [],
 )
 
-What Diophantus' construction gives is kept apart from what a modern step adds to it (the group
-law, Fermat's iteration).
+In III.17 the image is a section of an elliptic fibration, and the preprint shows that it has
+infinite order, so that its multiples are Zariski dense. Multiples on an elliptic curve are not in
+the _Arithmetica_, so in this note that is a level-M fact, and the outcome is a curve.
 
 *Status labels.* As in the inventory: a Lemma is proved by hand, and "Comp." marks an exact
 computation in `arithmetica-methods.gp`. For each map it checks that $phi$ lands on $X$, the rank
@@ -98,8 +116,8 @@ with inverse $lambda = u - A$, $mu = v - 2 lambda A$. Diophantus has $(lambda, m
 $(2 lambda A + mu)^2 = 4 lambda^2 A^2 + 4 lambda mu A + mu^2$, and only the corrected formula gives
 Diophantus' $3\/13$.]
 
-_Outcome: birational_ (Comp.). Geometrically, $u - A = lambda$ is a conic bundle on $X$, and
-$v = 2 lambda A + mu$ is the pencil of lines through the point at infinity of the fibre.
+_Outcome: birational_ at level L (Comp.). Geometrically, $u - A = lambda$ is a conic bundle on $X$,
+and $v = 2 lambda A + mu$ is the pencil of lines through the point at infinity of the fibre.
 
 == II.21 <sec-II21>
 
@@ -117,25 +135,84 @@ $ v^2 = 4 lambda^2 x^2 + (4 lambda^3 - 1) x + lambda^4 - lambda. $
 Diophantus' square $9x^2 = (mu x)^2$ is the pencil of lines through the point $x = v = 0$ of this
 conic. That point exists only because the constant term $lambda^4 - lambda$ vanishes at his
 $lambda = 1$. So for general $lambda$ his second step fails: it gives a quadratic equation for $x$.
-There are three ways to read the solution.
-+ The value $lambda = 1$ is chosen for the second step, and only $mu$ is free. Then the map
+The three levels differ.
+- _Level L._ The value $lambda = 1$ is needed by the second step and is not stated as a condition,
+  so it is kept, and only $mu$ is free. Then the map
   $mu |-> (x + 1, 2x + 1, x, mu x)$ with $x = 3\/(mu^2 - 4)$ parametrizes the single conic
   $A - u = 1$. _Outcome: subvariety_ (a conic; Comp.).
-+ The value $lambda = 1$ is only for exposition, and the second step is done for general $lambda$
-  as in II.20, with the square $(2 lambda x + nu)^2$, which uses the point at infinity of the conic.
-  Then $x = (nu^2 - lambda^4 + lambda)\/(4 lambda^3 - 4 lambda nu - 1)$, with inverse
-  $lambda = A - u$, $nu = v - 2 lambda u$. _Outcome: birational_ (Comp.).
-
-+ The value $lambda = 1$ is a choice subject to the condition that makes the second step work,
+- _Level R._ The value $lambda = 1$ is a choice subject to the condition that makes the second step work,
   namely that $lambda^4 - lambda$ be a square, and rule (ii) asks for the generic solution of
   $s^2 = lambda^4 - lambda$. With $lambda = 1\/t$ and $t = -T$ this is the elliptic curve
   $Y^2 = T^3 + 1$, which has rank 0 and six torsion points (Euler; Comp.). So
   $lambda in {0, 1, -1\/2, infinity}$, and the construction gives three conics. For $lambda = -1\/2$
   the numbers are $x - 1\/2$ and $1\/4 - x$, never both positive, and $lambda = 0$ gives $B = 0$.
-  With Diophantus' positivity only his $lambda = 1$ remains, as in reading (a).
+  With Diophantus' positivity only his $lambda = 1$ remains, as at level L.
 
-The rules alone do not decide between the readings. The first is the literal one, and the third
-justifies it by rule (ii). The second needs Diophantus' second step to be replaced by the one he
-uses in II.20.
+- _Level T._ The value $lambda = 1$ is only for exposition, and the second step is done for general
+  $lambda$ by Diophantus' method of II.20, with the square $(2 lambda x + nu)^2$, which uses the point at infinity of the conic.
+  Then $x = (nu^2 - lambda^4 + lambda)\/(4 lambda^3 - 4 lambda nu - 1)$, with inverse
+  $lambda = A - u$, $nu = v - 2 lambda u$. _Outcome: birational_ (Comp.).
+
+So II.21 gives a conic at levels L and R, and a birational parametrization at level T.
+
+== II.22 and II.23 <sec-II22>
+
+_Problems._ To find two numbers such that the square of either added to (II.22), or minus (II.23),
+the sum of both gives a square: $A^2 plus.minus (A + B) = u^2$, $B^2 plus.minus (A + B) = v^2$.
+
+_Solutions (Heath, p. 152)._ In both the numbers are $x$, $x + 1$, which satisfy one condition. Then
+II.22 needs $x^2 + 4x + 2 = (x - 2)^2$, so $x = 1\/4$ and the numbers are $1\/4$, $5\/4$; and II.23
+needs $x^2 - 2x - 1 = (x - 3)^2$, so $x = 5\/2$ and the numbers are $5\/2$, $7\/2$.
+
+_Maps._ As in II.20 the first choice is a fibre of a conic bundle, and the second square cancels
+the leading term:
+- II.22: $A = x$, $A^2 + A + B = (x + lambda)^2$, so $B = (2 lambda - 1) x + lambda^2$, and
+  $v = (2 lambda - 1) x + mu$; Diophantus has $(lambda, mu) = (1, -2)$. Inverse: $lambda = u - A$,
+  $mu = v - (2 lambda - 1) A$.
+- II.23: $A = x$, $B^2 - A - B = (B - lambda)^2$, so $B = (x + lambda^2)\/(2 lambda - 1)$, and
+  $u = x + mu$; Diophantus has $(lambda, mu) = (1, -3)$. Inverse: $lambda = B - v$, $mu = u - A$.
+
+_Outcome: birational_ at level L, for both (Comp.).
+
+== II.24 and II.25 <sec-II24>
+
+_Problems._ To find two numbers such that either added to (II.24), or subtracted from (II.25), the
+square of their sum gives a square: $(A + B)^2 plus.minus A = u^2$, $(A + B)^2 plus.minus B = v^2$.
+
+_Solutions (Heath, p. 153)._ II.24: since $1 + 3$ and $1 + 8$ are squares, the numbers are $3x^2$,
+$8x^2$ and their sum is $x$; so $11 x^2 = x$, $x = 1\/11$, and the numbers are $3\/121$, $8\/121$.
+II.25: since $16 - 12$ and $16 - 7$ are squares, the numbers are $12x^2$, $7x^2$ and their sum is
+$4x$; so $19x^2 = 4x$, $x = 4\/19$, and the numbers are $192\/361$, $112\/361$.
+
+_Maps._ The conditions on $3, 8$ and on $12, 7$ are stated, so rule (ii) applies, and the $16$ is
+free.
+- II.24: $3 = s^2 - 1$, $8 = t^2 - 1$; the numbers are $(s^2 - 1) x^2$, $(t^2 - 1) x^2$ with sum $x$,
+  so $x = 1\/(s^2 + t^2 - 2)$. Diophantus has $(s, t) = (2, 3)$. Inverse: $s = u\/(A + B)$,
+  $t = v\/(A + B)$.
+- II.25: $16 = k^2$, $12 = k^2 - s^2$, $7 = k^2 - t^2$; the numbers are $(k^2 - s^2) x^2$,
+  $(k^2 - t^2) x^2$ with sum $k x$. Scaling $(k, s, t)$ does not change the numbers, so $k = 1$, and
+  $x = 1\/(2 - s^2 - t^2)$. Diophantus' $(k, s, t) = (4, 2, 3)$ becomes $(s, t) = (1\/2, 3\/4)$.
+  Inverse: $s = u\/(A + B)$, $t = v\/(A + B)$.
+
+_Outcome: birational_ at level L, for both (Comp.). The device is the one of II.31 in the preprint:
+the unknown enters as the scale $x^2$ of the numbers, so that the last equation is linear.
+
+== II.30 <sec-II30>
+
+_Problem._ To find two numbers such that their product plus or minus their sum gives a square:
+$A B + A + B = u^2$, $A B - A - B = v^2$.
+
+_Solution (Heath, p. 154)._ Since $m^2 + n^2 plus.minus 2 m n$ is a square, take $m, n = 2, 3$, the
+product $13 x^2$ and the sum $12 x^2$. The product being $13 x^2$, let the numbers be $x$, $13 x$. Then
+$14 x = 12 x^2$, $x = 7\/6$, and the numbers are $7\/6$, $91\/6$.
+
+_Map._ $m$, $n$ and the split of the product are free: the numbers are $kappa x$ and
+$(m^2 + n^2) x \/ kappa$, with sum $2 m n x^2$, so $x = (kappa + (m^2 + n^2)\/kappa)\/(2 m n)$. Scaling
+$(m, n, kappa)$ does not change the numbers, so $n = 1$, and Diophantus' $(m, n, kappa) = (2, 3, 1)$
+becomes $(m, kappa) = (2\/3, 1\/3)$. Then $u = (m + 1) x$, $v = (m - 1) x$, and the inverse is
+$m = (u + v)\/(u - v)$, $kappa = 2A\/(u - v)$.
+
+_Outcome: birational_ at level L (Comp.).
+
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
