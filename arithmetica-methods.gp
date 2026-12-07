@@ -12,7 +12,8 @@
 \\  - Diophantus' own numbers are phi at his values of the parameters.
 
 \\ variables: the problem's unknowns, then the parameters
-VARS0 = [A, B, C, u, v, w, x, la, mu, nu, s, t, k, m, n, ka];
+\\ zs2, zs1 (the unknown parameters of a fibre) come first: highest priority; zg1, zg2 (a generic point) last
+VARS0 = [zs2, zs1, A, B, C, p, b, h, r, z, u, v, w, x, la, mu, nu, s, t, k, m, n, ka, si, ta, a, zg1, zg2];
 
 \\ E(phi) = 0?
 onX(E, vars, phi) = substvec(E, vars, phi) == vector(#E);
@@ -20,6 +21,31 @@ onX(E, vars, phi) = substvec(E, vars, phi) == vector(#E);
 phirank(phi, pars) = matrank(matrix(#phi, #pars, i, j, deriv(phi[i], pars[j])));
 \\ psi(phi) = the parameters?
 inverseok(psi, vars, phi, pars) = substvec(psi, vars, phi) == pars;
+
+\\ The degree of a map phi with two parameters, computed exactly at the generic point P = phi(zg1, zg2):
+\\ the parameters (zs1, zs2) with phi(zs1, zs2) = P.  A resultant eliminates zs2; for every irreducible factor F
+\\ of it over Q(zg1, zg2), zs1 = a root of F (in the field Q(zg1, zg2)[zs1]/F), zs2 is the common root of the
+\\ equations, and the point is counted (deg F times) only if every coordinate of phi equals P there.
+fibredeg(phi, pars) =
+{
+  my(P = substvec(phi, pars, [zg1, zg2]), F = substvec(phi, pars, [zs1, zs2]), eqs, R, cnt = 0, found = 0);
+  eqs = vector(#F, i, numerator(F[i] - P[i]));
+  for (i = 1, #eqs, for (j = i + 1, #eqs, if (!found,
+    R = polresultant(eqs[i], eqs[j], zs2);
+    if (R != 0 && poldegree(R, zs1) > 0, found = [i, j]))));
+  if (!found, error("fibredeg: no pair of equations with a nonzero resultant"));
+  my(fa = factor(R)[, 1]);
+  foreach(fa~, f, if (poldegree(f, zs1) > 0,
+    my(sK = Mod(zs1, f), gg = 0);
+    for (i = 1, #eqs, gg = gcd(gg, subst(eqs[i], zs1, sK)));
+    if (poldegree(gg, zs2) == 1,
+      my(tK = -polcoef(gg, 0, zs2) / polcoef(gg, 1, zs2), ok = 1);
+      for (i = 1, #F, my(d = subst(subst(denominator(F[i]), zs1, sK), zs2, tK));
+        if (d == 0, ok = 0, if (subst(subst(numerator(F[i]), zs1, sK), zs2, tK) / d != P[i], ok = 0)));
+      if (ok, cnt += poldegree(f, zs1)),
+      if (poldegree(gg, zs2) > 1, error("fibredeg: several zs2 for one zs1")))));
+  cnt;
+}
 
 report(name, E, vars, phi, pars, dimX, psi, dio, dioval) =
 {
@@ -132,5 +158,91 @@ report(name, E, vars, phi, pars, dimX, psi, dio, dioval) =
   my(x0 = (ka + (m^2 + 1) / ka) / (2*m));
   my(phi = [ka*x0, (m^2 + 1)*x0 / ka, (m + 1)*x0, (m - 1)*x0]);
   report("II.30", E, vars, phi, [m, ka], 2, [(u + v) / (u - v), 2*A / (u - v)], [2/3, 1/3], [7/6, 91/6]);
+}
+
+\\ ---------------------------------------------------------------- IV.13
+\\ A + 1, B + 1, A + B + 1 and B - A + 1 squares (r, s, w, z).
+\\ Diophantus: A = 9x^2 + 6x = (3x + 1)^2 - 1 ("any square less 1"); the factors 9x + 6 and x of A give
+\\ B + 1 = (4x + 3)^2 and A + B + 1 = (5x + 3)^2; then B - A + 1 = 7x^2 + 18x + 9 = (3 - 3x)^2, x = 18:
+\\ numbers 3024, 5624.
+\\ Level L: the last step cancels the constant term, which needs the square to be (al x + 1)^2; al is absorbed
+\\ into x (x' = 3x).  Then A = x(x + 2), the factors are ka (x + 2) and x / ka (Diophantus' ka = 3), and the
+\\ last square is (ka + nu x)^2 (Diophantus' nu = -1).
+{
+  my(E = [A + 1 - r^2, B + 1 - s^2, A + B + 1 - w^2, B - A + 1 - z^2], vars = [A, B, r, s, w, z]);
+  my(b2 = (ka - 1/ka)^2/4 - 1, b1 = ka^2 - 3, x0 = (2*ka*nu - b1) / (b2 - nu^2));
+  my(f = ka*(x0 + 2), g0 = x0 / ka);
+  my(phi = [x0^2 + 2*x0, ((f - g0)/2)^2 - 1, x0 + 1, (f - g0)/2, (f + g0)/2, ka + nu*x0]);
+  report("IV.13", E, vars, phi, [ka, nu], 2, [(r - 1) / (w - s), (z - (r - 1) / (w - s)) / (r - 1)], [3, -1], [3024, 5624]);
+}
+
+\\ ---------------------------------------------------------------- IV.32
+\\ Divide n into three parts P1 + P2 + P3 = n with P1 P2 - P3 = u^2, P1 P2 + P3 = v^2.  (The preprint, Section 7.)
+\\ Diophantus (n = 6): second part 2 fails; he needs (P2 + 1)/(P2 - 1) a square ratio, takes 4:1, so P2 = 5/3; the
+\\ double equation 260 - 24x, 65 - 24x squares, with 195 = 15 * 13, gives x = 8/3: parts 5/3, 5/3, 8/3.
+\\ Level L (the condition is stated): P2 = (t^2 + 1)/(t^2 - 1); with D = P2 (n - P2), t^2 v^2 - u^2 = (t^2 - 1) D,
+\\ and t v + u = la (the free split of the double equation).  Diophantus: (t, la) = (2, 5), n = 6.
+{
+  my(E = [A*B - C - u^2, A*B + C - v^2], vars = [A, B, C, u, v]);   \\ A = n - B - C is substituted below
+  my(y0 = (t^2 + 1)/(t^2 - 1), D = y0*(n - y0), u0 = (la - (t^2 - 1)*D/la)/2, v0 = (la + (t^2 - 1)*D/la)/(2*t));
+  my(z0 = (D - u0^2)/(y0 + 1));
+  my(phi = [n - y0 - z0, y0, z0, u0, v0]);
+  my(phi6 = substvec(phi, [n], [6]));
+  report("IV.32", E, vars, phi, [t, la], 2, 0, 0, 0);
+  printf("IV.32: Diophantus' (n, t, la) = (6, 2, 5) give %s\n", Str(substvec(phi6, [t, la], [2, 5])[1..3]));
+  my(t0 = getwalltime(), d = fibredeg(phi, [t, la]));
+  printf("IV.32: degree of phi %d (exact, generic point, n symbolic)   [%d ms]\n", d, getwalltime() - t0);
+}
+
+\\ ---------------------------------------------------------------- VI.3, VI.4, VI.5
+\\ A right triangle (legs p, b, hypotenuse h) with area + a, area - a, a - area a square u^2.
+\\ Diophantus forms the auxiliary triangle from (m, 1/m): legs 2, m^2 - 1/m^2 (area m^2 - 1/m^2), and a number N
+\\ with a (N^2 - area), a (area - N^2), a (area + N^2) a square; the triangle is then (2, m^2 - 1/m^2, m^2 + 1/m^2) x.
+\\  VI.3 (a = 5): N = m + 10/m; 100 m^2 + 505 = (10 m + 5)^2, m = 24/5, N = 413/60.
+\\  VI.4 (a = 6): N = m - 3/m; 36 m^2 - 60 = (6 m - 2)^2, m = 8/3.
+\\  VI.5 (a = 10): N = 1/m + 5 m; 65 m^2 + 25 = (8 m + 5)^2, m = 80.
+\\ The 10, 3, 5 make a square appear (2 a c a square), which the text does not state.  Level L keeps them: then the
+\\ construction works only if a is in Diophantus' square class, and one parameter remains.  Level R: c = si^2/(2a),
+\\ and the last square has a free second coefficient.
+phiVI(kind, S, T) =
+{
+  my(c, m0, x0, N);
+  if (kind == 3, c = S^2/(2*a); m0 = (a*(c^2 + 1) - T^2)/(2*S*T); x0 = a*m0/(S*m0 + T); N = m0 + c/m0);
+  if (kind == 4, c = S^2/(2*a); m0 = (a*(c^2 + 1) + T^2)/(2*S*T); x0 = a*m0/(S*m0 - T); N = m0 - c/m0);
+  if (kind == 5, c = S^2/(2*a); m0 = 2*T*S/(a*(1 + c^2) - T^2); x0 = a/(T*m0 + S); N = 1/m0 + c*m0);
+  [2*x0, (m0^2 - 1/m0^2)*x0, (m0^2 + 1/m0^2)*x0, N*x0];
+}
+\\ The degree at level R, exactly at the generic point P = phiVI(zg1, zg2), a symbolic.  P determines x = p/2,
+\\ m^2 = (b + h)/p and N = u/x; then c (or k) is determined by m and N, si^2 = 2 a c, and the last parameter by x.
+\\ So the preimages are among m = +-m0, si = +-sqrt(2 a c); each candidate is tested (the pair with m = -m0 in
+\\ the quadratic extension by sqrt(2 a c), which covers both conjugates at once).
+fibreVI(kind) =
+{
+  my(P = phiVI(kind, zg1, zg2), x = P[1]/2, N = P[4]/x, m2 = (P[2] + P[3])/P[1], cnt = 0, m0, c0 = zg1^2/(2*a));
+  m0 = if (kind == 5, 2*zg2*zg1/(a*(1 + c0^2) - zg2^2), if (kind == 3, (a*(c0^2 + 1) - zg2^2)/(2*zg1*zg2), (a*(c0^2 + 1) + zg2^2)/(2*zg1*zg2)));
+  if (m0^2 != m2, error("m^2 is not (b + h)/p"));
+  foreach([m0, -m0], mm, my(c = if (kind == 5, (N*mm - 1)/mm^2, if (kind == 3, mm*(N - mm), mm*(mm - N))), D = 2*a*c, sis);
+    sis = if (D == zg1^2, [zg1, -zg1], [Mod(zs1, zs1^2 - D)]);
+    foreach(sis, S, my(Tl = if (kind == 3, a*mm/x - S*mm, if (kind == 4, S*mm - a*mm/x, (a/x - S)/mm)));
+      if (iferr(phiVI(kind, S, Tl) == P, E, 0), cnt += if (type(S) == "t_POLMOD", 2, 1))));
+  cnt;
+}
+{
+  my(Es = [[p^2 + b^2 - h^2, p*b/2 + a - u^2], [p^2 + b^2 - h^2, p*b/2 - a - u^2], [p^2 + b^2 - h^2, a - p*b/2 - u^2]]);
+  my(dio = [[5, 10, 5], [6, 6, 2], [10, 10, 16]], vars = [p, b, h, u]);
+  for (kd = 3, 5, my(E = Es[kd - 2], phi = phiVI(kd, si, if (kd == 5, ta, nu)), pars = [si, if (kd == 5, ta, nu)], t0 = getwalltime());
+    report(Str("VI.", kd, ", level R"), E, vars, phi, pars, 2, 0, 0, 0);
+    my(d = dio[kd - 2], tri = substvec(phi, concat([a], pars), d));
+    printf("VI.%d: Diophantus' (a, %s, %s) = %s give the triangle %s\n", kd, Str(pars[1]), Str(pars[2]), Str(d), Str(tri[1..3]));
+    printf("VI.%d, level R: degree %d (exact, generic point, a symbolic)   [%d ms]\n", kd, fibreVI(kd), getwalltime() - t0);
+    \\ level L: Diophantus' a and first coefficient kept, the second coefficient free: a curve
+    my(phiL = substvec(phi, [a, pars[1]], [d[1], d[2]]));
+    report(Str("VI.", kd, ", level L (a = ", d[1], ")"), substvec(E, [a], [d[1]]), vars, phiL, [pars[2]], 2, 0, [d[3]], tri[1..1]));
+}
+
+\\ test of fibredeg on II.20 (birational, so degree 1)
+{
+  my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));
+  print("fibredeg test on II.20: degree ", fibredeg([x0, 2*la*x0 + la^2, x0 + la, 2*la*x0 + mu], [la, mu]));
 }
 quit;

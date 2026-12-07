@@ -89,7 +89,9 @@ the _Arithmetica_, so in this note that is a level-M fact, and the outcome is a 
 computation in `arithmetica-methods.gp`. For each map it checks that $phi$ lands on $X$, the rank
 of its Jacobian matrix over $QQ("parameters")$ (equal to $dim X$ exactly when $phi$ is dominant,
 since $X$ is irreducible), an inverse map where $phi$ is birational, and that Diophantus' values of
-the parameters give his numbers.
+the parameters give his numbers. Where $phi$ is not birational, its degree is computed exactly at
+the generic point: all parameter values mapping to $phi("generic parameters")$ are found, over the
+function field, and counted.
 
 *Sources.* The solutions are read in Heath @heath, and checked in Tannery's Greek text @tannery
 where a reading depends on the wording. Plain-text copies of both are in `sources/`.
@@ -214,5 +216,96 @@ $m = (u + v)\/(u - v)$, $kappa = 2A\/(u - v)$.
 
 _Outcome: birational_ at level L (Comp.).
 
+
+== IV.13 <sec-IV13>
+
+_Problem._ To find two numbers such that either, or their sum, or their difference, added to
+unity gives a square: $A + 1 = r^2$, $B + 1 = s^2$, $A + B + 1 = w^2$, $B - A + 1 = z^2$.
+
+_Solution (Heath, p. 174)._ The first number is any square less 1, say $9x^2 + 6x = (3x + 1)^2 - 1$.
+The difference $9x^2 + 6x$ of the squares $B + 1$ and $A + B + 1$ is split into the factors $9x + 6$
+and $x$, which gives $B + 1 = (4x + 3)^2$ and $A + B + 1 = (5x + 3)^2$. The last condition is
+$7x^2 + 18x + 9 = (3 - 3x)^2$, so $x = 18$, and the numbers are $3024$, $5624$.
+
+_Map._ The last step cancels the constant term $9$. For the general square $(alpha x + beta)^2$ that
+works only with $beta = 1$, although the text says "any square"; so level L keeps $beta = 1$, and
+$alpha$ can be absorbed into $x$. Then $A = x(x + 2)$, the factors are $kappa (x + 2)$ and
+$x \/ kappa$ (Diophantus' $kappa = 3$, after $x |-> x\/3$), the constant term of $B - A + 1$ is $kappa^2$,
+and the last square is $(kappa + nu x)^2$ (Diophantus' $nu = -1$). The inverse is $x = r - 1$,
+$kappa = x\/(w - s)$, $nu = (z - kappa)\/x$.
+
+_Outcome: birational_ at level L (Comp.). This fits the geometry: the two nodes of the surface are
+rational points (inventory, Cert. A), and projecting from one of them already shows that it is
+rational over $QQ$.
+
+== IV.32 <sec-IV32>
+
+_Problem._ To divide a given number $n$ into three parts such that the product of the first two,
+plus or minus the third, gives a square: $P_1 + P_2 + P_3 = n$, $P_1 P_2 - P_3 = u^2$,
+$P_1 P_2 + P_3 = v^2$.
+
+_Solution (Heath, pp. 190--191; the preprint, §7)._ With $n = 6$, the second part $2$ leads to a double equation
+that cannot be solved, as the ratio of its linear coefficients is not a square. So Diophantus asks
+for a second part $P_2$ with $(P_2 + 1) : (P_2 - 1)$ the ratio of two squares, takes $4 : 1$, so
+$P_2 = 5\/3$. The double equation $260 - 24x = sq$, $65 - 24x = sq$ is then solved by splitting the
+difference $195 = 15 dot 13$, and the parts are $5\/3$, $5\/3$, $8\/3$.
+
+_Map._ The condition on $P_2$ is stated, so at level L
+$P_2 = (t^2 + 1)\/(t^2 - 1)$. With $D = P_2 (n - P_2)$ the double equation becomes
+$t^2 v^2 - u^2 = (t^2 - 1) D$, and the free split is $t v + u = lambda$. Diophantus has
+$(t, lambda) = (2, 5)$.
+
+_Outcome: degree 2_ at level L, for every $n$ (Comp.; the degree is computed exactly at the generic
+point, with $n$ symbolic). The two preimages of a point are $(t, lambda)$ and
+$(-t, u - t v)$. This is the parametrization of the preprint: the conic bundle $P_2 = "const"$ has no
+section, and Diophantus' condition is the base change $t |-> (t^2 + 1)\/(t^2 - 1)$. Whether the
+surface is rational over $QQ$ is not settled.
+
+== VI.3, VI.4 and VI.5 <sec-VI3>
+
+_Problems._ To find a right-angled triangle (legs $p, b$, hypotenuse $h$) such that its area plus a
+given number (VI.3), its area minus a given number (VI.4), or a given number minus its area
+(VI.5), is a square $u^2$.
+
+_Solutions (Heath, pp. 226--228)._ The same in all three. The triangle $(3x, 4x, 5x)$ fails: VI.3
+needs $6x^2 + 5 = 9x^2$, so $3x^2 = 5$. So Diophantus looks for an auxiliary triangle, formed from
+$(m, 1\/m)$, with legs $2$, $m^2 - 1\/m^2$, and a number $N$ such that $a (N^2 - "area")$ is a square
+(for VI.4 $a ("area" - N^2)$, for VI.5 $a ("area" + N^2)$):
+- VI.3, $a = 5$: $N = m + 10\/m$, and $100 m^2 + 505 = (10 m + 5)^2$, so $m = 24\/5$;
+- VI.4, $a = 6$: $N = m - 3\/m$, and $36 m^2 - 60 = (6 m - 2)^2$, so $m = 8\/3$;
+- VI.5, $a = 10$: $N = 1\/m + 5 m$, and $65 m^2 + 25 = (8 m + 5)^2$, so $m = 80$.
+
+The required triangle is the auxiliary one scaled by $x$, with $x^2 = a\/(N^2 - "area")$ (and so on).
+
+_Analysis._ The form of $N$ makes the terms in $m^2$ or $1\/m^2$ cancel, and the numbers $10, 3, 5$
+are chosen so that $2 a c$ is a square ($c = 10, 3, 5$), which the last step needs; the text does
+not say so.
+- _Level L._ $c$ keeps Diophantus' value. Then the last step works only if $a$ lies in the square
+  class of his given number ($5 a$, $6 a$, $10 a$ a square), and the second coefficient of the last
+  square is the only free parameter. _Outcome: subvariety_, a curve (Comp.), and _failure_ for
+  other $a$.
+- _Level R._ Rule (ii) for the condition gives $c = sigma^2\/(2a)$. With the free second coefficient
+  this is a map from two parameters. _Outcome: degree 4_, for every $a$ (Comp.). The four
+  preimages of a point have $m = plus.minus m_0$ and $sigma = plus.minus sqrt(2 a c)$; the point
+  itself determines $m^2$, $N$ and the scale $x$.
+
+The two nodes of these surfaces are conjugate over $QQ(sqrt(plus.minus a))$ (inventory, Cert. A),
+so projection from a node does not decide whether the surfaces are rational over $QQ$, and that
+is not settled here.
+
+== Summary for the quartic del Pezzo surfaces <sec-dp4-summary>
+
+#table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level R*], [*Level T*],
+  [II.20], [birational], [], [],
+  [II.21], [a conic], [three conics, one with positive numbers], [birational (method of II.20)],
+  [II.22, II.23], [birational], [], [],
+  [II.24, II.25], [birational], [], [],
+  [II.30], [birational], [], [],
+  [IV.13], [birational], [], [],
+  [IV.32], [degree 2], [], [],
+  [VI.3, VI.4, VI.5], [a curve (failure outside one square class of $a$)], [degree 4], [],
+)
+An empty cell means the same outcome as the level to its left.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
