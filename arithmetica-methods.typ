@@ -117,7 +117,7 @@ $ v^2 = 4 lambda^2 x^2 + (4 lambda^3 - 1) x + lambda^4 - lambda. $
 Diophantus' square $9x^2 = (mu x)^2$ is the pencil of lines through the point $x = v = 0$ of this
 conic. That point exists only because the constant term $lambda^4 - lambda$ vanishes at his
 $lambda = 1$. So for general $lambda$ his second step fails: it gives a quadratic equation for $x$.
-There are two ways to read the solution.
+There are three ways to read the solution.
 + The value $lambda = 1$ is chosen for the second step, and only $mu$ is free. Then the map
   $mu |-> (x + 1, 2x + 1, x, mu x)$ with $x = 3\/(mu^2 - 4)$ parametrizes the single conic
   $A - u = 1$. _Outcome: subvariety_ (a conic; Comp.).
@@ -126,7 +126,16 @@ There are two ways to read the solution.
   Then $x = (nu^2 - lambda^4 + lambda)\/(4 lambda^3 - 4 lambda nu - 1)$, with inverse
   $lambda = A - u$, $nu = v - 2 lambda u$. _Outcome: birational_ (Comp.).
 
-The rules alone do not decide between the two readings. The first is the literal one; the second
-needs Diophantus' second step to be replaced by the one he uses in II.20.
++ The value $lambda = 1$ is a choice subject to the condition that makes the second step work,
+  namely that $lambda^4 - lambda$ be a square, and rule (ii) asks for the generic solution of
+  $s^2 = lambda^4 - lambda$. With $lambda = 1\/t$ and $t = -T$ this is the elliptic curve
+  $Y^2 = T^3 + 1$, which has rank 0 and six torsion points (Euler; Comp.). So
+  $lambda in {0, 1, -1\/2, infinity}$, and the construction gives three conics. For $lambda = -1\/2$
+  the numbers are $x - 1\/2$ and $1\/4 - x$, never both positive, and $lambda = 0$ gives $B = 0$.
+  With Diophantus' positivity only his $lambda = 1$ remains, as in reading (a).
+
+The rules alone do not decide between the readings. The first is the literal one, and the third
+justifies it by rule (ii). The second needs Diophantus' second step to be replaced by the one he
+uses in II.20.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

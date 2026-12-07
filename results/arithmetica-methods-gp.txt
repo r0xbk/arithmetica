@@ -1,4 +1,6 @@
 II.20: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [1, -2] give [3/13, 19/13]
-II.21 (b): phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
 II.21 (a): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3] give [8/5, 11/5]
 II.21 (a): the image lies on the conic A - u = 1: yes
+II.21 (b): phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
+II.21 (c): la^4 - la = s^2 is Y^2 = T^3 + 1: rank between 0 and 0, torsion [6]; la in [0, 1, -1/2, "oo"]
+II.21 (c): la = -1/2 gives A + B = -1/4, with A > 0 forcing B < -1/4

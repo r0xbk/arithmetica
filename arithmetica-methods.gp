@@ -54,13 +54,21 @@ report(name, E, vars, phi, pars, dimX, psi, dio, dioval) =
 \\ Reading (b): la free, and the square (2 la x + nu)^2 cancels the x^2 term, as in II.20.
 {
   my(E = [A^2 - B - u^2, B^2 - A - v^2], vars = [A, B, u, v]);
-  my(xa = (nu^2 - la^4 + la) / (4*la^3 - 1 - 4*la*nu));
-  my(phia = [xa + la, 2*la*xa + la^2, xa, 2*la*xa + nu]);
-  report("II.21 (b)", E, vars, phia, [la, nu], 2, [A - u, v - 2*(A - u)*u], 0, 0);
   my(xb = 3 / (mu^2 - 4));
   my(phib = [xb + 1, 2*xb + 1, xb, mu*xb]);
   report("II.21 (a)", E, vars, phib, [mu], 2, 0, [3], [8/5, 11/5]);
   \\ the image of (a) is the conic A - u = 1 of the conic bundle A - u = la
   print("II.21 (a): the image lies on the conic A - u = 1: ", if (substvec(A - u, vars, phib) == 1, "yes", "NO"));
+  my(xa = (nu^2 - la^4 + la) / (4*la^3 - 1 - 4*la*nu));
+  my(phia = [xa + la, 2*la*xa + la^2, xa, 2*la*xa + nu]);
+  report("II.21 (b)", E, vars, phia, [la, nu], 2, [A - u, v - 2*(A - u)*u], 0, 0);
+  \\ Reading (c): rule (ii) for the implicit condition of the second step, la^4 - la = s^2.  With la = 1/t and
+  \\ t = -T this is Y^2 = T^3 + 1 (Y = s t^2).  Rank 0 (2-descent: upper bound 0), torsion Z/6, so
+  \\ la = -1/T runs over the T-coordinates of the six torsion points (T = oo gives la = 0).
+  my(Ec = ellinit([0, 0, 0, 0, 1]), rk = ellrank(Ec), g0 = elltors(Ec)[3][1], tors = vector(6, k, ellmul(Ec, g0, k)));
+  my(las = Set(apply(P -> if (P == [0], 0, if (P[1] == 0, "oo", -1/P[1])), tors)));
+  printf("II.21 (c): la^4 - la = s^2 is Y^2 = T^3 + 1: rank between %d and %d, torsion %s; la in %s\n", rk[1], rk[2], Str(elltors(Ec)[2]), Str(las));
+  \\ positivity: A = x + la, B = 2 la x + la^2 both > 0?  For la = -1/2: A = x - 1/2, B = 1/4 - x.
+  printf("II.21 (c): la = -1/2 gives A + B = %s, with A > 0 forcing B < -1/4\n", Str((x - 1/2) + (1/4 - x)));
 }
 quit;
