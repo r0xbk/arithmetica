@@ -1,0 +1,95 @@
+# Plan: which rational points do Diophantus' solutions give?
+
+Working plan for `arithmetica-methods.typ` (with `arithmetica-methods.gp`). The note extends the preprint
+*Diophantus revisited* (R. Pannekoek, arXiv:1509.06138) from its six problems (II.20, II.31, III.17, IV.18, IV.32,
+V.29) to the other problems of the *Arithmetica*, starting with those whose geometry needed an argument in
+`arithmetica-inventory.typ`.
+
+## Question
+
+For a problem with variety X: which rational points of X does Diophantus' own construction give? The
+construction is read as a rational map φ from a parameter space to X, by the two rules of the preprint:
+
+1. at each seemingly arbitrary choice, substitute a general parameter;
+2. at each choice subject to a condition alluded to in the text, substitute the generic solution of that
+   condition, in the generality in which the *Arithmetica* itself can solve it.
+
+## Conventions (decided)
+
+- **Given numbers are parameters.** Diophantus means each problem in general, and picks values only for
+  ease of exposition (his notation allows one unknown at a time). So X is a family X_a, and conditions on a
+  are recorded.
+- **Faithfulness.** The *Arithmetica* is a textbook: applying Diophantus' own ideas where he does not tell
+  us to is faithful; our own creativity is not. Which interpretations count is **not decided** (see the open
+  questions), so each problem is read at up to four levels and the outcome is reported per level:
+  - **L** (literal): his steps in general form; a number is a parameter if his later steps work for every
+    value of it; stated conditions are solved generically; other numbers keep his values.
+  - **R** (implicit): also rule 2 for conditions his steps need but the text does not state.
+  - **T** (transferred): a step may be replaced by one of his own methods from another problem (cited).
+  - **M** (modern): anything beyond the *Arithmetica* (group law on elliptic curves, Fermat's iteration).
+    Reported separately, never credited to Diophantus.
+- **Outcomes** (per level): birational; degree n > 1; subvariety (a curve, ...); failure. "Dense via a
+  section" is *not* an outcome: multiples of a point on an elliptic curve are level M.
+
+## Workflow per problem
+
+1. Read the solution in Heath (`sources/`, two OCR scans); check Tannery's Greek where a reading depends on
+   the wording. Cite Heath's page.
+2. Mark every choice: free (rule 1), stated condition (rule 2), implicit condition (level R), transfer
+   (level T, with the source problem).
+3. Write φ down; check in `arithmetica-methods.gp`: φ lands on X; rank of the Jacobian (dominance); an inverse
+   (birational) or the exact degree (all preimages of the generic point, over the function field);
+   Diophantus' own numbers at his parameter values.
+4. Interpret geometrically (conic bundle, fibration, base change, ...) and compare with the geometry of X.
+5. Write the section in the note, and the row in the batch summary.
+
+## Batches
+
+Status: ✓ done, ◐ in progress, ☐ to do. "(pre)" = in the preprint, used as a calibration.
+
+### Batch 1: quartic del Pezzo surfaces ✓
+
+| Problem | Status | Level L | Level R | Level T |
+|---|---|---|---|---|
+| II.20 (pre) | ✓ | birational | | |
+| II.21 | ✓ | a conic | three conics, one positive | birational (method of II.20) |
+| II.22, II.23 | ✓ | birational | | |
+| II.24, II.25 | ✓ | birational | | |
+| II.30 | ✓ | birational | | |
+| IV.13 | ✓ | birational | | |
+| IV.32 (pre) | ✓ | degree 2 | | |
+| VI.3, VI.4, VI.5 | ✓ | a curve (only for a in one square class) | degree 4 | |
+
+### Batch 2: K3 surfaces ◐
+
+III.14 (smooth), III.17 (pre), III.18, IV.18 (pre), IV.26, IV.27, IV.28, V.1, V.2, VI.17, VI.19, VI.22.
+Main question: a curve (or curves) on X, or more? V.1 against III.17 (same singularities, different surfaces).
+
+### Batch 3: other surfaces ☐
+
+II.31 (pre), V.29 (pre, dP2), VI.12-15 (rational, with an Ẽ7 point), Lemma I to VI.12 (elliptic ruled),
+VI.18, VI.20, VI.21, VI.23 (Kodaira dimension 1), VI.24 (general type).
+
+### Batch 4: curves of genus one ☐
+
+IV.24, IV.25, VI.6-11. Is Diophantus' point of infinite order (a level-M question for density, but the
+point itself is his)?
+
+### Batch 5: threefolds and fourfolds ☐
+
+By family: the Fano threefolds of degree 8 (II.32-35, III.1-4, III.10-13, III.15, III.16, IV.19, V.27, V.28);
+the cubic threefolds V.15-17; the Calabi-Yau threefolds (V.3, V.4, V.21-26, IV.16, IV.17, IV.22, IV.23); the
+Kummer threefolds V.7, Lemma II to V.7, V.8; general type V.5, V.6; IV.6, IV.7, IV.38; the fourfolds III.19,
+IV.20.
+
+## Open questions (for the author)
+
+- **Which level counts?** When Diophantus' specific value is exactly what makes his next step work (II.21,
+  IV.13, VI.3-5), is the literal reading (L), its justification by an unstated condition (R), or the transfer
+  of his own method from another problem (T) the faithful one? Undecided; all are reported.
+- Positivity: only used where it decides between alternatives (II.21); otherwise not analyzed yet.
+- Rationality over Q of IV.32 and VI.3-5 (where Diophantus gives degree 2 resp. 4) is not settled.
+
+## Found along the way
+
+- The preprint's formula for II.20 has a slip: the denominator is 4λ³ − 4λμ + 1, not 4λ³ − 2λμ + 1.
