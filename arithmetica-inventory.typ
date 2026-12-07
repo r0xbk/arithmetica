@@ -1,0 +1,1049 @@
+#set page(paper: "a4", margin: (x: 1.8cm, y: 2.0cm), numbering: "1")
+#set text(font: "New Computer Modern", size: 10.5pt)
+#set par(justify: true)
+#set heading(numbering: "1.")
+#set enum(numbering: "(a)")
+#show link: set text(fill: blue.darken(20%))
+
+#let thm(title, body) = block(stroke: 0.6pt + black, inset: 9pt, radius: 3pt, width: 100%)[
+  *#title* #body
+]
+#let note(body) = block(fill: luma(240), inset: 8pt, radius: 3pt, width: 100%, body)
+#let bk(..rows) = {
+  set text(size: 8.6pt)
+  set par(justify: false)
+  table(
+    columns: (4.0em, 1fr, 1.25fr, 1.05fr, 5.6em),
+    stroke: 0.4pt + luma(170),
+    inset: (x: 3pt, y: 2.5pt),
+    align: left + top,
+    table.header([*No.*], [*Problem*], [*Equations*], [*Variety*], [*Status*]),
+    ..rows,
+  )
+}
+#let sq = $square$
+
+#align(center)[
+  #text(size: 16pt, weight: "bold")[An inventory of the varieties in Diophantus' _Arithmetica_]
+  #v(2mm)
+  #text(size: 10pt)[All problems of the six Greek books (Heath/Tannery numbering), their equations,
+  and the algebro-geometric type of each system]
+  #v(1mm)
+  #text(size: 9pt, style: "italic")[companion files: `arithmetica-inventory.sing` (with
+  `arithmetica-inventory.lib`) and `arithmetica-inventory.gp`; output in
+  `results/arithmetica-inventory-sing.txt` and `results/arithmetica-inventory-gp.txt`]
+]
+
+#v(3mm)
+
+This note goes through every problem of Books I--VI of the _Arithmetica_ (the six books that
+survive in Greek), including the lemmas and corollaries, in the numbering of Heath (1910), which
+follows Tannery. For each problem it writes the problem as a system of equations and says what
+the variety is: a point, a line, a conic, a curve of genus one, a del Pezzo, K3 or elliptic
+surface, a Fano or Calabi--Yau threefold, and so on. It continues the preprint _Diophantus
+revisited_ (arXiv:1509.06138), which treated II.20, II.31, III.17, IV.18, IV.32 and V.29, and
+the note `diophantus-k3.typ`, which proved the K3 claims for III.17 and IV.18 by hand.
+
+*Answer in brief.* Book I is linear apart from the following. I.27, I.28 and I.30 are genuine
+quadratic equations in one unknown. Diophantus writes the two numbers as $a/2 plus.minus d$,
+and his _diorismos_ is the condition that $d^2$ be a square. I.26 and I.31--38 are quadratic
+too, but have a trivial root. I.14 is the only positive-dimensional nonlinear problem in Book I
+(a conic). From Book II on, the following appear (§2):
+
+- *Del Pezzo surfaces*: twelve problems of degree 4, namely II.20--25, II.30, IV.13, IV.32 and
+  VI.3--5, and one of degree 2 (V.29).
+- *K3 surfaces*: twelve problems, namely III.14 (a _smooth_ complete intersection of three
+  quadrics), III.17, III.18, IV.18, IV.26, IV.27, IV.28, V.1, V.2, VI.17, VI.19 and VI.22.
+  III.17 and V.1 have models with the same singularities $2A_3 + 9A_1$, but they are different
+  singular K3 surfaces ($rho = 20$), with transcendental lattices
+  $chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$ and $chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$
+  (Computation 3.12).
+- *Other surfaces*: four elliptic surfaces of Kodaira dimension 1 (VI.18, VI.20, VI.21, VI.23),
+  a surface of general type (VI.24, a sextic with $9A_5$), an elliptic ruled surface (Lemma I to
+  VI.12), and rational surfaces with a simple elliptic singularity (VI.12--15).
+- *Threefolds*:
+  - smooth cubic threefolds, which are not rational (V.15--17);
+  - threefolds of general type (V.5, V.6; Computation 3.14);
+  - many Fano threefolds of degree 8 (Book II end, Book III, V.27--28), all rational (Lemma 3.2,
+    Computation 3.15);
+  - Calabi--Yau threefolds: $E^3 \/ (ZZ\/2)^2$ with $j(E) = 1728$ (V.21--26), a nodal
+    $(ZZ\/2)^3$-cover of $(PP^1)^3$ (V.3, V.4), a $(ZZ\/2)^4$-cover of $PP^3$ (IV.16, IV.17), and
+    a sextic in $PP(1,1,1,1,2)$ fibred in K3 surfaces (IV.22, IV.23);
+  - threefolds of Kodaira dimension 0 that are not Calabi--Yau: the Kummer threefold
+    $E^3\/{plus.minus 1}$ (V.7 and Lemma II to V.7), and a quotient of it by $(ZZ\/2)^2$ (V.8).
+
+  Diophantus reduces V.8 to Lemma II of V.7, and geometrically that reduction is this quotient
+  map (Lemma 3.4).
+- *A fourfold*: IV.20, the Diophantine quadruples, is a Calabi--Yau fourfold, although its
+  naive model has $K = cal(O)(1)$. It is fibred in the Calabi--Yau threefolds of V.3 over the first
+  number, and in abelian threefolds over the product of the four numbers (Computation 3.13).
+
+There are also two pitfalls. First, the naive projective closure can give a badly wrong
+canonical class (III.19, V.7, V.8; §3.6). Second, problems that differ only by "added" versus
+"subtracted" are usually twists of each other (§3.1).
+
+#outline(depth: 2, indent: 1.5em)
+
+= Conventions <sec-conv>
+
+*Numbering.* Heath's numbering is used throughout. Book I has 39 problems, plus corollaries to
+I.34 and I.38. Book II has 35 problems; Tannery and Heath consider II.1--7 possibly interpolated.
+Book III has 21 problems, of which III.20 repeats II.15 and III.21 repeats II.14. Book IV has 40
+problems, with lemmas to IV.34, IV.35 and IV.36. Book V has 30 problems, with Lemmas I and II to
+V.7. Book VI has 24 problems, with Lemmas I and II to VI.12 and a lemma to VI.15. These are the
+problem numbers of the preprint as well. The texts were read from the scan of Heath (1910) on the
+Internet Archive.
+
+*Equations.* "$X$ is a square" becomes $X = u^2$ with a new unknown, and similarly for cubes.
+Given numbers are kept as parameters $a, b, c$ and given ratios as $m, n, k$; where the geometry
+depends on them, Diophantus' own values are used in the machine checks. What is said about
+other values is Evidence (see the labels), unless the parameter scales away over
+$overline(QQ)$ (Lemma 3.1) or is kept symbolic (IV.32, VI.6--11). Throughout:
+- $s = x + y + z$ is the sum of the unknowns;
+- a rational right triangle has perpendiculars $p, b$ and hypotenuse $h$, area $A = p b\/2$ and
+  perimeter $P = p + b + h$, parametrized birationally by $p = k(t^2 - 1)$, $b = 2 k t$,
+  $h = k(t^2 + 1)$. Then $A = k^2 t (t^2 - 1)$ and $P = 2 k t (t + 1)$, and swapping the
+  perpendiculars is $t |-> (t + 1)\/(t - 1)$, so a "one of the perpendiculars" problem gives
+  isomorphic varieties for both choices;
+- $sq$ stands for an unspecified square in the problem column.
+
+*Classification.* Varieties are classified geometrically, over $overline(QQ)$, up to birational
+equivalence unless singularities are listed. Remarks about $QQ$ are added where they matter (a
+_diorismos_, a twist). An equation system that is homogeneous, like III.14, is classified as a
+projective variety. Otherwise the projective closure is used, homogenized with $z$ or $t$, or a
+better model where the closure is bad (§3.6).
+
+*Status labels.*
+#table(columns: (auto, 1fr), stroke: none, inset: 2pt,
+  [el.], [elementary: immediate from the equations shown (linear, conic, quadric, product, ...).],
+  [Comp. X], [computer-assisted proof: exact computation over $QQ$ and number fields (no
+    sampling, no reduction mod $p$), in Part X of `arithmetica-inventory.sing` (Singular) or
+    Part $n$ of `arithmetica-inventory.gp` (PARI/GP, written G$n$). What is trusted is the
+    implementation of Gröbner bases, primary decomposition, `classify.lib` and `bfct`
+    (Singular) and of polynomial arithmetic (PARI).],
+  [Cert.], [a computation that outputs a certificate, checked by an independent program:
+    Bernstein--Sato operators $P(s) F^(s+1) = b(s) F^s$ and elimination certificates
+    $g^k m = sum c_j f_j$ from Singular, verified in PARI/gp (`arithmetica-inventory-cert.sing`,
+    `arithmetica-inventory-cert.gp`).],
+  [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
+    never used as a step in a proof.],
+  [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
+  [DK3], [proved by hand in `diophantus-k3.typ`.],
+  [Pre], [treated in the preprint arXiv:1509.06138 (classification as stated there).],
+  [Claim], [conditional: the hypothesis is stated in the row or in §3.],
+  [Conj.], [expected, not proved.],
+)
+
+= Highlights <sec-high>
+
+== Del Pezzo surfaces
+
+Every one of the following is a complete intersection of two quadrics in $PP^4$ whose
+singularities are rational double points (Comp. A), hence a del Pezzo surface of degree 4.
+
+#table(columns: (auto, auto, 1fr), stroke: 0.4pt + luma(170), inset: 3pt,
+  [*Problem*], [*Singularities*], [*Remark*],
+  [II.20, II.21], [smooth], [II.20 in the preprint; II.21 $tilde.equiv$ II.20 over $QQ$],
+  [II.22, II.23], [$A_2$], [twists of each other],
+  [II.24, II.25], [$A_1$], [twists],
+  [II.30], [$A_1$], [],
+  [IV.13], [$2 A_1$], [],
+  [IV.32], [smooth], [preprint; smooth for every $a in.not {0, -1}$ (G3)],
+  [VI.3, VI.4, VI.5], [$2A_1$], [one surface over $overline(QQ)$ (scale $z$)],
+)
+V.29, $w^2 = x^4 + y^4 + z^4$, is a smooth del Pezzo surface of degree 2 (preprint; Comp. B).
+II.31 is rational but not del Pezzo: it has a point of embedding dimension 4 (preprint;
+Comp. A).
+
+== K3 surfaces
+
+#table(columns: (auto, 1fr, auto, auto), stroke: 0.4pt + luma(170), inset: 3pt,
+  [*Problem*], [*Model*], [*Singularities*], [*Status*],
+  [III.14], [$(2,2,2) subset PP^5$], [smooth], [Comp. A],
+  [III.17, III.18], [$(2,2,2) subset PP^5$; III.18 $tilde.equiv$ III.17 over $QQ$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$], [$2A_3 + 9A_1$], [DK3 + L 3.1, C 3.12],
+  [IV.18], [$(3,2) subset PP^4$], [$2D_4$], [DK3],
+  [IV.26, IV.27], [double sextic plane; IV.27 $tilde.equiv$ IV.26 over $QQ$], [$9A_2$], [Comp. B],
+  [IV.28], [double sextic plane], [$3A_2 + D_4$], [Comp. B],
+  [V.1, V.2], [quartic in $PP^3$; one surface over $overline(QQ)$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$], [$2A_3 + 9A_1$], [Comp. A, C 3.12],
+  [VI.17, VI.19, VI.22], [elliptic, $j = 0$, $chi = 2$], [], [Comp. G1],
+)
+V.1 and V.2 have the same configuration of singularities as III.17, but they are not
+isomorphic to it, not even over $CC$ (Computation 3.12).
+
+== Other surfaces
+
+- *Kodaira dimension 1*: VI.18, VI.20, VI.21, VI.23 are genus-one fibrations over $PP^1$ with a
+  section and $chi(cal(O)) = 3$ (Comp. G1).
+- *General type*: VI.24 is the sextic $u^6 + (v^3 - v)^2 = (w^3 + w)^2$ with exactly nine $A_5$
+  points (Comp. A). Its minimal resolution is minimal of general type, with $K^2 = 24$ and
+  $p_g = 10$. Taking the same cube in $b$ and $h$ ($v = w$) forces $u^3 = 2v^2$, i.e. the
+  rational curve $v = w = 2r^3$, $u = 2r^2$ on the surface.
+- *Elliptic ruled*: Lemma I to VI.12 is a conic bundle over the genus-one curve
+  $sigma^2 = 2t(1 + 2t - t^2)$ (Lemma 3.6).
+- *Rational, but $K$-trivial models*: VI.12--15 are complete intersections of three quadrics in
+  $PP^5$ with a simple elliptic singularity $tilde(E)_7$ (C 3.9).
+
+== Threefolds and fourfolds
+
+#table(columns: (10em, 1fr, auto), stroke: 0.4pt + luma(170), inset: 3pt,
+  [*Problems*], [*Type*], [*Status*],
+  [V.15, V.16, V.17], [smooth cubic threefolds: unirational over $QQ$, not rational (Clemens--Griffiths)], [L 3.5],
+  [V.21--V.26], [Calabi--Yau, birational to $E^3\/(ZZ\/2)^2$, $E: y^2 = x^3 plus.minus x$], [L 3.3],
+  [V.3, V.4], [Calabi--Yau with 24 nodes, $(ZZ\/2)^3$-cover of $(PP^1)^3$], [C 3.7],
+  [V.7, Lemma II to V.7], [Kummer threefold $E^3\/{plus.minus 1}$, $E: y^2 = x^3 - x$; $kappa = 0$, $2K = 0$], [L 3.4],
+  [V.8], [$E^3\/H$, $|H| = 8$, a $(ZZ\/2)^2$-quotient of $E^3\/{plus.minus 1}$; $kappa = 0$], [L 3.4],
+  [II.32, II.33], [Fano, $(2,2,2) subset PP^6$, $6$ points $c D_4$ (terminal); rational over $QQ$ (it contains planes)], [Comp. C, C 3.15],
+  [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational (a fibration in quartic del Pezzo surfaces)], [Comp. C, C 3.15],
+  [II.34, II.35, III.1], [rational; their $(2,2,2)$ models have 18 nodes and a cone over a quartic del Pezzo], [L 3.2, Comp. C, D],
+  [III.2--4, III.10, III.11, III.15, III.16, IV.19, IV.6, IV.38], [rational (over $QQ(sqrt(a))$ for III.10, III.11, III.15, III.16)], [L 3.2],
+  [IV.7], [rational over $overline(QQ)$ (isotrivial)], [L 3.8],
+  [IV.16, IV.17], [Calabi--Yau, $(2,2,2,2) subset PP^7$, a $(ZZ\/2)^4$-cover of $PP^3$; canonical, singular along a curve], [C 3.11],
+  [IV.22, IV.23], [Calabi--Yau, sextic in $PP(1,1,1,1,2)$; canonical, singular along curves; K3-fibred], [C 3.10],
+  [V.5, V.6], [general type: $(ZZ\/2)^8$- and $(ZZ\/2)^9$-covers of $(PP^1)^3$; V.5 fibred over $"Km"(E times E)$ in curves of genus 25], [C 3.14],
+  [III.19], [fourfold, rational], [L 3.2],
+  [IV.20], [Calabi--Yau fourfold (Diophantine quadruples): a $(ZZ\/2)^6$-cover of $(PP^1)^4$, canonical], [C 3.13],
+)
+
+= Hand arguments and computations <sec-hand>
+
+== Twists <sec-twist>
+
+#thm[Lemma 3.1.][The following pairs are isomorphic over $QQ$, by changing the sign of the
+homogenizing variable, i.e. of all the original unknowns ($x, y, z$, or $p, b, h$): II.20/II.21,
+II.22/II.23, II.24/II.25, II.32/II.33, II.34/II.35, III.2/III.3, III.12/III.13, III.17/III.18,
+IV.26/IV.27 (with $u, v |-> -u, -v$), VI.12/VI.13 and VI.14/VI.15. Also V.16/V.17, by
+$(u, v, w) |-> -(u, v, w)$. Over $overline(QQ)$, moreover:
+- III.1 $tilde.equiv$ II.35 ($u |-> i u$);
+- III.10 $tilde.equiv$ III.11 $tilde.equiv$ IV.19 $tilde.equiv$ III.15 $tilde.equiv$ III.16
+  (scale $t$; for III.15 and III.16 substitute $x |-> x minus.plus 1$ etc., which gives
+  $x y - 1 = sq$);
+- V.1 $tilde.equiv$ V.2, V.3 $tilde.equiv$ V.4 (with $a$ replaced by $-a$), V.27 $tilde.equiv$ V.28,
+  VI.3 $tilde.equiv$ VI.4 $tilde.equiv$ VI.5 (scale $t$ or $z$ by $sqrt(plus.minus a)$);
+- IV.16 $tilde.equiv$ IV.17 ($t |-> -t$, $r |-> i r$ in the model of Computation 3.11);
+- III.12 $tilde.equiv$ V.27 (a linear change of coordinates and rescaling, Computation 3.15);
+- IV.22 $tilde.equiv$ IV.23 ($t |-> zeta_8 t$);
+- V.15 $tilde.equiv$ V.16 ($t |-> i t$).]
+
+_Proof._ Direct substitution. For instance, III.18 reads $x y - x z = u^2$, $x y - y z = v^2$,
+$x y - x z - y z = w^2$, and $z |-> -z$ turns it into III.17 with $u, v, w$ permuted. #h(1fr) $square$
+
+So "added to" and "subtracted from" usually give twists of the same variety. The
+classification below therefore really has about half as many distinct varieties as problems.
+
+== Rational threefolds and fourfolds <sec-rational>
+
+#thm[Lemma 3.2.][The following are rational over the field indicated.
++ II.34 and II.35 over $QQ$, and III.1 over $QQ(i)$.
++ III.2, III.3, III.4 over $QQ$.
++ III.10, III.11, III.15, III.16, IV.19 over $QQ(sqrt(a))$, with $a$ the given number and $a = -1$
+  for III.15 and III.16, so IV.19 is rational over $QQ$.
++ IV.6 and IV.38 over $QQ$.
++ III.19, a fourfold, over $QQ$.]
+
+_Proof._ (a) II.34: $x^2 + s = u^2$ says $s = (u - x)(u + x)$. Put $u - x = alpha$, so
+$x = (s\/alpha - alpha)\/2$, and similarly $y, z$ with $beta, gamma$. Then $s = x + y + z$ becomes
+$s (2 - 1\/alpha - 1\/beta - 1\/gamma) = -(alpha + beta + gamma)$, so $s$, and with it
+everything, is a rational function of $(alpha, beta, gamma)$. II.35 is the same, and III.1
+($s = x^2 + u^2 = (x + i u)(x - i u)$) is the same over $QQ(i)$.
+
+(b) III.2: $x = u^2 - s^2$, $y = v^2 - s^2$, $z = w^2 - s^2$, and $s = x + y + z$ is the quadric
+$u^2 + v^2 + w^2 = 3 s^2 + s$, which is rational, being a quadric with the point $0$. III.3
+and III.4 are the same with signs changed.
+
+(c) For III.10, given $(x, y, u)$ on the rational surface $x y + a = u^2$, the conditions on $z$
+are $y z + a = v^2$, $x z + a = w^2$. Eliminating $z$ gives the conic $x (v^2 - a) = y(w^2 - a)$
+over the function field of the surface, with the point $v = w = sqrt(a)$, and then
+$z = (v^2 - a)\/y$. A conic bundle with a section over a rational surface is rational. The other
+problems are this one up to Lemma 3.1.
+
+(d) IV.6 asks for $x^3 + m^2 = c^3$ and $y^2 + m^2 = d^2$. The first is the surface
+$m^2 = c^3 - x^3$, parametrized by $c = lambda x$, $x = (lambda^3 - 1) nu^2$,
+$m = (lambda^3 - 1)^2 nu^3$. The second is $(d - y)(d + y) = m^2$, so $d - y = rho$ and
+$d + y = m^2 \/ rho$. IV.38 asks for $s x = n(n+1)\/2$, $s y = m^2$, $s z = k^3$, so $x, y, z$ are
+determined by $(s, n, m, k)$ subject to $s^2 - m^2 = n(n+1)\/2 + k^3$; put $s - m = lambda$.
+
+(e) III.19 asks for four numbers with $s^2 plus.minus x_i = sq$ for $i = 1, dots, 4$, where
+$s = sum x_i$. Write $s^2 + x_i = u_i^2$ and $s^2 - x_i = v_i^2$, so $u_i^2 + v_i^2 = 2 s^2$ and
+$x_i = (u_i^2 - v_i^2)\/2$. Parametrize the conic $U^2 + V^2 = 2$ by
+$U = (theta^2 + 2 theta - 1)\/(theta^2 + 1)$, $V = (theta^2 - 2 theta - 1)\/(theta^2 + 1)$, so
+$U^2 - V^2 = phi(theta) = 8 theta (theta^2 - 1)\/(theta^2 + 1)^2$, and set $u_i = s U(theta_i)$,
+$v_i = s V(theta_i)$. Then $x_i = s^2 phi(theta_i)\/2$, and the remaining condition
+$s = sum x_i$ gives $s = 2 \/ sum phi(theta_i)$. So $(theta_1, dots, theta_4)$ are rational
+coordinates. #h(1fr) $square$
+
+The complete-intersection model of III.19 (eight quadrics in $PP^(12)$) has
+$K = cal(O)(3)$, which shows how misleading that model is (§3.6).
+
+== Calabi--Yau and Kummer threefolds from elliptic curves <sec-cy>
+
+Let $g(theta) = theta (theta^2 - 1)$, so that $E: y^2 = g(theta)$ has $j = 1728$.
+
+#thm[Lemma 3.3 (V.21--V.26).][V.21 and V.24 are birational to $E^3\/G$, where $E: y^2 = x^3 - x$
+and $G = {(epsilon_1, epsilon_2, epsilon_3) in {plus.minus 1}^3 : epsilon_1 epsilon_2 epsilon_3 = 1}$
+acts by $[epsilon_i]$ on the factors. V.22, V.25 and V.23, V.26 are the same with $E: y^2 = x^3 + x$,
+which is isomorphic over $overline(QQ)$. In particular these are Calabi--Yau threefolds: $G$
+preserves the holomorphic 3-form, and $E^3\/G$ has a crepant resolution with $h^(1,1) = 51$,
+$h^(2,1) = 3$.]
+
+_Proof._ V.21 asks for three squares $x^2, y^2, z^2$ with $x^2 y^2 z^2 + x^2 = sq$, i.e.
+$y^2 z^2 + 1 = sq$, and cyclically. With $X = y z$, $Y = z x$, $Z = x y$ the conditions are
+$X^2 + 1 = sq$, $Y^2 + 1 = sq$, $Z^2 + 1 = sq$ and $X Y Z = (x y z)^2 = sq$, and conversely
+$x^2 = Y Z\/X$ etc. Each conic $X^2 + 1 = sq$ is parametrized by $X = (m^2 - 1)\/(2m)$, which is
+$2 m (m^2 - 1) = 2 g(m)$ times a square. So the variety is birational to
+$W^2 = g(m_1) g(m_2) g(m_3)$ (the factor 8 is a square), whose function field is the fixed field
+of $G$ in $QQ(E^3)$. V.24 ($x^2 y^2 + 1 = sq$) gives the same equations directly. V.22, V.23,
+V.25 and V.26 have $X^2 - 1$ or $1 - X^2$, parametrized by $(m^2 + 1)\/(2m)$ or
+$2m\/(m^2 + 1)$, which leads to $2m(m^2 + 1)$. The Hodge numbers are those of the classical
+$(ZZ\/2)^2$-orbifold of $E^3$. #h(1fr) $square$
+
+#thm[Lemma 3.4 (V.7, V.8).][
++ V.7 and Lemma II to V.7 are both birational to the Kummer threefold $E^3\/{plus.minus 1}$ with
+  $E: y^2 = x^3 - x$. It has canonical (terminal) singularities, $2K = 0$, $K != 0$, $kappa = 0$.
++ V.8 (product of any two $plus.minus$ the sum of the three is a square) is birational to
+  $E^3\/H$, where $E$ is the curve $alpha^2 = rho^2 - 1$, $beta^2 = rho^2 + 1$ (again $j = 1728$)
+  and $H$ has order 8 and contains $-1$. Here too $kappa = 0$ and $2K = 0$, so V.8 is a
+  $(ZZ\/2)^2$-quotient of the threefold of (a).]
+
+_Proof._ (a) V.7 asks for $x_i^2 plus.minus s = sq$ for $i = 1, 2, 3$. As in Lemma 3.2(e),
+$(u_i : v_i : x_i)$ lies on $u^2 + v^2 = 2 w^2$, and $u_i^2 - v_i^2 = 2 s$ gives
+$2 s = x_i^2 phi(theta_i)$, with $phi(theta) equiv 2 g(theta)$ modulo squares. Putting
+$x_i = s xi_i$, this reads $s xi_i^2 phi(theta_i) = 2$, so all $xi_i^2 phi(theta_i)$ are equal,
+with $sum xi_i = 1$. Hence $g(theta_1) g(theta_2)$ and $g(theta_1) g(theta_3)$ are squares, and
+conversely these two conditions determine $xi_i$ (up to the common sign fixed by $sum xi_i = 1$)
+and $s$. The function field $QQ(theta_i, sqrt(g_1 g_2), sqrt(g_1 g_3))$ is the fixed field of
+the diagonal $plus.minus 1$ on $E^3$. Lemma II asks for three triangles of equal area. The areas
+are $k_i^2 g(t_i)$, so equality means that $g(t_1) g(t_2)$ and $g(t_1) g(t_3)$ are squares,
+modulo the common scaling: the same variety. The quotient singularities $frac(1,2)(1,1,1)$ are
+terminal, and $-1$ acts on $d z_1 and d z_2 and d z_3$ by $-1$.
+
+(b) Write $P_1 = x y$, $P_2 = y z$, $P_3 = z x$, $P_i + s = u_i^2$, $P_i - s = v_i^2$, and
+$rho_i = u_i \/ v_i$. Then $P_i \/ s = (rho_i^2 + 1)\/(rho_i^2 - 1) =: 1\/q_i$ and
+$v_i^2 = 2s\/(rho_i^2 - 1)$. Given the $q_i$, the system $x y = s\/q_1$, $y z = s\/q_2$,
+$z x = s\/q_3$, $x + y + z = s$ has the unique solution $s = (sum q_i)^2 \/ product q_i$,
+$x y z = s^2 \/ sum q_i$. The remaining conditions are $2 s (rho_i^2 - 1) = sq$ for each $i$. With
+$f = rho^2 - 1$, $g' = rho^2 + 1$ and $s equiv product f_j g'_j$ modulo squares, they become
+$f_1 f_2 = sq$, $f_1 f_3 = sq$ and $2 g'_1 g'_2 g'_3 = sq$. Let $D = {alpha^2 = f, beta^2 = g'}$,
+a smooth curve of genus 1 with automorphisms $sigma: alpha |-> -alpha$ and
+$tau: beta |-> -beta$. The function field above is the fixed field in $overline(QQ)(D^3)$ of
+$H = {(sigma^(e) tau^(b_1), sigma^(e) tau^(b_2), sigma^(e) tau^(b_3)) : b_1 + b_2 + b_3 = 0}$,
+which has order 8. Each of $sigma, tau$ has four fixed points, and $sigma tau$ has none, so
+$sigma tau$ is translation by a 2-torsion point. With the origin at a fixed point of $sigma$ we
+get $sigma = [-1]$ and $tau = [-1] + T$, so $(sigma, sigma, sigma) = -1 in H$. The elements of
+$H$ with fixed points are $(sigma, sigma, sigma)$, of age $3\/2$, and the three
+$(tau, tau, 1)$-type elements, of age $1$. By Reid--Tai the quotient has canonical
+singularities, and the $H$-invariant pluricanonical forms are the even powers of
+$d z_1 and d z_2 and d z_3$. #h(1fr) $square$
+
+Diophantus solves V.8 by taking three triangles of equal area (Lemma II to V.7) and setting
+$P_i = lambda h_i^2$, $s = 4 lambda A$. Geometrically, that construction is the quotient map
+$E^3\/{plus.minus 1} --> E^3\/H$ of degree 4. Its rational points are exactly the solutions
+for which the ratios $P_i \/ P_j$ are squares.
+
+*The sign in V.8.* The OCR of both Heath scans prints only "+" in the statement of V.8. The
+Greek text settles it: Tannery's edition (_Diophanti Alexandrini opera omnia_ I, Teubner 1893,
+p. 330) has "ἐάν τε προσλάβῃ τὸν συγκείμενον ἐκ τῶν τριῶν, ἐάν τε λείψῃ" ("whether it takes
+in addition the sum of the three, or loses it"), and his Latin (p. 331) reads "Invenire tres
+numeros ita ut binorum quorumvis productus, sive plus sive minus summa trium, faciat
+quadratum". So V.8 asks for both signs, as V.7 does, and as the solution with
+$h_i^2 plus.minus 4 A$ requires. For the record: the "+"-only variant has a $(2,2,2)$-model in
+$PP^6$ that is a Fano threefold with 12 nodes and one canonical point (a cone over a quartic
+del Pezzo surface; Comp. C, D).
+
+== Cubic threefolds <sec-cubic>
+
+#thm[Lemma 3.5 (V.15--V.17).][V.15 is the cubic threefold
+$u^3 + v^3 + w^3 = 3 s^3 + s t^2$ in $PP^4$, V.16 is $u^3 + v^3 + w^3 = 3s^3 - s t^2$ and V.17
+is $u^3 + v^3 + w^3 = s t^2 - 3 s^3$. All three are smooth, hence unirational over $QQ$ (they
+contain the point $(1 : -1 : 0 : 0 : 1)$) but not rational over $CC$ (Clemens--Griffiths).]
+
+_Proof._ V.15 asks for $s^3 + x = u^3$ etc., so $x = u^3 - s^3$ and $s = x + y + z$ is the
+displayed cubic. The partial derivatives in $u, v, w$ force $u = v = w = 0$. Then
+$partial_s = -9 s^2 - t^2$ and $partial_t = -2 s t$ force $s = t = 0$. V.16 and V.17 are the
+same with signs changed. #h(1fr) $square$
+
+These are the first varieties in the _Arithmetica_ that are unirational but not rational.
+
+== Fano threefolds of degree 8 (Computation C, D) <sec-fano>
+
+The $(2,2,2)$ complete intersections in $PP^6$ of II.32--35, III.1--4, III.10--13, III.15--16,
+IV.19, V.27 and V.28, and of the "+"-only variant of V.8, have the following singularities.
+- II.32, II.33: six points of type $v^2 + w^2 + y^2 z + z^3$ ($c D_4$, terminal).
+- III.12, III.13, V.27, V.28: 24 nodes.
+- II.34, II.35, III.1: 18 nodes and the point $(0 : 0 : 0 : 1 : 0 : 0 : 0)$. At that point the
+  tangent cone is cut out by a linear form and two quadrics and has an isolated singularity, so
+  the point is a cone over a smooth quartic del Pezzo surface: canonical, Gorenstein, not
+  terminal.
+- the "+"-only variant of V.8: 12 nodes and the same kind of point.
+- III.2--4, III.10, III.11, III.15, III.16, IV.19: singular along curves at infinity (a line
+  for III.2, three conics for the others). These are rational anyway (Lemma 3.2).
+
+Since the singularities in the first three cases are canonical, these are Gorenstein Fano
+threefolds ($K = cal(O)(-1)$), so rationally connected. All of them are rational: II.34, II.35,
+III.1 and the last group by Lemma 3.2, and II.32, II.33, III.12, III.13, V.27, V.28 by
+Computation 3.15.
+
+== The pitfall of the naive model <sec-pitfall>
+
+For several problems the projective closure is far from a good model. In III.19 (eight
+quadrics in $PP^(12)$), V.7 and V.8 (six quadrics in $PP^9$), adjunction gives $K = cal(O)(3)$,
+$cal(O)(2)$ and $cal(O)(2)$. The varieties are in fact rational, Kummer, and of Kodaira
+dimension 0. In V.3 and V.4 the closure in $PP^9$ is singular along a surface at infinity, so non-normal (Comp. G).
+In IV.20 (six quadrics in $PP^(10)$) adjunction gives $K = cal(O)(1)$, but the variety is a
+Calabi--Yau fourfold (Computation 3.13).
+For this reason V.3--V.8, IV.20 and IV.22--23 are classified on cover models.
+
+== Computations with arguments <sec-comps>
+
+*Computation 3.7 (V.3, V.4).* V.3 asks that $x + a$, $y + a$, $z + a$ and $x y + a$, $y z + a$,
+$z x + a$ be squares ($a = 5$). Put $x = r^2 - a$ etc. Then the variety is
+$u^2 = F(r, q)$, $v^2 = F(q, o)$, $w^2 = F(o, r)$ with $F(r, q) = (r^2 - a)(q^2 - a) + a$: a
+$(ZZ\/2)^3$-cover $Y$ of $(PP^1)^3$ branched along three divisors of tridegree $(2,2,0)$,
+$(0,2,2)$ and $(2,0,2)$. Each is the pull-back of a smooth $(2,2)$-curve (genus 1). Hence
+$K_Y = pi^*(K + sum L_i) = pi^*(cal(O)(-2,-2,-2) + cal(O)(2,2,2)) = 0$, and
+$pi_* cal(O)_Y = xor.big_S cal(O)(-L_S)$ gives $h^1(cal(O)_Y) = h^2(cal(O)_Y) = 0$. In all
+eight charts the singular locus is finite and every singular point is a node (Comp. E, for
+$a = 5$, and $a = 6$ for V.4). There are $24$ nodes in all. They lie over the points
+where two branch divisors are tangent, e.g. $(0, plus.minus sqrt(a+1), 0)$, where locally
+$u^2 = r^2 - c epsilon$, $v^2 = o^2 - c epsilon$. So V.3 and V.4 are nodal Calabi--Yau
+threefolds. _Evidence:_ the same holds for $a = 2$ (Part E), so presumably for all but finitely
+many $a$. Scaling does not remove the parameter. Whether the family in $c = 1\/a$ is isotrivial
+is not decided.
+
+#thm[Lemma 3.8 (IV.7).][IV.7, $x^3 + m^2 = d^2$ and $y^2 + m^2 = c^3$, is rational over
+$overline(QQ)$.]
+
+_Proof._ Over the $m$-line this is the fibre product of the isotrivial rational elliptic surfaces
+$d^2 = x^3 + m^2$ and $y^2 = c^3 - m^2$. After the base change $m = nu^3$, put $X = x\/nu^2$,
+$D = d\/nu^3$, $C = c\/nu^2$, $Y = y\/nu^3$. Then $D^2 = X^3 + 1$ and $Y^2 = C^3 - 1$ are constant curves
+$E_0, E'_0$ with $j = 0$, and IV.7 is $(E_0 times E'_0 times PP^1_nu)\/(ZZ\/3)$. Here
+$nu |-> omega nu$ ($omega^3 = 1$) acts by $X |-> omega X$, $C |-> omega C$, fixing $D$ and $Y$ (as
+$omega^(-2) = omega$). The action on $E_0 times E'_0$ is faithful, so by Hilbert 90 there is a function
+$f$ on it with $f |-> omega f$. Then $nu\/f$ is invariant, and the function field of IV.7 is $L_0(nu\/f)$,
+with $L_0$ the function field of $S = (E_0 times E'_0)\/(ZZ\/3)$. It remains to show that $S$ is rational.
+The invariant differentials $d X\/D$ and $d C\/Y$ are both multiplied by $omega$, so $S$ has no
+holomorphic 1-forms ($q = 0$). The 2-form $d X\/D and d C\/Y$ is multiplied by $omega^2$, but its cube
+is invariant and nowhere zero, so $3 K_S tilde 0$. The group has $3 dot 3 = 9$ fixed points, each of
+type $frac(1,3)(1,1)$. On the minimal resolution $tilde(S)$ each is replaced by a $(-3)$-curve $C_i$ with
+discrepancy $-1\/3$. So $3 K_(tilde(S)) tilde -sum C_i$, which is anti-effective and nonzero, and no
+multiple of $K_(tilde(S))$ is effective: $kappa(tilde(S)) = -infinity$. With $q = 0$, Castelnuovo's
+criterion makes $tilde(S)$ rational. (With the action $(rho, rho^(-1))$ instead, $S$ would be a K3
+surface; the signs above matter.) #h(1fr) $square$
+
+*Computation 3.9 (VI.12--15).* Comp. A gives $8 A_1$ plus one point with $mu = 9$ and normal
+form $z^2 + (text("quartic with 4 distinct roots"))$ for VI.12 and VI.13. For VI.14 and VI.15 it
+gives $A_2 + 4 A_1$ plus the same point. That point is a simple elliptic singularity
+$tilde(E)_7$. On the minimal resolution $Y$ of the $K$-trivial complete intersection,
+$K_Y = -E$ with $E$ the elliptic exceptional curve. So $kappa(Y) = -infinity$, and since
+$q(Y) = 0$, $Y$ is rational.
+
+*Computation 3.10 (IV.22, IV.23).* IV.22 asks for $x y z + x = sq$ etc. Put $p = x y z$ and
+$x = a^2 - p$, $y = b^2 - p$, $z = c^2 - p$. Then the variety is
+$(a^2 - p)(b^2 - p)(c^2 - p) = p t^4$, a sextic in $PP(1,1,1,1,2)$ avoiding the singular point
+of the weighted space, with $K = cal(O)(0)$. It is singular along curves (Comp. F):
+- at infinity, the curves $t = 0$, $a^2 = b^2 = p$, of transversal type $A_3$;
+- in the finite part, the curves $p = b = 0$, $a^2 c^2 + t^4 = 0$, of transversal type $A_1$.
+
+The curves meet in special points, e.g. $(1 : plus.minus 1 : plus.minus 1 : 0 : 1)$, where the
+germ is $x y z = t^4$, and $(0 : 0 : 1 : 0 : 0)$, where six branches meet.
+
+All singularities are canonical. The tool is the minimal exponent $tilde(alpha)_p$ of a
+hypersurface germ: the smallest root of $b_p (-s)\/(s + 1)$, where $b_p$ is the local
+Bernstein--Sato polynomial. By Saito's theorem $tilde(alpha)_p > 1$ if and only if the singularity
+is rational, and rational Gorenstein singularities are canonical. $b_p$ is unchanged by analytic
+coordinate changes and by multiplying by units. If an operator $P(s)$ satisfies
+$P(s) F^(s + 1) = b(s) F^s$, then $b_p$ divides $b(s)$ at every point $p$ of $F = 0$. Such
+certificates are produced by Singular and checked independently in PARI/gp (Cert.;
+`arithmetica-inventory-cert.sing`, `.gp`). The variety $X$ misses $(0:0:0:0:1)$, so it is covered
+by the charts $a = 1$, $b = 1$, $c = 1$, $t = 1$, each an $AA^4$:
+- points with $t != 0$: the chart equation $(a^2 - p)(b^2 - p)(c^2 - p) - p$ has the certificate
+  $b = (s + 1)(s + 3\/2)$;
+- points with $t = 0$, $c != 0$ (the cases $a != 0$, $b != 0$ are symmetric), in the chart $c = 1$
+  with $f = (a^2 - p)(b^2 - p)(1 - p) - p w^4$:
+  - if $p != 1$: after $w |-> w (1 - p)^(1\/4)$, $f = (1 - p) g_0$ with
+    $g_0 = (a^2 - p)(b^2 - p) - p w^4$, whose certificate has $b(s)\/(s + 1)$ with roots
+    $-9\/8, dots, -2$;
+  - if $p = 1$: $X$ is smooth unless $a^2 = 1$ or $b^2 = 1$. If both hold (the four points
+    $(plus.minus 1 : plus.minus 1 : 1 : 0 : 1)$), then $x = a^2 - p$, $y = b^2 - p$, $z = 1 - p$ are local
+    coordinates and the germ is $h_0 = x y z - w^4$. If only $a^2 = 1$, then $x = a^2 - p$ and
+    $z = 1 - p$ are local coordinates, $b^2 - p$ is a unit, and the germ is $k_0 = x z - w^4$ times a
+    line. Their certificates have $b(s)\/(s + 1)$ with roots $-5\/4, -3\/2, -7\/4$.
+
+So $tilde(alpha)_p >= 9\/8 > 1$ at every point of $X$, and the singularities are canonical. IV.23
+is isomorphic to IV.22 over $overline(QQ)$ (Lemma 3.1). (Comp. H1 also lists the global
+$b$-functions of the charts $c = 1$ of IV.22 and IV.23.) With
+$omega_X = cal(O)_X$ (adjunction, $6 = 1 + 1 + 1 + 1 + 2$) and $h^1(cal(O)_X) = h^2(cal(O)_X) = 0$
+(from $0 -> cal(O)(-6) -> cal(O) -> cal(O)_X -> 0$, as $cal(O)(6)$ is invertible), IV.22 and
+IV.23 are Calabi--Yau threefolds with canonical singularities. The fibres $p = $ const are K3
+surfaces: double covers of $PP^1 times PP^1$ branched along four lines and a $(2,2)$-curve
+tangent to them, with $4 A_3 + 4 A_1$.
+
+*Computation 3.11 (IV.16, IV.17).* IV.16 asks for $x + y + z = r^2$, $x^2 + y = u^2$,
+$y^2 + z = v^2$, $z^2 + x = w^2$. Homogenized with $t$, this is the complete intersection
+$ X: (x + y + z) t = r^2, quad x^2 + y t = u^2, quad y^2 + z t = v^2, quad z^2 + x t = w^2 quad subset PP^7. $
+The projection to $PP^3_(x y z t)$ is a $(ZZ\/2)^4$-cover branched along the octic
+$D = t (x + y + z)(x^2 + y t)(y^2 + z t)(z^2 + x t)$: two planes and three quadric cones, with
+vertices at $(0:0:1:0)$, $(1:0:0:0)$, $(0:1:0:0)$. Each component is a simple factor of one of
+the four branch quadrics, so $K_X = pi^*(K_(PP^3) + D\/2) = pi^* cal(O)(-4 + 4) = 0$, as
+adjunction also says. $X$ is singular along a curve (Comp. C), so it is normal, and it is
+Gorenstein with $h^1(cal(O)_X) = h^2(cal(O)_X) = 0$ (a complete intersection). By Kollár--Mori
+5.20, $X$ is klt if and only if $(PP^3, D\/2)$ is klt, i.e. $"lct"_P (D) > 1\/2$ at every point
+$P$; and a klt Gorenstein variety is canonical.
+
+Where $D$ has multiplicity $2$ this always holds. By the splitting lemma $D$ is locally
+$x_1^2 + g(x_2, x_3)$ with $g != 0$ ($D$ is reduced), and the local double cover
+$r^2 = x_1^2 + g$ is $c A$, hence canonical. The components of $D$ are the planes $t = 0$ and
+$x + y + z = 0$, which are smooth, and the three cones, which are smooth except at their vertices. So
+$"mult"_P (D) >= 3$ exactly when $P$ lies on three components, or is a vertex lying on another
+component. These cases are solved by hand (Comp. H2 confirms the list):
+- *the three cones*: $t != 0$ (for $t = 0$ they force $x = y = z = 0$). With $t = 1$:
+  $y = -x^2$, $z = -y^2 = -x^4$, $x = -z^2 = -x^8$. This gives $(0:0:0:1)$ and the seven points
+  $(xi : -xi^2 : -xi^4 : 1)$ with $xi^7 = -1$;
+- *$x + y + z = 0$ and two cones*: again $t = 1$; for the first two cones
+  $x - x^2 - x^4 = 0$, giving $(0:0:0:1)$ and three points with $x^3 + x - 1 = 0$, and nine points
+  in all;
+- *$t = 0$, $x + y + z = 0$ and one cone*: $(0:1:-1:0)$, $(1:0:-1:0)$, $(1:-1:0:0)$;
+- *$t = 0$ and two cones*: only the vertices. Each vertex, e.g. $(1:0:0:0)$ of $y^2 + z t$, lies on
+  $t = 0$ and on one further cone ($z^2 + x t$), so it has multiplicity 4.
+
+That makes 23 points:
+
+#table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 3pt,
+  [*Points*], [*Components through the point*], [$"lct"$],
+  [$(0:0:0:1)$], [the plane $x + y + z$ and the three cones, tangent planes $x + y + z$, $x$, $y$, $z$ in general position (one blow-up resolves; $>= "lct"$ of the tangent cone, H4, Cert.)], [$3\/4$],
+  [$(1:0:0:0)$, 3 points], [$t$, the cone $y^2 + z t$ at its vertex, and $z^2 + x t$ tangent to $t = 0$ (H4, Cert.)], [$9\/14$],
+  [$(1:-1:0:0)$, 3 points], [$t$, $x + y + z$, and $z^2 + x t$ tangent to $t = 0$: locally $u t (t + z^2)$ (H4, Cert.)], [$3\/4$],
+  [$(xi : -xi^2 : -xi^4 : 1)$, $xi^7 = -1$], [the three cones, normal crossings (the $3 times 3$ minor of the gradients is $8 x y z + t^3 = -7$)], [$1$],
+  [on $x + y + z = 0$, 9 points], [the plane and two cones, normal crossings (for the first two cones the minor is $1 - 2x - 4x^3 = 2x - 3 != 0$, using $x^3 = 1 - x$)], [$1$],
+)
+
+So $"lct"(D) = 9\/14 > 1\/2$, and IV.16 is a Calabi--Yau threefold with canonical
+singularities. So is IV.17, which is isomorphic to it over $overline(QQ)$ (Lemma 3.1).
+
+*Computation 3.12 (V.1 and III.17).* V.1 and III.17 are K3 surfaces with Picard number 20. Their
+transcendental lattices are $T("V.1") tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$
+and $T("III.17") tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$. In particular they are
+not isomorphic, not even over $CC$, although the models above have the same singularities.
+
+_Models and fibrations._ In III.17, $y z = u^2 - v^2$, $x z = u^2 - w^2$ and
+$x y = v^2 + w^2 - u^2$. So III.17 is birational to the double plane
+$s^2 = (v^2 + w^2 - u^2)(u^2 - v^2)(u^2 - w^2)$, with $s = x y z$. The lines $v = m u$ through
+the node $(0 : 0 : 1)$ of the branch sextic give the genus-one fibration
+$s^2 = (1 - m^2)(w^2 + m^2 - 1)(1 - w^2)$, which has the section $w = 1$, $s = 0$. For V.1,
+$t |-> t \/ sqrt(-a)$ gives $(u^2 - t^2)(w^2 - t^2) = (v^2 - t^2)^2$ over $overline(QQ)$. This
+quartic contains the disjoint lines $u = v = w$ and ${u = t, v = -t}$. The planes through the
+first cut out an elliptic fibration, and the second line is a section of it. Comp. G4
+computes the Weierstrass models and their fibres:
+- III.17: $I_1^*$ at $m = plus.minus 1$, $I_8$ at $m = 0$, $I_2$ at $m = infinity$, i.e.
+  $D_5^2 + A_7 + A_1$;
+- V.1: $I_8$ at $l = -1$ and $l = infinity$, $I_4$ at $l = 0$, $I_2$ at $l = -2$ and two $I_1$, i.e.
+  $A_7^2 + A_3 + A_1$.
+
+Both root lattices have rank 18, so both fibrations are extremal: $rho = 2 + 18 = 20$, and the
+Mordell--Weil group $M W$ is finite. By Shioda--Tate,
+$|"disc" "NS"| = product_v "disc"(R_v) \/ |M W|^2$, which is $2^8 \/ |M W|^2$ for III.17 and
+$2^9 \/ |M W|^2$ for V.1. So $|M W|$ is a power of 2, and $|"disc" "NS"|$ is an even power of 2
+for III.17 and an odd power of 2 for V.1. An isomorphism would induce an isometry of the
+Néron--Severi lattices, so the two surfaces are not isomorphic.
+
+_The lattices._ V.1 has a section $R$ of order 8, with $x(R) = 12 l^4 + 144 l^3 + 336 l^2 + 240 l + 48$.
+Comp. G4 checks that $y(R) in overline(QQ)[l]$ and that $4 R$ is 2-torsion. A group of order 16
+would give $|"disc" "NS"| = 2$, which no even positive definite binary lattice has. So
+$M W = ZZ\/8$, $|"disc" T| = 8$, and $T tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$,
+the only even binary lattice of determinant 8. For III.17, Comp. G4 gives a section $P$ of order 4,
+with $x(P) = -15 m^4 + 27 m^2 - 12$, and shows that the 2-division polynomial has only one root
+in $overline(QQ)(m)$. $P$ meets the non-identity components exactly at $m = 0, plus.minus 1$, and
+its height $0 = 4 - sum_v "contr"_v (P)$ leaves two cases:
+- far components of both $I_1^*$ and component $plus.minus 2$ of $I_8$ ($5\/4 + 5\/4 + 3\/2 = 4$);
+- near components and component 4 ($1 + 1 + 2$).
+
+In the second case $2P$ would meet only identity components and have height $4 != 0$, so the
+first case holds. A section of order 8 would have $4R = 2P$, which meets the near components of
+the $I_1^*$ fibres. That is impossible, since $4 dot (ZZ\/4) = 0$. Also $|M W| <= 8$, because
+$2^8 \/ |M W|^2 >= 3$, and $ZZ\/2 times ZZ\/4$ would need a second 2-torsion section. So
+$M W = ZZ\/4$ and $|"disc" "NS"| = 16$. In the discriminant group $ZZ\/4 times ZZ\/4 times ZZ\/8 times ZZ\/2$ of
+$D_5^2 + A_7 + A_1$, $P$ gives $h = (1, plus.minus 1, plus.minus 2, 0)$. The element
+$(plus.minus 1, 0, 1, 0)$ is orthogonal to $h$, and its image in $h^perp \/ chevron.l h chevron.r$
+has order 8. So $A_("NS") tilde.equiv ZZ\/2 times ZZ\/8$. Of the two even binary lattices of
+determinant 16, $chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$ and
+$chevron.l 4 chevron.r plus.o chevron.l 4 chevron.r$, only the first has this discriminant group.
+Hence $T("III.17") tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$.
+
+*A shorter proof by reduction modulo 11.* The non-isomorphism in Computation 3.12 can also be
+seen by counting points. Two caveats shape the argument. First, the surfaces are compared over
+$overline(QQ)$, so the point counts over one finite field may differ even for isomorphic
+surfaces (twists). Second, the models are singular, and blowing up a rational point adds $q$
+points. Both are handled by looking at $\#X(FF_q)$ modulo $q$: by Ekedahl's theorem it is a
+birational invariant of smooth projective varieties over $FF_q$. For a K3 surface it equals
+$1 + "HW"$, where $"HW"$ is the Hasse--Witt invariant, so the reduction is ordinary if and only if
+$\#X(FF_p) equiv.not 1 mod p$, and this does not change under twists. On a model with rational
+double points the exceptional curves change the count by a multiple of $q$, so the singular
+models can be used directly.
+
+Comp. J shows that both models have the same singularities $2A_3 + 9A_1$ modulo 11 as in
+characteristic 0. So their minimal resolutions are K3 surfaces with good reduction at 11
+(after a finite extension). Comp. G7 counts $\#"V.1"(FF_(11)) = 141 equiv 9$ and
+$\#"III.17"(FF_(11)) = 155 equiv 1 mod 11$: V.1 is ordinary at 11, III.17 is supersingular.
+If the surfaces were birational over $overline(QQ)$, the birational map would be defined over a
+number field. By Matsusaka--Mumford, the reductions at a prime above 11 would then be birational,
+and their minimal resolutions isomorphic. This is impossible.
+
+This fits Computation 3.12: $T("III.17")$ has CM by $QQ(i)$ and $T("V.1")$ by $QQ(sqrt(-2))$, so
+III.17 is supersingular at $p equiv 3 mod 4$ and V.1 at $p equiv 5, 7 mod 8$. The prime 11 is of
+the first kind and not the second. At $p = 5$ the roles are reversed, but III.17 does not have good
+reduction there (one of its $A_1$ points disappears). Counting modulo $p^k$ instead gives nothing
+new: for a smooth model Hensel's lemma gives $\#X(ZZ\/p^k) = p^(2(k - 1)) \#X(FF_p)$. For singular
+models the counts depend on the model (Igusa), so they are not invariants.
+
+#thm[Lemma 3.6 (Lemma I to VI.12).][The surface of Lemma I to VI.12 is birational to
+$C times PP^1$, where $C: sigma^2 = 2t(1 + 2t - t^2)$ has genus 1. So it is an elliptic ruled
+surface ($kappa = -infinity$, $q = 1$).]
+
+_Proof._ With the triangle parametrization, $b - p = k(1 + 2t - t^2)$, $b = 2 k t$ and
+$A + p = (t^2 - 1) k (k t + 1)$. If $b - p$ and $b$ are squares, so is their product
+$2 k^2 t (1 + 2t - t^2)$, which gives a point $(t, sigma)$ of $C$. Then $b = 2 k t = sq$ means
+$k = 2 t mu^2$, and the third condition becomes the conic
+$nu^2 = 2 t (t^2 - 1)(2 t^2 mu^2 + 1)$ over the function field of $C$. Conversely $(t, sigma)$
+and a point of the conic give back $k$ and the three squares. By Tsen's theorem the conic has a
+point over $overline(QQ)(C)$, so the surface is birational to $C times PP^1$. The curve $C$ is a
+smooth plane cubic: $2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square$
+
+*Computation 3.13 (IV.20).* IV.20 asks for four numbers with $x_i x_j + 1 = sq$ for all six
+pairs (Diophantine quadruples). It is birational to a Calabi--Yau fourfold $W'$: $W'$ has
+canonical singularities, $K_(W') tilde 0$, and $h^q (cal(O)_(W')) = 0$ for $q = 1, 2, 3$. In particular
+$kappa = 0$. Its complete-intersection model (six quadrics in $PP^(10)$) has $K = cal(O)(1)$ and
+is singular along a surface (Comp. G), which is misleading here.
+
+_The model._ Let $W'$ be the normalization of $Y = (PP^1)^4$ in
+$QQ(x_1, dots, x_4)(sqrt(f_(i j)))$, with $f_(i j) = x_i x_j + 1$. This is a $(ZZ\/2)^6$-cover,
+since the six $f_(i j)$ are independent modulo squares. It is branched along $D_(i j) = {x_i x_j = -1}$,
+of bidegree $(1,1)$, and along $H_i = {x_i = infinity}$, where $f_(i j)$ has a simple pole for
+each of the three $j != i$. So $K_(W') = pi^*(K_Y + B\/2) = pi^* cal(O)(-2 + 2, dots) = 0$. In
+fact the form $d x_1 d x_2 d x_3 d x_4 \/ product t_(i j)$, with $t_(i j)^2 = f_(i j)$, is regular and
+nowhere zero. By Kollár--Mori 5.20, a divisor $F$ over $W'$ that lies over a divisor $E$ over $Y$
+has discrepancy $r(a(E, Y, B\/2) + 1) - 1$. Here $r in {1, 2}$ is its ramification index, and
+$r = 2$ if and only if some $f_(i j)$ has odd order along $E$.
+
+_Linearization._ In the coordinates $z = (x - i)\/(x + i)$ on each factor,
+$x_i x_j + 1 = -2 (z_i + z_j)\/((1 - z_i)(1 - z_j))$. So $D_(i j) = {z_i + z_j = 0}$ and
+$H_i = {z_i = 1}$. At every point $p$ the branch divisor is therefore a central hyperplane
+arrangement in suitable local coordinates. Its hyperplanes have normals $e_i + e_j$ where
+$p_i = -p_j$ (with $-0 = 0$ and $-infinity = infinity$) and $e_i$ where $p_i = 1$. For such an
+arrangement it suffices to check the divisors $E_F$ obtained by blowing up the flats $F$,
+for which $a = "codim" F - 1 - \#{H supset F}\/2$. After blowing up all flats the pair is snc
+with coefficients at most $1\/2$, so every further divisor has $a >= 0$. Comp. G5 runs through all
+$8^4$ point types, $z_i in {1, -1, 0, infinity, alpha, -alpha, beta, -beta}$, and all their flats.
+Every exceptional divisor on $W'$ has discrepancy $>= 0$, and some have discrepancy exactly 0:
+for example over $z = (1, 1, 1, -1)$, where six branch hyperplanes meet and no $f_(i j)$ has odd
+order. So $W'$ is canonical, not terminal. Finally, $pi_* cal(O)_(W') = xor.big_S cal(O)(-d(S))$,
+where $S$ runs over the sets of pairs, the eigensheaf of $sqrt(product_S f_(i j))$ has
+$d_i = ceil("deg"_S (i)\/2)$, and Künneth gives $h^q (cal(O)_(W')) = (1, 0, 0, 0, 1)$. Only
+$S = {"all six pairs"}$, with $d = (2,2,2,2)$, contributes to $h^4$ (Comp. G5).
+
+_Two fibrations._ Fixing $x_1 = a$ and writing $x_j = (s_j^2 - 1)\/a$, the remaining conditions
+become $(s_j^2 - 1)(s_k^2 - 1) + a^2 = sq$. After $s |-> s \/ sqrt(A)$, this is V.3 with parameter
+$A = 1\/a^2$. So IV.20 is fibred over the $a$-line in the Calabi--Yau threefolds of
+Computation 3.7. Fixing instead the product $m = x_1 x_2 x_3 x_4$, the pairings
+$(x_1 x_2, x_3 x_4)$, $(x_1 x_3, x_2 x_4)$, $(x_1 x_4, x_2 x_3)$ give three points
+$(t_(1 2), t_(3 4)), dots$ on $D_m: (x^2 - 1)(y^2 - 1) = m$, and $x_1^2 = (x_1 x_2)(x_1 x_3)(x_1 x_4)\/m$.
+On $D_m$ the function $x^2 - 1$ has even divisor, so the general fibre is an étale double cover of
+$D_m^3$, an abelian threefold isogenous to $E_m^3$. Here $E_m$ is a rational elliptic surface
+with $I_4$, $I_1$, $I_1^*$ at $m = 0, 1, infinity$ (Comp. G5). Either fibration alone gives
+$kappa <= 1$ by easy addition. Together they give $kappa <= 0$: the Iitaka map would be constant
+on the general fibres of both, and these meet. The model $W'$ then shows $kappa = 0$.
+
+*Computation 3.14 (V.5, V.6).* V.5 and V.6 are threefolds of general type.
+
+V.5 asks for $X = x^2$, $Y = y^2$, $Z = z^2$ with $X Y + X + Y$ and $X Y + Z$ squares (cyclically).
+V.6 asks for $X - 2$, $Y - 2$, $Z - 2$ squares with $X Y - X - Y$ and $X Y - Z$ squares. After
+$X |-> -X$ etc. (over $overline(QQ)$), both share the "core" conditions $g = X Y + X + Y$,
+$h = X Y + Z$ (cyclic): V.5 adds $sqrt(X)$ etc., V.6 adds $sqrt(X + 2)$ etc.
+
+_V.5._ Put $P = x y\/z$, $Q = y z\/x$, $R = z x\/y$. Then $QQ(x, y, z) = QQ(P, Q, R)(sqrt(P Q), sqrt(Q R))$,
+$x^2 y^2 + z^2 = z^2 (P^2 + 1)$ and $x^2 y^2 + x^2 + y^2 = x^2 y^2 (P Q R + Q + R)\/(P Q R)$. So V.5 is the
+$(ZZ\/2)^8$-cover of $(PP^1)^3$ given by the square roots of $P Q$, $Q R$, $P^2 + 1$, $Q^2 + 1$,
+$R^2 + 1$, $P(P Q R + Q + R)$, $Q(P Q R + P + R)$ and $R(P Q R + P + Q)$. Project to $(P, Q)$. The
+base is $QQ(P, Q)(sqrt(P Q), sqrt(P^2 + 1), sqrt(Q^2 + 1))$, the function field of
+$(E times E)\/{plus.minus 1}$ with $E: t^2 = s^4 + 1$ ($s^2 = P$, $j = 1728$). Indeed
+$s |-> -s$ has four fixed points on $E$, so it is $[-1]$. The base is therefore a Kummer K3
+surface. Over $(P, Q)$ the fibre is the $(ZZ\/2)^5$-cover of $PP^1_R$ given by the square roots of
+$R$, $R^2 + 1$, $(P Q + 1) R + Q$, $(P Q + 1) R + P$ and $R(P Q R + P + Q)$. These are
+independent, and branched at the seven points $0, infinity, plus.minus i$,
+$r_1 = -Q\/(P Q + 1)$, $r_2 = -P\/(P Q + 1)$, $r_3 = -(P + Q)\/(P Q)$. So the fibre is connected
+of genus 25 (Comp. G6). The map $(P, Q) |-> (r_1, r_2)$ is generically finite (Jacobian
+$P Q - 1$). A curve of genus 25 determines its $(ZZ\/2)^5$-quotients, hence the branch
+configuration, up to finitely many choices, so the family has maximal variation, $"Var" = 2$.
+By Kollár's theorem $C^+_(n,m)$ for fibres of general type over a base with $kappa >= 0$
+(Kollár 1987), $kappa("V.5") >= kappa(F) + max(kappa("K3"), "Var") = 1 + 2 = 3$.
+
+_V.6._ The analogous quotients of V.6 are rational or ruled, so here the singularities are
+analysed directly. On $Y = (PP^1)^3$ the branch divisor $B$ consists of the planes
+${X = -2}$ and ${X = infinity}$ (cyclic), the surfaces $G = {X Y + X + Y = 0}$ and $H = {X Y + Z = 0}$
+(cyclic), all smooth. $K_Y + B\/2 = cal(O)(3\/2, 3\/2, 3\/2)$. For $n$ even, a section $s$ of
+$cal(O)(3n\/2, 3n\/2, 3n\/2)$ pulls back to an $n$-canonical form on the cover, regular on a
+resolution if and only if $"ord"_E (s) >= n gamma_E$ for every divisor $E$ over $Y$. Here
+$gamma_E = max(0, -a_E - (1 - 1\/r_E))$, with $a_E = a(E, Y, B\/2)$ and $r_E$ the ramification
+index as in Computation 3.13. The special loci are certified (Cert.): for every pair, triple and
+quadruple of components, the ideal of tangency points, of triple points with dependent normals, and
+of quadruple points has explicit univariate eliminants with cofactors (or, if it contains lines,
+eliminants away from the lines). PARI/gp checks the 5964 identities and then the finitely many
+candidate points; Comp. I recomputes the same list with Singular. The result:
+- *Curves on $>= 3$ components.* The six lines ${X = Y = -2}$ and the coordinate axes (three
+  components, transversal slices of three distinct lines, $r = 2$, so $gamma = 0$). Also the three
+  lines ${X = Y = infinity}$ etc. at infinity, each lying on four components (two planes at
+  infinity and two $H$'s) with four distinct transversal directions. There
+  $a = -1$ and $r = 2$, so $gamma = 1\/2$: the cover is log canonical, not klt, along these lines.
+  No two components are tangent along a curve.
+- *36 special points* in 14 types up to $S_3$ (Comp. G6). At each the lct of the tangent cone
+  (a product of linear forms) is a lower bound for $"lct"_p (B)$ (lower semicontinuity).
+  - A, A$'$ (6 points; two or three of the surfaces through an axis become tangent) are
+    canonical by hand: one blow-up of the axis, then of a point, makes the pair snc with all
+    discrepancies $>= 0$.
+  - B, D, E, F, G (15 points): the tangent cone has lct $>= 3\/5$. Then for every divisor $E$
+    over $p$, $-a_E <= "ord"_E (B)\/2 + 1 - A_E <= 1 - A_E\/6 <= "ord"_E (m_p)\/2$, using
+    $A_E >= (3\/5) "ord"_E (B)$ (the lct bound) and $A_E >= 3 "ord"_E (m_p)$. So $"mult"_p (s) >= n\/2$ suffices.
+  - O and $(-2, -2, -2)$ carry the six-plane arrangement $x, y, z, x + y, y + z, z + x$. Blowing up
+    the point and then the three axes through it (whose three transversal directions stay
+    distinct near the point) gives an snc pair. Its only coefficient $> 1\/2$ is 1, on the first
+    exceptional divisor. So $"mult"_p (s) >= n\/2$ suffices.
+  - The remaining 13 points lie on the lines at infinity. The tangent cone has lct $1\/2$, so
+    $(Y, B\/2)$ is log canonical there and $"mult"_p (s) >= n$ suffices.
+
+Vanishing to order $n\/2$ along a line costs at most $(3\/16) n^3 + O(n^2)$ conditions, and order
+$m$ at a point at most $m^3\/6 + O(m^2)$. Against $h^0 = (27\/8) n^3 + O(n^2)$ this leaves
+$P_n >= (162 - 27 - 2 - 15 - 104)\/48 dot n^3 + O(n^2) = (7\/24) n^3 + O(n^2)$ (Comp. G6). So V.6 is
+of general type.
+
+
+*Computation 3.15 (the Fano threefolds of degree 8).* The complete intersections of three quadrics
+of II.32, II.33, III.12, III.13, V.27 and V.28 are rational over $overline(QQ)$. II.32 and II.33
+are even rational over $QQ$.
+
+_II.32, II.33._ $X: x^2 + y t = u^2$, $y^2 + z t = v^2$, $z^2 + x t = w^2$ contains the eight
+planes $Pi_epsilon = {t = 0, u = epsilon_1 x, v = epsilon_2 y, w = epsilon_3 z}$, each through three
+of the six $c D_4$ points. A complete intersection of three quadrics in $PP^6$ containing a plane
+$Pi$ is rational: a $PP^3 supset Pi$ meets each quadric in $Pi$ and a residual plane, and the three
+residual planes meet in one point. For $Pi_(+++)$ this is explicit. Put
+$(t : a : b : c) = (t : u - x : v - y : w - z)$. Then $X$ becomes $y t - 2 a x = a^2$,
+$z t - 2 b y = b^2$, $x t - 2 c z = c^2$, linear in $(x, y, z)$ with determinant $t^3 - 8 a b c$
+(Comp. G8). So II.32 is birational to $PP^3$ over $QQ$, which parametrizes all its solutions.
+II.33 differs only in signs.
+
+_III.12, III.13, V.27, V.28 are one variety $X_(24)$ over $overline(QQ)$._ In the coordinates
+$A = x + y + z + t$, $B = x + y - z - t$, $C = x - y + z - t$, $D = x - y - z + t$ the quadrics of
+III.12 become diagonal: $8(x y + z t) = A^2 + B^2 - C^2 - D^2$, and similarly (Comp. G8). V.27 is
+diagonal from the start. Over $overline(QQ)$, an intersection of diagonal quadrics
+$sum_j a_(i j) x_j^2 = 0$ ($i = 1, 2, 3$) is determined by its seven associated points
+$(a_(1 j) : a_(2 j) : a_(3 j)) in PP^2$ up to projective equivalence. A change of basis of the net
+acts by $"PGL"_3$, and rescaling a point rescales a coordinate. For III.12 and for V.27 (every $a$),
+these seven points have exactly six collinear triples. Four of the points lie on three triples and
+three lie on two (Comp. G8): they are the vertices and the diagonal points of a complete
+quadrangle, a configuration that is unique up to projective equivalence. So III.12
+$tilde.equiv$ V.27 over $overline(QQ)$. Dually, $X_(24)$ is a $(ZZ\/2)^6$-cover of $PP^3$ branched
+along seven planes with six quadruple points; the 24 nodes lie over these, four over each.
+
+_$X_(24)$ is rational._ Take V.27 with $a = 1$. The quadric $Q_1 - Q_2 = (x - z)(x + z) - (u - v)(u + v)$
+contains the $PP^4$'s $Lambda_lambda = {x - z = lambda(u - v), lambda(x + z) = u + v}$. So
+$X_(24) arrow.dashed PP^1_lambda$, with fibres the quartic del Pezzo surfaces
+$S_lambda = Lambda_lambda inter Q_1 inter Q_3$. In coordinates $(p, q, y, t, w)$ on $Lambda_lambda$
+($x = (p + lambda q)\/2$, $z = (p - lambda q)\/2$, $u = (lambda p + q)\/2$, $v = (lambda p - q)\/2$):
+$ Q_1 = c (p^2 - q^2) + y^2 + t^2, quad Q_3 = (p^2 + lambda^2 q^2)\/2 + t^2 - w^2, quad c = (1 - lambda^2)\/4. $
+The cone $Q_1$ has two families of planes, both defined over $K = CC(lambda)$, for instance
+$y + i t = mu(p - q)$, $mu(y - i t) = -c(p + q)$. They cut $S_lambda$ in the conics $w^2 = A_mu (p, q)$,
+which gives a conic bundle $S_lambda -> PP^1_K$. Its four singular fibres lie over
+$mu = plus.minus (1 plus.minus lambda)\/2$. Over $mu = (1 + lambda)\/2$ one finds
+$A = (p + lambda q)^2\/4$, so that fibre is a pair of lines defined over $K$ (Comp. G8).
+Contracting one of them turns the quartic del Pezzo surface into a quintic one, and del Pezzo
+surfaces of degree 5 are rational over every field (Enriques, Swinnerton-Dyer). So $S_lambda$
+is $K$-rational, and $X_(24)$ is rational. The construction uses $i$ and, for V.27, $sqrt(a)$.
+
+_Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
+give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
+(`arithmetica-inventory-count.c`). This fits a small resolution with Picard number 11 and
+$H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So there is no
+intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
+Prokhorov's non-rational ones, which have class groups of rank at most 3.
+#pagebreak()
+= Book I <sec-b1>
+
+#bk(
+  [I.1], [divide $a$ into two with given difference], [$x + y = a$, $x - y = b$], [point], [el.],
+  [I.2], [given ratio], [$x + y = a$, $x = m y$], [point], [el.],
+  [I.3], [ratio plus difference], [$x + y = a$, $x = m y + b$], [point], [el.],
+  [I.4], [given ratio and difference], [$x = m y$, $x - y = b$], [point], [el.],
+  [I.5], [given fractions add to $b$], [$x + y = a$, $x\/m + y\/n = b$], [point], [el.],
+  [I.6], [fraction exceeds fraction by $b$], [$x + y = a$, $x\/m - y\/n = b$], [point], [el.],
+  [I.7], [subtract $a, b$ from $x$ in given ratio], [$x - a = m(x - b)$], [point], [el.],
+  [I.8], [add $x$ to $a, b$ in given ratio], [$x + a = m(x + b)$], [point], [el.],
+  [I.9], [subtract $x$ from $a, b$], [$a - x = m(b - x)$], [point], [el.],
+  [I.10], [add to lesser, subtract from greater], [$b + x = m(a - x)$], [point], [el.],
+  [I.11], [add $a$ to and subtract $b$ from $x$], [$x + a = m(x - b)$], [point], [el.],
+  [I.12], [divide $a$ twice], [$x_1 + y_1 = x_2 + y_2 = a$, $x_1 = m x_2$, $y_2 = n y_1$], [point], [el.],
+  [I.13], [divide $a$ thrice], [$x_i + y_i = a$, $x_1 = m x_2$, $y_2 = n x_3$, $y_3 = k y_1$], [point], [el.],
+  [I.14], [product to sum in given ratio], [$x y = m(x + y)$], [conic (rational; "one is assumed")], [el.],
+  [I.15], [each receiving from the other], [$x + a = m(y - a)$, $y + b = n(x - b)$], [point], [el.],
+  [I.16], [sums of pairs given], [$x + y = a$, $y + z = b$, $z + x = c$], [point], [el.],
+  [I.17], [four numbers, sums of three given], [$s - x_i = a_i$ ($s = sum x_i$)], [point], [el.],
+  [I.18], [pair sum exceeds third], [$x + y - z = a$, $y + z - x = b$, $z + x - y = c$], [point], [el.],
+  [I.19], [four numbers, three exceed the fourth], [$s - 2 x_i = a_i$], [point], [el.],
+  [I.20], [divide $a$ into three, ratios], [$s = a$, $x + y = m z$, $y + z = n x$], [point], [el.],
+  [I.21], [greatest/middle/least by fractions], [$x - y = z\/m$, $y - z = x\/n$, $z - y\/k = c$], [point], [el.],
+  [I.22], [three numbers giving fractions in turn, equal results], [2 homogeneous linear equations in $x, y, z$], [line through $0$ (scale free)], [el.],
+  [I.23], [the same, four numbers], [3 homogeneous linear in $x_1..x_4$], [line through $0$], [el.],
+  [I.24], [each receives a fraction of the rest], [$x + (y+z)\/m = y + (z+x)\/n = z + (x+y)\/k$], [line through $0$], [el.],
+  [I.25], [the same, four numbers], [3 homogeneous linear], [line through $0$], [el.],
+  [I.26], [$a x$ a square with side $b x$], [$a x = (b x)^2$], [point ($x = a\/b^2$; root $0$ discarded)], [el.],
+  [I.27], [given sum and product], [$x + y = a$, $x y = b$; $x, y = a\/2 plus.minus d$, $d^2 = a^2\/4 - b$], [quadratic in one variable; _diorismos_ $a^2\/4 - b = sq$], [el.],
+  [I.28], [given sum and sum of squares], [$x + y = a$, $x^2 + y^2 = b$; $d^2 = (2b - a^2)\/4$], [quadratic; _diorismos_], [el.],
+  [I.29], [given sum and difference of squares], [$x + y = a$, $x^2 - y^2 = b$], [point (linear)], [el.],
+  [I.30], [given difference and product], [$x - y = a$, $x y = b$; $d^2 = b + a^2\/4$], [quadratic; _diorismos_], [el.],
+  [I.31], [ratio; sum of squares to sum], [$x = m y$, $x^2 + y^2 = n(x + y)$], [point (after $y != 0$)], [el.],
+  [I.32], [ratio; sum of squares to difference], [$x = m y$, $x^2 + y^2 = n(x - y)$], [point], [el.],
+  [I.33], [ratio; difference of squares to sum], [$x = m y$, $x^2 - y^2 = n(x + y)$], [point], [el.],
+  [I.34], [ratio; difference of squares to difference], [$x = m y$, $x^2 - y^2 = n(x - y)$], [point], [el.],
+  [Cor. I.34], [ratio; product to sum or difference], [$x = m y$, $x y = n(x plus.minus y)$ (two cases)], [point in each case], [el.],
+  [I.35], [ratio; square of lesser to greater], [$x = m y$, $y^2 = n x$], [point], [el.],
+  [I.36], [ratio; square of lesser to lesser], [$x = m y$, $y^2 = n y$], [point], [el.],
+  [I.37], [ratio; square of lesser to sum], [$x = m y$, $y^2 = n(x + y)$], [point], [el.],
+  [I.38], [ratio; square of lesser to difference], [$x = m y$, $y^2 = n(x - y)$], [point], [el.],
+  [Cor. I.38], [the same with the square of the greater], [$x = m y$, $x^2 = n y$, $n x$, $n(x plus.minus y)$], [point in each case], [el.],
+  [I.39], [$(a+b)x$, $(b+x)a$, $(a+x)b$ in A.P.], [three cases (which term is the middle), e.g. $2a(b + x) = (a+b)x + b(a+x)$], [point in each case], [el.],
+)
+
+= Book II <sec-b2>
+
+#bk(
+  [II.1], [sum to sum of squares in given ratio], [$x^2 + y^2 = m(x + y)$], [conic (circle through 0)], [el.],
+  [II.2], [difference to difference of squares], [$x^2 - y^2 = m(x - y)$], [line $x + y = m$], [el.],
+  [II.3], [product to sum, or to difference], [$x y = m(x + y)$; $x y = m(x - y)$ (two cases)], [conic in each case], [el.],
+  [II.4], [sum of squares to difference], [$x^2 + y^2 = m(x - y)$], [conic], [el.],
+  [II.5], [difference of squares to sum], [$x^2 - y^2 = m(x + y)$], [line $x - y = m$], [el.],
+  [II.6], [given difference; $x^2 - y^2$ exceeds $x - y$ by $b$], [$x - y = a$, $x^2 - y^2 = a + b$], [point], [el.],
+  [II.7], [$x^2 - y^2$ exceeds $m(x - y)$ by $b$], [$x^2 - y^2 = m(x - y) + b$], [conic], [el.],
+  [II.8], [divide a square into two squares], [$x^2 + y^2 = a^2$], [conic (Fermat's margin)], [el.],
+  [II.9], [divide $a^2 + b^2$ into two other squares], [$x^2 + y^2 = a^2 + b^2$], [conic], [el.],
+  [II.10], [two squares with given difference], [$x^2 - y^2 = a$], [conic], [el.],
+  [II.11], [add $x$ to $a, b$ making squares], [$x + a = u^2$, $x + b = v^2$], [conic $u^2 - v^2 = a - b$], [el.],
+  [II.12], [subtract $x$ from $a, b$], [$a - x = u^2$, $b - x = v^2$], [conic], [el.],
+  [II.13], [subtract $a, b$ from $x$], [$x - a = u^2$, $x - b = v^2$], [conic], [el.],
+  [II.14], [divide $a$; square plus each part a square], [$x + y = a$, $z^2 + x = u^2$, $z^2 + y = v^2$], [quadric surface $u^2 + v^2 - 2z^2 = a$], [el.],
+  [II.15], [square minus each part], [$x + y = a$, $z^2 - x = u^2$, $z^2 - y = v^2$], [quadric surface $2 z^2 - u^2 - v^2 = a$], [el.],
+  [II.16], [given ratio; each plus $a^2$ a square], [$x = m y$, $x + a^2 = u^2$, $y + a^2 = v^2$], [conic], [el.],
+  [II.17], [give fraction plus a number in turn, equal results], [2 linear equations in $x, y, z$], [affine line], [el.],
+  [II.18], [the same with $s = 80$], [3 linear equations], [point], [el.],
+  [II.19], [three squares, differences in ratio], [$x^2 - y^2 = m(y^2 - z^2)$], [projective conic (point $(1:1:1)$)], [el.],
+  [II.20], [$x^2 + y$, $y^2 + x$ squares], [$x^2 + y = u^2$, $y^2 + x = v^2$], [dP4, smooth], [Pre, Comp. A],
+  [II.21], [$x^2 - y$, $y^2 - x$], [$x^2 - y = u^2$, $y^2 - x = v^2$], [dP4, smooth ($tilde.equiv$ II.20)], [Comp. A, L 3.1],
+  [II.22], [$x^2 + s$, $y^2 + s$ ($s = x + y$)], [$x^2 + x + y = u^2$, $y^2 + x + y = v^2$], [dP4, $A_2$], [Comp. A],
+  [II.23], [$x^2 - s$, $y^2 - s$], [$x^2 - x - y = u^2$, $y^2 - x - y = v^2$], [dP4, $A_2$], [Comp. A],
+  [II.24], [$s^2 + x$, $s^2 + y$], [$(x+y)^2 + x = u^2$, $(x+y)^2 + y = v^2$], [dP4, $A_1$], [Comp. A],
+  [II.25], [$s^2 - x$, $s^2 - y$], [$(x+y)^2 - x = u^2$, $(x+y)^2 - y = v^2$], [dP4, $A_1$], [Comp. A],
+  [II.26], [$x y + x$, $x y + y$ squares, sides add to $a$], [$x y + x = u^2$, $x y + y = v^2$, $u + v = a$], [conic (in $x$ and $u - v$)], [el.],
+  [II.27], [$x y - x$, $x y - y$, sides add to $a$], [$x y - x = u^2$, $x y - y = v^2$, $u + v = a$], [conic], [el.],
+  [II.28], [two squares, product plus either a square], [$x^2 y^2 + x^2 = sq$, $x^2 y^2 + y^2 = sq$, i.e. $y^2 + 1 = sq$, $x^2 + 1 = sq$], [product of two conics: rational surface], [el.],
+  [II.29], [product minus either], [$y^2 - 1 = sq$, $x^2 - 1 = sq$], [rational surface], [el.],
+  [II.30], [$x y plus.minus s$ squares], [$x y + x + y = u^2$, $x y - x - y = v^2$], [dP4, $A_1$], [Comp. A],
+  [II.31], [$s$ square, $x y plus.minus s$ squares], [$x + y = w^2$, $x y + x + y = u^2$, $x y - x - y = v^2$], [rational ($(2,2,2) subset PP^5$ with a point of embedding dim. 4)], [Pre, Comp. A],
+  [II.32], [$x^2 + y$, $y^2 + z$, $z^2 + x$], [$x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$], [Fano $(2,2,2) subset PP^6$, $6 c D_4$; *rational over $QQ$*], [Comp. C, C 3.15],
+  [II.33], [$x^2 - y$, $y^2 - z$, $z^2 - x$], [signs changed], [Fano, $6 c D_4$ ($tilde.equiv$ II.32); *rational over $QQ$*], [Comp. C, C 3.15],
+  [II.34], [$x^2 + s$, $y^2 + s$, $z^2 + s$], [$x^2 + s = u^2$ etc.], [rational], [L 3.2],
+  [II.35], [$x^2 - s$, $y^2 - s$, $z^2 - s$], [$x^2 - s = u^2$ etc.], [rational], [L 3.2],
+)
+
+= Book III <sec-b3>
+
+#bk(
+  [III.1], [$s - x^2$ etc. squares], [$s - x^2 = u^2$ etc.], [rational over $QQ(i)$], [L 3.2],
+  [III.2], [$s^2 + x$ etc.], [$s^2 + x = u^2$ etc.], [rational: quadric $u^2 + v^2 + w^2 = 3s^2 + s$], [L 3.2],
+  [III.3], [$s^2 - x$ etc.], [$s^2 - x = u^2$ etc.], [rational (quadric)], [L 3.2],
+  [III.4], [$x - s^2$ etc.], [$x - s^2 = u^2$ etc.], [rational (quadric)], [L 3.2],
+  [III.5], [$s$ square, each pair exceeds the third by a square], [$s = d^2$, $s - 2x = u^2$, $s - 2y = v^2$, $s - 2z = w^2$], [quadric $u^2 + v^2 + w^2 = d^2$: rational threefold], [el.],
+  [III.6], [$s$ and sums of pairs squares], [$x + y = a^2$, $y + z = b^2$, $z + x = c^2$, $s = d^2$], [quadric $a^2 + b^2 + c^2 = 2 d^2$: rational], [el.],
+  [III.7], [A.P., sums of pairs squares], [$x + z = 2y$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$], [cone over the conic $a^2 + b^2 = 2c^2$: rational surface], [el.],
+  [III.8], [$x + y + a$, ..., $s + a$ squares], [$x + y + a = u_1^2$, ..., $s + a = u_4^2$], [quadric $u_1^2 + u_2^2 + u_3^2 - 2u_4^2 = a$: rational], [el.],
+  [III.9], [the same with $-a$], [$x + y - a = u_1^2$, ...], [quadric threefold], [el.],
+  [III.10], [$x y + a$ etc. squares ($a = 12$)], [$x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$], [rational over $QQ(sqrt(a))$], [L 3.2],
+  [III.11], [$x y - a$ etc. ($a = 10$)], [$x y - a = u^2$ etc.], [rational over $QQ(sqrt(-a))$], [L 3.2],
+  [III.12], [$x y + z$ etc.], [$x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$], [Fano $(2,2,2) subset PP^6$, 24 nodes; *rational*], [Comp. C, C 3.15],
+  [III.13], [$x y - z$ etc.], [signs changed], [Fano, 24 nodes ($tilde.equiv$ III.12); *rational*], [Comp. C, C 3.15],
+  [III.14], [$x y + z^2$ etc. (homogeneous)], [$x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$], [*smooth K3*, degree 8 in $PP^5$], [Comp. A],
+  [III.15], [$x y + x + y$ etc.], [$(x+1)(y+1) - 1 = u^2$ etc.], [rational over $QQ(i)$ ($tilde.equiv$ III.11, $a = 1$)], [L 3.2],
+  [III.16], [$x y - x - y$ etc.], [$(x-1)(y-1) - 1 = u^2$ etc.], [rational over $QQ(i)$], [L 3.2],
+  [III.17], [$x y + x + y$, $x y + x$, $x y + y$], [$x y + x + y = u^2$, $x y + x = v^2$, $x y + y = w^2$], [*K3*, $2A_3 + 9A_1$, $rho = 20$], [DK3, C 3.12],
+  [III.18], [$x y - x$, $x y - y$, $x y - x - y$], [signs changed], [*K3* ($tilde.equiv$ III.17 over $QQ$)], [DK3, L 3.1],
+  [III.19], [four numbers, $s^2 plus.minus x_i$ squares], [$s^2 + x_i = u_i^2$, $s^2 - x_i = v_i^2$ ($i = 1..4$)], [rational fourfold], [L 3.2],
+  [III.20], [repeats II.15], [], [quadric surface], [el.],
+  [III.21], [repeats II.14], [], [quadric surface], [el.],
+)
+
+= Book IV <sec-b4>
+
+#bk(
+  [IV.1], [two cubes with given sum and given sum of sides], [$x^3 + y^3 = a$, $x + y = b$], [quadratic in one variable ($x, y = b\/2 plus.minus d$)], [el.],
+  [IV.2], [given difference and difference of cubes], [$x - y = a$, $x^3 - y^3 = b$], [quadratic in one variable], [el.],
+  [IV.3], [$m u^2$ the side of the cube $m u$], [$m u = c^3$, $m u^2 = c$], [rational curve ($u = c^(-2)$, $m = c^5$)], [el.],
+  [IV.4], [$u^2 + m$ the square of $u + m$], [$u^2 + m = (u + m)^2$], [line $m = 1 - 2u$], [el.],
+  [IV.5], [$u + m$ the square of $u^2 + m$], [$u + m = (u^2 + m)^2$], [conic $w^2 - w = u - u^2$ ($w = u^2 + m$)], [el.],
+  [IV.6], [add $m^2$ to a cube and a square: cube, square], [$x^3 + m^2 = c^3$, $y^2 + m^2 = d^2$], [rational threefold], [L 3.2],
+  [IV.7], [the same, "opposite"], [$x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$], [rational over $overline(QQ)$], [L 3.8],
+  [IV.8], [add $m$ to a cube and its side: "the same"], [$x^3 + m = (x + m)^3$], [conic $3x^2 + 3 x m + m^2 = 1$], [el.],
+  [IV.9], ["opposite"], [$x^3 + m = c$, $x + m = c^3$], [conic $x^2 - x c + c^2 = 1$], [el.],
+  [IV.10], [two cubes, sum = sum of sides], [$x^3 + y^3 = x + y$], [conic $x^2 - x y + y^2 = 1$], [el.],
+  [IV.11], [difference = difference of sides], [$x^3 - y^3 = x - y$], [conic $x^2 + x y + y^2 = 1$], [el.],
+  [IV.12], [$x^3 + y = y^3 + x$], [$x^3 + y = y^3 + x$], [conic $x^2 + x y + y^2 = 1$], [el.],
+  [IV.13], [$x, y, x + y, x - y$ each plus 1 a square], [$x + 1 = u^2$, $y + 1 = v^2$, $x + y + 1 = w^2$, $x - y + 1 = r^2$], [dP4, $2A_1$], [Comp. A],
+  [IV.14], [three squares, sum = sum of differences], [$x^2 + y^2 + z^2 = 2(x^2 - z^2)$], [projective conic $x^2 = y^2 + 3 z^2$], [el.],
+  [IV.15], [$(x + y) z$ etc. given], [$(x+y)z = a$, $(y+z)x = b$, $(z+x)y = c$], [point(s)], [el.],
+  [IV.16], [$s$ square, $x^2 + y$ etc. squares], [$s = r^2$, $x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$], [*Calabi--Yau*, $(2,2,2,2) subset PP^7$], [C 3.11],
+  [IV.17], [$s$ square, $x^2 - y$ etc.], [signs changed], [*Calabi--Yau* ($tilde.equiv$ IV.16)], [C 3.11, L 3.1],
+  [IV.18], [$x^3 + y$ a cube, $y^2 + x$ a square], [$x^3 + y = u^3$, $y^2 + x = v^2$], [*K3*, $2 D_4$], [Pre, DK3],
+  [IV.19], [$x y + 1$ etc. squares (triples)], [$x y + 1 = u^2$, $y z + 1 = v^2$, $z x + 1 = w^2$], [rational over $QQ$], [L 3.2],
+  [IV.20], [four numbers, $x_i x_j + 1$ squares (quadruples)], [six equations $x_i x_j + 1 = u_(i j)^2$], [*Calabi--Yau fourfold*, $(ZZ\/2)^6$-cover of $(PP^1)^4$], [C 3.13],
+  [IV.21], [in proportion, differences squares], [$x z = y^2$, $y - x = a^2$, $z - y = b^2$, $z - x = c^2$], [cone over the conic $a^2 + b^2 = c^2$: rational surface], [el.],
+  [IV.22], [$x y z + x$ etc. squares], [$x y z + x = u^2$ etc.], [*Calabi--Yau*, sextic in $PP(1,1,1,1,2)$], [C 3.10],
+  [IV.23], [$x y z - x$ etc.], [$x y z - x = u^2$ etc.], [*Calabi--Yau* ($tilde.equiv$ IV.22)], [C 3.10],
+  [IV.24], [divide $a$; product = cube minus side], [$x + y = a$, $x y = c^3 - c$], [*elliptic curve* ($27 a^4 != 64$); the tangent method], [Comp. G2],
+  [IV.25], [divide $a = 4$; product a cube with side = sum of differences], [$s = 4$, $x y z = 8 (x - z)^3$], [nodal plane cubic: rational], [Comp. G2],
+  [IV.26], [$x y + x$, $x y + y$ cubes], [$x(y + 1) = u^3$, $y(x + 1) = v^3$], [*K3*, double sextic, $9A_2$], [Comp. B],
+  [IV.27], [$x y - x$, $x y - y$ cubes], [$x(y - 1) = u^3$, $y(x - 1) = v^3$], [*K3* ($tilde.equiv$ IV.26)], [Comp. B, L 3.1],
+  [IV.28], [$x y plus.minus (x + y)$ cubes], [$x y + x + y = u^3$, $x y - x - y = v^3$], [*K3*, $3 A_2 + D_4$], [Comp. B],
+  [IV.29], [four squares, $sum x_i^2 + sum x_i = a$], [$sum x_i^2 + sum x_i = a$], [quadric threefold: rational], [el.],
+  [IV.30], [$sum x_i^2 - sum x_i = a$], [], [quadric threefold], [el.],
+  [IV.31], [divide 1; $(x + a)(y + b)$ a square], [$x + y = 1$, $(x + a)(y + b) = u^2$], [conic], [el.],
+  [IV.32], [divide $a$; $x y plus.minus z$ squares], [$s = a$, $x y + z = u^2$, $x y - z = v^2$], [dP4, smooth ($a in.not {0, -1}$)], [Pre, Comp. A, G3],
+  [IV.33], [two numbers, fractions in given ratios], [$x + f y = m(y - f y)$, $y + f x = n(x - f x)$], [two lines (homogeneous in $x, y$; quadratic condition on $f$)], [el.],
+  [Lem. IV.34], [$x y + x + y = a$ indeterminately], [$(x + 1)(y + 1) = a + 1$], [conic], [el.],
+  [IV.34], [$x y + x + y$ etc. given], [$(x+1)(y+1) = a + 1$ etc.], [points (rational iff $product (a_i + 1) = sq$)], [el.],
+  [Lem. IV.35], [$x y - x - y = a$], [$(x - 1)(y - 1) = a + 1$], [conic], [el.],
+  [IV.35], [$x y - x - y$ etc. given], [], [points], [el.],
+  [Lem. IV.36], [$x y = m(x + y)$], [], [conic], [el.],
+  [IV.36], [$x y = m(x + y)$ etc.], [linear in $1\/x, 1\/y, 1\/z$], [point], [el.],
+  [IV.37], [$x y = m s$, $y z = n s$, $z x = k s$], [], [point (after $s != 0$)], [el.],
+  [IV.38], [$s x$ triangular, $s y$ square, $s z$ cube], [$s x = n(n+1)\/2$, $s y = m^2$, $s z = k^3$], [rational threefold], [L 3.2],
+  [IV.39], [differences in ratio, sums of pairs squares], [$x - y = m(y - z)$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$], [cone over a projective conic: rational], [el.],
+  [IV.40], [difference of squares in ratio, sums of pairs squares], [$x^2 - y^2 = m(y - z)$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$], [conic bundle over the $a$-line with a section ($b = a$): rational], [el.],
+)
+
+= Book V <sec-b5>
+
+#bk(
+  [V.1], [G.P., each minus $a$ a square ($a = 12$)], [$x = u^2 + a$, $y = v^2 + a$, $z = w^2 + a$, $x z = y^2$], [*K3*: quartic $(u^2 + a)(w^2 + a) = (v^2 + a)^2$, $2A_3 + 9A_1$, $rho = 20$, $tilde.equiv.not$ III.17], [Comp. A, C 3.12],
+  [V.2], [G.P., each plus $a$ ($a = 20$)], [$(u^2 - a)(w^2 - a) = (v^2 - a)^2$], [*K3* ($tilde.equiv$ V.1 over $overline(QQ)$)], [Comp. A],
+  [V.3], [each and each product plus $a$ squares ($a = 5$)], [$x + a = r^2$, ..., $x y + a = u^2$, ...], [*Calabi--Yau* with 24 nodes], [C 3.7],
+  [V.4], [the same with $-a$ ($a = 6$)], [], [*Calabi--Yau* with 24 nodes], [C 3.7],
+  [V.5], [three squares; product of two plus their sum, or plus the third, a square], [$X = x^2$ etc.; $X Y + X + Y = sq$, $X Y + Z = sq$ (cyclic)], [*general type* (genus-25 curves over a Kummer K3)], [C 3.14],
+  [V.6], [each minus 2 a square; $X Y - X - Y$, $X Y - Z$ squares], [$X = x^2 + 2$ etc.], [*general type*], [C 3.14],
+  [Lem. I V.7], [$x y + x^2 + y^2$ a square], [$x^2 + x y + y^2 = w^2$], [projective conic], [el.],
+  [Lem. II V.7], [three triangles of equal area], [$k_1^2 g(t_1) = k_2^2 g(t_2) = k_3^2 g(t_3)$], [*Kummer threefold* $E^3\/{plus.minus 1}$], [L 3.4],
+  [V.7], [$x_i^2 plus.minus s$ squares], [$x_i^2 + s = u_i^2$, $x_i^2 - s = v_i^2$], [*Kummer threefold* $E^3\/{plus.minus 1}$], [L 3.4],
+  [V.8], [$x_i x_j plus.minus s$ squares], [$P_i + s = u_i^2$, $P_i - s = v_i^2$], [$E^3\/H$, $kappa = 0$], [L 3.4],
+  [V.9], [divide 1; each part plus $a$ a square], [$x + y = 1$, $x + a = u^2$, $y + a = v^2$], [conic $u^2 + v^2 = 2a + 1$ (needs $2a+1$ a sum of two squares)], [el.],
+  [V.10], [different $a, b$], [$u^2 + v^2 = 1 + a + b$], [conic], [el.],
+  [V.11], [divide 1 into three; each plus $a$], [$u^2 + v^2 + w^2 = 3a + 1$], [quadric surface (Diophantus: $a != 8n + 2$)], [el.],
+  [V.12], [different $a, b, c$], [$u^2 + v^2 + w^2 = 1 + a + b + c$], [quadric surface], [el.],
+  [V.13], [divide $a$ into three; sums of pairs squares], [$u^2 + v^2 + w^2 = 2a$], [quadric surface], [el.],
+  [V.14], [divide $a$ into four; sums of three squares], [$sum u_i^2 = 3a$], [quadric threefold], [el.],
+  [V.15], [$s^3 + x$ etc. cubes], [$u^3 + v^3 + w^3 = 3s^3 + s$], [*smooth cubic threefold*], [L 3.5],
+  [V.16], [$s^3 - x$ etc. cubes], [$u^3 + v^3 + w^3 = 3s^3 - s$], [*smooth cubic threefold*], [L 3.5],
+  [V.17], [$x - s^3$ etc. cubes], [$u^3 + v^3 + w^3 = s - 3 s^3$], [*smooth cubic threefold*], [L 3.5],
+  [V.18], [$s$ square, $s^3 + x$ etc. squares], [$s = m^2$, $u^2 + v^2 + w^2 = m^2 + 3 m^6$], [quadric surface bundle over $PP^1$: rational], [el.],
+  [V.19], [$s$ square, $s^3 - x$ etc.], [$s = m^2$, $u^2 + v^2 + w^2 = 3m^6 - m^2$], [rational], [el.],
+  [V.20], [divide $a$; each minus $a^3$ a square], [$u^2 + v^2 + w^2 = a - 3a^3$], [quadric surface], [el.],
+  [V.21], [three squares, product plus each a square], [$X^2 + 1 = sq$ etc., $X Y Z = sq$], [*Calabi--Yau* $E^3\/(ZZ\/2)^2$], [L 3.3],
+  [V.22], [product minus each], [$X^2 - 1 = sq$ etc.], [*Calabi--Yau*], [L 3.3],
+  [V.23], [each minus the product], [$1 - X^2 = sq$ etc.], [*Calabi--Yau*], [L 3.3],
+  [V.24], [product of two plus 1], [$x^2 y^2 + 1 = sq$ etc.], [*Calabi--Yau* ($tilde.equiv$ V.21)], [L 3.3],
+  [V.25], [product of two minus 1], [], [*Calabi--Yau* ($tilde.equiv$ V.22)], [L 3.3],
+  [V.26], [1 minus product of two], [], [*Calabi--Yau* ($tilde.equiv$ V.23)], [L 3.3],
+  [V.27], [three squares, sum of two plus $a$ ($a = 15$)], [$x^2 + y^2 + a = u^2$ etc.], [Fano $(2,2,2) subset PP^6$, 24 nodes ($tilde.equiv$ III.12); *rational*], [Comp. C, C 3.15],
+  [V.28], [sum of two minus $a$ ($a = 13$)], [], [Fano, 24 nodes ($tilde.equiv$ V.27); *rational*], [Comp. C, C 3.15],
+  [V.29], [three squares whose squares sum to a square], [$w^2 = x^4 + y^4 + z^4$], [dP2, smooth], [Pre, Comp. B],
+  [V.30], [wine at 5 and 8 drachmas], [$x + y = n$, $8 x + 5 y = m^2$, $m^2 + 60 = n^2$, inequalities], [conic with inequalities], [el.],
+)
+
+= Book VI <sec-b6>
+
+#bk(
+  [VI.1], [$h - p$, $h - b$ cubes], [$2k = c_1^3$, $k(t - 1)^2 = c_2^3$], [rational surface (cone over a cuspidal cubic)], [el.],
+  [VI.2], [$h + p$, $h + b$ cubes], [$2 k t^2 = c_1^3$, $k(t + 1)^2 = c_2^3$], [rational surface], [el.],
+  [VI.3], [$A + a$ a square ($a = 5$)], [$p^2 + b^2 = h^2$, $p b + 2a = 2u^2$], [dP4, $2A_1$], [Comp. A],
+  [VI.4], [$A - a$ ($a = 6$)], [], [dP4, $2A_1$], [Comp. A],
+  [VI.5], [$a - A$ ($a = 10$)], [], [dP4, $2A_1$], [Comp. A],
+  [VI.6], [$A + p = a$], [$k^2 t(t^2 - 1) + k(t^2 - 1) = a$], [genus 1 ($a != 0$)], [Comp. G2],
+  [VI.7], [$A - p = a$], [], [the same curve], [Comp. G2],
+  [VI.8], [$A + p + b = a$], [], [genus 1 ($a in.not {0, -1, -2}$)], [Comp. G2],
+  [VI.9], [$A - p - b = a$], [], [the same curve], [Comp. G2],
+  [VI.10], [$A + h + p = a$ (or $+ b$)], [], [genus 1 ($4a^2 != 27$)], [Comp. G2],
+  [VI.11], [$A - h - p = a$], [], [genus 1], [Comp. G2],
+  [Lem. I VI.12], [$b - p$, $b$, $A + p$ squares], [$b - p = sq$, $b = sq$, $A + p = sq$], [*elliptic ruled surface*], [L 3.6],
+  [Lem. II VI.12], [$a + b = sq$ $=>$ infinitely many $a x^2 + b = sq$], [$a x^2 + b = y^2$], [conic with a point], [el.],
+  [VI.12], [$A + p$, $A + b$ squares], [$p b + 2p = 2u^2$, $p b + 2b = 2v^2$], [rational ($8A_1 + tilde(E)_7$)], [C 3.9],
+  [VI.13], [$A - p$, $A - b$], [], [rational ($tilde.equiv$ VI.12)], [C 3.9],
+  [Lem. VI.15], [from one $a x^2 - b = sq$, a larger one], [$a x^2 - b = y^2$], [conic], [el.],
+  [VI.14], [$A - h$, $A - p$], [], [rational ($A_2 + 4A_1 + tilde(E)_7$)], [C 3.9],
+  [VI.15], [$A + h$, $A + p$], [], [rational ($tilde.equiv$ VI.14)], [C 3.9],
+  [VI.16], [rational angle bisector], [], [conic], [el.],
+  [VI.17], [$A + h$ square, $P$ cube], [$A + h = sq$, $P = c^3$], [*K3* (elliptic, $j = 0$)], [Comp. G1],
+  [VI.18], [$A + h$ cube, $P$ square], [], [$kappa = 1$ (elliptic, $chi = 3$)], [Comp. G1],
+  [VI.19], [$A + p$ square, $P$ cube], [], [*K3*], [Comp. G1],
+  [VI.20], [$A + p$ cube, $P$ square], [], [$kappa = 1$], [Comp. G1],
+  [VI.21], [$P$ square, $P + A$ cube], [], [$kappa = 1$], [Comp. G1],
+  [VI.22], [$P$ cube, $P + A$ square], [], [*K3*], [Comp. G1],
+  [VI.23], [$h^2 = u^2 + u$, $h^2\/p = c^3 + c$], [], [$kappa = 1$], [Comp. G1],
+  [VI.24], [$p$ a cube, $b = v^3 - v$, $h = w^3 + w$], [$u^6 + (v^3 - v)^2 = (w^3 + w)^2$], [*general type*, $9 A_5$], [Comp. A],
+)
+
+The models used for VI.17--VI.23 (Comp. G1) are Weierstrass or quartic models over the
+$t$-line. They come from the triangle parametrization: one of the two conditions is used to
+express $k$, and the other becomes a genus-one curve over $QQ(t)$. Each of these fibrations
+has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the type.
+
+= What is not done <sec-open>
+
+- Isomorphisms between different problems are studied only in Lemma 3.1 (twists), in
+  Computation 3.12 (V.1 and III.17) and in Computation 3.15 (III.12 and V.27).
+- The arithmetic over $QQ$ (rational points, Brauer--Manin) is not treated, apart from the
+  twists and _diorismoi_ mentioned.
+- The singularity computations use Diophantus' values of the parameters. For other values
+  there is only Evidence (one further value for V.3 gives the same result), except where the
+  parameter scales away over $overline(QQ)$ (V.1, V.2 and VI.3--5, Lemma 3.1) or is kept
+  symbolic (IV.32, VI.6--11).
+
+= Reproducing <sec-repro>
+
+`Singular -q arithmetica-inventory.sing` (from the repository root; about a minute) runs:
+- Part A, the surface singularities;
+- Part B, the double sextic planes;
+- Part C, the threefold complete intersections;
+- Part D, the tangent cones at the non-hypersurface points and the singular curves;
+- Part E, V.3 and V.4;
+- Part F, IV.22 and IV.23;
+- Part G, the naive models of IV.20 and V.3;
+- Part H, the canonicity of IV.22, IV.23, IV.16 and IV.17 via Bernstein--Sato polynomials
+  (`dmodapp.lib`, about a minute);
+- Part I, the special points and curves of the branch divisor of V.6;
+- Part J, the singular points of V.1 and III.17 in characteristic 0 and 11.
+
+The library `arithmetica-inventory.lib` finds the singular points over $overline(QQ)$ in Galois
+orbits, eliminates smooth equations locally to get a hypersurface germ, and classifies it by
+Milnor number and `classify.lib`. A Milnor number above $N - 2$ is reported as undecided. VI.12--15
+are run with $N = 16$ for this reason. Then
+`gp -q -s 1G arithmetica-inventory.gp < /dev/null` (a few seconds) runs:
+- Part G1, $chi(cal(O))$ of the minimal Weierstrass models for VI.17--23;
+- Part G2, the genus checks;
+- Part G3, the pencil of IV.32;
+- Part G4, the extremal elliptic fibrations and torsion sections of V.1 and III.17;
+- Part G5, the canonicity and $h^q (cal(O))$ of the cover model of IV.20, and the elliptic
+  surface $E_m$;
+- Part G6, the fibration of V.5 and the point types and section count of V.6;
+- Part G7, the point counts of V.1 and III.17 over $FF_(11)$;
+- Part G8, the checks of Computation 3.15 (the planes in II.32, the diagonal form of III.12, the
+  seven associated points, the del Pezzo fibration of V.27).
+
+Finally `arithmetica-inventory-count.c` (C, about 10 seconds) counts the points of III.12 over
+$FF_p$; output in `results/arithmetica-inventory-count.txt`. The certificates (Cert.) are
+written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
+`results/arithmetica-inventory-cert-data.gp` (Bernstein--Sato) and
+`results/arithmetica-inventory-cert-v6.gp` (elimination, V.6), and checked by
+`gp -q -s 4G arithmetica-inventory-cert.gp < /dev/null` (about 2 seconds; output in
+`results/arithmetica-inventory-cert.txt`). The check needs only differentiation and polynomial
+arithmetic.

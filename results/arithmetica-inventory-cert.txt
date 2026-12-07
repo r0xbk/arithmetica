@@ -1,0 +1,65 @@
+Bernstein-Sato certificates P(s) F^(s+1) = b(s) F^s:
+  IV.22, chart t = 1 (all points of IV.22 with t != 0):
+    F = ((c^2 - p)*b^2 + (-p*c^2 + p^2))*a^2 + ((-p*c^2 + p^2)*b^2 + (p^2*c^2 + (-p^3 - p)));  P has 15 d-monomials, order 2;  identity holds;
+    b(s) = [s + 1, 1; 2*s + 3, 1]   [1 ms]
+  IV.22, local model g0 (points with t = 0, p != 1 (chart c = 1; a = 1, b = 1 by symmetry)):
+    F = (b^2 - p)*a^2 + (-p*b^2 + (p^2 - w^4*p));  P has 116 d-monomials, order 9;  identity holds;
+    b(s) = [s + 1, 1; s + 2, 1; 2*s + 3, 2; 4*s + 5, 1; 4*s + 7, 1; 8*s + 9, 1; 8*s + 11, 1; 8*s + 13, 1; 8*s + 15, 1]   [1037 ms]
+  IV.22, local model h0 (the four points (+-1 : +-1 : 1 : 0 : 1) and their images):
+    F = z*y*x - w^4;  P has 5 d-monomials, order 5;  identity holds;
+    b(s) = [s + 1, 1; 2*s + 3, 2; 4*s + 5, 2; 4*s + 7, 2]   [1 ms]
+  IV.22, local model k0 (points with t = 0, p = 1, a = +-1, b^2 != 1 and their images (times a line)):
+    F = z*x - w^4;  P has 4 d-monomials, order 4;  identity holds;
+    b(s) = [s + 1, 1; 2*s + 3, 1; 4*s + 5, 1; 4*s + 7, 1]   [0 ms]
+  IV.16, the point (1:0:0:0) (lct of the branch octic at (1:0:0:0)):
+    F = (w^2 + z^2*w)*y^2 + (z*w^3 + z^3*w^2);  P has 55 d-monomials, order 8;  identity holds;
+    b(s) = [s + 1, 3; 2*s + 3, 1; 4*s + 3, 1; 4*s + 5, 1; 14*s + 9, 1; 14*s + 11, 1; 14*s + 13, 1; 14*s + 15, 1; 14*s + 17, 1; 14*s + 19, 1]   [231 ms]
+  IV.16, the point (1:-1:0:0) (lct of the branch octic at (1:-1:0:0)):
+    F = u*w^2 + u*z^2*w;  P has 5 d-monomials, order 5;  identity holds;
+    b(s) = [s + 1, 3; 4*s + 3, 1; 4*s + 5, 1]   [0 ms]
+  IV.16, tangent cone at (0:0:0:1) (lct of the tangent cone at (0:0:0:1)):
+    F = z*y*x^2 + (z*y^2 + z^2*y)*x;  P has 33 d-monomials, order 5;  identity holds;
+    b(s) = [s + 1, 3; 2*s + 3, 1; 4*s + 3, 1; 4*s + 5, 1]   [8 ms]
+  negative test (first certificate with b(s)/(s+1)): identity fails, as it must
+V.6 elimination certificates:
+identities checked: 5964, failures: 0   [21 ms]
+records containing lines, by type (T = tangency, D = triple with dependent normals, Q = quadruple): ["D", 32; "Q", 4]  (no tangency along a curve)
+special points (closed under S3): 36
+  by number of components through the point: ["3 components", 6; "4 components", 18; "5 components", 6; "6 components", 6]
+  [-4, -2, -2]  (4 components)
+  [-2, -4, -2]  (4 components)
+  [-2, -2, -4]  (4 components)
+  [-2, -2, -2]  (6 components)
+  [-2, -2, -1]  (5 components)
+  [-2, -2, "oo"]  (4 components)
+  [-2, -1, -2]  (5 components)
+  [-2, 0, 0]  (4 components)
+  [-2, "oo", -2]  (4 components)
+  [-2, "oo", "oo"]  (5 components)
+  [-1, -2, -2]  (5 components)
+  [-1, 0, 0]  (3 components)
+  [-1, "oo", "oo"]  (6 components)
+  [0, -2, 0]  (4 components)
+  [0, -1, 0]  (3 components)
+  [0, 0, -2]  (4 components)
+  [0, 0, -1]  (3 components)
+  [0, 0, 0]  (6 components)
+  [0, 0, 1]  (3 components)
+  [0, 0, "oo"]  (4 components)
+  [0, 1, 0]  (3 components)
+  [0, "oo", 0]  (4 components)
+  [0, "oo", "oo"]  (4 components)
+  [1, 0, 0]  (3 components)
+  [1, "oo", "oo"]  (4 components)
+  ["oo", -2, -2]  (4 components)
+  ["oo", -2, "oo"]  (5 components)
+  ["oo", -1, "oo"]  (6 components)
+  ["oo", 0, 0]  (4 components)
+  ["oo", 0, "oo"]  (4 components)
+  ["oo", 1, "oo"]  (4 components)
+  ["oo", "oo", -2]  (5 components)
+  ["oo", "oo", -1]  (6 components)
+  ["oo", "oo", 0]  (4 components)
+  ["oo", "oo", 1]  (4 components)
+  ["oo", "oo", "oo"]  (6 components)
+lines on >= 3 components (closed under S3): 9: [[0, 0, "*"], [0, "*", 0], [-2, -2, "*"], [-2, "*", -2], ["*", 0, 0], ["*", -2, -2], ["*", "oo", "oo"], ["oo", "*", "oo"], ["oo", "oo", "*"]]

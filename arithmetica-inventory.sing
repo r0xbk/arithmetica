@@ -1,0 +1,344 @@
+// Companion to arithmetica-inventory.typ: every singularity computation of the
+// inventory of Diophantus' Arithmetica (Heath/Tannery numbering).
+//
+// Run from the repository root (Singular 4.x with the standard libraries; tested with the
+// Singular binary shipped in passagemath-singular):
+//     Singular -q arithmetica-inventory.sing > results/arithmetica-inventory-sing.txt
+// (about a minute, mostly Part H).  Exact arithmetic over Q and number fields throughout.
+//
+// Models.  "is a square" -> = u^2; a numerical datum of Diophantus is kept (e.g. a = 6);
+// equations are homogenised with z or t, so every model is a projective closure.
+LIB "arithmetica-inventory.lib";
+
+proc run(string name, string vars, string eqs, int N)
+{
+  "=== " + name + " ===";
+  execute("ring Rr = 0,(" + vars + "),dp;");
+  execute("ideal I = " + eqs + ";");
+  surfsing(I, N);
+  kill Rr;
+}
+proc run3(string name, string vars, string eqs)
+{
+  "=== " + name + " ===";
+  execute("ring Rr = 0,(" + vars + "),dp;");
+  execute("ideal I = " + eqs + ";");
+  cising(I, 8, 3);
+  kill Rr;
+}
+
+"######## Part A. Surfaces: complete intersections ########";
+// ---- two quadrics in P^4 (del Pezzo surfaces of degree 4 when the singularities are RDPs) ----
+run("II.20  x^2+y=u^2, y^2+x=v^2", "x,y,z,u,v", "x2+y*z-u2, y2+x*z-v2", 10);
+run("II.21  x^2-y=u^2, y^2-x=v^2", "x,y,z,u,v", "x2-y*z-u2, y2-x*z-v2", 10);
+run("II.22  x^2+(x+y)=u^2, y^2+(x+y)=v^2", "x,y,z,u,v", "x2+(x+y)*z-u2, y2+(x+y)*z-v2", 10);
+run("II.23  x^2-(x+y)=u^2, y^2-(x+y)=v^2", "x,y,z,u,v", "x2-(x+y)*z-u2, y2-(x+y)*z-v2", 10);
+run("II.24  (x+y)^2+x=u^2, (x+y)^2+y=v^2", "x,y,z,u,v", "(x+y)^2+x*z-u2, (x+y)^2+y*z-v2", 10);
+run("II.25  (x+y)^2-x=u^2, (x+y)^2-y=v^2", "x,y,z,u,v", "(x+y)^2-x*z-u2, (x+y)^2-y*z-v2", 10);
+run("II.30  xy+(x+y)=u^2, xy-(x+y)=v^2", "x,y,z,u,v", "x*y+(x+y)*z-u2, x*y-(x+y)*z-v2", 10);
+run("IV.13  x+1,y+1,x+y+1,x-y+1 squares (x=u^2-1, y=v^2-1)", "u,v,z,w,t", "u2+v2-z2-w2, u2-v2+z2-t2", 10);
+run("IV.32  a=6: x+y+z=a, xy+z=u^2, xy-z=v^2", "x,y,z,u,v", "x*y+6*z2-(x+y)*z-u2, x*y-6*z2+(x+y)*z-v2", 10);
+run("IV.32  a=11", "x,y,z,u,v", "x*y+11*z2-(x+y)*z-u2, x*y-11*z2+(x+y)*z-v2", 10);
+run("VI.3   a=5: area+a=u^2", "p,b,h,z,u", "p2+b2-h2, p*b+10*z2-2*u2", 10);
+run("VI.4   a=6: area-a=u^2", "p,b,h,z,u", "p2+b2-h2, p*b-12*z2-2*u2", 10);
+run("VI.5   a=10: a-area=u^2", "p,b,h,z,u", "p2+b2-h2, 20*z2-p*b-2*u2", 10);
+// ---- three quadrics in P^5 (K3 surfaces when the singularities are RDPs) ----
+run("II.31  x+y=w^2, xy+(x+y)=u^2, xy-(x+y)=v^2", "x,y,z,u,v,w", "(x+y)*z-w2, x*y+(x+y)*z-u2, x*y-(x+y)*z-v2", 10);
+run("III.14 xy+z^2, yz+x^2, zx+y^2 squares", "x,y,z,u,v,w", "x*y+z2-u2, y*z+x2-v2, z*x+y2-w2", 10);
+run("III.17 xy+x+y, xy+x, xy+y squares", "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 10);
+run("III.18 xy-x, xy-y, xy-(x+y) squares", "x,y,z,u,v,w", "x*y-x*z-u2, x*y-y*z-v2, x*y-x*z-y*z-w2", 10);
+run("VI.12  area+p, area+b squares", "p,b,h,z,u,v", "p2+b2-h2, p*b+2*p*z-2*u2, p*b+2*b*z-2*v2", 16);
+run("VI.13  area-p, area-b squares", "p,b,h,z,u,v", "p2+b2-h2, p*b-2*p*z-2*u2, p*b-2*b*z-2*v2", 16);
+run("VI.14  area-h, area-p squares", "p,b,h,z,u,v", "p2+b2-h2, p*b-2*h*z-2*u2, p*b-2*p*z-2*v2", 16);
+run("VI.15  area+h, area+p squares", "p,b,h,z,u,v", "p2+b2-h2, p*b+2*h*z-2*u2, p*b+2*p*z-2*v2", 16);
+// ---- quartic surfaces in P^3 ----
+run("V.1    a=12: (u^2+a)(w^2+a)=(v^2+a)^2", "u,v,w,t", "(u2+12*t2)*(w2+12*t2)-(v2+12*t2)^2", 10);
+run("V.1    a=7 (genericity)", "u,v,w,t", "(u2+7*t2)*(w2+7*t2)-(v2+7*t2)^2", 10);
+run("V.2    a=20: (u^2-a)(w^2-a)=(v^2-a)^2", "u,v,w,t", "(u2-20*t2)*(w2-20*t2)-(v2-20*t2)^2", 10);
+// ---- sextic surface in P^3 ----
+run("VI.24  u^6+(v^3-v)^2=(w^3+w)^2", "u,v,w,z", "u6+(v3-v*z2)^2-(w3+w*z2)^2", 10);
+// ---- four quadrics in P^6 ----
+run("Lemma I to VI.12  b-p, b, area+p squares", "p,b,h,z,u,v,w", "p2+b2-h2, (b-p)*z-u2, b*z-v2, p*b+2*p*z-2*w2", 10);
+
+"######## Part B. Double sextic planes s^2 = B(u,v,z) ########";
+ring RB = 0,(u,v,z),dp;
+"=== IV.26  x(y+1)=u^3, y(x+1)=v^3: s^2 = (z^3+v^3-u^3)^2+4u^3z^3 ===";
+dcsing((z3+v3-u3)^2+4*u3*z3, 10);
+"=== IV.28  xy+x+y=u^3, xy-x-y=v^3: s^2 = (u^3-v^3)^2-8(u^3+v^3)z^3 ===";
+dcsing((u3-v3)^2-8*(u3+v3)*z3, 10);
+"=== V.29  w^2 = x^4+y^4+z^4 ===";
+dcsing(u4+v4+z4, 10);
+kill RB;
+
+"######## Part C. Threefolds: complete intersections ########";
+string V7 = "x,y,z,t,u,v,w";
+run3("II.32  x^2+y, y^2+z, z^2+x squares", V7, "x2+y*t-u2, y2+z*t-v2, z2+x*t-w2");
+run3("II.33  x^2-y, y^2-z, z^2-x squares", V7, "x2-y*t-u2, y2-z*t-v2, z2-x*t-w2");
+run3("II.34  x^2+s, y^2+s, z^2+s squares", V7, "x2+(x+y+z)*t-u2, y2+(x+y+z)*t-v2, z2+(x+y+z)*t-w2");
+run3("II.35  x^2-s, y^2-s, z^2-s squares", V7, "x2-(x+y+z)*t-u2, y2-(x+y+z)*t-v2, z2-(x+y+z)*t-w2");
+run3("III.1  s-x^2, s-y^2, s-z^2 squares", V7, "(x+y+z)*t-x2-u2, (x+y+z)*t-y2-v2, (x+y+z)*t-z2-w2");
+run3("III.2  s^2+x, s^2+y, s^2+z squares", V7, "(x+y+z)^2+x*t-u2, (x+y+z)^2+y*t-v2, (x+y+z)^2+z*t-w2");
+run3("III.3  s^2-x, s^2-y, s^2-z squares", V7, "(x+y+z)^2-x*t-u2, (x+y+z)^2-y*t-v2, (x+y+z)^2-z*t-w2");
+run3("III.4  x-s^2, y-s^2, z-s^2 squares", V7, "x*t-(x+y+z)^2-u2, y*t-(x+y+z)^2-v2, z*t-(x+y+z)^2-w2");
+run3("III.10 a=12: xy+a, yz+a, zx+a squares", V7, "x*y+12*t2-u2, y*z+12*t2-v2, z*x+12*t2-w2");
+run3("III.11 a=10: xy-a, yz-a, zx-a squares", V7, "x*y-10*t2-u2, y*z-10*t2-v2, z*x-10*t2-w2");
+run3("III.12 xy+z, yz+x, zx+y squares", V7, "x*y+z*t-u2, y*z+x*t-v2, z*x+y*t-w2");
+run3("III.13 xy-z, yz-x, zx-y squares", V7, "x*y-z*t-u2, y*z-x*t-v2, z*x-y*t-w2");
+run3("III.15 xy+x+y, yz+y+z, zx+z+x squares", V7, "x*y+(x+y)*t-u2, y*z+(y+z)*t-v2, z*x+(z+x)*t-w2");
+run3("III.16 xy-x-y, yz-y-z, zx-z-x squares", V7, "x*y-(x+y)*t-u2, y*z-(y+z)*t-v2, z*x-(z+x)*t-w2");
+run3("IV.19  xy+1, yz+1, zx+1 squares", V7, "x*y+t2-u2, y*z+t2-v2, z*x+t2-w2");
+run3("V.8    xy+s, yz+s, zx+s squares", V7, "x*y+(x+y+z)*t-u2, y*z+(x+y+z)*t-v2, z*x+(x+y+z)*t-w2");
+run3("V.27   a=15: x^2+y^2+a etc. squares", V7, "x2+y2+15*t2-u2, y2+z2+15*t2-v2, z2+x2+15*t2-w2");
+run3("V.28   a=13: x^2+y^2-a etc. squares", V7, "x2+y2-13*t2-u2, y2+z2-13*t2-v2, z2+x2-13*t2-w2");
+string V8 = "x,y,z,t,s,u,v,w";
+run3("IV.16  s, x^2+y, y^2+z, z^2+x squares", V8, "(x+y+z)*t-s2, x2+y*t-u2, y2+z*t-v2, z2+x*t-w2");
+run3("IV.17  s, x^2-y, y^2-z, z^2-x squares", V8, "(x+y+z)*t-s2, x2-y*t-u2, y2-z*t-v2, z2-x*t-w2");
+string V5 = "u,v,w,s,t";
+run3("V.15   u^3+v^3+w^3 = 3s^3+s", V5, "u3+v3+w3-3*s3-s*t2");
+run3("V.16   u^3+v^3+w^3 = 3s^3-s", V5, "u3+v3+w3-3*s3+s*t2");
+run3("V.17   u^3+v^3+w^3 = s-3s^3", V5, "u3+v3+w3+3*s3-s*t2");
+
+"######## Part D. The non-hypersurface point (0:0:0:1:0:0:0) and the singular curves ########";
+// Tangent cone at t = 1, x = y = z = u = v = w = 0: minimal generators and their degrees,
+// multiplicity, and dimension of the singular locus of the (affine) tangent cone.
+proc tcone(string name, string eqs)
+{
+  ring Rl = 0,(x,y,z,u,v,w),ds;
+  execute("ideal I = " + eqs + ";");
+  ideal T = tangentcone(I);
+  ring Rp = 0,(x,y,z,u,v,w),dp;
+  ideal T = std(imap(Rl, T));
+  ideal M = minbase(T);
+  string ds = ""; int i;
+  for (i = 1; i <= ncols(M); i++) { ds = ds + string(deg(M[i])) + " "; }
+  ideal S = T + minor(jacob(M), 3);
+  name + ": tangent cone minimally generated in degrees " + ds + "; multiplicity " + string(mult(T))
+       + "; dim of the cone " + string(dim(T)) + ", of its singular locus " + string(dim(std(S)));
+}
+tcone("II.34", "x2+(x+y+z)-u2, y2+(x+y+z)-v2, z2+(x+y+z)-w2");
+tcone("II.35", "x2-(x+y+z)-u2, y2-(x+y+z)-v2, z2-(x+y+z)-w2");
+tcone("III.1", "(x+y+z)-x2-u2, (x+y+z)-y2-v2, (x+y+z)-z2-w2");
+tcone("V.8", "x*y+(x+y+z)-u2, y*z+(x+y+z)-v2, z*x+(x+y+z)-w2");
+// one-dimensional components of the singular locus
+proc sloc(string name, string vars, string eqs)
+{
+  execute("ring Rr = 0,(" + vars + "),dp;");
+  execute("ideal I = " + eqs + ";");
+  ideal J = I + minor(jacob(I), ncols(I));
+  list P = minAssGTZ(J);
+  int i; string s = name + ": one-dimensional components of Sing: ";
+  for (i = 1; i <= size(P); i++) { if (dim(std(P[i])) == 2) { s = s + " [" + string(P[i]) + "]"; } }
+  s;
+  kill Rr;
+}
+sloc("III.2 ", V7, "(x+y+z)^2+x*t-u2, (x+y+z)^2+y*t-v2, (x+y+z)^2+z*t-w2");
+sloc("III.10", V7, "x*y+12*t2-u2, y*z+12*t2-v2, z*x+12*t2-w2");
+sloc("III.15", V7, "x*y+(x+y)*t-u2, y*z+(y+z)*t-v2, z*x+(z+x)*t-w2");
+sloc("IV.19 ", V7, "x*y+t2-u2, y*z+t2-v2, z*x+t2-w2");
+
+"######## Part E. V.3 and V.4 as (Z/2)^3-covers of (P^1)^3 ########";
+// x = r^2 - a (V.3) resp. r^2 + a (V.4), likewise y, z; the conditions xy + a = u^2 etc. become
+// u^2 = F(r,q), v^2 = F(q,o), w^2 = F(o,r) with F of bidegree (2,2).  In each of the 8 charts:
+// the singular locus is finite iff "dim Sing = 0", and every singular point is a node
+// iff the length of O/(I + 3x3 minors) equals the number of points.
+proc Fb(poly X, poly SX, poly Y, poly SY, int a, int e)
+{
+  return((X^2 - e*a*SX^2)*(Y^2 - e*a*SY^2) + e*a*SX^2*SY^2);
+}
+proc covercheck(string name, int a, int e)
+{
+  "=== " + name + " ===";
+  int c1, c2, c3; int npts, len, d;
+  for (c1 = 0; c1 <= 1; c1++) { for (c2 = 0; c2 <= 1; c2++) { for (c3 = 0; c3 <= 1; c3++) {
+    ring R = 0,(x1,x2,x3,u,v,w),dp;
+    poly X1, S1, X2, S2, X3, S3;
+    if (c1 == 0) { X1 = x1; S1 = 1; } else { X1 = 1; S1 = x1; }
+    if (c2 == 0) { X2 = x2; S2 = 1; } else { X2 = 1; S2 = x2; }
+    if (c3 == 0) { X3 = x3; S3 = 1; } else { X3 = 1; S3 = x3; }
+    ideal I = Fb(X1,S1,X2,S2,a,e) - u^2, Fb(X2,S2,X3,S3,a,e) - v^2, Fb(X3,S3,X1,S1,a,e) - w^2;
+    ideal J = std(I + minor(jacob(I), 3));
+    d = dim(J);
+    if (d == 0) { npts = vdim(std(radical(J))); len = vdim(J); } else { npts = -1; len = -1; }
+    "  chart " + string(c1) + string(c2) + string(c3) + " (1 = coordinate at infinity): dim Sing = "
+      + string(d) + ", points " + string(npts) + ", total length " + string(len);
+    kill R;
+  }}}
+}
+covercheck("V.3 a=5", 5, 1);
+covercheck("V.4 a=6", 6, -1);
+covercheck("V.3 a=2 (genericity)", 2, 1);
+
+"######## Part F. IV.22 and IV.23: sextic threefolds in P(1,1,1,1,2) ########";
+// x = a^2 - p, y = b^2 - p, z = c^2 - p, p = xyz  (IV.22), resp. x = p - a^2 etc. (IV.23).
+ring RF = 0,(a,b,c,t,p),dp;
+proc comps(poly f)
+{
+  ideal J = f, jacob(f);
+  list P = minAssGTZ(J);
+  int i;
+  for (i = 1; i <= size(P); i++) { "  component [" + string(P[i]) + "], dim of cone " + string(dim(std(P[i]))); }
+}
+"=== IV.22  (a^2-p)(b^2-p)(c^2-p) = p t^4 ===";
+wsing(ideal((a2-p)*(b2-p)*(c2-p) - p*t4), intvec(1,2,3,4), 10, 3);
+comps((a2-p)*(b2-p)*(c2-p) - p*t4);
+"=== IV.23  (p-a^2)(p-b^2)(p-c^2) = p t^4 ===";
+wsing(ideal((p-a2)*(p-b2)*(p-c2) - p*t4), intvec(1,2,3,4), 10, 3);
+comps((p-a2)*(p-b2)*(p-c2) - p*t4);
+kill RF;
+
+"######## Part G. Naive complete-intersection models of IV.20 and V.3 ########";
+ring RG = 0,(a,b,c,d,t,u1,u2,u3,u4,u5,u6),dp;
+ideal I = a*b+t2-u1^2, a*c+t2-u2^2, a*d+t2-u3^2, b*c+t2-u4^2, b*d+t2-u5^2, c*d+t2-u6^2;
+"IV.20: dim X = " + string(dim(std(I)) - 1) + ", dim Sing(X) = "
+  + string(dim(std(I + minor(jacob(I), 6))) - 1);
+kill RG;
+// V.3 (a = 5) in P^9: x t + a t^2 = r^2 etc., x y + a t^2 = u^2 etc.
+ring RG = 0,(x,y,z,t,r,q,o,u,v,w),dp;
+ideal I = x*t+5*t2-r2, y*t+5*t2-q2, z*t+5*t2-o2, x*y+5*t2-u2, y*z+5*t2-v2, z*x+5*t2-w2;
+"V.3 in P^9: dim X = " + string(dim(std(I)) - 1) + ", dim Sing(X) = "
+  + string(dim(std(I + minor(jacob(I), 6))) - 1) + "  (non-normal: singular along a surface)";
+
+"######## Part H. Canonicity of IV.22, IV.23, IV.16, IV.17 (b-functions) ########";
+// Minimal exponent: for a hypersurface f = 0, alpha(f) = smallest root of b_f(-s)/(s+1);
+// alpha > 1 <=> rational singularities (Saito), and rational + Gorenstein => canonical.
+// bfct computes the global b-function, the lcm of the local ones, so its roots bound every point.
+// Each step prints its own running time (seconds).
+LIB "dmodapp.lib";
+system("--ticks-per-sec", 1);
+proc bfrun(string name, string vars, string eq)
+{
+  execute("ring rb = 0,(" + vars + "),dp;");
+  execute("poly F = " + eq + ";");
+  int t0 = rtimer;
+  list B = bfct(F);
+  "  " + name + ": roots " + string(B[1]) + ", multiplicities " + string(B[2])
+    + "   [" + string(rtimer - t0) + " s]";
+  kill rb;
+}
+"--- H1. IV.22 and IV.23 in the affine charts t = 1 and c = 1 of P(1,1,1,1,2) (a = 1, b = 1 by symmetry)";
+bfrun("IV.22, t = 1", "a,b,c,p", "(a2-p)*(b2-p)*(c2-p) - p");
+bfrun("IV.22, c = 1", "a,b,t,p", "(a2-p)*(b2-p)*(1-p) - p*t4");
+bfrun("IV.23, t = 1", "a,b,c,p", "(p-a2)*(p-b2)*(p-c2) - p");
+bfrun("IV.23, c = 1", "a,b,t,p", "(p-a2)*(p-b2)*(p-1) - p*t4");
+
+"--- H2. IV.16: the branch octic D of the (Z/2)^4-cover of P^3; points of multiplicity >= 3";
+// IV.16 is (x+y+z)t = r^2, x^2+yt = u^2, y^2+zt = v^2, z^2+xt = w^2 in P^7, over P^3 (x:y:z:t).
+ring RH = 0,(x,y,z,t),dp;
+int tH = rtimer;
+poly Pl = x+y+z;
+poly C1 = x2+y*t; poly C2 = y2+z*t; poly C3 = z2+x*t;
+poly D = t*Pl*C1*C2*C3;
+ideal J2 = jacob(jacob(D));          // D homogeneous: mult_p D >= 3 iff all 2nd partials vanish
+list M3 = minAssGTZ(J2);
+list M4 = minAssGTZ(jacob(J2));
+"  multiplicity >= 3: " + string(size(M3)) + " Galois orbits of points:";
+int i, j;
+for (i = 1; i <= size(M3); i++)
+{
+  "    [" + string(M3[i]) + "]  degree " + string(vdim(std(M3[i] + ideal(x+2*y+3*z+5*t-1))));
+}
+"  multiplicity >= 4: " + string(size(M4)) + " points:";
+for (i = 1; i <= size(M4); i++) { "    [" + string(M4[i]) + "]"; }
+"  [" + string(rtimer - tH) + " s]";
+
+"--- H3. Points where D has normal crossings: three smooth components with independent tangent planes";
+proc depend(list comps)
+{
+  // the points of the common zero set where the gradients are dependent (empty: ideal = 1)
+  ideal pts = comps[1], comps[2], comps[3];
+  matrix G[3][4];
+  for (int k = 1; k <= 3; k++) { G[k, 1..4] = jacob(comps[k]); }
+  return(sat(pts + minor(G, 3), maxideal(1))[1]);
+}
+"  three cones x^2+yt, y^2+zt, z^2+xt: dependent at [" + string(depend(list(C1, C2, C3))) + "]";
+"  plane x+y+z, cones 1,2: dependent at [" + string(depend(list(Pl, C1, C2))) + "]";
+"  plane x+y+z, cones 1,3: dependent at [" + string(depend(list(Pl, C1, C3))) + "]";
+"  plane x+y+z, cones 2,3: dependent at [" + string(depend(list(Pl, C2, C3))) + "]";
+kill RH;
+
+"--- H4. Local log canonical thresholds lct = -(largest root) at the remaining points";
+// only the components through the point (the others are units there), in an affine chart
+bfrun("(1:0:0:0), chart x = 1: t (y^2+zt)(z^2+t)", "y,z,t", "t*(y2+z*t)*(z2+t)");
+bfrun("(1:-1:0:0), local coordinates (u, z, t), u = x+y+z: u t (t+z^2)", "u,z,t", "u*t*(t+z2)");
+bfrun("(0:0:0:1), tangent cone (x+y+z)xyz (lct is lower semicontinuous)", "x,y,z", "(x+y+z)*x*y*z");
+
+"######## Part I. V.6 on (P^1)^3: the special points and curves of the branch divisor ########";
+// V.6 over Qbar (X -> -X etc.): generators X+2, Y+2, Z+2, g = (X+1)(Y+1)-1, h = XY+Z (cyclic).
+// Components of the branch divisor in the charts 000, 100, 110, 111 (u = X or 1/X etc.);
+// the other charts follow by the S3 symmetry.  All components are smooth.
+system("--ticks-per-sec", 1);
+int TI = rtimer;
+ring RI = 0,(u,v,w),dp;
+list chartsI =
+  list("000", list("PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u+2, v+2, w+2, u*v+u+v, v*w+v+w, w*u+w+u, u*v+w, v*w+u, w*u+v)),
+  list("100", list("IX","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, 1+2u, v+2, w+2, v+1+u*v, v*w+v+w, w+u*w+1, v+u*w, u*v*w+1, w+u*v)),
+  list("110", list("IX","IY","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, v, 1+2u, 1+2v, w+2, 1+u+v, w+1+v*w, w+u*w+1, 1+u*v*w, u*w+v, v*w+u)),
+  list("111", list("IX","IY","IZ","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, v, w, 1+2u, 1+2v, 1+2w, 1+u+v, 1+v+w, 1+w+u, w+u*v, u+v*w, v+w*u));
+int cI, iI, jI, kI, lI, nI;
+for (cI = 1; cI <= size(chartsI); cI++) {
+  list nmI = chartsI[cI][2]; list FI = chartsI[cI][3]; nI = size(FI);
+  ideal accI = 1;
+  "--- chart " + chartsI[cI][1] + " (1 = coordinate at infinity):";
+  for (iI = 1; iI <= nI; iI++) { for (jI = iI+1; jI <= nI; jI++) {
+    matrix M2[2][3]; M2[1,1..3] = jacob(FI[iI]); M2[2,1..3] = jacob(FI[jI]);
+    ideal T2 = FI[iI], FI[jI], minor(M2, 2);
+    int dT = dim(std(T2));
+    if (dT == 0) { accI = intersect(accI, T2); }
+    if (dT >= 1) { "   tangent along a curve: " + nmI[iI] + ", " + nmI[jI]; }
+    kill M2, T2, dT;
+    for (kI = jI+1; kI <= nI; kI++) {
+      ideal I3 = FI[iI], FI[jI], FI[kI];
+      int d3 = dim(std(I3));
+      if (d3 == 1) { list PI = minAssGTZ(I3);
+        for (lI = 1; lI <= size(PI); lI++) { if (dim(std(PI[lI])) == 1) {
+          string thr = ""; int mI = 0;
+          for (int qI = 1; qI <= nI; qI++) { if (reduce(FI[qI], std(PI[lI])) == 0) { thr = thr + nmI[qI] + " "; mI++; } }
+          "   curve [" + string(PI[lI]) + "] on " + string(mI) + " components: " + thr;
+          kill thr, mI, qI; } }
+        kill PI; }
+      if (d3 == 0) {
+        matrix M3[3][3]; M3[1,1..3] = jacob(FI[iI]); M3[2,1..3] = jacob(FI[jI]); M3[3,1..3] = jacob(FI[kI]);
+        ideal Jd = I3, det(M3); if (dim(std(Jd)) == 0) { accI = intersect(accI, Jd); } kill M3, Jd; }
+      if (d3 >= 0) { for (lI = kI+1; lI <= nI; lI++) { ideal I4 = I3, FI[lI]; if (dim(std(I4)) == 0) { accI = intersect(accI, I4); } kill I4; } }
+      kill I3, d3;
+    }
+  }}
+  list PP = minAssGTZ(accI);
+  for (iI = 1; iI <= size(PP); iI++) {
+    string thr = "";
+    for (jI = 1; jI <= nI; jI++) { if (reduce(FI[jI], std(PP[iI])) == 0) { thr = thr + nmI[jI] + " "; } }
+    "   special point [" + string(PP[iI]) + "]: " + thr;
+    kill thr;
+  }
+  kill nmI, FI, accI, PP;
+}
+"   [" + string(rtimer - TI) + " s]";
+kill RI;
+
+"######## Part J. V.1 and III.17: the singular points in characteristic 0 and 11 ########";
+// number of singular points over the algebraic closure, total length, and per Galois orbit
+// "length x number of points" (A_n has length n), in an affine chart L = 1 (two charts as a check)
+proc singJ(string name, int p, string vars, string eqs, int c, intvec lf)
+{
+  execute("ring rJ = " + string(p) + ",(" + vars + "),dp;");
+  execute("ideal IJ = " + eqs + ";");
+  poly LJ = 0; int iJ; for (iJ = 1; iJ <= nvars(rJ); iJ++) { LJ = LJ + lf[iJ]*var(iJ); }
+  ideal JJ = IJ + minor(jacob(IJ), c) + ideal(LJ - 1);
+  string sJ = "  " + name + ", char " + string(p) + ": " + string(vdim(std(radical(JJ)))) + " points, total length "
+    + string(vdim(std(JJ))) + ";  orbits: ";
+  list PJ = primdecGTZ(JJ);
+  for (iJ = 1; iJ <= size(PJ); iJ++) { sJ = sJ + string(vdim(std(PJ[iJ][1])) div vdim(std(PJ[iJ][2]))) + "x" + string(vdim(std(PJ[iJ][2]))) + " "; }
+  sJ;
+  kill rJ;
+}
+singJ("V.1  ", 0, "u,v,w,t", "(u2+12t2)*(w2+12t2)-(v2+12t2)^2", 1, intvec(1,2,3,4));
+singJ("V.1  ", 11, "u,v,w,t", "(u2+12t2)*(w2+12t2)-(v2+12t2)^2", 1, intvec(1,2,3,4));
+singJ("V.1  ", 11, "u,v,w,t", "(u2+12t2)*(w2+12t2)-(v2+12t2)^2", 1, intvec(3,1,4,1));
+singJ("III.17", 0, "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, intvec(1,2,3,4,1,3));
+singJ("III.17", 11, "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, intvec(1,2,3,4,1,3));
+singJ("III.17", 11, "x,y,z,u,v,w", "x*y+x*z+y*z-u2, x*y+x*z-v2, x*y+y*z-w2", 3, intvec(2,1,1,3,4,1));
+quit;

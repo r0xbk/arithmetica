@@ -1,0 +1,129 @@
+// Companion to arithmetica-inventory.typ: Bernstein-Sato certificates for Computations 3.10, 3.11.
+// For each polynomial F it computes b(s) (bfct), Ann(F^s) and an operator P(s) in the Weyl algebra
+// with P(s) F^(s+1) = b(s) F^s (operatorModulo), and writes F, b and P to a gp-readable file.
+// The certificates are checked independently by arithmetica-inventory-cert.gp (PARI/gp).
+// Run from the repository root (about 30 seconds):
+//     Singular -q arithmetica-inventory-cert.sing
+// Output: results/arithmetica-inventory-cert-data.gp and results/arithmetica-inventory-cert-v6.gp.  (Variable names t and s are reserved by
+// dmod.lib, so t is written w.)
+LIB "dmod.lib"; LIB "dmodapp.lib"; LIB "primdec.lib"; LIB "elim.lib";
+system("--ticks-per-sec", 1);
+string OUT = "results/arithmetica-inventory-cert-data.gp";
+write(":w " + OUT, "\\\\ Bernstein-Sato certificates written by arithmetica-inventory-cert.sing; P is in normal form");
+write(":a " + OUT, "\\\\ (coefficients in x, s to the left of the derivations Dx).  Read by arithmetica-inventory-cert.gp.");
+write(":a " + OUT, "certlist = List();");
+proc cert(string name, string vars, string poly_, string meaning)
+{
+  int t0 = rtimer;
+  execute("ring r = 0,(" + vars + "),dp;");
+  execute("poly F = " + poly_ + ";");
+  list B = bfct(F);
+  string sb = "1"; int i, k;
+  for (i = 1; i <= size(B[1]); i++) { for (k = 1; k <= B[2][i]; k++) { sb = sb + "*(s-(" + string(B[1][i]) + "))"; } }
+  string roots = string(B[1]) + " (multiplicities " + string(B[2]) + ")";
+  def A = Sannfs(F); setring A;
+  poly F = imap(r, F);
+  execute("poly bs = " + sb + ";");
+  poly PS = operatorModulo(F, LD, bs);
+  string dv = "["; for (i = 1; i <= nvars(r); i++) { if (i > 1) { dv = dv + ","; } dv = dv + "D" + string(var(i)); }
+  write(":a " + OUT, "listput(certlist, [\"" + name + "\", \"" + meaning + "\", [" + vars + "], " + dv + "], "
+        + string(F) + ", " + string(bs) + ", " + string(PS) + "]);");
+  "  " + name + ": b-function roots " + roots + ", operator with "
+    + string(size(PS)) + " terms   [" + string(rtimer - t0) + " s]";
+}
+"Bernstein-Sato certificates:";
+cert("IV.22, chart t = 1", "a,b,c,p", "(a2-p)*(b2-p)*(c2-p)-p", "all points of IV.22 with t != 0");
+cert("IV.22, local model g0", "a,b,w,p", "(a2-p)*(b2-p)-p*w4", "points with t = 0, p != 1 (chart c = 1; a = 1, b = 1 by symmetry)");
+cert("IV.22, local model h0", "x,y,z,w", "x*y*z-w4", "the four points (+-1 : +-1 : 1 : 0 : 1) and their images");
+cert("IV.22, local model k0", "x,z,w", "x*z-w4", "points with t = 0, p = 1, a = +-1, b^2 != 1 and their images (times a line)");
+cert("IV.16, the point (1:0:0:0)", "y,z,w", "w*(y2+z*w)*(z2+w)", "lct of the branch octic at (1:0:0:0)");
+cert("IV.16, the point (1:-1:0:0)", "u,z,w", "u*w*(w+z2)", "lct of the branch octic at (1:-1:0:0)");
+cert("IV.16, tangent cone at (0:0:0:1)", "x,y,z", "(x+y+z)*x*y*z", "lct of the tangent cone at (0:0:0:1)");
+
+// ---------------------------------------------------------------------------------------------
+// V.6 (Computation 3.14): elimination certificates for the special loci of the branch divisor on
+// (P^1)^3, in the charts 000, 100, 110, 111 (the others follow by the S3 symmetry).  Ideals: for each
+// pair of components the tangency ideal (f_i, f_j, 2x2 minors); for each triple
+// (f_i, f_j, f_k, det of the normals); for each quadruple (f_i, f_j, f_k, f_l).  A finite ideal gets
+// univariate eliminants m(x) in each variable with cofactors, m = sum c_j f_j; an ideal containing
+// lines gets the lines and, for each product g of one generator per line, eliminants with
+// g^k m = sum c_j f_j.  Output: results/arithmetica-inventory-cert-v6.gp.
+"V.6 elimination certificates:";
+ring RV6 = 0,(u,v,w),dp; short = 0;
+list charts =
+  list("000", list("PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u+2, v+2, w+2, u*v+u+v, v*w+v+w, w*u+w+u, u*v+w, v*w+u, w*u+v)),
+  list("100", list("IX","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, 1+2u, v+2, w+2, v+1+u*v, v*w+v+w, w+u*w+1, v+u*w, u*v*w+1, w+u*v)),
+  list("110", list("IX","IY","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, v, 1+2u, 1+2v, w+2, 1+u+v, w+1+v*w, w+u*w+1, 1+u*v*w, u*w+v, v*w+u)),
+  list("111", list("IX","IY","IZ","PX","PY","PZ","G3","G1","G2","H3","H1","H2"),
+       list(u, v, w, 1+2u, 1+2v, 1+2w, 1+u+v, 1+v+w, 1+w+u, w+u*v, u+v*w, v+w*u));
+OUT = "results/arithmetica-inventory-cert-v6.gp";
+write(":w " + OUT, "v6certs = List();");
+// univariate eliminant of J in variable x (as polynomial), with cofactors expressing g^k * m as a
+// combination of the generators of I; written as [m, k, g, cofactors]
+proc elimcert(ideal I, ideal J, int x, poly g)
+{
+  poly others = var(1)*var(2)*var(3) / var(x);
+  ideal E = eliminate(J, others);
+  poly m = E[1];
+  if (size(E) > 1) { m = std(E)[1]; }
+  int k = 0; ideal sI = std(I);
+  while (reduce(g^k * m, sI) != 0) { k++; if (k > 12) { "ERROR: no power found"; return(list()); } }
+  matrix C = lift(I, g^k * m);
+  string cs = "[";
+  for (int j = 1; j <= ncols(I); j++) { if (j > 1) { cs = cs + ","; } cs = cs + string(C[j, 1]); }
+  return(list(string(m), string(k), string(g), cs + "]"));
+}
+// record for ideal I (generators gens): finite -> eliminants (g = 1); 1-dimensional -> its lines and,
+// for each product g of one generator per line, eliminants of the saturation with g^k m in I.
+proc record(string chart, string typ, string nms, ideal I)
+{
+  int d = dim(std(I)); int x, a, b;
+  string rec = "listput(v6certs, [\"" + chart + "\", \"" + typ + "\", [" + nms + "], [" + string(I) + "], ";
+  if (d <= 0) {
+    rec = rec + "[], [";
+    for (x = 1; x <= 3; x++) { list e = elimcert(I, I, x, 1); if (x > 1) { rec = rec + ","; } rec = rec + "[" + e[1] + "," + e[2] + "," + e[3] + "," + e[4] + "]"; kill e; }
+    write(":a " + OUT, rec + "]]);"); return(3);
+  }
+  if (d >= 2) { "ERROR: " + typ + " " + nms + " has dimension " + string(d); return(0); }
+  list P = minAssGTZ(I); list L;
+  for (a = 1; a <= size(P); a++) { if (dim(std(P[a])) == 1) {
+    ideal Pa = interred(std(P[a]));
+    for (b = 1; b <= ncols(Pa); b++) { if (deg(Pa[b]) != 1) { "ERROR: non-linear curve " + string(Pa) + " in " + nms; } }
+    L = L + list(Pa); kill Pa; } }
+  string ls = "["; for (a = 1; a <= size(L); a++) { if (a > 1) { ls = ls + ","; } ls = ls + "[" + string(L[a]) + "]"; }
+  rec = rec + ls + "], [";
+  // all products g = l_1 ... l_r with l_a a generator of L[a]
+  list G = list(poly(1));
+  for (a = 1; a <= size(L); a++) { list G2; for (b = 1; b <= size(G); b++) { for (x = 1; x <= ncols(L[a]); x++) { G2 = G2 + list(G[b] * L[a][x]); } } G = G2; kill G2; }
+  int first = 1; int n = 0;
+  for (b = 1; b <= size(G); b++) {
+    ideal J = sat(I, ideal(G[b]))[1];
+    if (dim(std(J)) > 0) { "ERROR: saturation not finite for " + nms; }
+    for (x = 1; x <= 3; x++) { list e = elimcert(I, J, x, G[b]); if (!first) { rec = rec + ","; } first = 0; rec = rec + "[" + e[1] + "," + e[2] + "," + e[3] + "," + e[4] + "]"; kill e; n++; }
+    kill J;
+  }
+  write(":a " + OUT, rec + "]]);"); return(n);
+}
+int c, i, j, k, l, n, ncert, nrec; int T0 = rtimer;
+for (c = 1; c <= size(charts); c++) {
+  list nm = charts[c][2]; list F = charts[c][3]; n = size(F); string ch = charts[c][1];
+  for (i = 1; i <= n; i++) { for (j = i+1; j <= n; j++) {
+    matrix M[2][3]; M[1,1..3] = jacob(F[i]); M[2,1..3] = jacob(F[j]);
+    ncert = ncert + record(ch, "T", "\"" + nm[i] + "\",\"" + nm[j] + "\"", ideal(F[i], F[j]) + minor(M, 2)); nrec++;
+    kill M;
+    for (k = j+1; k <= n; k++) {
+      matrix M3[3][3]; M3[1,1..3] = jacob(F[i]); M3[2,1..3] = jacob(F[j]); M3[3,1..3] = jacob(F[k]);
+      ncert = ncert + record(ch, "D", "\"" + nm[i] + "\",\"" + nm[j] + "\",\"" + nm[k] + "\"", ideal(F[i], F[j], F[k], det(M3))); nrec++;
+      kill M3;
+      for (l = k+1; l <= n; l++) {
+        ncert = ncert + record(ch, "Q", "\"" + nm[i] + "\",\"" + nm[j] + "\",\"" + nm[k] + "\",\"" + nm[l] + "\"", ideal(F[i], F[j], F[k], F[l])); nrec++;
+      }
+    }
+  }}
+  "  V.6 chart " + ch + ": " + string(nrec) + " records, " + string(ncert) + " certificates so far   [" + string(rtimer - T0) + " s]";
+  kill nm, F, ch;
+}
+quit;

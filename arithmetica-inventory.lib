@@ -1,0 +1,396 @@
+// arithmetica-inventory.lib -- companion library to arithmetica-inventory.typ.
+// Singular points of projective (or weighted projective) complete intersections
+// and their local types, over number fields.
+//
+//   surfsing(I, N)        surface X = V(I) in P^n, I homogeneous, codim(X) generators:
+//                         every singular point (over Qbar, grouped in Galois orbits)
+//                         with its Milnor number and normal form (classify.lib),
+//                         or the reason it is not a double point / not a hypersurface germ.
+//   cising(I, N, dX)      the same for a complete intersection of dimension dX.
+//   wsing(I, chv, N, dX)  the same in weighted projective space; charts only at the
+//                         weight-1 variables listed in chv (X must avoid the others).
+//   dcsing(B, N)          double cover s^2 = B(u,v,z) of P^2: singular points over the
+//                         singular points of the branch curve.
+// N is the order to which local equations are expanded; a Milnor number > N-2 is
+// reported as "undecided".
+LIB "classify.lib";
+LIB "primdec.lib";
+LIB "matrix.lib";
+LIB "sing.lib";
+LIB "linalg.lib";
+
+// greedy choice of r rows and r columns with an invertible r x r block
+proc pivots(matrix M)
+{
+  int nr = nrows(M); int nc = ncols(M);
+  intvec rows; intvec cols; int r = 0; int rc = 0; int i; int j;
+  matrix S;
+  for (i = 1; i <= nr; i++) {
+    if (r == 0) { S = submat(M, intvec(i), 1..nc); }
+    else { S = submat(M, intvec(rows, i), 1..nc); }
+    if (rank(S) > r) { if (r == 0) { rows = i; } else { rows = rows, i; } r++; }
+  }
+  if (r == 0) { return(list(intvec(0), intvec(0), 0)); }
+  for (j = 1; j <= nc; j++) {
+    if (rc == 0) { S = submat(M, rows, intvec(j)); }
+    else { S = submat(M, rows, intvec(cols, j)); }
+    if (rank(S) > rc) { if (rc == 0) { cols = j; } else { cols = cols, j; } rc++; }
+  }
+  return(list(rows, cols, r));
+}
+
+proc member(int i, intvec v, int r)
+{
+  int j;
+  for (j = 1; j <= r; j++) { if (v[j] == i) { return(1); } }
+  return(0);
+}
+
+// I: ideal in a local ring (ds) at the origin. Eliminates pivot variables
+// by fixed-point iteration to order N. Returns list(rank, free vars, rest).
+proc localhyper(ideal I, int N)
+{
+  int n = nvars(basering); int i; int j; int k; int m = 0;
+  matrix J0 = jet(jacob(I), 0);
+  list pv = pivots(J0);
+  int r = pv[3];
+  if (r == 0) { return(list(0, varstr(basering), I)); }
+  intvec rows = pv[1]; intvec cols = pv[2];
+  matrix A[r][r];
+  for (i = 1; i <= r; i++) { for (j = 1; j <= r; j++) { A[i,j] = J0[rows[i], cols[j]]; } }
+  matrix Ai = inverse(A);
+  ideal G; for (i = 1; i <= r; i++) { G[i] = I[rows[i]]; }
+  ideal s; for (i = 1; i <= r; i++) { s[i] = 0; }
+  ideal img; map phi; matrix e[r][1]; matrix dd[r][1];
+  for (k = 1; k <= N + 1; k++) {
+    img = maxideal(1);
+    for (i = 1; i <= r; i++) { img[cols[i]] = s[i]; }
+    phi = basering, img;
+    ideal Gs = phi(G);
+    for (i = 1; i <= r; i++) { e[i,1] = jet(Gs[i], N); }
+    kill Gs;
+    dd = Ai * e;
+    for (i = 1; i <= r; i++) { s[i] = jet(s[i] - dd[i,1], N); }
+  }
+  img = maxideal(1);
+  for (i = 1; i <= r; i++) { img[cols[i]] = s[i]; }
+  phi = basering, img;
+  ideal rest; ideal Ii = phi(I);
+  for (i = 1; i <= ncols(I); i++) {
+    if (!member(i, rows, r)) { m++; rest[m] = jet(Ii[i], N); }
+  }
+  string fv = "";
+  for (i = 1; i <= n; i++) {
+    if (!member(i, cols, r)) { if (fv != "") { fv = fv + ","; } fv = fv + varstr(i); }
+  }
+  return(list(r, fv, rest));
+}
+
+// type of the germ at pt of the affine ideal Iaff (ring (0,a),..., minpoly
+// possibly set); c = number of generators of Iaff = codim in this ring.
+proc germtype(ideal Iaff, list pt, int c, int N, list #)
+{
+  int dX = 2; if (size(#) > 0) { dX = #[1]; }
+  def Rg = basering;
+  int n = nvars(Rg); int i; int k;
+  ideal sh;
+  for (i = 1; i <= n; i++) { sh[i] = var(i) + pt[i]; }
+  map psi = Rg, sh;
+  ideal Is = psi(Iaff);
+  string mp = string(minpoly);
+  execute("ring Rloc = (0,a),(" + varstr(Rg) + "),ds;");
+  if (mp != "0") { execute("minpoly = " + mp + ";"); }
+  ideal Is = imap(Rg, Is);
+  list lh = localhyper(Is, N);
+  int r = lh[1];
+  if (r < n - dX - 1) {
+    return("embedding dimension " + string(n - r) + " > " + string(dX + 1) + ": not a hypersurface singularity");
+  }
+  ideal rest = lh[3];
+  string fv = lh[2];
+  execute("ring Rf = (0,a),(" + fv + "),ds;");
+  if (mp != "0") { execute("minpoly = " + mp + ";"); }
+  ideal rest = imap(Rloc, rest);
+  poly f = 0;
+  for (k = 1; k <= ncols(rest); k++) { if (f == 0) { f = rest[k]; } }
+  if (f == 0) { return("local equation vanishes to order " + string(N) + ": non-isolated?"); }
+  if (ord(f) > 2) { return("multiplicity " + string(ord(f)) + " >= 3: not a double point"); }
+  int mu = milnor(f);
+  if (mu < 0 or mu > N - 2) {
+    return("Milnor number " + string(mu) + " (order " + string(N) + " too low, or non-isolated): undecided");
+  }
+  poly q = quickclass(f);
+  return("mu=" + string(mu) + "  normal form " + string(q));
+}
+
+proc subst_t(string s)
+{
+  // replace the variable name zzt by a
+  string out = ""; int i = 1;
+  while (i <= size(s)) {
+    if ((i + 2 <= size(s)) && (s[i] == "z") && (s[i+1] == "z") && (s[i+2] == "t")) { out = out + "a"; i = i + 3; }
+    else { out = out + s[i]; i = i + 1; }
+  }
+  return(out);
+}
+
+// main driver: I homogeneous CI ideal in ring 0,(x(0..n)),dp of codim c
+proc surfsing(ideal I, int N)
+{
+  def R = basering;
+  int n1 = nvars(R); int c = ncols(I);
+  ideal J = I + minor(jacob(I), c);
+  int d = dim(std(J));
+  if (d > 1) { "  singular locus has positive dimension (affine dim of cone " + string(d) + ")"; return(); }
+  if (d <= 0) { "  smooth"; return(); }
+  int ch; int j; int p; int i; int total = 0; int dg0; int tries; int dgt;
+  string ms; string ty; string ptstr;
+  poly l;
+  for (ch = 1; ch <= n1; ch++) {
+    ideal Jc = J + (var(ch) - 1);
+    for (j = 1; j < ch; j++) { Jc = Jc + var(j); }
+    if (dim(std(Jc)) >= 0) {
+      list P = minAssGTZ(Jc);
+      for (p = 1; p <= size(P); p++) {
+        ideal Pp = std(P[p]);
+        dg0 = vdim(Pp);
+        total = total + dg0;
+        ideal Iaff = subst(I, var(ch), 1) + (var(ch) - 1);
+        if (dg0 == 1) {
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), Pp)); }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),dp;");
+          list pt = imap(R, pt);
+          ms = "";
+        } else {
+          tries = 0; dgt = 0;
+          while ((tries < 30) && (dgt != dg0)) {
+            tries++;
+            l = 0; for (i = 1; i <= n1; i++) { l = l + random(-4,4) * var(i); }
+            execute("ring Rt = 0,(" + varstr(R) + ",zzt),dp;");
+            ideal Pt = imap(R, Pp) + (zzt - imap(R, l));
+            ideal el = eliminate(Pt, product(maxideal(1)) / zzt);
+            dgt = deg(el[1]);
+            ms = string(el[1]);
+            setring R;
+            kill Rt;
+          }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),lp;");
+          execute("minpoly = " + subst_t(ms) + ";");
+          ideal P2 = std(imap(R, Pp) + (imap(R, l) - a));
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), P2)); }
+        }
+        ideal Iaff = imap(R, Iaff);
+        ty = germtype(Iaff, pt, c + 1, N);
+        ptstr = "";
+        for (i = 1; i <= n1; i++) { if (i > 1) { ptstr = ptstr + ":"; } ptstr = ptstr + string(pt[i]); }
+        if (dg0 > 1) { "  " + string(dg0) + " conjugate points, e.g. (" + ptstr + "),  a root of " + subst_t(ms); }
+        else { "  1 point (" + ptstr + ")"; }
+        "     " + ty;
+        setring R;
+        kill Ra;
+        kill Pp; kill Iaff;
+      }
+      kill P;
+    }
+    kill Jc;
+  }
+  "  total number of singular points: " + string(total);
+}
+
+// weighted projective CI: charts only at the weight-1 variables listed in chv
+proc wsing(ideal I, intvec chv, int N, int dX)
+{
+  def R = basering;
+  int n1 = nvars(R); int c = ncols(I);
+  ideal J = I + minor(jacob(I), c);
+  int d = dim(std(J));
+  if (d > 1) { "  singular locus has dimension " + string(d - 1); return(); }
+  if (d <= 0) { "  smooth"; return(); }
+  int ch; int j; int p; int i; int total = 0; int dg0; int tries; int dgt;
+  string ms; string ty; string ptstr;
+  poly l;
+  int chi;
+  for (chi = 1; chi <= size(chv); chi++) {
+    ch = chv[chi];
+    ideal Jc = J + (var(ch) - 1);
+    for (j = 1; j < chi; j++) { Jc = Jc + var(chv[j]); }
+    if (dim(std(Jc)) >= 0) {
+      list P = minAssGTZ(Jc);
+      for (p = 1; p <= size(P); p++) {
+        ideal Pp = std(P[p]);
+        dg0 = vdim(Pp);
+        total = total + dg0;
+        ideal Iaff = subst(I, var(ch), 1) + (var(ch) - 1);
+        if (dg0 == 1) {
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), Pp)); }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),dp;");
+          list pt = imap(R, pt);
+          ms = "";
+        } else {
+          tries = 0; dgt = 0;
+          while ((tries < 30) && (dgt != dg0)) {
+            tries++;
+            l = 0; for (i = 1; i <= n1; i++) { l = l + random(-4,4) * var(i); }
+            execute("ring Rt = 0,(" + varstr(R) + ",zzt),dp;");
+            ideal Pt = imap(R, Pp) + (zzt - imap(R, l));
+            ideal el = eliminate(Pt, product(maxideal(1)) / zzt);
+            dgt = deg(el[1]);
+            ms = string(el[1]);
+            setring R;
+            kill Rt;
+          }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),lp;");
+          execute("minpoly = " + subst_t(ms) + ";");
+          ideal P2 = std(imap(R, Pp) + (imap(R, l) - a));
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), P2)); }
+        }
+        ideal Iaff = imap(R, Iaff);
+        ty = germtype(Iaff, pt, c + 1, N, dX);
+        ptstr = "";
+        for (i = 1; i <= n1; i++) { if (i > 1) { ptstr = ptstr + ":"; } ptstr = ptstr + string(pt[i]); }
+        if (dg0 > 1) { "  " + string(dg0) + " conjugate points, e.g. (" + ptstr + "),  a root of " + subst_t(ms); }
+        else { "  1 point (" + ptstr + ")"; }
+        "     " + ty;
+        setring R;
+        kill Ra;
+        kill Pp; kill Iaff;
+      }
+      kill P;
+    }
+    kill Jc;
+  }
+  "  total number of singular points: " + string(total);
+}
+
+// double cover s^2 = B(u,v,z) of P^2 (B homogeneous of even degree):
+// singular points lie over singular points of B = 0; classify s^2 - B there.
+proc cising(ideal I, int N, int dX)
+{
+  def R = basering;
+  int n1 = nvars(R); int c = ncols(I);
+  ideal J = I + minor(jacob(I), c);
+  int d = dim(std(J));
+  if (d > 1) { "  singular locus has dimension " + string(d - 1); return(); }
+  if (d <= 0) { "  smooth"; return(); }
+  int ch; int j; int p; int i; int total = 0; int dg0; int tries; int dgt;
+  string ms; string ty; string ptstr;
+  poly l;
+  for (ch = 1; ch <= n1; ch++) {
+    ideal Jc = J + (var(ch) - 1);
+    for (j = 1; j < ch; j++) { Jc = Jc + var(j); }
+    if (dim(std(Jc)) >= 0) {
+      list P = minAssGTZ(Jc);
+      for (p = 1; p <= size(P); p++) {
+        ideal Pp = std(P[p]);
+        dg0 = vdim(Pp);
+        total = total + dg0;
+        ideal Iaff = subst(I, var(ch), 1) + (var(ch) - 1);
+        if (dg0 == 1) {
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), Pp)); }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),dp;");
+          list pt = imap(R, pt);
+          ms = "";
+        } else {
+          tries = 0; dgt = 0;
+          while ((tries < 30) && (dgt != dg0)) {
+            tries++;
+            l = 0; for (i = 1; i <= n1; i++) { l = l + random(-4,4) * var(i); }
+            execute("ring Rt = 0,(" + varstr(R) + ",zzt),dp;");
+            ideal Pt = imap(R, Pp) + (zzt - imap(R, l));
+            ideal el = eliminate(Pt, product(maxideal(1)) / zzt);
+            dgt = deg(el[1]);
+            ms = string(el[1]);
+            setring R;
+            kill Rt;
+          }
+          execute("ring Ra = (0,a),(" + varstr(R) + "),lp;");
+          execute("minpoly = " + subst_t(ms) + ";");
+          ideal P2 = std(imap(R, Pp) + (imap(R, l) - a));
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), P2)); }
+        }
+        ideal Iaff = imap(R, Iaff);
+        ty = germtype(Iaff, pt, c + 1, N, dX);
+        ptstr = "";
+        for (i = 1; i <= n1; i++) { if (i > 1) { ptstr = ptstr + ":"; } ptstr = ptstr + string(pt[i]); }
+        if (dg0 > 1) { "  " + string(dg0) + " conjugate points, e.g. (" + ptstr + "),  a root of " + subst_t(ms); }
+        else { "  1 point (" + ptstr + ")"; }
+        "     " + ty;
+        setring R;
+        kill Ra;
+        kill Pp; kill Iaff;
+      }
+      kill P;
+    }
+    kill Jc;
+  }
+  "  total number of singular points: " + string(total);
+}
+
+// double cover s^2 = B(u,v,z) of P^2 (B homogeneous of even degree):
+// singular points lie over singular points of B = 0; classify s^2 - B there.
+proc dcsing(poly B, int N)
+{
+  def R = basering;
+  int n1 = nvars(R);
+  ideal J = B + jacob(B);
+  int d = dim(std(J));
+  if (d > 1) { "  branch curve singular along a curve (non-reduced)"; return(); }
+  if (d <= 0) { "  branch curve smooth: double cover smooth"; return(); }
+  int ch; int j; int p; int i; int total = 0; int dg0; int tries; int dgt;
+  string ms; string ty; string ptstr; poly l;
+  for (ch = 1; ch <= n1; ch++) {
+    ideal Jc = J + (var(ch) - 1);
+    for (j = 1; j < ch; j++) { Jc = Jc + var(j); }
+    if (dim(std(Jc)) >= 0) {
+      list P = minAssGTZ(Jc);
+      for (p = 1; p <= size(P); p++) {
+        ideal Pp = std(P[p]);
+        dg0 = vdim(Pp); total = total + dg0;
+        poly Baff = subst(B, var(ch), 1);
+        if (dg0 == 1) {
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), Pp)); }
+          pt[n1+1] = 0;
+          execute("ring Ra = (0,a),(" + varstr(R) + ",ss),dp;");
+          list pt = imap(R, pt);
+          ms = "";
+        } else {
+          tries = 0; dgt = 0;
+          while ((tries < 30) && (dgt != dg0)) {
+            tries++;
+            l = 0; for (i = 1; i <= n1; i++) { l = l + random(-4,4) * var(i); }
+            execute("ring Rt = 0,(" + varstr(R) + ",zzt),dp;");
+            ideal Pt = imap(R, Pp) + (zzt - imap(R, l));
+            ideal el = eliminate(Pt, product(maxideal(1)) / zzt);
+            dgt = deg(el[1]); ms = string(el[1]);
+            setring R; kill Rt;
+          }
+          execute("ring Ra = (0,a),(" + varstr(R) + ",ss),lp;");
+          execute("minpoly = " + subst_t(ms) + ";");
+          ideal P2 = std(imap(R, Pp) + (imap(R, l) - a));
+          list pt;
+          for (i = 1; i <= n1; i++) { pt[i] = leadcoef(reduce(var(i), P2)); }
+          pt[n1+1] = 0;
+        }
+        poly Baff = imap(R, Baff);
+        ideal Iaff = ss^2 - Baff, var(ch) - 1;
+        ty = germtype(Iaff, pt, 2, N);
+        ptstr = "";
+        for (i = 1; i <= n1; i++) { if (i > 1) { ptstr = ptstr + ":"; } ptstr = ptstr + string(pt[i]); }
+        if (dg0 > 1) { "  " + string(dg0) + " conjugate points, e.g. (" + ptstr + "),  a root of " + subst_t(ms); }
+        else { "  1 point (" + ptstr + ")"; }
+        "     " + ty;
+        setring R; kill Ra; kill Pp; kill Baff;
+      }
+      kill P;
+    }
+    kill Jc;
+  }
+  "  total number of singular points: " + string(total);
+}

@@ -1,0 +1,1297 @@
+######## Part A. Surfaces: complete intersections ########
+=== II.20  x^2+y=u^2, y^2+x=v^2 ===
+  smooth
+=== II.21  x^2-y=u^2, y^2-x=v^2 ===
+  smooth
+=== II.22  x^2+(x+y)=u^2, y^2+(x+y)=v^2 ===
+Singularity R-equivalent to : A[2]
+normal form : y3
+  1 point (0:0:1:0:0)
+     mu=2  normal form y3
+  total number of singular points: 1
+=== II.23  x^2-(x+y)=u^2, y^2-(x+y)=v^2 ===
+Singularity R-equivalent to : A[2]
+normal form : y3
+  1 point (0:0:1:0:0)
+     mu=2  normal form y3
+  total number of singular points: 1
+=== II.24  (x+y)^2+x=u^2, (x+y)^2+y=v^2 ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:-1:0:0:0)
+     mu=1  normal form y2
+  total number of singular points: 1
+=== II.25  (x+y)^2-x=u^2, (x+y)^2-y=v^2 ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:-1:0:0:0)
+     mu=1  normal form y2
+  total number of singular points: 1
+=== II.30  xy+(x+y)=u^2, xy-(x+y)=v^2 ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (0:0:1:0:0)
+     mu=1  normal form y2
+  total number of singular points: 1
+=== IV.13  x+1,y+1,x+y+1,x-y+1 squares (x=u^2-1, y=v^2-1) ===
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:1:1:0:0)
+     mu=1  normal form u2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:1:-1:0:0)
+     mu=1  normal form u2
+  total number of singular points: 2
+=== IV.32  a=6: x+y+z=a, xy+z=u^2, xy-z=v^2 ===
+  smooth
+=== IV.32  a=11 ===
+  smooth
+=== VI.3   a=5: area+a=u^2 ===
+Singularity R-equivalent to : A[1]
+normal form : p2
+  2 conjugate points, e.g. (0:0:0:1:(-1/2a+3/2)),  a root of a^2-6*a-11
+     mu=1  normal form p2
+  total number of singular points: 2
+=== VI.4   a=6: area-a=u^2 ===
+Singularity R-equivalent to : A[1]
+normal form : p2
+  2 conjugate points, e.g. (0:0:0:1:(-a-2)),  a root of a^2+4*a+10
+     mu=1  normal form p2
+  total number of singular points: 2
+=== VI.5   a=10: a-area=u^2 ===
+Singularity R-equivalent to : A[1]
+normal form : p2
+  2 conjugate points, e.g. (0:0:0:1:(-1/4a)),  a root of a^2-160
+     mu=1  normal form p2
+  total number of singular points: 2
+=== II.31  x+y=w^2, xy+(x+y)=u^2, xy-(x+y)=v^2 ===
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:-1:0:(-1/6a):(-1/6a):0),  a root of a^2+36
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:-1:0:(1/4a-5/4):(-1/4a+5/4):0),  a root of a^2-10*a+41
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (1:0:0:0:0:0)
+     mu=1  normal form u2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:1:0:0:0:0)
+     mu=1  normal form u2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+  1 point (0:0:1:0:0:0)
+     embedding dimension 4 > 3: not a hypersurface singularity
+  total number of singular points: 7
+=== III.14 xy+z^2, yz+x^2, zx+y^2 squares ===
+  smooth
+=== III.17 xy+x+y, xy+x, xy+y squares ===
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (1:0:-1:(1/2a+3/2):(1/2a+3/2):0),  a root of a^2+6*a+13
+     mu=1  normal form u2
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (1:0:-1:(1/7a-4/7):(-1/7a+4/7):0),  a root of a^2-8*a+65
+     mu=1  normal form u2
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (1:0:0:0:0:0)
+     mu=3  normal form u4
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (0:1:-1:(1/2a-2):0:(-1/2a+2)),  a root of a^2-8*a+20
+     mu=1  normal form u2
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (0:1:-1:(-a-5):0:(-a-5)),  a root of a^2+10*a+26
+     mu=1  normal form u2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (0:1:0:0:0:0)
+     mu=3  normal form u4
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:0:1:0:0:0)
+     mu=1  normal form u2
+  total number of singular points: 11
+=== III.18 xy-x, xy-y, xy-(x+y) squares ===
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (1:0:1:(1/3a-4/3):0:(1/3a-4/3)),  a root of a^2-8*a+25
+     mu=1  normal form u2
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (1:0:1:(1/5a+3/5):0:(-1/5a-3/5)),  a root of a^2+6*a+34
+     mu=1  normal form u2
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (1:0:0:0:0:0)
+     mu=3  normal form u4
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (0:1:0:0:0:0)
+     mu=3  normal form u4
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (0:1:1:0:(-1/2a):(1/2a)),  a root of a^2+4
+     mu=1  normal form u2
+Singularity R-equivalent to : A[1]
+normal form : u2
+  2 conjugate points, e.g. (0:1:1:0:(1/8a-1/8):(1/8a-1/8)),  a root of a^2-2*a+65
+     mu=1  normal form u2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:0:1:0:0:0)
+     mu=1  normal form u2
+  total number of singular points: 11
+=== VI.12  area+p, area+b squares ===
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:1:-1/2:(1/2a-3/2):0),  a root of a^2-6*a+11
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:-1:-1/2:(1/2a+1):0),  a root of a^2+4*a+6
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:1:-1/2:0:(-a-4)),  a root of 2*a^2+16*a+33
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:-1:-1/2:0:(-1/3a+1/6)),  a root of 4*a^2-4*a+19
+     mu=1  normal form z2
+Singularity R-equivalent to :  X[k,r]=X[1,0]
+normal form : v2+h4+h3u+h2u2+hu3
+  1 point (0:0:0:1:0:0)
+     mu=9  normal form v2+h4+h3u+h2u2+hu3
+  total number of singular points: 9
+=== VI.13  area-p, area-b squares ===
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:1:1/2:(-a+2):0),  a root of 2*a^2-8*a+9
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:-1:1/2:(a-2):0),  a root of 2*a^2-8*a+9
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:1:1/2:0:(-1/2a+1)),  a root of a^2-4*a+6
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:-1:1/2:0:(-1/4a+1/8)),  a root of 4*a^2-4*a+33
+     mu=1  normal form z2
+Singularity R-equivalent to :  X[k,r]=X[1,0]
+normal form : v2+h4+h3u+h2u2+hu3
+  1 point (0:0:0:1:0:0)
+     mu=9  normal form v2+h4+h3u+h2u2+hu3
+  total number of singular points: 9
+=== VI.14  area-h, area-p squares ===
+Singularity R-equivalent to : A[2]
+normal form : z3
+  1 point (1:0:1:0:0:0)
+     mu=2  normal form z3
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:-1:1/2:(-1/3a+2/3):0),  a root of 2*a^2-8*a-1
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:1:1/2:(-a+1/2):0),  a root of 4*a^2-4*a+3
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to :  X[k,r]=X[1,0]
+normal form : v2+b4+b3u+b2u2+bu3
+  1 point (0:0:0:1:0:0)
+     mu=9  normal form v2+b4+b3u+b2u2+bu3
+  total number of singular points: 6
+=== VI.15  area+h, area+p squares ===
+Singularity R-equivalent to : A[2]
+normal form : z3
+  1 point (1:0:1:0:0:0)
+     mu=2  normal form z3
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:-1:-1/2:(-1/2a+1/4):0),  a root of 4*a^2-4*a-7
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:1:-1/2:(1/2a+5/4):0),  a root of 4*a^2+20*a+33
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to :  X[k,r]=X[1,0]
+normal form : v2+b4+b3u+b2u2+bu3
+  1 point (0:0:0:1:0:0)
+     mu=9  normal form v2+b4+b3u+b2u2+bu3
+  total number of singular points: 6
+=== V.1    a=12: (u^2+a)(w^2+a)=(v^2+a)^2 ===
+Singularity R-equivalent to : A[3]
+normal form : v4
+  1 point (1:0:0:0)
+     mu=3  normal form v4
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:1:(-a-1)),  a root of 12*a^2+24*a+13
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:1:(-1/4a-3/2)),  a root of 3*a^2+36*a+112
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:-1:(-1/2a+2)),  a root of 3*a^2-24*a+49
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:-1:(1/2a-1/2)),  a root of 3*a^2-6*a+4
+     mu=1  normal form v2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (0:0:1:0)
+     mu=3  normal form u4
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:0:0:1)
+     mu=1  normal form u2
+  total number of singular points: 11
+=== V.1    a=7 (genericity) ===
+Singularity R-equivalent to : A[3]
+normal form : v4
+  1 point (1:0:0:0)
+     mu=3  normal form v4
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:1:(a+6)),  a root of 7*a^2+84*a+253
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:1:(-1/3a-4/3)),  a root of 7*a^2+56*a+121
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:-1:(1/3a-1/3)),  a root of 7*a^2-14*a+16
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:-1:(1/2a-2)),  a root of 7*a^2-56*a+116
+     mu=1  normal form v2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (0:0:1:0)
+     mu=3  normal form u4
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:0:0:1)
+     mu=1  normal form u2
+  total number of singular points: 11
+=== V.2    a=20: (u^2-a)(w^2-a)=(v^2-a)^2 ===
+Singularity R-equivalent to : A[3]
+normal form : v4
+  1 point (1:0:0:0)
+     mu=3  normal form v4
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:1:(1/2a+3/2)),  a root of 5*a^2+30*a+44
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:1:(-1/4a+1/2)),  a root of 5*a^2-20*a+16
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:1:-1:(-1/4a+3/2)),  a root of 5*a^2-60*a+176
+     mu=1  normal form v2
+Singularity R-equivalent to : A[1]
+normal form : v2
+  2 conjugate points, e.g. (1:-1:-1:(1/3a+1)),  a root of 20*a^2+120*a+171
+     mu=1  normal form v2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[3]
+normal form : u4
+  1 point (0:0:1:0)
+     mu=3  normal form u4
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[1]
+normal form : u2
+  1 point (0:0:0:1)
+     mu=1  normal form u2
+  total number of singular points: 11
+=== VI.24  u^6+(v^3-v)^2=(w^3+w)^2 ===
+Singularity R-equivalent to : A[5]
+normal form : u6
+  1 point (0:1:0:1)
+     mu=5  normal form u6
+Singularity R-equivalent to : A[5]
+normal form : u6
+  2 conjugate points, e.g. (0:1:(-1/2a+1):1),  a root of a^2-4*a+8
+     mu=5  normal form u6
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[5]
+normal form : u6
+  1 point (0:1:0:-1)
+     mu=5  normal form u6
+Singularity R-equivalent to : A[5]
+normal form : u6
+  2 conjugate points, e.g. (0:1:(-1/4a):-1),  a root of a^2+16
+     mu=5  normal form u6
+Singularity R-equivalent to : A[5]
+normal form : u6
+  2 conjugate points, e.g. (0:0:1:(1/4a+3/4)),  a root of a^2+6*a+25
+     mu=5  normal form u6
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::surfsing:158
+Singularity R-equivalent to : A[5]
+normal form : u6
+  1 point (0:0:0:1)
+     mu=5  normal form u6
+  total number of singular points: 9
+=== Lemma I to VI.12  b-p, b, area+p squares ===
+  singular locus has positive dimension (affine dim of cone 2)
+######## Part B. Double sextic planes s^2 = B(u,v,z) ########
+=== IV.26  x(y+1)=u^3, y(x+1)=v^3: s^2 = (z^3+v^3-u^3)^2+4u^3z^3 ===
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  1 point (1:1:0)
+     mu=2  normal form v^3
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  2 conjugate points, e.g. (1:(1/4*a):0),  a root of a^2+4*a+16
+     mu=2  normal form v^3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::dcsing:355
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  1 point (1:0:-1)
+     mu=2  normal form v^3
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  2 conjugate points, e.g. (1:0:(1/3*a+2/3)),  a root of a^2+a+7
+     mu=2  normal form v^3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::dcsing:355
+Singularity R-equivalent to : A[2]
+normal form : u^3
+  1 point (0:1:-1)
+     mu=2  normal form u^3
+Singularity R-equivalent to : A[2]
+normal form : u^3
+  2 conjugate points, e.g. (0:1:(-1/4*a-3/4)),  a root of a^2+10*a+37
+     mu=2  normal form u^3
+  total number of singular points: 9
+=== IV.28  xy+x+y=u^3, xy-x-y=v^3: s^2 = (u^3-v^3)^2-8(u^3+v^3)z^3 ===
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  1 point (1:1:0)
+     mu=2  normal form v^3
+Singularity R-equivalent to : A[2]
+normal form : v^3
+  2 conjugate points, e.g. (1:(1/3*a):0),  a root of a^2+3*a+9
+     mu=2  normal form v^3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::dcsing:355
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : ss^2+u^2*v+v^3
+  1 point (0:0:1)
+     mu=4  normal form ss^2+u^2*v+v^3
+  total number of singular points: 4
+=== V.29  w^2 = x^4+y^4+z^4 ===
+  branch curve smooth: double cover smooth
+######## Part C. Threefolds: complete intersections ########
+=== II.32  x^2+y, y^2+z, z^2+x squares ===
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : v2+w2+y2z+z3
+  1 point (1:0:0:0:1:0:0)
+     mu=4  normal form v2+w2+y2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : v2+w2+y2z+z3
+  1 point (1:0:0:0:-1:0:0)
+     mu=4  normal form v2+w2+y2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+w2+x2z+z3
+  1 point (0:1:0:0:0:1:0)
+     mu=4  normal form u2+w2+x2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+w2+x2z+z3
+  1 point (0:1:0:0:0:-1:0)
+     mu=4  normal form u2+w2+x2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+v2+x2y+y3
+  1 point (0:0:1:0:0:0:1)
+     mu=4  normal form u2+v2+x2y+y3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+v2+x2y+y3
+  1 point (0:0:1:0:0:0:-1)
+     mu=4  normal form u2+v2+x2y+y3
+  total number of singular points: 6
+=== II.33  x^2-y, y^2-z, z^2-x squares ===
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : v2+w2+y2z+z3
+  1 point (1:0:0:0:1:0:0)
+     mu=4  normal form v2+w2+y2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : v2+w2+y2z+z3
+  1 point (1:0:0:0:-1:0:0)
+     mu=4  normal form v2+w2+y2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+w2+x2z+z3
+  1 point (0:1:0:0:0:1:0)
+     mu=4  normal form u2+w2+x2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+w2+x2z+z3
+  1 point (0:1:0:0:0:-1:0)
+     mu=4  normal form u2+w2+x2z+z3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+v2+x2y+y3
+  1 point (0:0:1:0:0:0:1)
+     mu=4  normal form u2+v2+x2y+y3
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to :  D[k]=D[4]
+normal form : u2+v2+x2y+y3
+  1 point (0:0:1:0:0:0:-1)
+     mu=4  normal form u2+v2+x2y+y3
+  total number of singular points: 6
+=== II.34  x^2+s, y^2+s, z^2+s squares ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:1:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:-1:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:1:-1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:-1:-1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:-1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:-1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:0:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:0:-1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:-1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:-1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:0:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:0:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+  1 point (0:0:0:1:0:0:0)
+     embedding dimension 5 > 4: not a hypersurface singularity
+  total number of singular points: 19
+=== II.35  x^2-s, y^2-s, z^2-s squares ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:1:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:-1:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:1:-1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:-1:0:0:-1:-1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:-1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:-1:0:-1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:0:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:0:-1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:-1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:-1:0:0:-1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:0:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:0:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+  1 point (0:0:0:1:0:0:0)
+     embedding dimension 5 > 4: not a hypersurface singularity
+  total number of singular points: 19
+=== III.1  s-x^2, s-y^2, s-z^2 squares ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  2 conjugate points, e.g. (1:0:0:0:(1/2a-1):0:0),  a root of a^2-4*a+8
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:-1:0:0:(-1/4a-1/4):(-1/4a-1/4):0),  a root of a^2+2*a+17
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:-1:0:0:(1/2a+3):(-1/2a-3):0),  a root of a^2+12*a+40
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  2 conjugate points, e.g. (1:0:-1:0:(-1/3a+1/3):0:(1/3a-1/3)),  a root of a^2-2*a+10
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  2 conjugate points, e.g. (1:0:-1:0:(1/5a):0:(1/5a)),  a root of a^2+25
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  2 conjugate points, e.g. (0:1:0:0:0:(1/4a-1/4):0),  a root of a^2-2*a+17
+     mu=1  normal form x2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  2 conjugate points, e.g. (0:1:-1:0:0:(1/4a+1/4):(1/4a+1/4)),  a root of a^2+2*a+17
+     mu=1  normal form x2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  2 conjugate points, e.g. (0:1:-1:0:0:(-a+2):(a-2)),  a root of a^2-4*a+5
+     mu=1  normal form x2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  2 conjugate points, e.g. (0:0:1:0:0:0:(-1/2a-3/2)),  a root of a^2+6*a+13
+     mu=1  normal form x2
+  1 point (0:0:0:1:0:0:0)
+     embedding dimension 5 > 4: not a hypersurface singularity
+  total number of singular points: 19
+=== III.2  s^2+x, s^2+y, s^2+z squares ===
+  singular locus has dimension 1
+=== III.3  s^2-x, s^2-y, s^2-z squares ===
+  singular locus has dimension 1
+=== III.4  x-s^2, y-s^2, z-s^2 squares ===
+  singular locus has dimension 1
+=== III.10 a=12: xy+a, yz+a, zx+a squares ===
+  singular locus has dimension 1
+=== III.11 a=10: xy-a, yz-a, zx-a squares ===
+  singular locus has dimension 1
+=== III.12 xy+z, yz+x, zx+y squares ===
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:1:0:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:-1:0:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:-1:0:0:(1/4a):0:0),  a root of a^2+16
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:1)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:-1)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:0:-1:0:0:0:(-1/4a-1/2)),  a root of a^2+4*a+20
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:0:0:1:0:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:0:0:1:0:-1:0)
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:0:-1:0:(1/4a):0),  a root of a^2+16
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:1:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:-1:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (0:1:-1:0:0:(-1/2a-7/2):0),  a root of a^2+14*a+53
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (0:1:0:1:0:0:1)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (0:1:0:1:0:0:-1)
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:0:-1:0:0:(1/3a+4/3)),  a root of a^2+8*a+25
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (0:0:1:1:1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (0:0:1:1:-1:0:0)
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  2 conjugate points, e.g. (0:0:1:-1:(-1/4a-1/2):0:0),  a root of a^2+4*a+20
+     mu=1  normal form y2
+  total number of singular points: 24
+=== III.13 xy-z, yz-x, zx-y squares ===
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:1:0:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:-1:0:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:-1:0:0:(1/2a-1):0:0),  a root of a^2-4*a+8
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:1)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:-1)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:0:-1:0:0:0:(a)),  a root of a^2+1
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:0:0:-1:0:1:0)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (1:0:0:-1:0:-1:0)
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (1:0:0:1:0:(1/3a+5/3):0),  a root of a^2+10*a+34
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:1:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:-1:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (0:1:-1:0:0:(-1/3a):0),  a root of a^2+9
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (0:1:0:-1:0:0:1)
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : z2
+  1 point (0:1:0:-1:0:0:-1)
+     mu=1  normal form z2
+Singularity R-equivalent to : A[1]
+normal form : z2
+  2 conjugate points, e.g. (0:1:0:1:0:0:(1/3a+4/3)),  a root of a^2+8*a+25
+     mu=1  normal form z2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (0:0:1:-1:1:0:0)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (0:0:1:-1:-1:0:0)
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  2 conjugate points, e.g. (0:0:1:1:(-a+2):0:0),  a root of a^2-4*a+5
+     mu=1  normal form y2
+  total number of singular points: 24
+=== III.15 xy+x+y, yz+y+z, zx+z+x squares ===
+  singular locus has dimension 1
+=== III.16 xy-x-y, yz-y-z, zx-z-x squares ===
+  singular locus has dimension 1
+=== IV.19  xy+1, yz+1, zx+1 squares ===
+  singular locus has dimension 1
+=== V.8    xy+s, yz+s, zx+s squares ===
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:1:0:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:1:0:0:-1:0:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:-1:0:0:(-1/3a+2/3):0:0),  a root of a^2-4*a+13
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:1)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (1:0:1:0:0:0:-1)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (1:0:-1:0:0:0:(-a-4)),  a root of a^2+8*a+17
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:1:0)
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : t2
+  1 point (0:1:1:0:0:-1:0)
+     mu=1  normal form t2
+Singularity R-equivalent to : A[1]
+normal form : t2
+  2 conjugate points, e.g. (0:1:-1:0:0:(-1/4a+3/2):0),  a root of a^2-12*a+52
+     mu=1  normal form t2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+  1 point (0:0:0:1:0:0:0)
+     embedding dimension 5 > 4: not a hypersurface singularity
+  total number of singular points: 13
+=== V.27   a=15: x^2+y^2+a etc. squares ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  4 conjugate points, e.g. (1:0:0:(15/952a3+45/952a2+57/238a+99/476):0:(5/238a3+15/238a2+233/357a+218/357):0),  a root of 225*a^4+900*a^3+5880*a^2+9960*a+18916
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:-1)
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  4 conjugate points, e.g. (0:1:0:(-15/952a3-135/952a2-21/34a-477/476):0:0:(5/238a3+45/238a2+59/51a+278/119)),  a root of 225*a^4+2700*a^3+16680*a^2+51480*a+73156
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:1:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:-1:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:1:-1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:-1:-1:0)
+     mu=1  normal form x2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  4 conjugate points, e.g. (0:0:1:(-5/252a3+5/21a2-7/6a+134/63):(5/252a3-5/21a2+3/2a-218/63):0:0),  a root of 25*a^4-400*a^3+2880*a^2-10240*a+15844
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:-1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:-1:-1)
+     mu=1  normal form x2
+  total number of singular points: 24
+=== V.28   a=13: x^2+y^2-a etc. squares ===
+Singularity R-equivalent to : A[1]
+normal form : y2
+  4 conjugate points, e.g. (1:0:0:(13/366a3-39/122a2+188/183a-71/61):0:(13/244a3-117/244a2+249/122a-198/61):0),  a root of 169*a^4-2028*a^3+10244*a^2-24960*a+27472
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:1:0:-1)
+     mu=1  normal form y2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : y2
+  1 point (1:0:0:0:-1:0:-1)
+     mu=1  normal form y2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  4 conjugate points, e.g. (0:1:0:(-13/366a3-26/61a2-649/366a-466/183):0:0:(-13/244a3-39/61a2-771/244a-355/61)),  a root of 169*a^4+2704*a^3+17342*a^2+52208*a+64873
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:1:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:-1:1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:1:-1:0)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:1:0:0:-1:-1:0)
+     mu=1  normal form x2
+Singularity R-equivalent to : A[1]
+normal form : x2
+  4 conjugate points, e.g. (0:0:1:(-13/236a3-57/118a):(13/708a3+175/354a):0:0),  a root of 169*a^4+3016*a^2+13924
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:-1:1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:1:-1)
+     mu=1  normal form x2
+// ** redefining pt (          list pt;) arithmetica-inventory.lib::cising:291
+Singularity R-equivalent to : A[1]
+normal form : x2
+  1 point (0:0:1:0:0:-1:-1)
+     mu=1  normal form x2
+  total number of singular points: 24
+=== IV.16  s, x^2+y, y^2+z, z^2+x squares ===
+  singular locus has dimension 1
+=== IV.17  s, x^2-y, y^2-z, z^2-x squares ===
+  singular locus has dimension 1
+=== V.15   u^3+v^3+w^3 = 3s^3+s ===
+  smooth
+=== V.16   u^3+v^3+w^3 = 3s^3-s ===
+  smooth
+=== V.17   u^3+v^3+w^3 = s-3s^3 ===
+  smooth
+######## Part D. The non-hypersurface point (0:0:0:1:0:0:0) and the singular curves ########
+II.34: tangent cone minimally generated in degrees 1 2 2 ; multiplicity 4; dim of the cone 3, of its singular locus 0
+II.35: tangent cone minimally generated in degrees 1 2 2 ; multiplicity 4; dim of the cone 3, of its singular locus 0
+III.1: tangent cone minimally generated in degrees 1 2 2 ; multiplicity 4; dim of the cone 3, of its singular locus 0
+V.8: tangent cone minimally generated in degrees 1 2 2 ; multiplicity 4; dim of the cone 3, of its singular locus 0
+III.2 : one-dimensional components of Sing:  [w,v,u,t,x+y+z]
+III.10: one-dimensional components of Sing:  [xy-u2,w,v,t,z] [yz-v2,w,u,t,x] [xz-w2,v,u,t,y]
+III.15: one-dimensional components of Sing:  [xy-u2,w,v,t,z] [yz-v2,w,u,t,x] [xz-w2,v,u,t,y]
+IV.19 : one-dimensional components of Sing:  [xy-u2,w,v,t,z] [yz-v2,w,u,t,x] [xz-w2,v,u,t,y]
+######## Part E. V.3 and V.4 as (Z/2)^3-covers of (P^1)^3 ########
+=== V.3 a=5 ===
+  chart 000 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+  chart 001 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 010 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 011 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 100 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 101 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 110 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 111 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+=== V.4 a=6 ===
+  chart 000 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+  chart 001 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 010 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 011 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 100 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 101 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 110 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 111 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+=== V.3 a=2 (genericity) ===
+  chart 000 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+  chart 001 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 010 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 011 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 100 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 101 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 110 (1 = coordinate at infinity): dim Sing = 0, points 4, total length 4
+  chart 111 (1 = coordinate at infinity): dim Sing = 0, points 12, total length 12
+######## Part F. IV.22 and IV.23: sextic threefolds in P(1,1,1,1,2) ########
+=== IV.22  (a^2-p)(b^2-p)(c^2-p) = p t^4 ===
+  singular locus has dimension 1
+  component [a2c2+t4,p,b], dim of cone 2
+  component [b2c2+t4,p,a], dim of cone 2
+  component [a2b2+t4,p,c], dim of cone 2
+  component [c2-p,b+c,t], dim of cone 2
+  component [c2-p,b-c,t], dim of cone 2
+  component [c2-p,a-c,t], dim of cone 2
+  component [c2-p,a+c,t], dim of cone 2
+  component [b2-p,a+b,t], dim of cone 2
+  component [b2-p,a-b,t], dim of cone 2
+=== IV.23  (p-a^2)(p-b^2)(p-c^2) = p t^4 ===
+  singular locus has dimension 1
+  component [ac+t2,p,b], dim of cone 2
+  component [ac-t2,p,b], dim of cone 2
+  component [bc+t2,p,a], dim of cone 2
+  component [bc-t2,p,a], dim of cone 2
+  component [ab+t2,p,c], dim of cone 2
+  component [ab-t2,p,c], dim of cone 2
+  component [c2-p,b+c,t], dim of cone 2
+  component [c2-p,b-c,t], dim of cone 2
+  component [c2-p,a+c,t], dim of cone 2
+  component [c2-p,a-c,t], dim of cone 2
+  component [b2-p,a+b,t], dim of cone 2
+  component [b2-p,a-b,t], dim of cone 2
+######## Part G. Naive complete-intersection models of IV.20 and V.3 ########
+IV.20: dim X = 4, dim Sing(X) = 2
+V.3 in P^9: dim X = 3, dim Sing(X) = 2  (non-normal: singular along a surface)
+######## Part H. Canonicity of IV.22, IV.23, IV.16, IV.17 (b-functions) ########
+--- H1. IV.22 and IV.23 in the affine charts t = 1 and c = 1 of P(1,1,1,1,2) (a = 1, b = 1 by symmetry)
+  IV.22, t = 1: roots -1,-3/2, multiplicities 1,1   [17 s]
+  IV.22, c = 1: roots -1,-9/8,-5/4,-11/8,-3/2,-13/8,-7/4,-15/8,-2, multiplicities 1,1,2,1,2,1,2,1,1   [10 s]
+  IV.23, t = 1: roots -1,-3/2, multiplicities 1,1   [16 s]
+  IV.23, c = 1: roots -1,-9/8,-5/4,-11/8,-3/2,-13/8,-7/4,-15/8,-2, multiplicities 1,1,2,1,2,1,2,1,1   [11 s]
+--- H2. IV.16: the branch octic D of the (Z/2)^4-cover of P^3; points of multiplicity >= 3
+  multiplicity >= 3: 12 Galois orbits of points:
+    [z,y,x+y+z]  degree 1
+    [z3+zt2-t3,-z2+yt+zt,yz+yt+2zt-t2,y2-3zt+2t2,x+y+z]  degree 3
+    [t,z,x]  degree 1
+    [t,z,y]  degree 1
+    [t,y+z,x]  degree 1
+    [t,z,x+y]  degree 1
+    [t,y,x]  degree 1
+    [z3+2z2t+5zt2+t3,z2+3yt+3zt+2t2,yz-yt-2zt-t2,y2+zt,x+y+z]  degree 3
+    [z+t,y+t,x+t]  degree 1
+    [z3-2z2t+zt2+t3,-z2+yt+zt,yz-yt+t2,y2+zt,x+y+z]  degree 3
+    [z6-z5t+z4t2-z3t3+z2t4-zt5+t6,z4+yt3,yz2+z3-yzt-z2t+yt2+zt2-t3,y2+zt,z2+xt,xz2-yt2,xy+xz+yz-xt-yt-zt+t2,x2+yt]  degree 6
+    [t,y,x+z]  degree 1
+  multiplicity >= 4: 4 points:
+    [t,z,y]
+    [t,z,x]
+    [z,y,x]
+    [t,y,x]
+  [0 s]
+--- H3. Points where D has normal crossings: three smooth components with independent tangent planes
+  three cones x^2+yt, y^2+zt, z^2+xt: dependent at [1]
+  plane x+y+z, cones 1,2: dependent at [1]
+  plane x+y+z, cones 1,3: dependent at [1]
+  plane x+y+z, cones 2,3: dependent at [1]
+--- H4. Local log canonical thresholds lct = -(largest root) at the remaining points
+  (1:0:0:0), chart x = 1: t (y^2+zt)(z^2+t): roots -9/14,-3/4,-11/14,-13/14,-1,-15/14,-17/14,-5/4,-19/14,-3/2, multiplicities 1,1,1,1,3,1,1,1,1,1   [0 s]
+  (1:-1:0:0), local coordinates (u, z, t), u = x+y+z: u t (t+z^2): roots -3/4,-1,-5/4, multiplicities 1,3,1   [0 s]
+  (0:0:0:1), tangent cone (x+y+z)xyz (lct is lower semicontinuous): roots -3/4,-1,-5/4,-3/2, multiplicities 1,3,1,1   [0 s]
+######## Part I. V.6 on (P^1)^3: the special points and curves of the branch divisor ########
+--- chart 000 (1 = coordinate at infinity):
+   curve [v+2,u+2] on 3 components: PX PY G3 
+   curve [w+2,u+2] on 3 components: PX PZ G2 
+   curve [w+2,v+2] on 3 components: PY PZ G1 
+   curve [v,vw+u] on 3 components: G3 H1 H2 
+   curve [w,uw+v] on 3 components: G1 H3 H2 
+   curve [w,vw+u] on 3 components: G2 H3 H1 
+   special point [w,v,u]: G3 G1 G2 H3 H1 H2 
+   special point [w,v,u-1]: G1 H3 H2 
+   special point [w,v,u+1]: G1 H3 H2 
+   special point [w,v,u+2]: PX G1 H3 H2 
+   special point [w+1,v,u]: G3 H1 H2 
+   special point [w+1,v+2,u+2]: PX PY G3 H1 H2 
+   special point [w-1,v,u]: G3 H1 H2 
+   special point [w+4,v+2,u+2]: PX PY G3 H3 
+   special point [w,v-1,u]: G2 H3 H1 
+   special point [w,v+1,u]: G2 H3 H1 
+   special point [w,v+2,u]: PY G2 H3 H1 
+   special point [w+2,v,u]: PZ G3 H1 H2 
+   special point [w+2,v+1,u+2]: PX PZ G2 H3 H1 
+   special point [w+2,v+4,u+2]: PX PZ G2 H2 
+   special point [w+2,v+2,u+1]: PY PZ G1 H3 H2 
+   special point [w+2,v+2,u+2]: PX PY PZ G3 G1 G2 
+   special point [w+2,v+2,u+4]: PY PZ G1 H1 
+--- chart 100 (1 = coordinate at infinity):
+   curve [v+2,u+1/2] on 3 components: PX PY G3 
+   curve [w+2,u+1/2] on 3 components: PX PZ G2 
+   curve [w+2,v+2] on 3 components: PY PZ G1 
+   curve [w,uw+v] on 3 components: G1 H3 H2 
+   special point [w,v,u]: IX G1 H3 H2 
+   special point [w,v,u-1]: G1 H3 H2 
+   special point [w,v,u+1]: G1 H3 H2 
+   special point [w,v,2u+1]: PX G1 H3 H2 
+   special point [w+2,v+2,u]: IX PY PZ G1 
+   special point [w+2,v+2,u+1]: PY PZ G1 H3 H2 
+   special point [w+2,v+2,2u+1]: PX PY PZ G3 G1 G2 
+   special point [w+2,v+2,4u+1]: PY PZ G1 H1 
+   special point [w+1,v+2,2u+1]: PX PY G3 H1 H2 
+   special point [w+4,v+2,2u+1]: PX PY G3 H3 
+   special point [w+2,v+1,2u+1]: PX PZ G2 H3 H1 
+   special point [w+2,v+4,2u+1]: PX PZ G2 H2 
+--- chart 110 (1 = coordinate at infinity):
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [v,vw+u] on 4 components: IX IY H1 H2 
+   curve [v+1/2,u+1/2] on 3 components: PX PY G3 
+   curve [w+2,u+1/2] on 3 components: PX PZ G2 
+   curve [w+2,v+1/2] on 3 components: PY PZ G1 
+   special point [w+2,2v+1,u]: IX PY PZ G1 
+   special point [w+2,2v+1,u+1]: PY PZ G1 H3 H2 
+   special point [w+2,2v+1,2u+1]: PX PY PZ G3 G1 G2 
+   special point [w+2,2v+1,4u+1]: PY PZ G1 H1 
+   special point [w+1,v,u]: IX IY G1 G2 H1 H2 
+   special point [w+1,2v+1,2u+1]: PX PY G3 H1 H2 
+   special point [w,v,u]: IX IY H1 H2 
+   special point [w-1,v,u]: IX IY H1 H2 
+   special point [w+4,2v+1,2u+1]: PX PY G3 H3 
+   special point [w+2,v+1,2u+1]: PX PZ G2 H3 H1 
+   special point [w+2,4v+1,2u+1]: PX PZ G2 H2 
+   special point [w+2,v,u]: IX IY PZ H1 H2 
+   special point [w+2,v,2u+1]: IY PX PZ G2 
+--- chart 111 (1 = coordinate at infinity):
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [w,u] on 4 components: IX IZ H3 H1 
+   curve [w,u] on 4 components: IX IZ H3 H1 
+   curve [w,u] on 4 components: IX IZ H3 H1 
+   curve [v,u] on 4 components: IX IY H1 H2 
+   curve [w,v] on 4 components: IY IZ H3 H2 
+   curve [w,v] on 4 components: IY IZ H3 H2 
+   curve [w,v] on 4 components: IY IZ H3 H2 
+   curve [v,vw+u] on 4 components: IX IY H1 H2 
+   curve [w,vw+u] on 4 components: IX IZ H3 H1 
+   curve [w,uw+v] on 4 components: IY IZ H3 H2 
+   curve [v+1/2,u+1/2] on 3 components: PX PY G3 
+   curve [w+1/2,u+1/2] on 3 components: PX PZ G2 
+   curve [w+1/2,v+1/2] on 3 components: PY PZ G1 
+   special point [w,v,u]: IX IY IZ H3 H1 H2 
+   special point [w,v,u-1]: IY IZ H3 H2 
+   special point [w,v,u+1]: IY IZ G3 G2 H3 H2 
+   special point [w,v,2u+1]: IY IZ PX H3 H2 
+   special point [2w+1,2v+1,u]: IX PY PZ G1 
+   special point [2w+1,2v+1,u+1]: PY PZ G1 H3 H2 
+   special point [2w+1,2v+1,2u+1]: PX PY PZ G3 G1 G2 
+   special point [2w+1,2v+1,4u+1]: PY PZ G1 H1 
+   special point [w+1,v,u]: IX IY G1 G2 H1 H2 
+   special point [w+1,2v+1,2u+1]: PX PY G3 H1 H2 
+   special point [w-1,v,u]: IX IY H1 H2 
+   special point [4w+1,2v+1,2u+1]: PX PY G3 H3 
+   special point [w,v-1,u]: IX IZ H3 H1 
+   special point [w,v+1,u]: IX IZ G3 G1 H3 H1 
+   special point [2w+1,v+1,2u+1]: PX PZ G2 H3 H1 
+   special point [2w+1,4v+1,2u+1]: PX PZ G2 H2 
+   special point [w,2v+1,u]: IX IZ PY H3 H1 
+   special point [w,2v+1,2u+1]: IZ PX PY G3 
+   special point [2w+1,v,u]: IX IY PZ H1 H2 
+   special point [2w+1,v,2u+1]: IY PX PZ G2 
+   [0 s]
+######## Part J. V.1 and III.17: the singular points in characteristic 0 and 11 ########
+  V.1  , char 0: 11 points, total length 15;  orbits: 3x1 1x1 1x2 1x2 1x2 3x1 1x2 
+  V.1  , char 11: 11 points, total length 15;  orbits: 3x1 1x1 1x2 1x2 1x2 3x1 1x2 
+  V.1  , char 11: 11 points, total length 15;  orbits: 3x1 1x1 1x2 1x2 1x2 3x1 1x2 
+  III.17, char 0: 11 points, total length 15;  orbits: 1x2 1x2 1x2 1x1 1x2 3x1 3x1 
+  III.17, char 11: 11 points, total length 15;  orbits: 1x2 1x2 1x2 1x1 1x2 3x1 3x1 
+  III.17, char 11: 11 points, total length 15;  orbits: 1x2 1x2 1x2 1x1 1x2 3x1 3x1 

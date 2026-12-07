@@ -1,0 +1,83 @@
+=== Part 1: elliptic surfaces of Book VI ===
+VI.17  y^2 = x^3 + 4 t^3 (t+1)^3 (t^2+1)^2 (t-1):  chi = 2   (K3 surface)   minimal ord(Delta) at the places: [2, 6, 6, 4, 2]
+VI.19  y^2 = x^3 + 4 t^3 (t-1)^3 (t+1)^5:  chi = 2   (K3 surface)   minimal ord(Delta) at the places: [6, 6, 10, 2]
+VI.22  y^2 = x^3 + 16 t^5 (t+1)^5 (t-1):  chi = 2   (K3 surface)   minimal ord(Delta) at the places: [2, 10, 10, 2]
+VI.18  s^2 = 16 t^2(t+1)^2 w^6 - 8(t-1)(t^2+1):  chi = 3   (elliptic surface of Kodaira dimension 1)   minimal ord(Delta) at the places: [2, 1, 2, 1, 12]
+VI.20  s^2 = 2(t+1)(2t^2(t+1)w^6 - (t-1)^2):  chi = 3   (elliptic surface of Kodaira dimension 1)   minimal ord(Delta) at the places: [6, 1, 18]
+VI.21  s^2 = t(t+1)(t(t+1)w^6 - t + 1):  chi = 3   (elliptic surface of Kodaira dimension 1)   minimal ord(Delta) at the places: [1, 1, 24]
+VI.23  s^2 = m^4 + (2+16(c^3+c)^2) m^2 + 1:  chi = 3   (elliptic surface of Kodaira dimension 1)   minimal ord(Delta) at the places: [4, 4, 2, 12]
+=== Part 2: genus-one curves ===
+VI.6  A+p=a  :  s^2 = t^4 + 4*a*t^3 - 2*t^2 - 4*a*t + 1;  disc_t = [a, 4; 4*a^2 + 1, 1]
+VI.7  A-p=a  :  s^2 = t^4 + 4*a*t^3 - 2*t^2 - 4*a*t + 1;  disc_t = [a, 4; 4*a^2 + 1, 1]
+VI.8  A+p+b=a:  s^2 = t^4 + (4*a + 4)*t^3 + 2*t^2 + (-4*a - 4)*t + 1;  disc_t = [a, 2; a + 1, 2; a + 2, 2]
+VI.9  A-p-b=a:  s^2 = t^4 + (4*a + 4)*t^3 + 2*t^2 + (-4*a - 4)*t + 1;  disc_t = [a, 2; a + 1, 2; a + 2, 2]
+VI.10 A+h+p=a:  s^2 = 4*t^4 + 4*a*t^3 - 4*a*t;  disc_t = [a, 4; 4*a^2 - 27, 1]
+VI.10 A+h+b=a:  s^2 = t^4 + (4*a + 4)*t^3 + 6*t^2 + (-4*a + 4)*t + 1;  disc_t = [a, 4; 4*a^2 - 27, 1]
+VI.11 A-h-p=a:  s^2 = 4*t^4 + 4*a*t^3 - 4*a*t;  disc_t = [a, 4; 4*a^2 - 27, 1]
+VI.11 A-h-b=a:  s^2 = t^4 + (4*a + 4)*t^3 + 6*t^2 + (-4*a + 4)*t + 1;  disc_t = [a, 4; 4*a^2 - 27, 1]
+IV.24  disc of t^3 - t - a^2/4: Mat([27*a^4 - 64, 1])
+IV.25  F = -8*x^3 + 23*z*x^2 + (4*z*w - 25*z^2)*x + 8*z^3;  gradient at (0:0:1): [0, 0, 0];  quadratic part there: 4*x*z (non-degenerate: a node, so F = 0 is rational)
+=== Part 3: IV.32 for general a ===
+det(l A + m B) = [m, 1; l, 1; l - m, 1; l + m, 1; (l + m)*a + (-l + m), 1]
+discriminant of det(l A + B) in l: [a, 2; a + 1, 2]
+=== Part 4: V.1 and III.17 ===
+III.17, lines v = m u:  chi = 2
+    I1* at m - 1
+    I8 at m
+    I1* at m + 1
+    I2 at oo
+    rank of the fibre root lattice: 18  (extremal: rho = 20, MW finite);  product of the discriminants: Mat([2, 8])
+V.1, planes through u = v = w:  chi = 2
+    I4 at l
+    I8 at l + 1
+    I2 at l + 2
+    I1 at l^2 - 4*l - 4  (2 places)
+    I8 at oo
+    rank of the fibre root lattice: 18  (extremal: rho = 20, MW finite);  product of the discriminants: Mat([2, 9])
+III.17: P with x = -15*m^4 + 27*m^2 - 12:  y^2 = [m - 1, 4; m, 4; m + 1, 4],  y in Qbar[m]: 1
+    x(2P) = -6*m^4 + 18*m^2 - 12,  2P is 2-torsion (x^3+Ax+B = 0 there): 1
+    the other 2-torsion x-values: discriminant [m - 1, 3; m + 1, 3] is a square in Qbar[m]: 0
+    m = -1: singular point of the fibre at x = 0, x_P = 0
+    m = 0: singular point of the fibre at x = -12, x_P = -12
+    m = 1: singular point of the fibre at x = 0, x_P = 0
+    m = oo: singular point at x = 3, leading coefficient of x_P = -15
+V.1: R with x = 12*l^4 + 144*l^3 + 336*l^2 + 240*l + 48:  y^2 = [l, 2; l + 1, 6; l + 2, 2],  y in Qbar[l]: 1
+    x(2R) = 12*l^4 + 48*l^2 + 96*l + 48, x(4R) = 12*l^4 - 96*l^2 - 192*l - 96, 4R is 2-torsion: 1  => R has order 8
+=== Part 5: IV.20 ===
+x1 x2 + 1 in the z-coordinates: [z2 - 1, -1; z1 - 1, -1; z1 + z2, 1]
+IV.20: 4096 point types, non-canonical: 0;  smallest discrepancy of an exceptional divisor: 0 (e.g. z = [1, 1, 1, -1], flat of codim 4 in 6 hyperplanes, unramified)
+IV.20: h^q(O_W'), q = 0..4: [1, 0, 0, 0, 1]
+IV.20: E_m = Jac((x^2-1)(y^2-1) = m):  chi = 1
+    I1 at m - 1
+    I4 at m
+    I1* at oo
+    rank of the fibre root lattice: 8;  product of the discriminants: Mat([2, 4])
+=== Part 6: V.5 and V.6 ===
+V.5: E: t^2 = s^4 + 1 has j = 1728
+V.5: fibre over (P,Q): rank over F_2 = 5 of 5 generators; 7 branch points, so 2g - 2 = 2^5 (-2) + 7 2^4, g = 25
+V.5: the moving branch points r1, r2, r3 = [-Q/(Q*P + 1), -P/(Q*P + 1), (-P - Q)/(Q*P)];  Jacobian det of (P,Q) -> (r1, r2): Mat([Q*P - 1, 1])
+V.6 O (0,0,0)      x1  ["G3", "G1", "G2", "H3", "H1", "H2"] arrangement min discrepancy  -1;  tangent-cone lct 1/2
+V.6 A (1,0,0)      x3  ["G1", "H3", "H2"]                   arrangement min discrepancy  -2 (not valid: shared tangent plane);  tangent-cone lct 1/3
+V.6 A' (-1,0,0)    x3  ["G1", "H3", "H2"]                   arrangement min discrepancy  -1 (not valid: shared tangent plane);  tangent-cone lct 1/2
+V.6 B (-2,0,0)     x3  ["PX", "G1", "H3", "H2"]             arrangement min discrepancy   0;  tangent-cone lct 2/3
+V.6 C (-2,-2,-2)   x1  ["PX", "PY", "PZ", "G3", "G1", "G2"] arrangement min discrepancy  -1;  tangent-cone lct 1/2
+V.6 D (-1,-2,-2)   x3  ["PY", "PZ", "G1", "H3", "H2"]       arrangement min discrepancy   0;  tangent-cone lct 3/5
+V.6 E (-4,-2,-2)   x3  ["PY", "PZ", "G1", "H1"]             arrangement min discrepancy   0;  tangent-cone lct 2/3
+V.6 F (oo,0,0)     x3  ["IX", "G1", "H3", "H2"]             arrangement min discrepancy   0;  tangent-cone lct 2/3
+V.6 G (oo,-2,-2)   x3  ["IX", "PY", "PZ", "G1"]             arrangement min discrepancy   0;  tangent-cone lct 2/3
+V.6 H (oo,oo,-1)   x3  ["IX", "IY", "G1", "G2", "H1", "H2"] arrangement min discrepancy  -1 (not valid: shared tangent plane);  tangent-cone lct 1/2
+V.6 I (oo,oo,0)    x3  ["IX", "IY", "H1", "H2"]             arrangement min discrepancy  -1 (not valid: shared tangent plane);  tangent-cone lct 1/2
+V.6 J (oo,oo,1)    x3  ["IX", "IY", "H1", "H2"]             arrangement min discrepancy  -1 (not valid: shared tangent plane);  tangent-cone lct 1/2
+V.6 K (oo,oo,-2)   x3  ["IX", "IY", "PZ", "H1", "H2"]       arrangement min discrepancy  -1;  tangent-cone lct 1/2
+V.6 L (oo,oo,oo)   x1  ["IX", "IY", "IZ", "H3", "H1", "H2"] arrangement min discrepancy  -1 (not valid: shared tangent plane);  tangent-cone lct 1/2
+V.6 count (coefficients of n^3): sections 27/8, conditions <= 9/16 (lines) + 121/48 (points) = 37/12, so P_n >= 7/24 n^3 + O(n^2)
+=== Part 7: V.1 and III.17 modulo p ===
+p = 11:  #V.1(F_11) = 141 = 9 mod 11 (ordinary);  #III.17(F_11) = 155 = 1 mod 11 (supersingular)
+=== Part 8: the Fano threefolds of degree 8 ===
+II.32: the plane lies on X: 1;  det of the inverse system = Mat([t8^3 - 8*c8*b8*a8, 1]);  the inverse lands on X: 1
+III.12: 8(xy+zt), 8(xz+yt), 8(xt+yz) = [A8^2 + (B8^2 + (-C8^2 - D8^2)), A8^2 + (-B8^2 + (C8^2 - D8^2)), A8^2 + (-B8^2 + (-C8^2 + D8^2))]  (A, B, C, D = A8, B8, C8, D8)
+V.27 (x,y,z,t,u,v,w): collinear triples [[1, 4, 6], [1, 5, 7], [2, 4, 7], [2, 5, 6], [3, 4, 5], [3, 6, 7]];  triples through each point [2, 2, 2, 3, 3, 3, 3]
+III.12 (A,B,C,D,u,v,w): collinear triples [[1, 2, 5], [1, 3, 6], [1, 4, 7], [2, 3, 7], [2, 4, 6], [3, 4, 5]];  triples through each point [3, 3, 3, 3, 2, 2, 2]
+V.27: Q1 - Q2 on Lambda_l = 0;  Q1 on the planes = 0
+V.27: conic w8^2 = A(p,q); its discriminant factors as [m8, -2; l8 - I, 1; l8 + I, 1; l8 + (-2*m8 - 1), 1; l8 + (2*m8 - 1), 1; l8 + (-2*m8 + 1), 1; l8 + (2*m8 + 1), 1]
+V.27: at m = (1+l)/2: A = (1/4*q8^2*l8^2 + 1/2*q8*p8*l8 + 1/4*p8^2) = (p + l q)^2/4: 1
