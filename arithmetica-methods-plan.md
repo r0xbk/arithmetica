@@ -14,14 +14,21 @@ construction is read as a rational map φ from a parameter space to X, by the tw
 2. at each choice subject to a condition alluded to in the text, substitute the generic solution of that
    condition, in the generality in which the *Arithmetica* itself can solve it.
 
-## Conventions (decided)
+## Conventions
 
-- **Given numbers are parameters.** Diophantus means each problem in general, and picks values only for
+**All conventions are provisional working tools.** The goal is to understand Diophantus' arguments in
+terms of modern algebraic geometry. The two rules, the levels below, the outcome classes, and even the
+assumption that each construction amounts to a rational map from an affine space to X serve that goal.
+They are not canon: revise them whenever a problem calls for it, and say so in the note.
+
+
+- **Given numbers are parameters** (decided by the author). Diophantus means each problem in general, and picks values only for
   ease of exposition (his notation allows one unknown at a time). So X is a family X_a, and conditions on a
   are recorded.
 - **Faithfulness.** The *Arithmetica* is a textbook: applying Diophantus' own ideas where he does not tell
   us to is faithful; our own creativity is not. Which interpretations count is **not decided** (see the open
-  questions), so each problem is read at up to four levels and the outcome is reported per level:
+  questions), so each problem is read at up to four levels (a provisional classification) and the
+  outcome is reported per level:
   - **L** (literal): his steps in general form; a number is a parameter if his later steps work for every
     value of it; stated conditions are solved generically; other numbers keep his values.
   - **R** (implicit): also rule 2 for conditions his steps need but the text does not state.

@@ -33,6 +33,12 @@ the inventory.
 
 = Conventions <sec-conv>
 
+#note[*Working assumptions.* The aim is to understand Diophantus' arguments in terms of modern
+algebraic geometry. Everything in this section is a tool for that purpose, and provisional: the
+two rules of the preprint, the levels of interpretation, and the classes of outcomes. They will be
+revised when a problem calls for it. Even the assumption that each of Diophantus' constructions
+amounts to a rational map from an affine space to $X$ is a working assumption.]
+
 *From a solution to a map.* The preprint @preprint (§1) reads Diophantus' solutions by two rules:
 #enum(numbering: "(i)",
   [at each point where Diophantus makes a seemingly arbitrary choice, substitute a general
@@ -41,7 +47,7 @@ the inventory.
   substitute the generic solution of that condition, in the generality in which the _Arithmetica_
   itself can solve it.])
 
-Rule (ii) is recursive, with rule (i) as its base case. The result is a rational map
+Rule (ii) is recursive, with rule (i) as its base case. The result is assumed to be a rational map
 $phi : AA^m arrow.r.dashed X$ over $QQ$, and the points obtained are $phi(QQ^m)$ (where $phi$ is defined).
 
 *Given numbers.* Many problems contain a "given number", and Diophantus always picks a value for
@@ -54,7 +60,7 @@ condition on $a$ that the construction needs.
 examples. So applying his own ideas where he does not tell us to stays faithful to the work, but
 adding ideas of our own does not. The rules leave room for interpretation, and how much of it is
 acceptable is not settled here. Instead every problem is read at up to four levels, and the outcome
-is reported at each level where it differs:
+is reported at each level where it differs. The levels are a provisional classification:
 
 #table(columns: (auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Level*], [*What is allowed*],
@@ -69,7 +75,7 @@ is reported at each level where it differs:
     Fermat's iteration. Reported separately, and never credited to Diophantus.],
 )
 
-*Outcomes.* For each level, with $X$ of dimension $d$:
+*Outcomes.* For each level, with $X$ of dimension $d$, provisionally:
 
 #table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Outcome*], [*Meaning*], [*In the preprint*],
@@ -315,8 +321,9 @@ K3 surfaces (inventory, §2.2). III.17 and IV.18 are in the preprint.
 
 A K3 surface is not unirational: it has a nonzero holomorphic 2-form, which a dominant rational map
 from $PP^2$ would pull back to a nonzero 2-form on a rational surface, and rational surfaces have
-none. So at every level the image of Diophantus' construction is a curve or a set of points, and the
-question becomes which curves he finds. In eleven of the twelve problems his construction has exactly
+none. So, as long as Diophantus' constructions are rational maps from an affine space (the working
+assumption of §1), their image is a curve or a set of points at every level, and the question becomes
+which curves he finds. In eleven of the twelve problems his construction has exactly
 one free parameter, and the image is a rational curve (Comp.); in VI.17 it is a single point.
 
 == The constructions
