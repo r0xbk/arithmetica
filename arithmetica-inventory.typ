@@ -41,8 +41,9 @@ survive in Greek), including the lemmas and corollaries, in the numbering of Hea
 follows Tannery. For each problem it writes the problem as a system of equations and says what
 the variety is: a point, a line, a conic, a curve of genus one, a del Pezzo, K3 or elliptic
 surface, a Fano or Calabi--Yau threefold, and so on. It continues the preprint _Diophantus
-revisited_ (arXiv:1509.06138), which treated II.20, II.31, III.17, IV.18, IV.32 and V.29, and
-the note `diophantus-k3.typ`, which proved the K3 claims for III.17 and IV.18 by hand.
+revisited_ (arXiv:1509.06138), which treated II.20, II.31, III.17, IV.18, IV.32 and V.29. Its
+claims that III.17 and IV.18 are K3 surfaces, with singularities $2A_3 + 9A_1$ and $2D_4$, are
+confirmed here (Cert. A and Lemma 3.16).
 
 *Answer in brief.* Book I is linear apart from the following. I.27, I.28 and I.30 are genuine
 quadratic equations in one unknown. Diophantus writes the two numbers as $a/2 plus.minus d$,
@@ -131,7 +132,6 @@ better model where the closure is bad (§3.6).
   [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
     never used as a step in a proof.],
   [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
-  [DK3], [proved by hand in `diophantus-k3.typ`.],
   [Pre], [treated in the preprint arXiv:1509.06138 (classification as stated there).],
   [Claim], [conditional: the hypothesis is stated in the row or in §3.],
   [Conj.], [expected, not proved.],
@@ -160,14 +160,18 @@ Cert. A).
 
 == K3 surfaces
 
+The models of III.14--V.2 below are complete intersections with $omega = cal(O)$ or double sextic
+planes, and their singularities are rational double points, so their minimal resolutions are K3
+surfaces (Lemma 3.16). VI.17, VI.19 and VI.22 are elliptic surfaces with $chi(cal(O)) = 2$.
+
 #table(columns: (auto, 1fr, auto, auto), stroke: 0.4pt + luma(170), inset: 3pt,
   [*Problem*], [*Model*], [*Singularities*], [*Status*],
-  [III.14], [$(2,2,2) subset PP^5$], [smooth], [Cert. A],
-  [III.17, III.18], [$(2,2,2) subset PP^5$; III.18 $tilde.equiv$ III.17 over $QQ$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$], [$2A_3 + 9A_1$], [DK3, Cert. A, C 3.12],
-  [IV.18], [$(3,2) subset PP^4$], [$2D_4$], [DK3, Cert. A],
-  [IV.26, IV.27], [double sextic plane; IV.27 $tilde.equiv$ IV.26 over $QQ$], [$9A_2$], [Cert. B],
-  [IV.28], [double sextic plane], [$3A_2 + D_4$], [Cert. B],
-  [V.1, V.2], [quartic in $PP^3$; one surface over $overline(QQ)$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$], [$2A_3 + 9A_1$], [Cert. A, C 3.12],
+  [III.14], [$(2,2,2) subset PP^5$], [smooth], [Cert. A, L 3.16],
+  [III.17, III.18], [$(2,2,2) subset PP^5$; III.18 $tilde.equiv$ III.17 over $QQ$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$], [$2A_3 + 9A_1$], [Cert. A, L 3.16, C 3.12],
+  [IV.18], [$(3,2) subset PP^4$], [$2D_4$], [Cert. A, L 3.16],
+  [IV.26, IV.27], [double sextic plane; IV.27 $tilde.equiv$ IV.26 over $QQ$], [$9A_2$], [Cert. B, L 3.16],
+  [IV.28], [double sextic plane], [$3A_2 + D_4$], [Cert. B, L 3.16],
+  [V.1, V.2], [quartic in $PP^3$; one surface over $overline(QQ)$; $rho = 20$, $T = chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$], [$2A_3 + 9A_1$], [Cert. A, L 3.16, C 3.12],
   [VI.17, VI.19, VI.22], [elliptic, $j = 0$, $chi = 2$], [], [Comp. G1],
 )
 V.1 and V.2 have the same configuration of singularities as III.17, but they are not
@@ -785,6 +789,33 @@ give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
 $H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So there is no
 intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
 Prokhorov's non-rational ones, which have class groups of rank at most 3.
+
+== The K3 criterion <sec-k3crit>
+
+#thm[Lemma 3.16 (K3 criterion).][Let $X$ be a surface over a field $k$ of characteristic 0, either a
+complete intersection of hypersurfaces of degrees $d_1, dots, d_(n-2)$ in $PP^n$ with
+$sum d_i = n + 1$, or a double plane $s^2 = B(u, v, z)$ with $B$ a sextic, viewed as a sextic in
+$PP(1, 1, 1, 3)$. If the singular points of $X_(overline(k))$ are rational double points, then the
+minimal resolution $Y$ of $X$ is a K3 surface.]
+
+_Proof._ The double plane misses the singular point $(0 : 0 : 0 : 1)$ of $PP(1, 1, 1, 3)$, since
+$s^2 = B(0, 0, 0) = 0$ forces $s = 0$. So in both cases $X$ is a complete intersection in the
+smooth part of a (weighted) projective space. It is Cohen--Macaulay with isolated singularities,
+so it satisfies $S_2$ and $R_1$ and is normal by Serre's criterion. The Koszul resolution of
+$cal(O)_X$, together with $H^i (cal(O)(m)) = 0$ for $0 < i < $ the dimension of the ambient space
+(which also holds in weighted projective space), gives $H^0 (X, cal(O)_X) = k$ and
+$H^1 (X, cal(O)_X) = 0$. Adjunction gives $omega_X tilde.equiv cal(O)_X (sum d_i - n - 1) = cal(O)_X$,
+resp. $cal(O)_X (6 - 1 - 1 - 1 - 3) = cal(O)_X$. So $X_(overline(k))$ is connected and normal, hence
+integral. Rational double points are rational Gorenstein singularities, and the minimal
+resolution $f : Y -> X$ is crepant, so $omega_Y = f^* omega_X tilde.equiv cal(O)_Y$. As
+$f_* cal(O)_Y = cal(O)_X$ ($X$ is normal) and $R^1 f_* cal(O)_Y = 0$ (the singularities are
+rational), the Leray spectral sequence gives $H^1 (Y, cal(O)_Y) tilde.equiv H^1 (X, cal(O)_X) = 0$.
+So $Y$ is a K3 surface. Over $k$ the minimal resolution exists and commutes with the base change to
+$overline(k)$: it is unique, hence Galois-stable, and $k$ is perfect. #h(1fr) $square$
+
+The lemma applies to III.14 (smooth), III.17, III.18 and IV.18 (complete intersections of three
+quadrics in $PP^5$ and of a cubic and a quadric in $PP^4$), V.1 and V.2 (quartics in $PP^3$) and
+IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
 #pagebreak()
 = Book I <sec-b1>
 
@@ -888,11 +919,11 @@ Prokhorov's non-rational ones, which have class groups of rank at most 3.
   [III.11], [$x y - a$ etc. ($a = 10$)], [$x y - a = u^2$ etc.], [rational over $QQ(sqrt(-a))$], [L 3.2],
   [III.12], [$x y + z$ etc.], [$x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$], [Fano $(2,2,2) subset PP^6$, 24 nodes; *rational*], [Cert. C, C 3.15],
   [III.13], [$x y - z$ etc.], [signs changed], [Fano, 24 nodes ($tilde.equiv$ III.12); *rational*], [Cert. C, C 3.15],
-  [III.14], [$x y + z^2$ etc. (homogeneous)], [$x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$], [*smooth K3*, degree 8 in $PP^5$], [Cert. A],
+  [III.14], [$x y + z^2$ etc. (homogeneous)], [$x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$], [*smooth K3*, degree 8 in $PP^5$], [Cert. A, L 3.16],
   [III.15], [$x y + x + y$ etc.], [$(x+1)(y+1) - 1 = u^2$ etc.], [rational over $QQ(i)$ ($tilde.equiv$ III.11, $a = 1$)], [L 3.2],
   [III.16], [$x y - x - y$ etc.], [$(x-1)(y-1) - 1 = u^2$ etc.], [rational over $QQ(i)$], [L 3.2],
-  [III.17], [$x y + x + y$, $x y + x$, $x y + y$], [$x y + x + y = u^2$, $x y + x = v^2$, $x y + y = w^2$], [*K3*, $2A_3 + 9A_1$, $rho = 20$], [DK3, Cert. A, C 3.12],
-  [III.18], [$x y - x$, $x y - y$, $x y - x - y$], [signs changed], [*K3* ($tilde.equiv$ III.17 over $QQ$)], [DK3, Cert. A, L 3.1],
+  [III.17], [$x y + x + y$, $x y + x$, $x y + y$], [$x y + x + y = u^2$, $x y + x = v^2$, $x y + y = w^2$], [*K3*, $2A_3 + 9A_1$, $rho = 20$], [Cert. A, L 3.16, C 3.12],
+  [III.18], [$x y - x$, $x y - y$, $x y - x - y$], [signs changed], [*K3* ($tilde.equiv$ III.17 over $QQ$)], [Cert. A, L 3.1],
   [III.19], [four numbers, $s^2 plus.minus x_i$ squares], [$s^2 + x_i = u_i^2$, $s^2 - x_i = v_i^2$ ($i = 1..4$)], [rational fourfold], [L 3.2],
   [III.20], [repeats II.15], [], [quadric surface], [el.],
   [III.21], [repeats II.14], [], [quadric surface], [el.],
@@ -918,7 +949,7 @@ Prokhorov's non-rational ones, which have class groups of rank at most 3.
   [IV.15], [$(x + y) z$ etc. given], [$(x+y)z = a$, $(y+z)x = b$, $(z+x)y = c$], [point(s)], [el.],
   [IV.16], [$s$ square, $x^2 + y$ etc. squares], [$s = r^2$, $x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$], [*Calabi--Yau*, $(2,2,2,2) subset PP^7$], [C 3.11],
   [IV.17], [$s$ square, $x^2 - y$ etc.], [signs changed], [*Calabi--Yau* ($tilde.equiv$ IV.16)], [C 3.11, L 3.1],
-  [IV.18], [$x^3 + y$ a cube, $y^2 + x$ a square], [$x^3 + y = u^3$, $y^2 + x = v^2$], [*K3*, $2 D_4$], [Pre, DK3, Cert. A],
+  [IV.18], [$x^3 + y$ a cube, $y^2 + x$ a square], [$x^3 + y = u^3$, $y^2 + x = v^2$], [*K3*, $2 D_4$], [Pre, Cert. A, L 3.16],
   [IV.19], [$x y + 1$ etc. squares (triples)], [$x y + 1 = u^2$, $y z + 1 = v^2$, $z x + 1 = w^2$], [rational over $QQ$], [L 3.2],
   [IV.20], [four numbers, $x_i x_j + 1$ squares (quadruples)], [six equations $x_i x_j + 1 = u_(i j)^2$], [*Calabi--Yau fourfold*, $(ZZ\/2)^6$-cover of $(PP^1)^4$], [C 3.13],
   [IV.21], [in proportion, differences squares], [$x z = y^2$, $y - x = a^2$, $z - y = b^2$, $z - x = c^2$], [cone over the conic $a^2 + b^2 = c^2$: rational surface], [el.],
@@ -926,9 +957,9 @@ Prokhorov's non-rational ones, which have class groups of rank at most 3.
   [IV.23], [$x y z - x$ etc.], [$x y z - x = u^2$ etc.], [*Calabi--Yau* ($tilde.equiv$ IV.22)], [C 3.10],
   [IV.24], [divide $a$; product = cube minus side], [$x + y = a$, $x y = c^3 - c$], [*elliptic curve* ($27 a^4 != 64$); the tangent method], [Comp. G2],
   [IV.25], [divide $a = 4$; product a cube with side = sum of differences], [$s = 4$, $x y z = 8 (x - z)^3$], [nodal plane cubic: rational], [Comp. G2],
-  [IV.26], [$x y + x$, $x y + y$ cubes], [$x(y + 1) = u^3$, $y(x + 1) = v^3$], [*K3*, double sextic, $9A_2$], [Cert. B],
+  [IV.26], [$x y + x$, $x y + y$ cubes], [$x(y + 1) = u^3$, $y(x + 1) = v^3$], [*K3*, double sextic, $9A_2$], [Cert. B, L 3.16],
   [IV.27], [$x y - x$, $x y - y$ cubes], [$x(y - 1) = u^3$, $y(x - 1) = v^3$], [*K3* ($tilde.equiv$ IV.26)], [Cert. B, L 3.1],
-  [IV.28], [$x y plus.minus (x + y)$ cubes], [$x y + x + y = u^3$, $x y - x - y = v^3$], [*K3*, $3 A_2 + D_4$], [Cert. B],
+  [IV.28], [$x y plus.minus (x + y)$ cubes], [$x y + x + y = u^3$, $x y - x - y = v^3$], [*K3*, $3 A_2 + D_4$], [Cert. B, L 3.16],
   [IV.29], [four squares, $sum x_i^2 + sum x_i = a$], [$sum x_i^2 + sum x_i = a$], [quadric threefold: rational], [el.],
   [IV.30], [$sum x_i^2 - sum x_i = a$], [], [quadric threefold], [el.],
   [IV.31], [divide 1; $(x + a)(y + b)$ a square], [$x + y = 1$, $(x + a)(y + b) = u^2$], [conic], [el.],
@@ -949,8 +980,8 @@ Prokhorov's non-rational ones, which have class groups of rank at most 3.
 = Book V <sec-b5>
 
 #bk(
-  [V.1], [G.P., each minus $a$ a square ($a = 12$)], [$x = u^2 + a$, $y = v^2 + a$, $z = w^2 + a$, $x z = y^2$], [*K3*: quartic $(u^2 + a)(w^2 + a) = (v^2 + a)^2$, $2A_3 + 9A_1$, $rho = 20$, $tilde.equiv.not$ III.17], [Cert. A, C 3.12],
-  [V.2], [G.P., each plus $a$ ($a = 20$)], [$(u^2 - a)(w^2 - a) = (v^2 - a)^2$], [*K3* ($tilde.equiv$ V.1 over $overline(QQ)$)], [Cert. A],
+  [V.1], [G.P., each minus $a$ a square ($a = 12$)], [$x = u^2 + a$, $y = v^2 + a$, $z = w^2 + a$, $x z = y^2$], [*K3*: quartic $(u^2 + a)(w^2 + a) = (v^2 + a)^2$, $2A_3 + 9A_1$, $rho = 20$, $tilde.equiv.not$ III.17], [Cert. A, L 3.16, C 3.12],
+  [V.2], [G.P., each plus $a$ ($a = 20$)], [$(u^2 - a)(w^2 - a) = (v^2 - a)^2$], [*K3* ($tilde.equiv$ V.1 over $overline(QQ)$)], [Cert. A, L 3.16],
   [V.3], [each and each product plus $a$ squares ($a = 5$)], [$x + a = r^2$, ..., $x y + a = u^2$, ...], [*Calabi--Yau* with 24 nodes], [C 3.7],
   [V.4], [the same with $-a$ ($a = 6$)], [], [*Calabi--Yau* with 24 nodes], [C 3.7],
   [V.5], [three squares; product of two plus their sum, or plus the third, a square], [$X = x^2$ etc.; $X Y + X + Y = sq$, $X Y + Z = sq$ (cyclic)], [*general type* (genus-25 curves over a Kummer K3)], [C 3.14],
