@@ -150,7 +150,7 @@ Not examined: level T, i.e. the other
 standard substitutions of the *Arithmetica* for a quartic with square end coefficients (they would give
 further isolated points).
 
-### Batch 5: threefolds and fourfolds ◐
+### Batch 5: threefolds and fourfolds ✓
 
 Regrouped by the inventory's geometry (the first grouping was loose): 5a rational threefolds (including the Fano
 threefolds of degree 8) and the rational fourfold III.19; 5b the cubic threefolds V.15-17; 5c the Calabi-Yau
@@ -196,6 +196,15 @@ V.7, V.7, V.8) and the general-type threefolds V.5, V.6.
 | V.21, V.24 | a curve (Heath's reconstruction of "this is easy") | | same squares |
 | V.22, V.25; V.23, V.26 | a single point (auxiliary step not general) | | same squares |
 
+5d ✓ (Kummer and general type, note §6.16):
+
+| Problem | Level L |
+|---|---|
+| Lemma II to V.7, V.7, V.8 | a rational curve (the one parameter of Lemma I; V.8 reproduces Tannery's 781543) |
+| V.5, V.6 | a rational curve (the Porism; V.6 = the Porism's numbers plus 2) |
+
+Diophantus' numbers for III.1, V.21-23, V.27, V.28 were read on Heath's page images (the OCR garbles them).
+
 ### Families revisited (batches 1-3) ✓
 
 In the note: the overview table in §1.1, and a paragraph "On the family" in the section of each problem.
@@ -223,5 +232,8 @@ Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are
 - Rationality over Q of IV.32 and VI.3-5 (where Diophantus gives degree 2 resp. 4) is not settled.
 
 ## Found along the way
+
+- **III.1 is rational over Q** (Batch 5a): Diophantus' construction with II.9 used for the second number as well
+  (level T) is birational over Q. The inventory only claims rationality over Q(i); it could be sharpened (on main).
 
 - The preprint's formula for II.20 has a slip: the denominator is 4λ³ − 4λμ + 1, not 4λ³ − 2λμ + 1.

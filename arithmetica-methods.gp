@@ -1301,6 +1301,64 @@ V3(aa) =
   printf("V.23: x = %s, the squares %s: each minus the product a square: %s\n", r23, Str(S23), if (ok23, "yes", "NO"));
 }
 
+\\ ---------------------------------------------------------------- Kummer threefolds: Lemma II to V.7, V.7, V.8
+\\ Lemma I to V.7: two numbers with a^2 + ab + b^2 a square: (x, 1) and x^2 + x + 1 = (x - 2)^2, x = 3/5: (3, 5), c = 7.
+\\ Lemma II: the triangles formed from (c, a), (c, b), (c, a + b) have equal areas abc(a + b): (40, 42, 58), (24, 70, 74),
+\\ (15, 112, 113), area 840.  Level L: the square (x - rho)^2 free.  The triangle from (m, n) is n^2 (t^2 + 1, t^2 - 1, 2t)
+\\ with t = m/n, area n^4 t (t^2 - 1); the inventory's model: g(t) = t(t^2 - 1), k_2^2 g(t_2) = g(t_1) = k_3^2 g(t_3).
+LemII() =
+{
+  my(a0 = (rho^2 - 1)/(1 + 2*rho), b0 = 1, c0 = rho - a0);   \\ a^2 + a + 1 = (a - rho)^2, c = rho - a
+  [a0, b0, c0];
+}
+{
+  my(g = (tt) -> tt*(tt^2 - 1), abc = LemII(), a0 = abc[1], b0 = abc[2], c0 = abc[3]);
+  if (a0^2 + a0*b0 + b0^2 != c0^2, error("Lemma I"));
+  \\ triangles from (c, a), (c, b), (a + b, c): t = c/a, c/b, (a + b)/c and n = a, b, c
+  my(ts = [c0/a0, c0/b0, (a0 + b0)/c0], ns = [a0, b0, c0], ar = vector(3, i, ns[i]^4*g(ts[i])));
+  printf("Lemma II to V.7: the three areas are equal: %s\n", if (ar[1] == ar[2] && ar[2] == ar[3], "yes", "NO"));
+  my(E = [k^2*g(t) - g(s), m^2*g(n) - g(s)], vars = [s, t, n, k, m]);   \\ s = t_1, t = t_2, n = t_3, k = k_2/k_1, m = k_3/k_1
+  report("Lemma II to V.7", E, vars, [ts[1], ts[2], ts[3], (ns[2]/ns[1])^2, (ns[3]/ns[1])^2], [rho], 3, 0, [2], [7/3, 7/5, 8/7]);
+  \\ V.7: the numbers are the hypotenuses h_i x, their sum 4 A x^2 (h^2 +- 4A = (p +- b)^2)
+  my(H = vector(3, i, ns[i]^2*(ts[i]^2 + 1)), Pp = vector(3, i, ns[i]^2*(ts[i]^2 - 1)), Bb = vector(3, i, 2*ns[i]^2*ts[i]), A0 = ar[1]);
+  my(x0 = vecsum(H)/(4*A0), S = vecsum(H)*x0);
+  my(E7 = concat(vector(3, i, [X1, X2, X3][i]^2 + (X1 + X2 + X3) - [R1, R2, R3][i]^2), vector(3, i, [X1, X2, X3][i]^2 - (X1 + X2 + X3) - [S1, S2, S3][i]^2)));
+  my(vars7 = [X1, X2, X3, R1, R2, R3, S1, S2, S3]);
+  my(phi7 = concat([H*x0, vector(3, i, (Pp[i] + Bb[i])*x0), vector(3, i, (Pp[i] - Bb[i])*x0)]));
+  report("V.7", E7, vars7, phi7, [rho], 3, 0, [2], [203/48, 259/48, 791/96]);
+  \\ V.8: three numbers whose pairwise products are the squares h_i^2 (the Lemma: N_1 = h_1 h_2/h_3 etc.), times x; sum 4 A x^2
+  my(N = [H[1]*H[2]/H[3], H[1]*H[3]/H[2], H[2]*H[3]/H[1]], x8 = vecsum(N)/(4*A0));
+  my(prods = [N[1]*N[2], N[1]*N[3], N[2]*N[3]], hsq = [H[1]^2, H[2]^2, H[3]^2]);
+  my(E8 = List(), vars8 = [X1, X2, X3, R1, R2, R3, S1, S2, S3], Xs = [X1, X2, X3], pairs = [[1, 2], [1, 3], [2, 3]]);
+  for (j = 1, 3, listput(E8, Xs[pairs[j][1]]*Xs[pairs[j][2]] + (X1 + X2 + X3) - vars8[3 + j]^2));
+  for (j = 1, 3, listput(E8, Xs[pairs[j][1]]*Xs[pairs[j][2]] - (X1 + X2 + X3) - vars8[6 + j]^2));
+  \\ the product of a pair is some h_i^2 x^2, and h_i^2 +- 4A = (p_i +- b_i)^2
+  my(idx = vector(3, j, my(r = 0); for (i = 1, 3, if (prods[j] == hsq[i], r = i)); r));
+  if (vecmin(idx) == 0, error("V.8: products"));
+  my(phi8 = concat([N*x8, vector(3, j, (Pp[idx[j]] + Bb[idx[j]])*x8), vector(3, j, (Pp[idx[j]] - Bb[idx[j]])*x8)]));
+  report("V.8", Vec(E8), vars8, phi8, [rho], 3, 0, 0, 0);
+  printf("V.8: Diophantus' rho = 2 gives %s\n", Str(substvec(phi8[1..3], [rho], [2])));
+}
+
+\\ ---------------------------------------------------------------- general type: V.5, V.6
+\\ V.5: three squares X, Y, Z with XY + X + Y, XY + Z (and cyclically) squares.  "We have it in the Porisms": y^2, (y + 1)^2
+\\ and 2(y^2 + (y + 1)^2) + 2 satisfy all six conditions; it remains that the third, 4(y^2 + y + 1), is a square:
+\\ y^2 + y + 1 = (y - rho)^2.  Diophantus: y = x + 1 and x^2 + 3x + 3 = (x - 3)^2, x = 2/3 (rho = 4).
+\\ V.6: each minus 2 a square, XY - X - Y and XY - Z squares: the Porism's numbers plus 2; the remaining condition is the same.
+{
+  my(y0 = (rho^2 - 1)/(2*rho + 1), Xn = [y0^2, (y0 + 1)^2, 2*(y0^2 + (y0 + 1)^2) + 2]);
+  foreach([[5, 1], [6, -1]], c, my(sh = if (c[1] == 5, 0, 2), Nn = Xn + [sh, sh, sh], ok = 1, roots = List());
+    my(pairs = [[1, 2, 3], [1, 3, 2], [2, 3, 1]], sg = c[2]);
+    \\ V.5: N_i N_j + N_i + N_j and N_i N_j + N_k; V.6: N_i N_j - N_i - N_j and N_i N_j - N_k; and N_i - sh squares
+    for (i = 1, 3, my(r); if (!issquare(Nn[i] - sh, &r), ok = 0));
+    foreach(pairs, q, my(i = q[1], j = q[2], kk = q[3], r1, r2);
+      if (!issquare(Nn[i]*Nn[j] + sg*(Nn[i] + Nn[j]), &r1) || !issquare(Nn[i]*Nn[j] + sg*Nn[kk], &r2), ok = 0));
+    printf("V.%d: the Porism's numbers%s satisfy all conditions identically in rho: %s; Diophantus' value gives %s\n", c[1],
+      if (sh, " plus 2", ""), if (ok, "yes", "NO"), Str(substvec(Nn, [rho], [if (c[1] == 5, 4, 2)]))));
+  \\ the image is a curve: one parameter
+  printf("V.5, V.6: one parameter rho, so a rational curve; the derivative of the first number in rho is nonzero: %s\n", if (deriv(Xn[1], rho) != 0, "yes", "NO"));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

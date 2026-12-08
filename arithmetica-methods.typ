@@ -97,6 +97,8 @@ What the families show so far:
   [II.32, II.33; II.34, II.35; III.2--III.4], [one construction each; II.33 at level L is a slice, as II.21 is], [@sec-II32, @sec-II34, @sec-III2],
   [III.10, III.11; V.27, V.28 (F1)], [one construction each], [@sec-III10, @sec-V27],
   [III.15, III.16], [the second method of III.15 and that of III.16 are one construction], [@sec-III15],
+  [V.15, V.16, V.17], [V.15 and V.17 one construction (degree 2 at level R); V.16 is V.17 with the cube roots negated, but positivity sends Diophantus to the Porism], [@sec-V15],
+  [IV.16, IV.17; V.3, V.4 (F1); V.21--V.26], [one construction each; V.24--26 use the same squares as V.21--23], [@sec-cy],
   [IV.24, VI.6--11 (F1)], [sections of rational elliptic surfaces; the degenerate sections generate the Mordell--Weil group], [@sec-sections],
   [VI.6--VI.11 (F2)], [one section gives all three of Diophantus' solutions; Fermat's third case needs its multiples (level M)], [@sec-sections],
 )
@@ -448,7 +450,7 @@ one free parameter, and the image is a rational curve (Comp.); in VI.17 it is a 
 - _V.1 and V.2 (Heath, pp. 200--201)._ A square $s_0^2$ exceeding $a$ (V.1), or falling short of it
   (V.2), by a square, generically by II.10; the numbers $s_0^2$, $s_0 x$, $x^2$; the double equation has
   the factors $x$, $x - s_0$, and only this split gives a linear equation. In V.2 Diophantus' first
-  square gives a negative value ("absurd"), and he backtracks to a square $s_0^2 > 4a$: $(9 1\/2)^2$.
+  square gives a negative value ("absurd"), and he backtracks to a square $s_0^2 > 4a$: $(19\/2)^2$.
 - _III.14 (Heath, p. 161)._ The numbers $x$, $4x + 4$, $1$ make two conditions squares. This choice is
   forced: both squares of linear forms need a leading coefficient $alpha$ with $alpha^3 = 8$. The last
   condition $x + (4x + 4)^2 = (4x + nu)^2$ has $nu$ free (Diophantus: $-5$).
@@ -923,7 +925,7 @@ _Problems (Heath, pp. 159--160)._ Three numbers such that the product of any two
 _Solutions._ III.10: $x y = 25 - 12$ and $y z = 16 - 12$ make $52 x^2 + 12$ the last condition, and $52$ is not a
 square; "the product is a square if both are squares", so he takes two squares $c^2$, $d^2$ with $c^2 + 12$ and
 $d^2 + 12$ squares, namely $4$ and $1\/4$. The numbers $4x$, $1\/x$, $x\/4$ and $x^2 + 12 = (x + 3)^2$ give
-$(2, 2, 1\/8)$. III.11 likewise, with $30 1\/4$ and $12 1\/4$, and $5929 x^2 - 160 = (77 x - 2)^2$.
+$(2, 2, 1\/8)$. III.11 likewise, with $121\/4$ and $49\/4$, and $5929 x^2 - 160 = (77 x - 2)^2$.
 
 _Map._ At level L, $c$ and $d$ come from factorizations (the method of II.34), and the last square $(c d x + kappa)^2$
 is free. _Outcome: degree 4_ (Comp.). The image lies in the thin set where $A B$ and $B C$ are squares, and the
@@ -1038,7 +1040,7 @@ _Problems (Heath, pp. 222--223)._ Three squares such that the sum of any two plu
 
 _Solutions._ V.27: one square $9$; the other two must each give a square with $24 = 9 + 15$ added, so their sides are
 half the differences of the factor pairs $4\/x, 6x$ and $3\/x, 8x$. The last condition
-$6 1\/4\/x^2 + 25x^2 - 9 = 25 x^2$ gives $x = 5\/6$. V.28: one square $25$, the factor pairs $(3x, 4\/x)$ and
+$25\/(4x^2) + 25x^2 - 9 = 25 x^2$ gives $x = 5\/6$. V.28: one square $25$, the factor pairs $(3x, 4\/x)$ and
 $(4x, 3\/x)$ of $12$, and the term in $1\/x^2$ kept: $x = 2$.
 
 _Maps._ In general, the first square is $c^2$, $D = c^2 + a$, and the sides are $(alpha_i\/x - (D\/alpha_i) x)\/2$.
@@ -1062,9 +1064,9 @@ _Solutions._
   $9m^2 - 9m + 14 = (3m - 4)^2$ gives $m = 2\/15$, and $x = 5\/18$.
 - V.17: likewise, with the sides $m$, $3 - m$, $1$ and $(3m - 7)^2$: $m = 6\/5$, $x = 5\/17$.
 - V.16: the cubes must lie between $0$ and $1$, and $3$ minus their sum must be a square. He takes the square
-  $2 1\/4$, so that $162 = 5^3 + 4^3 - 3^3$ (in sixths), and "we have it in the Porisms" that a difference of two
+  $9\/4$, so that $162 = 5^3 + 4^3 - 3^3$ (in sixths), and "we have it in the Porisms" that a difference of two
   cubes is a sum of two cubes: $4^3 - 3^3 = (40\/91)^3 + (303\/91)^3$, as Vieta writes it. Bachet thought the
-  square $2 1\/4$ was found by accident; Fermat disagreed and suggested a method (Heath, p. 213, note).
+  square $9\/4$ was found by accident; Fermat disagreed and suggested a method (Heath, p. 213, note).
 
 _Maps._ In general the sides are $m$, $3 kappa^2 - m$ and $gamma$, so that the coefficient $9 kappa^2$ of $m^2$ is a
 square, and the square is $(tau - 3 kappa m)^2$.
@@ -1073,7 +1075,7 @@ square, and the square is $(tau - 3 kappa m)^2$.
 - V.15 and V.17 at level R: $kappa$ free. _Outcome: degree 2_ for each (Comp.): the point determines only
   $kappa^2$. A smooth cubic threefold is not rational over $CC$ (Clemens--Griffiths), so degree 2 is the least a
   dominant map can have. This is the classical degree-2 unirational parametrization, found by Diophantus' own steps.
-- V.16 at level L: the square $2 1\/4$ and the decomposition $162 = 5^3 + 4^3 - 3^3$ are tied to his values, and the
+- V.16 at level L: the square $9\/4$ and the decomposition $162 = 5^3 + 4^3 - 3^3$ are tied to his values, and the
   Porism is applied once. _Outcome: a single point_ (Comp.).
 
 _On the family (F2)._ The series is $x_i - delta s^3 = u_i^3$ with $delta = -1$ (V.15) and $delta = 1$ (V.17, and V.16
@@ -1147,7 +1149,7 @@ _V.21--V.26 (Heath, pp. 217--222)._ Three squares such that the product plus eac
   Diophantus' squares $16\/9$, $100\/9$, $4\/25$, and with it level L has the first triangle free. _Outcome: a
   rational curve_ (Comp.).
 - V.22 and V.23: these need two triangles with areas in the ratio 5. Diophantus takes $(5, 12, 13)$ and $(3, 4, 5)$,
-  and derives the triangles $(6 1\/2, 60\/13, .)$ and $(2 1\/2, 12\/5, .)$; the method for the auxiliary problem is
+  and derives the triangles $(13\/2, 60\/13, .)$ and $(5\/2, 12\/5, .)$; the method for the auxiliary problem is
   only obscurely indicated (Heath). At level L: _a single point_ each, $x = 65\/48$ and $x = 48\/65$ (Comp.).
 
 == Summary for the Calabi--Yau varieties <sec-cy-summary>
@@ -1161,6 +1163,35 @@ _V.21--V.26 (Heath, pp. 217--222)._ Three squares such that the product plus eac
   [V.3, V.4], [a curve], [], [one construction on (F1)],
   [V.21, V.24], [a curve (Heath's reconstruction)], [], [the same squares],
   [V.22, V.25; V.23, V.26], [a single point], [], [the same squares],
+)
+
+== Kummer and general-type threefolds <sec-kummer>
+
+_Lemma II to V.7, V.7 and V.8 (Heath, pp. 203--206)._ The Kummer threefolds of the inventory.
+- Lemma II: three right triangles with equal areas. By Lemma I, $x^2 + x + 1 = (x - 2)^2$ gives two numbers $3, 5$
+  with $a^2 + a b + b^2 = 7^2$. The triangles formed from $(c, a)$, $(c, b)$ and $(c, a + b)$ then have the equal
+  areas $a b c (a + b)$, a property that Diophantus assumes tacitly (Heath's note): $(40, 42, 58)$, $(24, 70, 74)$,
+  $(15, 112, 113)$.
+- V.7: three numbers whose squares plus or minus their sum are squares. The numbers are the hypotenuses times $x$,
+  and their sum is four times the common area.
+- V.8: the products of pairs plus or minus the sum are squares. The products are made equal to the squares of the
+  hypotenuses (the Lemma to V.8), and again the sum is four times the area.
+
+At level L the square $(x - rho)^2$ of Lemma I is free, and everything else follows. _Outcome: a rational curve_ for each
+(Comp.), with Diophantus' values at $rho = 2$; V.8 gives the numbers with numerator $781543$, as in Tannery's text.
+
+_V.5 and V.6 (Heath, pp. 202--203)._ The threefolds of general type. "We have it in the Porisms" that $y^2$,
+$(y + 1)^2$ and $2(y^2 + (y + 1)^2) + 2$ satisfy all the conditions of V.5 except that the third must be a square; V.6
+adds 2 to each. Both then need $y^2 + y + 1$ to be a square, $(y - rho)^2$. _Outcome: a rational curve_ for each (Comp.).
+On a threefold of general type the rational points are expected to lie on a proper closed subset (the
+Bombieri--Lang conjecture), and Diophantus' curve is one rational curve in it.
+
+== Summary for the Kummer and general-type threefolds
+
+#table(columns: (auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*],
+  [Lemma II to V.7, V.7, V.8], [a rational curve (one parameter, from Lemma I)],
+  [V.5, V.6], [a rational curve (the Porism)],
 )
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

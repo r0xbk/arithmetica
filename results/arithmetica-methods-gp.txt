@@ -19,11 +19,11 @@ VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.3, level L (a = 5): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [5] give [48/53]
 VI.4, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.4: Diophantus' (a, si, nu) = [6, 6, 2] give the triangle [16/7, 4015/504, 4177/504]
-VI.4, level R: degree 4 (exact, generic point, a symbolic)   [6 ms]
+VI.4, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
 VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
-VI.5, level R: degree 4 (exact, generic point, a symbolic)   [9 ms]
+VI.5, level R: degree 4 (exact, generic point, a symbolic)   [10 ms]
 VI.5, level L (a = 10): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [16] give [2/129]
 --- K3 surfaces ---
 III.17: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [65/224, 9/56]
@@ -204,4 +204,12 @@ V.4: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
 V.21 (and V.24): phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [16/9, 100/9, 4/25]
 V.22: x = 65/48, the squares [625/676, 169/100, 169/144]: product minus each a square: yes
 V.23: x = 48/65, the squares [676/625, 100/169, 144/169]: each minus the product a square: yes
+Lemma II to V.7: the three areas are equal: yes
+Lemma II to V.7: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [7/3, 7/5, 8/7]
+V.7: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [203/48, 259/48, 791/96]
+V.8: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+V.8: Diophantus' rho = 2 gives [781543/255380, 781543/109520, 781543/67280]
+V.5: the Porism's numbers satisfy all conditions identically in rho: yes; Diophantus' value gives [25/9, 64/9, 196/9]
+V.6: the Porism's numbers plus 2 satisfy all conditions identically in rho: yes; Diophantus' value gives [59/25, 114/25, 246/25]
+V.5, V.6: one parameter rho, so a rational curve; the derivative of the first number in rho is nonzero: yes
 fibredeg test on II.20: degree 1
