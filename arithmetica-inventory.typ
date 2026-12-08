@@ -273,8 +273,11 @@ over the function field of the surface, and then $z = (v^2 - a)\/y$. The conic h
 $(v, w) = (u + y, u + x)$, which comes from Euler's third number $z = x + y + 2u$ (Heath, p. 160,
 note; it is also Diophantus' regular third number in IV.19 and V.3). A conic bundle with a section
 over a rational surface is rational. III.11 is the case $-a$, and IV.19 the case $a = 1$. III.15 and
-III.16 are the case $a = -1$ after $x |-> x plus.minus 1$ etc. The parametrization is written out and
-checked in `arithmetica-rationality-threefolds.typ`, Theorem 1.
+III.16 are the case $a = -1$ after $x |-> x plus.minus 1$ etc. Geometrically, the regular triples
+$x^2 + y^2 + z^2 - 2x y - 2y z - 2z x = 4a$ form a quadric surface in the threefold that is a section of
+the conic bundle, and the threefold is birational to the quadric of pairs times $PP^1$. This, the
+parametrization, and the reason a section exists (the conic over a pair has class $(a, x y)$, which the
+first condition kills) are in `arithmetica-rationality-threefolds.typ`, Theorem 1 and Lemma 1.
 
 (d) IV.6 asks for $x^3 + m^2 = c^3$ and $y^2 + m^2 = d^2$. The first is the surface
 $m^2 = c^3 - x^3$, parametrized by $c = lambda x$, $x = (lambda^3 - 1) nu^2$,

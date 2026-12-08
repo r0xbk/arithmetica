@@ -1,8 +1,12 @@
 === III.10, III.11, III.15, III.16
-Euler's point lies on the fibre conic: yes
-III.10 (a symbolic): the map (x, u, la) lands on X: yes; Jacobian rank 3; inverse (x, u, (w - u - x)/(v - u - y)): verified (birational)
+(c) Q = (z - x - y)^2 - 4xy = (x - y - z)^2 - 4yz = (y - z - x)^2 - 4zx: yes;  Gram matrix of Q: verified, determinant -4
+    xy + a - ((z - x - y)/2)^2, yz + a - ((x - y - z)/2)^2, zx + a - ((y - z - x)/2)^2 all equal (4a - Q)/4, so R lies on X: yes
+    inverse of pi on R: Q(x, y, x + y + 2u) - 4a = 4(u^2 - xy - a): yes;  there the roots are u, -(u + y), -(u + x): yes
+(a) the point of R lies on the fibre conic x v^2 - y w^2 = a(x - y): yes
+(d) III.10 (a symbolic): the map (x, u, la) lands on X: yes; Jacobian rank 3; inverse (x, u, (w + u + x)/(v + u + y)): verified (birational)
 III.15: the translated map gives (A + 1)(B + 1) - 1 = u^2 etc.: yes
 III.16: the translated map gives (A + -1)(B + -1) - 1 = u^2 etc.: yes
+Lemma 1, sampled: (a x (x - y), -a y (x - y)) and (a, xy) have the same Hilbert symbols in 377 samples: yes
 === IV.7
 y^2 + m^2 = c^3 identically: yes;  x^3 + m^2 - d^2 = s^6 (X^3 + (t^2+1)^2 - D^2): yes;  inverse: verified
 Sigma: v(b), v(disc) at t^2 + 1: 2, 4;  at oo: 2, 4  (type IV: 2, 4; Euler numbers 4 + 4 + 4 = 12)
