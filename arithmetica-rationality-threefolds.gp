@@ -58,25 +58,51 @@ unramified(al2, be2, al, be) =
 isconstant(al, be) = my(ok = 1); foreach(places(al, be), P, if (!issq(resid(al, be, P), P), ok = 0)); ok;
 
 \\ ---------------------------------------------------------------- III.10, III.11, III.15, III.16
-\\ xy + a = u^2, yz + a = v^2, zx + a = w^2 (III.10; III.11 is a -> -a; III.15 and III.16 are a = -1 after x -> x +- 1).
-\\ Over S = {xy + a = u^2}, parametrized by (x, u), the fibre is the conic x v^2 - y w^2 = a(x - y) (eliminate z).
-\\ Euler's z = x + y + 2u (the regular third number of IV.19 and V.3) gives the point (v, w) = (u + y, u + x) on it;
-\\ the lines of slope la through that point parametrize the fibre.
+\\ X: xy + a = u^2, yz + a = v^2, zx + a = w^2 (III.10; III.11 is a -> -a; III.15 and III.16 are a = -1 after x -> x +- 1).
+\\ (a) pi: X -> S = {xy + a = u^2} forgets the third number; over a point of S the fibre is the conic
+\\     x v^2 - y w^2 = a(x - y) (eliminate z = (v^2 - a)/y).
+\\ (b) S is rational: (x, u) are coordinates, y = (u^2 - a)/x.
+\\ (c) The regular triples R: Q(x, y, z) = x^2 + y^2 + z^2 - 2xy - 2yz - 2zx = 4a, with the roots u = (z - x - y)/2,
+\\     v = (x - y - z)/2, w = (y - z - x)/2, lie on X, and pi maps R isomorphically onto S (inverse z = x + y + 2u).
+\\ (d) The lines of slope la through the point of R in each fibre conic parametrize X.
 print("=== III.10, III.11, III.15, III.16");
 {
-  my(y0 = (u^2 - a)/x, v0 = u + y0, w0 = u + x);
-  printf("Euler's point lies on the fibre conic: %s\n", if (x*v0^2 - y0*w0^2 - a*(x - y0) == 0, "yes", "NO"));
+  my(Qf = x^2 + y^2 + z^2 - 2*x*y - 2*y*z - 2*z*x, G = [1, -1, -1; -1, 1, -1; -1, -1, 1]);
+  printf("(c) Q = (z - x - y)^2 - 4xy = (x - y - z)^2 - 4yz = (y - z - x)^2 - 4zx: %s;  Gram matrix of Q: %s, determinant %d\n",
+    if ([(z - x - y)^2 - 4*x*y, (x - y - z)^2 - 4*y*z, (y - z - x)^2 - 4*z*x] == [Qf, Qf, Qf], "yes", "NO"),
+    if ([x, y, z]*G*[x, y, z]~ == Qf, "verified", "WRONG"), matdet(G));
+  printf("    xy + a - ((z - x - y)/2)^2, yz + a - ((x - y - z)/2)^2, zx + a - ((y - z - x)/2)^2 all equal (4a - Q)/4, so R lies on X: %s\n",
+    if ([x*y + a - ((z - x - y)/2)^2, y*z + a - ((x - y - z)/2)^2, z*x + a - ((y - z - x)/2)^2] == vector(3, i, (4*a - Qf)/4), "yes", "NO"));
+  my(z1 = x + y + 2*u);
+  printf("    inverse of pi on R: Q(x, y, x + y + 2u) - 4a = 4(u^2 - xy - a): %s;  there the roots are u, -(u + y), -(u + x): %s\n",
+    if (subst(Qf, z, z1) - 4*a == 4*(u^2 - x*y - a), "yes", "NO"),
+    if (subst([(z - x - y)/2, (x - y - z)/2, (y - z - x)/2], z, z1) == [u, -(u + y), -(u + x)], "yes", "NO"));
+  \\ the conic over (x, y, u) in S, its point on R, and the lines through it
+  my(y0 = (u^2 - a)/x, v0 = -(u + y0), w0 = -(u + x));
+  printf("(a) the point of R lies on the fibre conic x v^2 - y w^2 = a(x - y): %s\n", if (x*v0^2 - y0*w0^2 - a*(x - y0) == 0, "yes", "NO"));
   my(q = x*(v0 + s)^2 - y0*(w0 + la*s)^2 - a*(x - y0), s0 = -polcoef(q, 1, s)/polcoef(q, 2, s));
   my(V0 = v0 + s0, W0 = w0 + la*s0, z0 = (V0^2 - a)/y0, phi = [x, y0, z0, u, V0, W0]);
   my(E = [x*y0 + a - u^2, y0*z0 + a - V0^2, z0*x + a - W0^2]);
   my(J = matrix(6, 3, i, j, deriv(phi[i], [x, u, la][j])));
-  printf("III.10 (a symbolic): the map (x, u, la) lands on X: %s; Jacobian rank %d; inverse (x, u, (w - u - x)/(v - u - y)): %s\n",
+  printf("(d) III.10 (a symbolic): the map (x, u, la) lands on X: %s; Jacobian rank %d; inverse (x, u, (w + u + x)/(v + u + y)): %s\n",
     if (E == [0, 0, 0], "yes", "NO"), matrank(J), if ((W0 - w0)/(V0 - v0) == la, "verified (birational)", "FAILS"));
   \\ III.15: (x + 1)(y + 1) - 1 = u^2 etc. is the case a = -1 in the variables x + 1, y + 1, z + 1; III.16 likewise with x - 1
   foreach([1, -1], e, my(ph = [phi[1] - e, phi[2] - e, phi[3] - e], am = substvec(ph, [a], [-1]));
     my(F = [(am[1] + e)*(am[2] + e) - 1, (am[2] + e)*(am[3] + e) - 1, (am[3] + e)*(am[1] + e) - 1]);
     printf("%s: the translated map gives (A + %d)(B + %d) - 1 = %s etc.: %s\n", if (e == 1, "III.15", "III.16"), e, e,
       Str(substvec(phi[4]^2, [a], [-1])), if (F == substvec([phi[4]^2, phi[5]^2, phi[6]^2], [a], [-1]), "yes", "NO")));
+}
+\\ Lemma 1 (proved by hand): over Q(x, y) the conic x v^2 - y w^2 = a(x - y), i.e. (a x (x - y), -a y (x - y)), has the
+\\ class (a, xy).  A sampled check: equal Hilbert symbols at every place where they can differ (oo, 2, and the primes
+\\ dividing the data), for random rational a, x, y.
+{
+  setrand(1); my(ok = 1, n = 0);
+  for (i = 1, 400, my(aa = random(41) - 20, xx = (random(61) - 30)/(random(9) + 1), yy = (random(61) - 30)/(random(9) + 1));
+    if (aa == 0 || xx == 0 || yy == 0 || xx == yy, next);
+    my(N = 2*aa*numerator(xx)*denominator(xx)*numerator(yy)*denominator(yy)*numerator(xx - yy)*denominator(xx - yy));
+    my(pl = concat([0], factor(abs(N))[, 1]~));
+    n++; foreach(pl, pp, if (hilbert(aa*xx*(xx - yy), -aa*yy*(xx - yy), pp) != hilbert(aa, xx*yy, pp), ok = 0)));
+  printf("Lemma 1, sampled: (a x (x - y), -a y (x - y)) and (a, xy) have the same Hilbert symbols in %d samples: %s\n", n, if (ok, "yes", "NO"));
 }
 
 \\ ---------------------------------------------------------------- IV.7

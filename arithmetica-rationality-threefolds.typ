@@ -33,7 +33,7 @@ III.16), and IV.7 rational over $overline(QQ)$ (Lemmas 3.2 and 3.8 there).
 
 #table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Problem*], [*Over $QQ$*], [*How*],
-  [III.10, III.11 (every $a != 0$)], [rational], [Euler's third number is a section of a conic bundle (Theorem 1)],
+  [III.10, III.11 (every $a != 0$)], [rational], [a conic bundle over a rational quadric, with the quadric of regular triples as a section (Theorem 1)],
   [III.15, III.16], [rational], [the same, after $x |-> x plus.minus 1$ (Theorem 1)],
   [IV.7], [not stably rational, in particular not rational], [a nonzero Brauer class (Theorem 2)],
 )
@@ -103,27 +103,85 @@ $x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$. III.11 is the same with $-a$.
 etc. to be squares. Since $(x + 1)(y + 1) - 1 = x y + x + y$, III.15 is III.10 with $a = -1$ in the variables
 $x + 1, y + 1, z + 1$, and III.16 likewise with $x - 1$ etc.
 
-_The conic bundle._ The first condition defines the surface $S : x y + a = u^2$, which is rational over $QQ$: $(x, u)$ are
-coordinates, with $y = (u^2 - a)\/x$. For a point of $S$, the other two conditions say $y z + a = v^2$ and
-$x z + a = w^2$. Eliminating $z = (v^2 - a)\/y$ leaves the conic
+_The threefold._ III.10 is the threefold $X subset AA^6$ of triples $(x, y, z)$ together with the three square roots,
+$ x y + a = u^2, quad y z + a = v^2, quad z x + a = w^2. $
+Changing the signs of $u$, $v$, $w$, and permuting $x$, $y$, $z$ (and $u$, $v$, $w$ with them), are automorphisms of $X$
+over $QQ$. The theorem states the geometry that makes $X$ rational; the formulas are in the proof.
+
+#thm[Theorem 1.][Let $a != 0$.
++ _A conic bundle._ Forgetting the third number, $pi : X -> S$, $(x, y, z, u, v, w) |-> (x, y, u)$, maps $X$ onto the
+  surface $S : x y + a = u^2$ of admissible pairs, and its generic fibre is a smooth conic over $QQ(S)$.
++ _A rational base._ $S$ is a smooth quadric surface, rational over $QQ$.
++ _A section._ The _regular triples_
+  $ Q(x, y, z) := x^2 + y^2 + z^2 - 2 x y - 2 y z - 2 z x = 4a, $
+  with the square roots $u = (z - x - y)\/2$, $v = (x - y - z)\/2$, $w = (y - z - x)\/2$, form a smooth quadric surface
+  $R subset X$, and $pi$ maps $R$ isomorphically onto $S$. So $R$ is a section of $pi$ defined over $QQ$: it meets the
+  conic over each pair in exactly one point.
++ _Projection from the section._ Hence $X$ is birational over $QQ$ to $S times PP^1$, and so to $PP^3$. A point $p$
+  of $X$ goes to the pair $pi(p)$ and to the line, in the conic $pi^(-1)(pi(p))$, through $p$ and the point of $R$.
+So III.10 and III.11 are rational over $QQ$ for every $a$, and so are III.15 and III.16, which are III.10 with $a = -1$
+after $x |-> x plus.minus 1$ etc.]
+
+_Proof._ (a) Over a point $(x, y, u)$ of $S$ with $y != 0$ the fibre is given by $y z + a = v^2$ and $x z + a = w^2$.
+These are linear in $z$; eliminating $z = (v^2 - a)\/y$ identifies the fibre with the conic
 $ x v^2 - y w^2 = a(x - y) $
-in $(v, w)$. So III.10 is a conic bundle over $S$. The inventory notes the point $v = w = sqrt(a)$ on it, which gives
-rationality over $QQ(sqrt(a))$.
+in the $(v, w)$-plane. Its diagonal form $chevron.l x, -y, -a(x - y) chevron.r$ is non-degenerate when
+$x y (x - y) != 0$, so the conic is smooth there. The fibre does not involve $u$: it is the conic over the pair
+$(x, y)$, whichever root is chosen.
 
-_Euler's section._ In his note to III.10, Heath gives Euler's general solution: if $x y + a = u^2$, take
-$z = x + y + 2u$. Then $y z + a = (u + y)^2$ and $x z + a = (u + x)^2$. So $(v, w) = (u + y, u + x)$ is a point of the
-conic over the field $QQ(S)$, a rational section (Comp.). It is in fact Diophantus' own device. The "regular" third
-number $x + y + 2u$ is the third number of his indeterminate triples in IV.19 ($x + 2$, $x$, $4x + 4$), and of the
-Porism in V.3 ("twice their sum minus 1", which equals $x + y + 2u$ there).
+(b) The gradient $(y, x, -2u)$ of $x y - u^2$ vanishes only at the origin, which is not on $S$, so $S$ is smooth. Its
+equation is linear in $y$, so the projection $(x, y, u) |-> (x, u)$ is birational, with inverse $y = (u^2 - a)\/x$.
 
-#thm[Theorem 1.][For every $a != 0$, III.10 and III.11 are rational over $QQ$, and so are III.15 and III.16. Explicitly:
-for $(x, u, lambda)$, put $y = (u^2 - a)\/x$, take the line $v = u + y + s$, $w = u + x + lambda s$ through Euler's point,
-let $s$ be its second intersection with the conic, and put $z = (v^2 - a)\/y$. This is a birational map from
-$(x, u, lambda)$-space to III.10, with inverse $lambda = (w - u - x)\/(v - u - y)$.]
+(c) The form $Q$ is symmetric, and
+$ Q(x, y, z) = (z - x - y)^2 - 4 x y = (x - y - z)^2 - 4 y z = (y - z - x)^2 - 4 z x $
+(Comp.). So on $Q = 4a$ the numbers $x y + a$, $y z + a$, $z x + a$ are the squares of the given roots, and $R$ lies in
+$X$. The Gram matrix of $Q$ has determinant $-4$, so $R$ is a smooth quadric for $a != 0$. The inverse of $pi|_R$ is
+$z = x + y + 2u$: indeed $Q(x, y, x + y + 2u) = 4(u^2 - x y)$, which is $4a$ on $S$ (Comp.). Over the pair $(x, y, u)$,
+$R$ meets the fibre in the point
+$ z = x + y + 2u, quad (v, w) = (-(u + y), -(u + x)). $
 
-_Proof._ The map lands on the threefold, its Jacobian matrix has rank 3, and the inverse composes to the identity, all
-with $a$ symbolic (Comp.). III.11 is the case $-a$. III.15 and III.16 are the case $a = -1$ after the translations, which
-are defined over $QQ$ (Comp.). #h(1fr) $square$
+(d) A smooth conic over a field $K$ with a $K$-point $p_0$ is isomorphic to $PP^1_K$: the lines through $p_0$ are
+parametrized by their slope $lambda$, and each meets the conic in exactly one further point. Take $K = QQ(S)$ and $p_0$
+the point of $R$. Then $QQ(X) = QQ(S)(lambda) = QQ(x, u, lambda)$. Explicitly: put $y = (u^2 - a)\/x$,
+$v_0 = -(u + y)$ and $w_0 = -(u + x)$. The line $v = v_0 + s$, $w = w_0 + lambda s$ meets the conic again at one value
+of $s$, rational in $(x, u, lambda)$, and then $z = (v^2 - a)\/y$. The inverse is $lambda = (w - w_0)\/(v - v_0)$. The
+map lands on $X$, its Jacobian matrix has rank 3, and the inverse composes to the identity, all with $a$ symbolic
+(Comp.). III.11 is the case $-a$. For III.15 and III.16 the translations are defined over $QQ$ (Comp.).
+#h(1fr) $square$
+
+_Euler and Diophantus._ The point of $R$ over a pair is Euler's general solution, in Heath's note to III.10: if
+$x y + a = u^2$, the third number $z = x + y + 2u$ makes $y z + a = (u + y)^2$ and $x z + a = (u + x)^2$. It is also
+Diophantus' own: the "regular" third number of his indeterminate triples in IV.19 ($x + 2$, $x$, $4x + 4$), and of the
+Porism in V.3 ("twice their sum minus 1", which equals $x + y + 2u$ there). As an equation in $z$, $Q(x, y, z) = 4a$ has
+the two roots $z = x + y plus.minus 2u$: the two regular third numbers of a pair.
+
+_The other sections._ The part of $X$ over the quadric $Q = 4a$ in the space of triples consists of eight surfaces, one
+for each choice of signs of the three roots; the sign changes of $u$, $v$, $w$ permute them. All eight are sections of $pi$
+defined over $QQ$, and together they meet the conic over $(x, y, u)$ in the eight points with $z = x + y plus.minus 2u$.
+Since $Q$ is symmetric and the roots are permuted along with $x$, $y$, $z$, the surface $R$ is at the same time a section
+of the three conic bundles obtained by forgetting $x$, $y$ or $z$. The inventory used a different surface: the plane
+$z = 0$ of degenerate triples. It meets each conic in the four points $(v, w) = (plus.minus sqrt(a), plus.minus sqrt(a))$,
+which are defined only over $QQ(sqrt(a))$.
+
+_Why there is a section._ By Witt's theorem (companion note, §2), a conic has a point exactly when its quaternion
+algebra is split. By (a), the conic over a pair does not depend on the root $u$, so it is already defined over the
+field $QQ(x, y)$ of all pairs, and $X$ is pulled back from a conic bundle over the plane of pairs.
+
+#thm[Lemma 1.][Over $QQ(x, y)$ the conic $x v^2 - y w^2 = a(x - y)$ has the class $(a, x y)$. This class is not split
+over $QQ(x, y)$ unless $a$ is a square, and it is split over $QQ(S) = QQ(x, y)(sqrt(x y + a))$.]
+
+_Proof._ The conic $alpha X^2 + beta Y^2 + gamma Z^2 = 0$ has the class $(-alpha gamma, -beta gamma)$. Here that is
+$(a A, a B)$ with $A = x(x - y)$ and $B = -y(x - y)$. By bilinearity, and since $(a, a) = (a, -1)$,
+$ (a A, a B) = (a, -A B) + (A, B). $
+Now $-A B = x y (x - y)^2$, so the first term is $(a, x y)$. And $(A, B) = 0$, because $A + B = (x - y)^2$ is a square:
+$B = (x - y)^2 - A$ is a norm from $QQ(x, y)(sqrt(A))$. So the class is $(a, x y)$. Its residue along $x = 0$ is the
+class of $a$ in $QQ(y)^* \/ QQ(y)^(*2)$, which is non-trivial unless $a$ is a square in $QQ$. On $S$, $x y = u^2 - a$ is
+the norm of $u + sqrt(a)$ from $QQ(S)(sqrt(a))$, so $(a, x y) = 0$ there. #h(1fr) $square$
+
+(A sampled check of the class, comparing Hilbert symbols at random rational $a$, $x$, $y$, is in the gp file.) So the
+conic bundle over the plane of pairs has no rational section (for $a$ not a square). The first condition, "$x y + a$ is
+a square", passes to the double cover $S$ of the plane, and that is exactly what kills the class. The surface $R$ is an
+explicit witness of this.
 
 _For the methods note._ Diophantus' own constructions for III.10 and III.11 have degree 4 (`arithmetica-methods.typ`,
 §6), and those for III.15 and III.16 degree 2. With his regular third number from IV.19 or V.3, and lines through the
@@ -137,7 +195,7 @@ where the two cubes coincide, $c = x$ (`arithmetica-methods.typ`, §6).
 
 == A reduction to a surface
 
-#thm[Lemma 1.][IV.7 is birational over $QQ$ to $Sigma times AA^1$, where $Sigma$ is the surface $D^2 = X^3 + (t^2 + 1)^2$.]
+#thm[Lemma 2.][IV.7 is birational over $QQ$ to $Sigma times AA^1$, where $Sigma$ is the surface $D^2 = X^3 + (t^2 + 1)^2$.]
 
 _Proof._ The second equation, $y^2 + m^2 = c^3$, is solved by $m = (t^2 + 1) s^3$, $c = (t^2 + 1) s^2$, $y = t m$, with
 inverse $t = y\/m$, $s = m\/c$. Put $x = s^2 X$ and $d = s^3 D$. Then the first equation becomes
@@ -192,7 +250,7 @@ $\{0, gamma\}$ of Witt and Amitsur. But $beta - c$ has the non-trivial residue $
 $beta - c - gamma$ has the residue of $gamma$ at $mu^2 - 2mu + 4$ (residues are classes modulo squares), namely $-1$, which is not a square in $QQ(sqrt(-3))$,
 so it is not $0$ either (Comp.).
 
-So $"Br"(Sigma)\/"Br"(QQ) != 0$. By stable birational invariance, $Sigma$ is not stably rational. By Lemma 1, IV.7 is
+So $"Br"(Sigma)\/"Br"(QQ) != 0$. By stable birational invariance, $Sigma$ is not stably rational. By Lemma 2, IV.7 is
 stably birational to $Sigma$, so IV.7 is not stably rational, and not rational. #h(1fr) $square$
 
 _The geometry behind it._ Over $QQ(i)$ all degenerate fibres of $Sigma$ split, and so does $beta$. The class $beta$
