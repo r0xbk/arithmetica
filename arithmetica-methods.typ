@@ -850,7 +850,8 @@ group (@sec-sections). On (F2) the solutions of VI.6, VI.8 and VI.10 are restric
 = Threefolds and fourfolds <sec-3folds>
 
 The rational threefolds of the inventory come first, among them the Fano threefolds of degree 8 (II.32, II.33,
-III.12, III.13, V.27, V.28), together with the rational fourfold III.19; then the cubic threefolds V.15--17. For a threefold a construction can be
+III.12, III.13, V.27, V.28), together with the rational fourfold III.19; then the cubic threefolds V.15--17, the Calabi--Yau threefolds and
+fourfold, and the Kummer and general-type threefolds. For a threefold a construction can be
 birational or of some degree, or its image can be a surface, a curve or a point; all three occur. The problems
 come in series, and each series is treated as one family (F2).
 
@@ -1101,6 +1102,65 @@ cube roots, and positivity (cubes between $0$ and $1$) is what sends Diophantus 
   [V.27, V.28], [a curve], [R: a surface], [one construction on (F1)],
   [V.15, V.17 (cubic)], [a surface], [R: degree 2], [one construction],
   [V.16 (cubic)], [a single point (the Porism)], [], [V.17 with the cube roots negated; positivity decides],
+)
+
+== Calabi--Yau threefolds and the fourfold IV.20 <sec-cy>
+
+A Calabi--Yau variety is not uniruled, so the image of a construction is at most a surface on a threefold, and at
+most a threefold on the fourfold IV.20. In every problem below it is smaller still.
+
+_IV.16 and IV.17 (Heath, p. 176)._ The sum a square, and $A^2 + B$, $B^2 + C$, $C^2 + A$ squares (IV.16), or the same
+with minus (IV.17, "precisely similar"). Diophantus takes $B = 4x$; the split $4x = 2x dot 2$ gives $A = x - 1$; then
+$C = (4x + 1)^2 - 16 x^2 = 8x + 1$, and the sum $13 x = 169 y^2$. Finally
+$C^2 + A = y^2 (10816 y^2 + 221)$, and $(104 y + 1)^2$ gives $y = 55\/52$. His numbers make two constant terms vanish
+(that of the sum, and that of $C^2 + A$), and this fixes $B = 4x$, the split and the "$+ 1$". At level L only the
+last square $(104 y + kappa)^2$ is free. _Outcome: a rational curve_ (Comp.), for both members of the family
+$A^2 + epsilon B$, ..., which share one formula (Comp.).
+
+_IV.20 (Heath, pp. 179--181)._ Four numbers such that each product plus 1 is a square: a fourfold. The first
+number is $x$, and the products with it are $(k x + 1)^2 - 1$ for consecutive $k = 1, 2, 3$, so that every condition but
+one holds; the last, $9x^2 + 24x + 13 = (3x - 4)^2$, gives $x = 1\/16$. At level L the first coefficient $k$ is free
+("the number next following", as in IV.19), and so is the last square. _Outcome: a rational surface_ (Comp.).
+
+_IV.22 and IV.23 (Heath, pp. 183--184)._ The product of the three plus (IV.22) or minus (IV.23) each is a square.
+- IV.22: the product $x^2 + 2x$, the first number $1$; the second number $(x + m)^2 - (x^2 + 2x)$ must divide the
+  product, which forces $m = 2$; then the third is $x\/2$, and $x^2 + 2x + x\/2 = 4x^2$. At level L only the last
+  square $(kappa x)^2$ is free: _a rational curve_ (Comp.). At level R, with the product $(x + psi)^2 - psi^2$ and the
+  first number $psi^2$ (the divisibility needs a square): _a rational surface_ (Comp.).
+- IV.23: the first number $x$, the product $x^2 + x$, the second $1$, the third $x + 1$; the double equation has the
+  difference $x = 1\/2 dot 2x$, and $x = 17\/8$. At level L the square in the product and the second number are free,
+  and the split is forced. _Outcome: a rational surface_ (Comp.).
+
+The two are isomorphic (inventory), but the constructions differ: IV.23 frees two numbers that IV.22 must fix.
+
+_V.3 and V.4 (Heath, pp. 201--202)._ Three numbers such that each, and each product, plus (V.3) or minus (V.4) a
+given number is a square. "We have it in the Porisms" that two such numbers come from consecutive squares,
+$y^2 - a$ and $(y + 1)^2 - a$. The third is twice their sum minus 1, the regular extension, so that only
+$(2y + 1)^2 - 3a$ remains to be made a square. At level L its square is free. _Outcome: a rational curve_ (Comp.),
+and V.4 is the member $a |-> -a$ of the same construction (F1).
+
+_V.21--V.26 (Heath, pp. 217--222)._ Three squares such that the product plus each (V.21), the product minus each
+(V.22), or each minus the product (V.23) is a square; V.24--26 "reduce to" these, with the same squares.
+- V.21: the squares $q_i^2 x^2$, with $q_i$ the ratio of the legs of a right triangle, and the product $x^2$; so
+  $q_1 q_2 q_3$ must be a square. Diophantus takes $(3, 4, 5)$ arbitrarily, and then "this is easy": $(9, 40, 41)$
+  and $(8, 15, 17)$. Heath's reconstruction forms them from $(h_1, p_1)$ and from $(h_1, b_1)$. It reproduces
+  Diophantus' squares $16\/9$, $100\/9$, $4\/25$, and with it level L has the first triangle free. _Outcome: a
+  rational curve_ (Comp.).
+- V.22 and V.23: these need two triangles with areas in the ratio 5. Diophantus takes $(5, 12, 13)$ and $(3, 4, 5)$,
+  and derives the triangles $(6 1\/2, 60\/13, .)$ and $(2 1\/2, 12\/5, .)$; the method for the auxiliary problem is
+  only obscurely indicated (Heath). At level L: _a single point_ each, $x = 65\/48$ and $x = 48\/65$ (Comp.).
+
+== Summary for the Calabi--Yau varieties <sec-cy-summary>
+
+#table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level R*], [*On its family*],
+  [IV.16, IV.17], [a curve], [], [one construction],
+  [IV.20 (fourfold)], [a surface], [], [],
+  [IV.22], [a curve], [a surface], [],
+  [IV.23], [a surface], [], [isomorphic to IV.22; a different construction],
+  [V.3, V.4], [a curve], [], [one construction on (F1)],
+  [V.21, V.24], [a curve (Heath's reconstruction)], [], [the same squares],
+  [V.22, V.25; V.23, V.26], [a single point], [], [the same squares],
 )
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

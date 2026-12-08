@@ -1200,6 +1200,107 @@ V1517(de) =
     if (substvec(E(1), vars, [P[1], P[2], P[3], -P[4], -P[5], -P[6]]) == [0, 0, 0], "yes", "NO"), Str(P[1..3]));
 }
 
+\\ ---------------------------------------------------------------- Calabi-Yau threefolds and the fourfold IV.20
+\\ A Calabi-Yau variety is not uniruled, so the image of a map from an affine space is at most a surface (threefold) or a
+\\ threefold (fourfold), and in each problem below it is smaller.
+
+\\ IV.16: sum a square, A^2 + B, B^2 + C, C^2 + A squares.  Diophantus: B = 4x; 4x = 2x . 2 gives A = x - 1; C = (4x + 1)^2 - 16x^2
+\\ = 8x + 1; sum 13x = 169 y^2; C^2 + A = y^2 (10816 y^2 + 221) and 10816 y^2 + 221 = (104 y + 1)^2, y = 55/52.  His numbers
+\\ make two constant terms vanish (the sum, and C^2 + A), which fixes B = 4x, the split and the "+ 1".  Level L: only the last
+\\ square (104 y + ka)^2 is free.  IV.17 ("precisely similar", minus): the same with the signs changed.
+{
+  my(vars = [A, B, C, r, u, v, w]);
+  foreach([1, -1], ep,
+    my(E = [A + B + C - r^2, A^2 + ep*B - u^2, B^2 + ep*C - v^2, C^2 + ep*A - w^2]);
+    \\ B = 4x, A = x - ep, C = 8x + ep (so that A^2 + ep B = (x + ep)^2, B^2 + ep C = (4x + ep)^2), sum 13x = (13y)^2
+    my(x0 = 13*y^2, A0 = x0 - ep, B0 = 4*x0, C0 = 8*x0 + ep, q = 10816*y^2 + 221*ep);
+    \\ C^2 + ep A = y^2 q (the constants cancel), and q = (104 y + ka)^2: y = (221 ep - ka^2)/(208 ka)
+    if (C0^2 + ep*A0 != y^2*q, error("IV.16/17: the constants"));
+    my(y0 = (221*ep - ka^2)/(208*ka), sub = (P) -> subst(P, y, y0));
+    my(phi = [sub(A0), sub(B0), sub(C0), 13*y0, sub(x0 + ep), sub(4*x0 + ep), y0*(104*y0 + ka)]);
+    report(if (ep == 1, "IV.16", "IV.17"), E, vars, phi, [ka], 3, 0, if (ep == 1, [1], 0), if (ep == 1, [55*55*13/52^2 - 1], 0)));
+}
+
+\\ IV.20 (a fourfold): four numbers, each product plus 1 a square.  Diophantus: the first x; the products with it
+\\ (k x + 1)^2 - 1 for consecutive k = 1, 2, 3 give x + 2, 4x + 4, 9x + 6, and all conditions hold but one:
+\\ 9x^2 + 24x + 13 = (3x - 4)^2, x = 1/16.  Level L: the first coefficient k free (consecutive k, k + 1, k + 2), and the last
+\\ square (k(k + 2) x + rho)^2.
+{
+  my(vars = [X1, X2, X3, X4, U12, U13, U14, U23, U24, U34]);
+  my(N = [X1, X2, X3, X4], E = List(), ix = [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]);
+  for (j = 1, 6, listput(E, N[ix[j][1]]*N[ix[j][2]] + 1 - vars[4 + j]^2));
+  my(x0 = (rho^2 - 4*k^2 - 8*k - 1)/(4*k*(k + 1)*(k + 2) - 2*k*(k + 2)*rho));
+  my(Nm = [x0, k^2*x0 + 2*k, (k + 1)^2*x0 + 2*(k + 1), (k + 2)^2*x0 + 2*(k + 2)]);
+  my(phi = concat(Nm, [k*x0 + 1, (k + 1)*x0 + 1, (k + 2)*x0 + 1, k*(k + 1)*x0 + 2*k + 1, k*(k + 2)*x0 + rho, (k + 1)*(k + 2)*x0 + 2*k + 3]));
+  report("IV.20", Vec(E), vars, phi, [k, rho], 4, 0, [1, -4], [1/16, 33/16, 17/4, 105/16]);
+}
+
+\\ IV.22: xyz + x, xyz + y, xyz + z squares.  Diophantus: product x^2 + 2x, first 1; the second (x + m)^2 - (x^2 + 2x) must
+\\ divide the product, which needs m = 2: second 2x + 4, third x/2; then x^2 + 2x + x/2 = (ka x)^2 (his 4x^2), x = 5/6.
+\\ Level L: ka free.  (In general, with the product (x + be)^2 - ps^2 and first ps^2, divisibility forces m = be + ps, and
+\\ the square (ka x)^2 needs the constant term to vanish, be = ps: level R.)
+{
+  my(E = [A*B*C + A - u^2, A*B*C + B - v^2, A*B*C + C - w^2], vars = [A, B, C, u, v, w]);
+  my(LR = (ps) -> my(x0 = (2*ps + 1/(2*ps^3))/(ka^2 - 1)); [ps^2, 2*ps*(x0 + 2*ps), x0/(2*ps^3), x0 + ps, x0 + 2*ps, ka*x0]);
+  report("IV.22, level L", E, vars, LR(1), [ka], 3, 0, [2], [1, 17/3, 5/12]);
+  report("IV.22, level R", E, vars, LR(ps), [ps, ka], 3, 0, [1, 2], [1, 17/3, 5/12]);
+}
+\\ IV.23: xyz - x, xyz - y, xyz - z squares.  Diophantus: first x, product x^2 + x, second 1, third x + 1; then x^2 + x - 1,
+\\ x^2 - 1 with difference x = 1/2 . 2x, and (x + 1/4)^2 = x^2 + x - 1: x = 17/8.  Level L: the square (ka x)^2 in the product
+\\ ka^2 x^2 + x and the second number si are free; the split of the double equation is forced.
+{
+  my(E = [A*B*C - A - u^2, A*B*C - B - v^2, A*B*C - C - w^2], vars = [A, B, C, u, v, w]);
+  my(D = (ka^2*x + 1 - si^2)/si, la = ka/(2*si), hs = (la + D/la)/2, eq = hs^2 - (ka^2*x^2 + x - si));
+  if (poldegree(eq, x) != 1, error("IV.23: not linear"));
+  my(x0 = -polcoef(eq, 0, x)/polcoef(eq, 1, x), sub = (P) -> subst(P, x, x0));
+  my(phi = [x0, si, (ka^2*x0 + 1)/si, ka*x0, sub(hs), sub((la - D/la)/2)]);
+  report("IV.23", E, vars, phi, [ka, si], 3, 0, [1, 1], [17/8, 1, 25/8]);
+}
+
+\\ V.3, V.4: each number and each product plus (V.3, a = 5) or minus (V.4, a = 6) a given number a square.  "We have it in the
+\\ Porisms": from consecutive squares, y^2 - a and (y + 1)^2 - a; the third twice their sum minus 1 (the regular extension);
+\\ the last condition (2y + 1)^2 - 3a = (2y + 1 - rho)^2.  V.3: x + 3 = y and rho = 13, x = 1/26.  Level L: rho free.
+\\ V.4 is the member a -> -a (F1).
+V3(aa) =
+{
+  my(y0 = ((rho^2 + 3*aa)/(2*rho) - 1)/2, X0 = y0^2 - aa, Y0 = (y0 + 1)^2 - aa, Z0 = 2*(X0 + Y0) - 1);
+  [X0, Y0, Z0, y0, y0 + 1, 2*y0 + 1 - rho, y0^2 + y0 - aa, 2*y0^2 + y0 - 2*aa, 2*y0^2 + 3*y0 + 1 - 2*aa];
+}
+{
+  my(E = (aa) -> [A + aa - p^2, B + aa - b^2, C + aa - h^2, A*B + aa - u^2, A*C + aa - v^2, B*C + aa - w^2], vars = [A, B, C, p, b, h, u, v, w]);
+  report("V.3", E(a), vars, V3(a), [rho], 3, 0, 0, 0);
+  printf("V.3: Diophantus' (a, rho) = (5, 13) give %s\n", Str(substvec(V3(a), [a, rho], [5, 13])[1..3]));
+  report("V.4", E(-a), vars, V3(-a), [rho], 3, 0, 0, 0);
+}
+
+\\ V.21 (and V.24): three squares S_i with the product plus each a square.  S_i = q_i^2 x^2 with q_i = p_i/b_i the ratio of the
+\\ legs of a right triangle (so 1 + q_i^2 is a square), and the product x^2 forces q_1 q_2 q_3 to be a square: three
+\\ triangles with p_1 p_2 p_3 b_1 b_2 b_3 a square.  Diophantus: (3, 4, 5) arbitrary, then "this is easy": (9, 40, 41),
+\\ (8, 15, 17).  Heath's reconstruction: the second and third triangles formed from (h_1, p_1) and from (h_1, b_1).  With it,
+\\ level L has the first triangle free.  V.24 "reduces to V.21": the same squares.
+{
+  my(E = [A*B*C + A - u^2, A*B*C + B - v^2, A*B*C + C - w^2], vars = [A, B, C, u, v, w]);
+  \\ the first triangle (1 + t^2, 2t, t^2 - 1); Diophantus' squares 9/16 x^2, 225/64 x^2, 81/1600 x^2 are q_i^2 x^2 with
+  \\ q = 3/4, 15/8, 9/40: the legs of (5, 4, 3), of the triangle from (h_1, b_1) and of the triangle from (h_1, p_1)
+  my(h1 = 1 + t^2, p1 = 2*t, b1 = t^2 - 1, qs = [b1/p1, 2*h1*b1/p1^2, b1^2/(2*h1*p1)], hs = [h1/p1, (h1^2 + b1^2)/p1^2, (h1^2 + p1^2)/(2*h1*p1)]);
+  my(x0 = p1^2/b1^2);   \\ q_1 q_2 q_3 = (b_1/p_1)^4, and x^2 = 1/(q_1 q_2 q_3)
+  if (vecprod(qs) != (b1/p1)^4, error("V.21: the product"));
+  report("V.21 (and V.24)", E, vars, concat(vector(3, i, qs[i]^2*x0^2), vector(3, i, hs[i]*x0)), [t], 3, 0, [2], [16/9, 100/9, 4/25]);
+}
+\\ V.22, V.23 (and V.25, V.26): the triangles (13/2, 60/13, .) and (5/2, 12/5, .), whose h p are the areas 30, 6 of (5, 12, 13)
+\\ and (3, 4, 5) (two triangles with areas in the ratio 5, as the third (3, 4, 5) with h p = 20 requires), and (5, 4, 3).
+\\ V.22: S_i = (p_i/h_i)^2 x^2 with x^2 = prod h_i/p_i (product minus each a square); V.23: S_i = (h_i/p_i)^2 x^2 with
+\\ x^2 = prod p_i/h_i (each minus the product).  Diophantus' values only (the auxiliary step is not given in general form).
+{
+  my(hp = [13/2, 60/13; 5/2, 12/5; 5, 4], X22 = prod(i = 1, 3, hp[i, 1]/hp[i, 2]), X23 = 1/X22, r22, r23);
+  if (!issquare(X22, &r22) || !issquare(X23, &r23), error("V.22/23: x^2"));
+  my(S22 = vector(3, i, (hp[i, 2]/hp[i, 1])^2*X22), S23 = vector(3, i, (hp[i, 1]/hp[i, 2])^2*X23));
+  my(ok22 = vecprod(S22) == X22 && #select(i -> issquare(X22 - S22[i]), [1, 2, 3]) == 3 && #select(i -> issquare(S22[i]), [1, 2, 3]) == 3);
+  my(ok23 = vecprod(S23) == X23 && #select(i -> issquare(S23[i] - X23), [1, 2, 3]) == 3 && #select(i -> issquare(S23[i]), [1, 2, 3]) == 3);
+  printf("V.22: x = %s, the squares %s: product minus each a square: %s\n", r22, Str(S22), if (ok22, "yes", "NO"));
+  printf("V.23: x = %s, the squares %s: each minus the product a square: %s\n", r23, Str(S23), if (ok23, "yes", "NO"));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

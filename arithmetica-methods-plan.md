@@ -184,6 +184,18 @@ V.7, V.7, V.8) and the general-type threefolds V.5, V.6.
 | V.15, V.17 | a surface | degree 2 (a smooth cubic threefold is not rational, so 2 is minimal) | one construction |
 | V.16 | a single point (Porism: 4³ − 3³ = (40/91)³ + (303/91)³) | | = V.17 with u ↦ −u; positivity forces the Porism |
 
+5c ✓ (Calabi-Yau, note §6.13):
+
+| Problem | Level L | Level R | Family |
+|---|---|---|---|
+| IV.16, IV.17 | a curve (two constant terms cancel: only the last square free) | | one construction |
+| IV.20 (4-fold) | a surface ({x, k²x+2k, ...}, consecutive k) | | |
+| IV.22 | a curve | a surface | |
+| IV.23 | a surface | | ≅ IV.22, different construction |
+| V.3, V.4 | a curve (Porism + regular third) | | one construction on (F1) |
+| V.21, V.24 | a curve (Heath's reconstruction of "this is easy") | | same squares |
+| V.22, V.25; V.23, V.26 | a single point (auxiliary step not general) | | same squares |
+
 ### Families revisited (batches 1-3) ✓
 
 In the note: the overview table in §1.1, and a paragraph "On the family" in the section of each problem.
