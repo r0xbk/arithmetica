@@ -942,8 +942,8 @@ It is the third number of his indeterminate triples in IV.19, and of the Porism 
 Heath's note to III.10 it is Euler's. With it, $y z + a = (u + y)^2$ and $x z + a = (u + x)^2$, so the remaining double
 equation has a known solution. Moving along its conic from there, as in the Lemma to VI.15, frees one more parameter.
 _Outcome: birational_ for III.10 and III.11 (Comp.), with the parameters the first number, the square $u^2$, and the
-slope. So both threefolds are rational over $QQ$, which sharpens the inventory
-(`arithmetica-rationality-threefolds.typ`, Theorem 1).
+slope. So both threefolds are rational over $QQ$ (`arithmetica-rationality-threefolds.typ`, Theorem 1; the inventory on
+`main` now says so in Lemma 3.2).
 
 == III.12 and III.13 <sec-III12>
 
