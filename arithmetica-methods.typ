@@ -897,8 +897,8 @@ _Maps._
   $a^2 + b^2 = p^2 + q^2$ by II.9. But the second number $q x$ is the swap of the first representation, so the
   image lies on $s = A^2 + B^2$. _Outcome: a rational surface_ (Comp.).
 - III.1 at level T: the second number, too, comes from II.9, which Diophantus uses in this very problem.
-  _Outcome: birational_ (Comp.). So III.1 is rational over $QQ$, which sharpens the inventory (rational over
-  $QQ(i)$).
+  _Outcome: birational_ (Comp.). So III.1 is rational over $QQ$; the inventory, which had $QQ(i)$, now says so
+  (Lemma 3.2(a)).
 
 III.1 also belongs to the series: it is the member $x_i^2 - s = -u_i^2$. Its conic $x^2 + u^2 = s$ has no rational
 point at infinity, so Diophantus parametrizes it from a finite point (II.9) instead of by factorizations. Tannery

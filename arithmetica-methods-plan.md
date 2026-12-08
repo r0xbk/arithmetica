@@ -234,6 +234,6 @@ Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are
 ## Found along the way
 
 - **III.1 is rational over Q** (Batch 5a): Diophantus' construction with II.9 used for the second number as well
-  (level T) is birational over Q. The inventory only claims rationality over Q(i); it could be sharpened (on main).
+  (level T) is birational over Q. The inventory claimed only Q(i); sharpened on main in 206041a (Lemma 3.2(a)).
 
 - The preprint's formula for II.20 has a slip: the denominator is 4λ³ − 4λμ + 1, not 4λ³ − 2λμ + 1.
