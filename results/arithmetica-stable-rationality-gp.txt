@@ -1,0 +1,30 @@
+=== the BCTSSD surface y^2 + 3z^2 = x^3 - 2 (x is called t)
+disc(x^3 - 2) = -108 = -3 * 6^2: yes;  Galois group of order 6;  rational point (3, 5, 0): yes
+y^2 + 3z^2 = x^3 - 2: delta = 4
+  at t^3 - 2 = 0: residue -3, NOT a square
+  at t = oo: residue -1/27, NOT a square
+y^2 + 3z^2 = x^3 - 2, over Q: ramified places [t^3 - 2, "oo"], norms of the residues [-27, -1/27];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 1
+over Q(cbrt 2): x^3 - 2 = (x - th)(x^2 + th x + th^2) with discriminant -3 th^2: yes
+=== Diophantus' surfaces with delta = 4
+IV.32, n = 6, over Q: ramified places [t + 1, t - 1, t - 6, t], norms of the residues [-1/7, 5, 7/5, -1];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 1
+IV.32, n = 6, over Q(sqrt 7): ramified places [t + 1, t - 1, t - 6, t], norms of the residues [-1/7, 5, 7/5, -1];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 2;  non-trivial classes: residues at [[t - 1, t - 6], [t + 1, t]]
+  (-1, t(t+1)): residues at t, t + 1, oo: -1, -1, 1; the conic's at t, t + 1: -1, -1/7; their ratios are squares in Q(sqrt 7): yes
+IV.32, 416 values n = p/q (|p| <= 30, q <= 12) with delta = 4: over Q(sqrt(n + 1)) still delta = 4 and the class with residues at t = 0, -1 exists: always  (n + 1 a square: 10)
+VI.3, a = 5, over Q: ramified places [t - 1, t, t + 1, "oo"], norms of the residues [1/5, 1/5, 1/5, 125];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 4;  non-trivial classes: residues at [[t + 1, "oo"], [t, "oo"], [t, t + 1], [t - 1, "oo"], [t - 1, t + 1], [t - 1, t]]
+  (t(t - 1), 5): unramified: yes (4 places);  not constant: yes;  not constant + class of the conic: yes
+VI.4, a = 6, over Q: ramified places [t - 1, t, t + 1, "oo"], norms of the residues [-1/6, -1/6, -1/6, -216];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 4;  non-trivial classes: residues at [[t + 1, "oo"], [t, "oo"], [t, t + 1], [t - 1, "oo"], [t - 1, t + 1], [t - 1, t]]
+  (t(t - 1), -6): unramified: yes (4 places);  not constant: yes;  not constant + class of the conic: yes
+VI.5, a = 10, over Q: ramified places [t - 1, t, t + 1, "oo"], norms of the residues [1/10, 1/10, 1/10, 1000];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 4;  non-trivial classes: residues at [[t + 1, "oo"], [t, "oo"], [t, t + 1], [t - 1, "oo"], [t - 1, t + 1], [t - 1, t]]
+  (t(t - 1), 10): unramified: yes (4 places);  not constant: yes;  not constant + class of the conic: yes
+VI.12, VI.13, over Q: ramified places [t, t - 1, t + 1, "oo"], norms of the residues [-2, -2, -2, -1/8];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 4;  non-trivial classes: residues at [[t + 1, "oo"], [t - 1, "oo"], [t - 1, t + 1], [t, "oo"], [t, t + 1], [t, t - 1]]
+  (t(t - 1), -2): unramified: yes (5 places);  not constant: yes;  not constant + class of the conic: yes
+IV.7 (Sigma), over Q: ramified places [t, t + 2, t^2 - 2*t + 4], norms of the residues [-1, -4, 16];
+  reciprocity (all ramified places together): holds;  Br(X)/Br(k) has order 2;  non-trivial classes: residues at [[t^2 - 2*t + 4], [t, t + 2]]
+  (-1, mu(mu + 2)): unramified: yes (4 places);  not constant: yes;  not constant + class of the conic: yes
