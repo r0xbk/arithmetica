@@ -296,6 +296,8 @@ II.28, II.29. Series to read as families include II.14/II.15, II.26/II.27, II.28
   III.16 rational over Q (Euler's / Diophantus' regular third number is a section of the conic bundle over xy + a = u²);
   IV.7 not stably rational (IV.7 ~ Σ × A¹, Σ: D² = X³ + (t²+1)², Brauer class (−1, μ(μ+2)) on its conic bundle).
   Open: unirationality of IV.7. For the methods note: III.10/11 (and III.15/16) birational at level T via IV.19/V.3.
+- ✓ Stable rationality (arithmetica-stable-rationality.typ, 2026-12-08): the example y² + 3z² = x³ − 2 and the framework;
+  none of the non-rational surfaces (IV.32, VI.3–5, VI.12–13, Σ) is stably or retract rational (inventory P 3.17(e)).
 
 ## Found along the way
 
