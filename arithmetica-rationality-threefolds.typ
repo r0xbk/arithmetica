@@ -28,14 +28,15 @@ inventory leaves open:
 - III.15 and III.16: three numbers whose pairwise products plus (minus) their sum are squares;
 - IV.7: the same square added to a cube and to a square makes a square and a cube.
 
-The inventory proves III.10, III.11, III.15 and III.16 rational over $QQ(sqrt(plus.minus a))$ (with $a = -1$ for III.15 and
-III.16), and IV.7 rational over $overline(QQ)$ (Lemmas 3.2 and 3.8 there).
+Before this note, the inventory proved III.10, III.11, III.15 and III.16 rational over $QQ(sqrt(plus.minus a))$ (with
+$a = -1$ for III.15 and III.16), and IV.7 rational over $overline(QQ)$ (Lemmas 3.2 and 3.8 there); it now records the
+results below.
 
-#table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+#table(columns: (auto, auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Problem*], [*Over $QQ$*], [*How*],
   [III.10, III.11 (every $a != 0$)], [rational], [a conic bundle over a rational quadric, with the quadric of regular triples as a section (Theorem 1)],
   [III.15, III.16], [rational], [the same, after $x |-> x plus.minus 1$ (Theorem 1)],
-  [IV.7], [not stably rational, in particular not rational], [a nonzero Brauer class (Theorem 2)],
+  [IV.7], [not stably rational,\ so not rational], [a nonzero Brauer class (Theorem 2)],
 )
 
 So the guess "not rational" is wrong for the first four and right, in the strongest form, for IV.7. For surfaces,
