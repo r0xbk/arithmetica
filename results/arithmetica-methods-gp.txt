@@ -12,10 +12,10 @@ II.30: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (b
 IV.13: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [3, -1] give [3024, 5624]
 IV.32: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 IV.32: Diophantus' (n, t, la) = (6, 2, 5) give [5/3, 5/3, 8/3]
-IV.32: degree of phi 2 (exact, generic point, n symbolic)   [2 ms]
+IV.32: degree of phi 2 (exact, generic point, n symbolic)   [3 ms]
 VI.3, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.3: Diophantus' (a, si, nu) = [5, 10, 5] give the triangle [48/53, 331151/31800, 332401/31800]
-VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
+VI.3, level R: degree 4 (exact, generic point, a symbolic)   [8 ms]
 VI.3, level L (a = 5): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [5] give [48/53]
 VI.4, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.4: Diophantus' (a, si, nu) = [6, 6, 2] give the triangle [16/7, 4015/504, 4177/504]
@@ -23,7 +23,7 @@ VI.4, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
 VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
-VI.5, level R: degree 4 (exact, generic point, a symbolic)   [9 ms]
+VI.5, level R: degree 4 (exact, generic point, a symbolic)   [10 ms]
 VI.5, level L (a = 10): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [16] give [2/129]
 --- K3 surfaces ---
 III.17: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [65/224, 9/56]
@@ -62,4 +62,40 @@ VI.20: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophant
 VI.21: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3/2] give [1024/217, 215055/47089]
 VI.23: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [3/4, 9/16]
 VI.24: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [2, 2]
+IV.24: x = (6*a^2 - 8)/a^3, c = (2*a^2 - 4)/a^2 on X: yes;  at a = 6: parts [26/27, 136/27]
+IV.24: E_a = [0, 0, 0, -1, 1/4*a^2];  degenerate points on E_a: yes;  P_D = [(-2*a^2 + 4)/a^2, (-a^4 + 12*a^2 - 16)/(2*a^3)] on E_a: yes
+IV.24: P_D = ["-2 (0, -1)", "2 (a, -1)", "-1 (0, -1) + 1 (a, -1)"]
+IV.24: at a = 6: order of P_D infinite, rank between 2 and 2, torsion []
+IV.24, level R, side m x + 0: x = 1/a^3, c = -1/a^2
+IV.24, level R, side m x + 1: x = (-6*a^2 - 8)/a^3, c = (-2*a^2 - 4)/a^2
+IV.25: phi lands on X: yes;  rank 1 (dim X = 1): dominant;  inverse: verified (birational)
+IV.25: Diophantus (m, a) = (5/3, 4) gives [25/23, 27/23, 40/23]
+IV.25: A < B < C for m in (1.3949, 1.7162); Diophantus' m = 5/3 = 1.6667
+VI.6: triangle (p, b, h) = [2*a/(a + 1), a - 1, (a^2 + 1)/(a + 1)] on X: yes;  at a = 7: [7/4, 6, 25/4]
+VI.7: triangle (p, b, h) = [2*a/(a - 1), a + 1, (a^2 + 1)/(a - 1)] on X: yes;  at a = 7: [7/3, 8, 25/3]
+VI.6: E_a = [0, 1, 0, -a^2, 0];  degenerate points on E_a: yes;  P_D = [a^2, a^3] on E_a: yes
+VI.6: P_D = ["-2 (a, a)", "2 (a, -a)", "-2 (-a, a)"]
+VI.6: at a = 7: order of P_D infinite, rank between 1 and 1, torsion [2]
+VI.7: the negated triangle of VI.7 is the other root of VI.6, the point -P_D: yes
+VI.8: triangle (p, b, h) = [1/2*a - 1/2, (2*a + 2)/(a + 3), (a^2 + 2*a + 5)/(2*a + 6)] on X: yes;  at a = 6: [5/2, 14/9, 53/18]
+VI.9: triangle (p, b, h) = [(a^2 + 3*a)/(a + 1), 4*a/(a - 1), (a^3 + 2*a^2 + 5*a)/(a^2 - 1)] on X: yes;  at a = 6: [54/7, 24/5, 318/35]
+VI.8: E_a = [0, -1, 0, -a^2 - 2*a - 1, a^2 + 2*a + 1];  degenerate points on E_a: yes;  P_D = [1/4*a^2 + 1/2*a + 5/4, -1/8*a^3 - 3/8*a^2 + 1/8*a + 3/8] on E_a: yes
+VI.8: P_D = ["2 t=0,+", "2 t=1,-", "2 t=-1,-"]
+VI.8: at a = 6: order of P_D infinite, rank between 1 and 1, torsion [2, 2]
+VI.8: the degenerate points: ["t=0,+: [0, -a - 1]", "t=0,-: [1, 0]", "t=1,+: [a + 1, 0]", "t=1,-: [a + 3, 2*a + 4]", "t=-1,+: [-a - 1, 0]", "t=-1,-: [-a + 1, 2*a]", "oo+: [a^2 + 2*a + 1, -a^3 - 3*a^2 - 2*a]", "oo- (= O): [0]"]
+VI.9: the negated triangle of VI.9 is the other root of VI.8 (same t, -w): yes
+VI.10: triangle (p, b, h) = [(a^3 + 5*a^2 - 16)/(3*a^2 + 14*a + 16), (2*a + 4)/(a + 3), (a^4 + 8*a^3 + 33*a^2 + 80*a + 80)/(3*a^3 + 23*a^2 + 58*a + 48)] on X: yes;  at a = 4: [16/15, 12/7, 212/105]
+VI.11: triangle (p, b, h) = [(a^2 + 3*a)/(a + 2), (6*a^3 + 28*a^2 + 32*a)/(a^3 + 5*a^2 - 16), (a^5 + 8*a^4 + 33*a^3 + 80*a^2 + 80*a)/(a^4 + 7*a^3 + 10*a^2 - 16*a - 32)] on X: yes;  at a = 4: [14/3, 15/2, 53/6]
+VI.10: E_a = [0, 0, 0, -a^2, a^2];  degenerate points on E_a: yes;  P_D = [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (2*a^4 + 11*a^3 + 12*a^2 - 8*a)/(a^3 + 6*a^2 + 12*a + 8)] on E_a: yes
+VI.10: P_D = ["-2 (-a, a) + 1 (0, a)", "-2 (-a, a) + -1 (0, -a)", "2 (-a, -a) + 1 (0, a)"]
+VI.10: at a = 4: order of P_D infinite, rank between 1 and 1, torsion []
+VI.11: the negated triangle of VI.11 is the other root of VI.10, -P_D: yes
+VI.10, level R, base 1, signs (1, 1): the triangle from (1, -a); on E_a [1, -1] = -1 (-a, a) + 1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base 1, signs (1, -1): the triangle from (1, (a^2 + 4*a + 4)/(3*a + 8)); on E_a [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (-2*a^4 - 11*a^3 - 12*a^2 + 8*a)/(a^3 + 6*a^2 + 12*a + 8)] = 2 (-a, a) + -1 (0, a);  at a = 4: n = 9/5, at a = 5: n = 49/23
+VI.10, level R, base 1, signs (-1, 1): the triangle from (1, (a^2 + 4*a + 4)/(3*a + 8)); on E_a [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (2*a^4 + 11*a^3 + 12*a^2 - 8*a)/(a^3 + 6*a^2 + 12*a + 8)] = -2 (-a, a) + 1 (0, a);  at a = 4: n = 9/5, at a = 5: n = 49/23
+VI.10, level R, base 1, signs (-1, -1): the triangle from (1, -a); on E_a [1, 1] = 1 (-a, a) + -1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base -1, signs (1, 1): the triangle from (1, -a); on E_a [1, 1] = 1 (-a, a) + -1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base -1, signs (1, -1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (-2*a^4 + 11*a^3 - 12*a^2 - 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = 2 (a, a) + -1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
+VI.10, level R, base -1, signs (-1, 1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (2*a^4 - 11*a^3 + 12*a^2 + 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = -2 (a, a) + 1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
+VI.10, level R, base -1, signs (-1, -1): the triangle from (1, -a); on E_a [1, -1] = -1 (-a, a) + 1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
 fibredeg test on II.20: degree 1

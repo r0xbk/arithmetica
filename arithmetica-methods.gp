@@ -527,6 +527,175 @@ VI1415(ka0, z0) = \\ the triangle from (ka0^2, 1) with legs p = 2 ka0^2 (the one
   report("VI.24", E, vars, phi, [ka], 2, 0, [1], [2, 2]);
 }
 
+\\ ================================================================ Batch 4: curves
+\\ IV.24 and VI.6-11 define curves of genus one X_a (inventory, Comp. G2), IV.25 a rational curve.  On a curve of genus
+\\ one every rational map from an affine space is constant, so each construction gives single points.  For each problem:
+\\ a Weierstrass model E_a over Q(a), with the given number a symbolic; Diophantus' steps for general a; his point P_D(a)
+\\ on E_a; a relation between P_D and the degenerate points (a zero side, or at infinity); and the order of P_D at
+\\ Diophantus' value a0 (exact, ellorder).  If P_D(a0) has infinite order then so has P_D over Q(a), since
+\\ specialization maps torsion points to torsion points.  ellrank gives 2-descent bounds for the rank at a0.
+
+\\ the relations P = n1 T1 + n2 T2 with |n1|, |n2| <= B between P and the named points Ts = [[name, point], ...],
+\\ the simplest first (one term before two, then by |n1| + |n2|)
+relsearch(Ec, Ts, P, B) =
+{
+  my(res = List());
+  for (i = 1, #Ts, for (ni = -B, B, if (ni != 0 && ellmul(Ec, Ts[i][2], ni) == P,
+    listput(res, [1, abs(ni), Str(ni, " ", Ts[i][1])]))));
+  for (i = 1, #Ts, for (j = i + 1, #Ts, for (ni = -B, B, for (nj = -B, B, if (ni != 0 && nj != 0,
+    if (elladd(Ec, ellmul(Ec, Ts[i][2], ni), ellmul(Ec, Ts[j][2], nj)) == P,
+      listput(res, [2, abs(ni) + abs(nj), Str(ni, " ", Ts[i][1], " + ", nj, " ", Ts[j][1])])))))));
+  apply(r -> r[3], vecsort(Vec(res), [1, 2]));
+}
+\\ P_D on E, the degenerate points on E, the first few relations, and the order and rank at a = a0
+curvereport(name, Ec, Ts, P, a0) =
+{
+  my(okT = 1, R = relsearch(Ec, Ts, P, 2));
+  foreach(Ts, T, if (!ellisoncurve(Ec, T[2]), okT = 0));
+  printf("%s: E_a = %s;  degenerate points on E_a: %s;  P_D = %s on E_a: %s\n", name, Str(Ec[1..5]), if (okT, "yes", "NO"),
+    Str(P), if (ellisoncurve(Ec, P), "yes", "NO"));
+  printf("%s: P_D = %s\n", name, if (#R, Str(R[1..min(#R, 3)]), "(no relation with |n_i| <= 2)"));
+  my(E0 = ellinit(subst(Ec[1..5], a, a0)), P0 = subst(P, a, a0));
+  printf("%s: at a = %d: order of P_D %s, rank between %d and %d, torsion %s\n", name, a0,
+    if (ellorder(E0, P0) == 0, "infinite", Str(ellorder(E0, P0))), ellrank(E0)[1], ellrank(E0)[2], Str(elltors(E0)[2]));
+}
+
+\\ ---------------------------------------------------------------- IV.24
+\\ To divide a into two parts x, a - x whose product is a cube minus its side: x (a - x) = c^3 - c.  Diophantus (a = 6):
+\\ the side 2x - 1; "if the coefficient of x were the same on both sides" the equation would be linear: the side mx - 1
+\\ with 3m - m = 6, m = 3, so 27 x^3 - 27 x^2 + 6x = 6x - x^2, x = 26/27; the parts 26/27, 136/27.
+\\ E_a: Y^2 = C^3 - C + a^2/4 with C = -c, Y = x - a/2.  The side mx - 1 is a line through the point (x, c) = (0, -1),
+\\ and Diophantus' m makes it the tangent there.
+\\ Level L: the -1 keeps its value (his next step needs the constant term (-1)^3 - (-1) to vanish), m solves the stated
+\\ condition.  Level R: the side mx + n with n^3 - n = 0, the implicit condition.
+{
+  my(Ec = ellinit([0, 0, 0, -1, a^2/4]), toE = (x0, c0) -> [-c0, x0 - a/2]);
+  my(m0 = a/2, g = (m0*x - 1)^3 - (m0*x - 1) - (a*x - x^2));   \\ the coefficients of x cancel: g = x^2 (linear)
+  if (polcoef(g, 0, x) != 0 || polcoef(g, 1, x) != 0, error("IV.24: the equation is not linear after dividing by x^2"));
+  my(x0 = -polcoef(g, 2, x)/polcoef(g, 3, x), c0 = m0*x0 - 1);
+  printf("IV.24: x = %s, c = %s on X: %s;  at a = 6: parts %s\n", Str(x0), Str(c0), if (x0*(a - x0) == c0^3 - c0, "yes", "NO"),
+    Str(subst([x0, a - x0], a, 6)));
+  my(Ts = [["(0, -1)", toE(0, -1)], ["(0, 0)", toE(0, 0)], ["(0, 1)", toE(0, 1)], ["(a, -1)", toE(a, -1)], ["(a, 0)", toE(a, 0)], ["(a, 1)", toE(a, 1)]]);
+  curvereport("IV.24", Ec, Ts, toE(x0, c0), 6);
+  \\ level R: the tangent at (0, n); the point is -2 (0, n) on E_a
+  foreach([0, 1], n0, my(P = ellmul(Ec, toE(0, n0), -2));
+    printf("IV.24, level R, side m x + %d: x = %s, c = %s\n", n0, Str(P[2] + a/2), Str(-P[1])));
+}
+
+\\ ---------------------------------------------------------------- IV.25
+\\ To divide a into three parts whose product is a cube with side the sum of their differences:
+\\ A + B + C = a, A B C = 8 (C - A)^3 for A < B < C.  Diophantus (a = 4): the product 8x^3, so C - A = x; the first mx,
+\\ the third (m + 1) x, the second 8x/(m(m + 1)), which must lie between them; 8 > m^3 + m^2 holds when (m + 1/3)^3 = 8,
+\\ m = 5/3: the parts 25x, 27x, 40x (times 1/15), sum 92x = 4.
+\\ Level L: m free (Diophantus himself: "the 2 and 3 are not two numbers at random but consecutive numbers").
+{
+  my(E = [A + B + C - a, A*B*C - 8*(C - A)^3], vars = [A, B, C]);
+  my(x0 = a/(2*m + 1 + 8/(m*(m + 1))), phi = [m*x0, 8*x0/(m*(m + 1)), (m + 1)*x0]);
+  report("IV.25", E, vars, phi, [m], 1, [A/(C - A)], 0, 0);
+  printf("IV.25: Diophantus (m, a) = (5/3, 4) gives %s\n", Str(substvec(phi, [m, a], [5/3, 4])));
+  \\ the order A < B < C: m (m + 1)^2 > 8 > m^2 (m + 1)
+  my(r1 = polrootsreal(m*(m + 1)^2 - 8)[1], r2 = polrootsreal(m^2*(m + 1) - 8)[1]);
+  printf("IV.25: A < B < C for m in (%.4f, %.4f); Diophantus' m = 5/3 = %.4f\n", r1, r2, 5/3);
+}
+
+\\ ---------------------------------------------------------------- VI.6 and VI.7
+\\ Area plus (VI.6), or minus (VI.7), one leg is a given number a.  For a triangle (h x, p x, b x) the condition is the
+\\ quadratic A x^2 +- p x = a in the scale x, rational iff (p/2)^2 + a A is a square, the same condition for both signs.
+\\ Diophantus (a = 7): the legs (m, 1), with p = 1: 1 + 14 m and m^2 + 1 squares, a double equation; the difference
+\\ m (m - 14) is split "as usual", (m - 7)^2 = m^2 + 1, m = 24/7.  The triangle (24x, 7x, 25x): 84 x^2 + 7x = 7, x = 1/4.
+\\ VI.7 takes the same triangle: 84 x^2 - 7x = 7, x = 1/3.
+\\ For general a the split is m (m - 2a), forced (any other factorization m/la, la (m - 2a) leaves an m^2 term unless
+\\ la = +-1), and the double equation gives m = (a^2 - 1)/(2a): the triangle formed from a and 1 (Fermat's remark).
+\\ E_a: with p = 2kt, b = k(t^2 - 1), h = k(t^2 + 1), the condition is t(t^2 - 1) k^2 +- 2t k - a = 0, so
+\\ v = t(t^2 - 1) k +- t satisfies v^2 = t (a t^2 + t - a); X = a t, Y = a v: Y^2 = X^3 + X^2 - a^2 X.
+{
+  my(Ec = ellinit([0, 1, 0, -a^2, 0]));
+  my(m0 = (a^2 - 1)/(2*a), z0 = (a^2 + 1)/(2*a));
+  if (m0^2 + 1 != z0^2 || 1 + 2*a*m0 != a^2, error("VI.6: the double equation"));
+  my(X6 = [p^2 + b^2 - h^2, p*b/2 + p - a], X7 = [p^2 + b^2 - h^2, p*b/2 - p - a], vars = [p, b, h]);
+  \\ (m/2) x^2 +- x - a = 0, discriminant 1 + 2am = a^2: the positive roots x = 2a/(a + 1) (VI.6) and 2a/(a - 1) (VI.7)
+  my(x6 = (a - 1)/m0, x7 = (a + 1)/m0, T6 = x6*[1, m0, z0], T7 = x7*[1, m0, z0]);
+  printf("VI.6: triangle (p, b, h) = %s on X: %s;  at a = 7: %s\n", Str(T6), if (substvec(X6, vars, T6) == [0, 0], "yes", "NO"), Str(subst(T6, a, 7)));
+  printf("VI.7: triangle (p, b, h) = %s on X: %s;  at a = 7: %s\n", Str(T7), if (substvec(X7, vars, T7) == [0, 0], "yes", "NO"), Str(subst(T7, a, 7)));
+  \\ to E_a: t = p/(h - b), k = (h - b)/2, v = t(t^2 - 1)k + s t with s = +1 for VI.6, -1 for VI.7
+  my(toE = (T, s) -> my(t0 = T[1]/(T[3] - T[2]), k0 = (T[3] - T[2])/2); [a*t0, a*(t0*(t0^2 - 1)*k0 + s*t0)]);
+  my(Ts = [["(0, 0)", [0, 0]], ["(a, a)", [a, a]], ["(a, -a)", [a, -a]], ["(-a, a)", [-a, a]], ["(-a, -a)", [-a, -a]]]);
+  my(P6 = toE(T6, 1), P7 = toE(T7, -1));
+  curvereport("VI.6", Ec, Ts, P6, 7);
+  \\ negating the triangle maps X(VI.7) to X(VI.6); it maps v to -v
+  my(P7n = toE(-T7, 1));
+  printf("VI.7: the negated triangle of VI.7 is the other root of VI.6, the point -P_D: %s\n", if (P7n == ellneg(Ec, P6), "yes", "NO"));
+}
+
+\\ ---------------------------------------------------------------- VI.8 and VI.9
+\\ Area plus (VI.8), or minus (VI.9), the sum of the legs is a.  The condition: ((p + b)/2)^2 + a A a square.
+\\ Diophantus (a = 6): legs (m, 1): m^2 + 14 m + 1 and m^2 + 1 squares; the difference 2m . 7, m = 45/28, the triangle
+\\ (45x, 28x, 53x); 630 x^2 + 73 x = 6 (VI.8), 630 x^2 - 73 x = 6 (VI.9).
+\\ For general a: the difference 2(a + 1) m = 2m . (a + 1) (forced, as in VI.6), m = (a + 3)(a - 1)/(4(a + 1)).
+\\ E_a: with p = k(t^2 - 1), b = 2kt, w = 2 t(t^2 - 1) k + (t^2 + 2t - 1) satisfies w^2 = (t^2 + 2t - 1)^2 + 4 a t (t^2 - 1),
+\\ a quartic with a rational point at infinity; q2w gives a Weierstrass model, which is Y^2 = (X - 1)(X^2 - (a + 1)^2).
+q2w(f, e) = \\ w^2 = f(t), leading coefficient e^2; s = w - e t^2 - be t;  the model R^2 = S^3 + ..., O = (w ~ -e t^2)
+{
+  my(c3 = polcoef(f, 3, t), c2 = polcoef(f, 2, t), c1 = polcoef(f, 1, t), c0 = polcoef(f, 0, t));
+  if (polcoef(f, 4, t) != e^2, error("q2w: leading coefficient"));
+  my(be = c3/(2*e), ga = c2 - be^2, A3 = -8*e, A2 = 4*(be^2 + ga), A1 = 8*e*c0 - 4*be*c1, A0 = c1^2 - 4*ga*c0);
+  my(mp = (tt, ww) -> my(s = ww - e*tt^2 - be*tt); [A3*s, A3*(2*(2*e*s - ga)*tt + (2*be*s - c1))]);
+  [ellinit([0, A2, 0, A1*A3, A0*A3^2]), mp, [A3*ga/(2*e), A3*(c1 - be*ga/e)]];
+}
+{
+  my(f = (t^2 + 2*t - 1)^2 + 4*a*t*(t^2 - 1), W = q2w(f, 1), Ec = ellchangecurve(W[1], [4, -8, 0, 0]));
+  if (Ec[1..5] != [0, -1, 0, -(a + 1)^2, (a + 1)^2], error("VI.8: model"));
+  my(toE = (P) -> if (P == [0], [0], ellchangepoint(P, [4, -8, 0, 0])));
+  my(m0 = (a + 3)*(a - 1)/(4*(a + 1)), z0 = (a^2 + 2*a + 5)/(4*(a + 1)), y0 = (2*m0 + a + 1)/2);
+  if (m0^2 + 1 != z0^2 || m0^2 + 2*(a + 1)*m0 + 1 != y0^2, error("VI.8: the double equation"));
+  my(X8 = [p^2 + b^2 - h^2, p*b/2 + p + b - a], X9 = [p^2 + b^2 - h^2, p*b/2 - p - b - a], vars = [p, b, h]);
+  \\ (m/2) x^2 +- (m + 1) x - a = 0, discriminant y0^2
+  my(x8 = (y0 - (m0 + 1))/m0, x9 = (y0 + (m0 + 1))/m0, T8 = x8*[m0, 1, z0], T9 = x9*[m0, 1, z0]);
+  printf("VI.8: triangle (p, b, h) = %s on X: %s;  at a = 6: %s\n", Str(T8), if (substvec(X8, vars, T8) == [0, 0], "yes", "NO"), Str(subst(T8, a, 6)));
+  printf("VI.9: triangle (p, b, h) = %s on X: %s;  at a = 6: %s\n", Str(T9), if (substvec(X9, vars, T9) == [0, 0], "yes", "NO"), Str(subst(T9, a, 6)));
+  my(tw = (T) -> my(t0 = T[2]/(T[3] - T[1]), k0 = (T[3] - T[1])/2); [t0, 2*t0*(t0^2 - 1)*k0 + (t0^2 + 2*t0 - 1)]);
+  my(Ts = List());
+  foreach([0, 1, -1], t0, my(w0); if (!issquare(subst(f, t, t0), &w0), error("VI.8: degenerate point"));
+    listput(Ts, [Str("t=", t0, ",+"), toE(W[2](t0, w0))]); listput(Ts, [Str("t=", t0, ",-"), toE(W[2](t0, -w0))]));
+  listput(Ts, ["oo+", toE(W[3])]); listput(Ts, ["oo- (= O)", [0]]);
+  my(q8 = tw(T8), P8 = toE(W[2](q8[1], q8[2])));
+  curvereport("VI.8", Ec, Vec(Ts), P8, 6);
+  printf("VI.8: the degenerate points: %s\n", Str(apply(T -> Str(T[1], ": ", T[2]), Vec(Ts))));
+  my(q9 = tw(-T9), P9 = toE(W[2](q9[1], q9[2])));
+  printf("VI.9: the negated triangle of VI.9 is the other root of VI.8 (same t, -w): %s\n", if (q9 == [q8[1], -q8[2]], "yes", "NO"));
+}
+
+\\ ---------------------------------------------------------------- VI.10 and VI.11
+\\ Area plus (VI.10), or minus (VI.11), the hypotenuse and one leg is a.  The condition: ((h + p)/2)^2 + a A a square.
+\\ Diophantus (a = 4): the triangle from 1, m + 1, with p = (m + 1)^2 - 1, so (h + p)/2 = (m + 1)^2:
+\\ m^4 + 8 m^3 + 18 m^2 + 12 m + 1 = (6m + 1 - m^2)^2, m = 4/5, the triangle (28x, 45x, 53x); 630 x^2 + 81 x = 4 (VI.10),
+\\ 630 x^2 - 81 x = 4 (VI.11).  For general a: the square (1 + (a + 2) m - m^2)^2, m = (a^2 + a - 4)/(3a + 8).
+\\ E_a: with p = k(t^2 - 1), b = 2kt, h = k(t^2 + 1), v = t(t^2 - 1) k + t^2 satisfies v^2 = t^4 + a t (t^2 - 1);
+\\ U = -a/t, Y = a v/t^2: Y^2 = U^3 - a^2 U + a^2.
+{
+  my(Ec = ellinit([0, 0, 0, -a^2, a^2]), f = t^4 + a*t*(t^2 - 1), tv2E = (t0, v0) -> [-a/t0, a*v0/t0^2]);
+  my(X10 = [p^2 + b^2 - h^2, p*b/2 + h + p - a], X11 = [p^2 + b^2 - h^2, p*b/2 - h - p - a], vars = [p, b, h]);
+  my(m0 = (a^2 + a - 4)/(3*a + 8), n0 = m0 + 1, v0 = 1 + (a + 2)*m0 - m0^2);
+  if (subst(f, t, n0) != v0^2, error("VI.10: the square"));
+  my(tri = [n0^2 - 1, 2*n0, n0^2 + 1], k10 = (v0 - n0^2)/(n0*(n0^2 - 1)), k11 = (v0 + n0^2)/(n0*(n0^2 - 1)));
+  my(T10 = k10*tri, T11 = k11*tri);
+  printf("VI.10: triangle (p, b, h) = %s on X: %s;  at a = 4: %s\n", Str(T10), if (substvec(X10, vars, T10) == [0, 0], "yes", "NO"), Str(subst(T10, a, 4)));
+  printf("VI.11: triangle (p, b, h) = %s on X: %s;  at a = 4: %s\n", Str(T11), if (substvec(X11, vars, T11) == [0, 0], "yes", "NO"), Str(subst(T11, a, 4)));
+  my(Ts = [["t=0 (= O)", [0]], ["(-a, a)", [-a, a]], ["(-a, -a)", [-a, -a]], ["(a, a)", [a, a]], ["(a, -a)", [a, -a]], ["(0, a)", [0, a]], ["(0, -a)", [0, -a]]]);
+  my(P10 = tv2E(n0, v0));
+  curvereport("VI.10", Ec, Ts, P10, 4);
+  printf("VI.11: the negated triangle of VI.11 is the other root of VI.10, -P_D: %s\n", if (tv2E(n0, -v0) == ellneg(Ec, P10), "yes", "NO"));
+  \\ level R: the square e m^2 + al m + d with e, d = +-1 (the implicit condition that the equation be linear), and the
+  \\ other evident base point: the triangle from 1, m - 1 (f(-1) = 1 is a square too)
+  foreach([1, -1], t0, foreach([1, -1], ep, foreach([1, -1], d,
+    my(g = subst(f, t, m + t0), c3 = polcoef(g, 3, m), c2 = polcoef(g, 2, m), al = d*polcoef(g, 1, m)/2);
+    my(mm = -(c2 - al^2 - 2*ep*d)/(c3 - 2*ep*al), nn = mm + t0, vv = ep*mm^2 + al*mm + d);
+    if (subst(f, t, nn) != vv^2, error("VI.10, level R"));
+    my(rel = relsearch(Ec, Ts, tv2E(nn, vv), 2));
+    printf("VI.10, level R, base %d, signs (%d, %d): the triangle from (1, %s); on E_a %s = %s;  at a = 4: n = %s, at a = 5: n = %s\n",
+      t0, ep, d, Str(nn), Str(tv2E(nn, vv)), if (#rel, rel[1], "?"), Str(subst(nn, a, 4)), Str(subst(nn, a, 5))))));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));
