@@ -12,7 +12,7 @@ II.30: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (b
 IV.13: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [3, -1] give [3024, 5624]
 IV.32: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 IV.32: Diophantus' (n, t, la) = (6, 2, 5) give [5/3, 5/3, 8/3]
-IV.32: degree of phi 2 (exact, generic point, n symbolic)   [3 ms]
+IV.32: degree of phi 2 (exact, generic point, n symbolic)   [2 ms]
 VI.3, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.3: Diophantus' (a, si, nu) = [5, 10, 5] give the triangle [48/53, 331151/31800, 332401/31800]
 VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
@@ -23,7 +23,7 @@ VI.4, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
 VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
-VI.5, level R: degree 4 (exact, generic point, a symbolic)   [10 ms]
+VI.5, level R: degree 4 (exact, generic point, a symbolic)   [9 ms]
 VI.5, level L (a = 10): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [16] give [2/129]
 --- K3 surfaces ---
 III.17: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [65/224, 9/56]
@@ -56,4 +56,10 @@ VI.14, level T: degree 2 (exact, generic point)
 VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = 2*ka^4 - 2*ka^2: yes
 VI.15, level L: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  Diophantus' parameters [2, 16] give [8/77, 15/77]
 VI.15, level L: degree 2 (exact, generic point)   [2 ms]
+VI.18: Diophantus' point (legs 24121185/628864, 2) lies on X: yes
+VI.18: s^2 = c^3 + 2 has rank between 1 and 1; the tangent at (-1, 1) meets it again in [17/4, 71/8]
+VI.20: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [16/9, 7]
+VI.21: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3/2] give [1024/217, 215055/47089]
+VI.23: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [3/4, 9/16]
+VI.24: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [2, 2]
 fibredeg test on II.20: degree 1

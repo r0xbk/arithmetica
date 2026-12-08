@@ -425,4 +425,50 @@ In both degree-2 cases the two preimages of a point are $(kappa, k)$ and $(-kapp
 determines $kappa^2 = (h + b)\/p$, and then $x$, $z$ and $k$. Whether these surfaces are rational over $QQ$ is
 not settled here.
 
+== VI.18, VI.20, VI.21 and VI.23 <sec-VI18>
+
+These four surfaces have Kodaira dimension 1 (inventory, Comp. G1), so they are not unirational, and
+Diophantus' constructions can give at most curves.
+- _VI.18 (Heath, p. 242)._ Area plus hypotenuse a cube, perimeter a square. With legs $x$, $2$ and
+  hypotenuse $c^3 - x$ the perimeter is $c^3 + 2$, which must be a square. Diophantus puts $c = m - 1$ and
+  the square $(3m\/2 + 1)^2$: this is the tangent at the point $(c, s) = (-1, 1)$ of $s^2 = c^3 + 2$, and
+  it meets the curve again in $c = 17\/4$ (Comp.). The substitution needs its constant term $2 - 1$ to be
+  a square, which ties it to that one known point. So the construction gives _a single point_. The curve
+  has rank 1 (Comp.), and repeating the tangent step would be Fermat's iteration (level M).
+- _VI.20 (Heath, p. 243)._ Area plus a leg a cube, perimeter a square; as in VI.19, a square that is
+  twice a cube is needed ("this is 16"), generically $(4k^3)^2 = 2(2k^2)^3$. _Outcome: a rational
+  curve_ (Comp.), with Diophantus' triangle $(16\/9, 7, 65\/9)$.
+- _VI.21 (Heath, pp. 243--244)._ Perimeter a square, perimeter plus area a cube. The triangle from
+  $x, 1$; the first condition gives $x = 2\/(m^2 - 2)$, the second needs $2m$ to be a cube, $2m = z^3$.
+  Diophantus' first value gives a negative leg, so he looks for $z$ with $2 < m^2 < 4$ and takes
+  $z = 3\/2$. _Outcome: a rational curve_ (Comp.).
+- _VI.23 (Heath, p. 246)._ The legs $x$, $x^2$ make two conditions automatic, and $x^2 + 1 = (x - 2)^2$
+  remains. With $(x - lambda)^2$: _outcome: a rational curve_ (Comp.).
+
+== VI.24 <sec-VI24>
+
+_Problem (Heath, p. 246)._ A right triangle with one leg a cube $u^3$, the other $v^3 - v$, and the
+hypotenuse $w^3 + w$: $u^6 + (v^3 - v)^2 = (w^3 + w)^2$, a surface of general type.
+
+_Solution._ Diophantus takes the same side for both, $v = w = x$, so that the other leg is $2x^2$, which
+must be "a cube $= x^3$, say": $x = 2$, and the triangle $(6, 8, 10)$. With the cube $(kappa x)^3$:
+$x = 2\/kappa^3$, $u = 2\/kappa^2$. _Outcome: a rational curve_ (Comp.), the curve $v = w$ noted in the
+inventory (§2.3). On a surface of general type the rational points are expected to lie on finitely many
+curves (the Bombieri--Lang conjecture), and this is one of them.
+
+== Summary for the other surfaces <sec-other-summary>
+
+#table(columns: (auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level T*],
+  [Lemma I to VI.12], [a rational curve], [],
+  [VI.12, VI.13], [a rational curve], [],
+  [VI.14], [a rational curve], [degree 2 (Lemma to VI.15)],
+  [VI.15], [degree 2], [],
+  [VI.18], [a single point (one tangent step)], [],
+  [VI.20, VI.21, VI.23], [a rational curve], [],
+  [VI.24], [a rational curve], [],
+)
+Level R gives the same as level L in these problems. II.31 (birational) and V.29 (a rational curve) are
+in the preprint.
+
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

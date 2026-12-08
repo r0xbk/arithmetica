@@ -476,6 +476,57 @@ VI1415(ka0, z0) = \\ the triangle from (ka0^2, 1) with legs p = 2 ka0^2 (the one
   printf("VI.15, level L: degree %d (exact, generic point)   [%d ms]\n", cnt, getwalltime() - t0);
 }
 
+\\ VI.18: area + hypotenuse a cube, perimeter a square.  Diophantus: area x, legs x, 2, hypotenuse c^3 - x, so the
+\\ perimeter is c^3 + 2, a square: c = m - 1 and (3m/2 + 1)^2, the tangent at the known point (c, s) = (-1, 1) of
+\\ s^2 = c^3 + 2, give m = 21/4, c = 17/4; then (c^3 - x)^2 = x^2 + 4.  A single point (the tangent step, once).
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + h - c^3, p + b + h - s^2], vars = [p, b, h, c, s]);
+  my(c0 = 17/4, s0 = 71/8, x0 = (c0^6 - 4)/(2*c0^3), P = [x0, 2, c0^3 - x0, c0, s0]);
+  printf("VI.18: Diophantus' point (legs %s, 2) lies on X: %s\n", Str(x0), if (substvec(E, vars, P) == vector(3), "yes", "NO"));
+  my(Ec = ellinit([0, 0, 0, 0, 2]), rk = ellrank(Ec), P0 = [-1, 1]);
+  printf("VI.18: s^2 = c^3 + 2 has rank between %d and %d; the tangent at (-1, 1) meets it again in %s\n", rk[1], rk[2], Str(ellmul(Ec, P0, -2)));
+}
+
+\\ VI.20: area + one leg a cube, perimeter a square.  As in VI.19 (the triangle from 2x + 1, divided by x + 1):
+\\ 2x + 1 a cube and 4x + 2 a square; "a square which is double of a cube; this is 16": 4x + 2 = 16, x = 7/2.
+\\ Level L: (4k^3)^2 = 2 (2k^2)^3, so 4x + 2 = 16 k^6.
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + p - c^3, p + b + h - s^2], vars = [p, b, h, c, s]);
+  my(x0 = 4*k^6 - 1/2);
+  my(phi = [(2*x0 + 1)/(x0 + 1), 2*x0, (2*x0^2 + 2*x0 + 1)/(x0 + 1), 2*k^2, 4*k^3]);
+  report("VI.20", E, vars, phi, [k], 2, 0, [1], [16/9, 7]);
+}
+
+\\ VI.21: perimeter a square, perimeter + area a cube.  Diophantus: the triangle from x, 1 (legs 2x, x^2 - 1); the
+\\ perimeter 2x^2 + 2x = m^2 x^2 gives x = 2/(m^2 - 2); then 2 m^4/(m^2 - 2)^3 must be a cube, so 2m is a cube; 2m = 8
+\\ gives a negative leg, so he takes 2m = z^3 with 2 < m^2 < 4: z = 3/2, m = 27/16, x = 512/217.
+\\ Level L: m = z^3/2 (the stated condition), z free.
+{
+  my(E = [p^2 + b^2 - h^2, p + b + h - s^2, p + b + h + p*b/2 - c^3], vars = [p, b, h, s, c]);
+  my(m0 = z^3/2, x0 = 2/(m0^2 - 2));
+  my(phi = [2*x0, x0^2 - 1, x0^2 + 1, m0*x0, z*m0/(m0^2 - 2)]);
+  report("VI.21", E, vars, phi, [z], 2, 0, [3/2], [1024/217, 215055/47089]);
+}
+
+\\ VI.23: h^2 = u^2 + u and h^2/p = c^3 + c.  Diophantus: the legs x, x^2 make both automatic (u = x^2, c = x); it
+\\ remains that x^4 + x^2 is a square, x^2 + 1 = (x - 2)^2, x = 3/4.  Level L: (x - la)^2, la free.
+{
+  my(E = [p^2 + b^2 - h^2, h^2 - u^2 - u, h^2 - p*(c^3 + c)], vars = [p, b, h, u, c]);
+  my(x0 = (la^2 - 1)/(2*la));
+  my(phi = [x0, x0^2, x0*(la - x0), x0^2, x0]);
+  report("VI.23", E, vars, phi, [la], 2, 0, [2], [3/4, 9/16]);
+}
+
+\\ VI.24: one leg a cube u^3, the other v^3 - v, the hypotenuse w^3 + w: u^6 + (v^3 - v)^2 = (w^3 + w)^2.  Diophantus:
+\\ v = w = x, so the other leg is 2x^2, "a cube = x^3, say": x = 2, the triangle (6, 8, 10).
+\\ Level L: the cube (ka x)^3, ka free: x = 2/ka^3, u = 2/ka^2.  (The rational curve of the inventory, §2.3.)
+{
+  my(E = [u^6 + (v^3 - v)^2 - (w^3 + w)^2], vars = [u, v, w]);
+  my(x0 = 2/ka^3);
+  my(phi = [2/ka^2, x0, x0]);
+  report("VI.24", E, vars, phi, [ka], 2, 0, [1], [2, 2]);
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

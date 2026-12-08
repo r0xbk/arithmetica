@@ -84,10 +84,21 @@ A K3 surface is not unirational, so every outcome is a curve or points.
 Not yet examined: level T for VI.17 (another method of the *Arithmetica* for s² + 2 = c³?); level-M facts
 beyond III.17 (infinite order of the sections).
 
-### Batch 3: other surfaces ☐
+### Batch 3: other surfaces ✓
 
-II.31 (pre), V.29 (pre, dP2), VI.12-15 (rational, with an Ẽ7 point), Lemma I to VI.12 (elliptic ruled),
-VI.18, VI.20, VI.21, VI.23 (Kodaira dimension 1), VI.24 (general type).
+| Problem | Status | Level L | Level T |
+|---|---|---|---|
+| II.31 (pre) | | birational | |
+| V.29 (pre, dP2) | | a rational curve | |
+| Lemma I to VI.12 (elliptic ruled) | ✓ | a rational curve (one fibre of the ruling) | |
+| VI.12, VI.13 (rational, Ẽ7) | ✓ | a rational curve | |
+| VI.14 (rational, Ẽ7) | ✓ | a rational curve | degree 2 (Lemma to VI.15) |
+| VI.15 (rational, Ẽ7) | ✓ | degree 2 | |
+| VI.18 (κ = 1) | ✓ | a single point (one tangent step on s² = c³ + 2) | |
+| VI.20, VI.21, VI.23 (κ = 1) | ✓ | a rational curve | |
+| VI.24 (general type) | ✓ | a rational curve (v = w) | |
+
+Level R gives the same as L here. Open: rationality over Q of VI.14, VI.15.
 
 ### Batch 4: curves of genus one ☐
 
