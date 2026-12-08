@@ -165,11 +165,11 @@ V.7, V.7, V.8) and the general-type threefolds V.5, V.6.
 | II.34, II.35 | birational | | one construction |
 | III.1 | a surface | T (II.9 twice): birational, so **III.1 is rational over Q** (inventory: Q(i)) | in the II.34/35 series |
 | III.2, III.3, III.4 | birational | | one construction (with a twist) |
-| III.10, III.11 | degree 4 | | one construction on (F1) |
+| III.10, III.11 | degree 4 | T: birational (regular third number of IV.19, V.3) | one construction on (F1) |
 | III.12 | a surface | | |
 | III.13 | a single point | R: a curve | |
-| III.15 | a curve (1st method), degree 2 (2nd) | | 2nd method = III.16's: one construction |
-| III.16 | degree 2 | | |
+| III.15 | a curve (1st method), degree 2 (2nd) | T: birational | 2nd method = III.16's: one construction |
+| III.16 | degree 2 | T: birational | |
 | IV.19 | a surface (regular triples) | | |
 | III.19 (4-fold) | birational | | |
 | IV.6 | birational | | |

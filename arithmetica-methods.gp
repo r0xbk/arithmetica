@@ -1018,6 +1018,28 @@ III10(aa) =
   printf("III.10 (and III.11): degree %d (exact, generic point, a symbolic); the image lies in {AB, BC squares}\n", cnt);
 }
 
+\\ III.10, III.11, level T: the first number k, the product of the first two m^2 - a (as in III.10), the third number
+\\ k + y + 2m (Diophantus' regular third number of IV.19 and V.3, Euler's in Heath's note), and lines of slope la
+\\ through the resulting point of the conic k v^2 - y w^2 = a(k - y) (the method of the Lemma to VI.15).
+III10T(aa) =
+{
+  my(y0 = (m^2 - aa)/k, v0 = m + y0, w0 = m + k);
+  my(q = k*(v0 + s)^2 - y0*(w0 + la*s)^2 - aa*(k - y0), s0 = -polcoef(q, 1, s)/polcoef(q, 2, s));
+  my(V0 = v0 + s0, W0 = w0 + la*s0);
+  [k, y0, (V0^2 - aa)/y0, m, V0, W0];
+}
+{
+  my(E = (aa) -> [A*B + aa - u^2, B*C + aa - v^2, C*A + aa - w^2], vars = [A, B, C, u, v, w]);
+  my(psi = [A, u, (w - u - A)/(v - u - B)]);
+  report("III.10, level T", E(a), vars, III10T(a), [k, m, la], 3, psi, 0, 0);
+  report("III.11, level T", E(-a), vars, III10T(-a), [k, m, la], 3, psi, 0, 0);
+  \\ III.15 and III.16: the case a = -1 in the variables A +- 1 etc.
+  foreach([1, -1], e, my(ph = III10T(-1), phT = [ph[1] - e, ph[2] - e, ph[3] - e, ph[4], ph[5], ph[6]]);
+    my(E2 = [(A + e)*(B + e) - 1 - u^2, (B + e)*(C + e) - 1 - v^2, (C + e)*(A + e) - 1 - w^2]);
+    my(psi2 = [A + e, u, (w - u - A - e)/(v - u - B - e)]);
+    report(if (e == 1, "III.15, level T", "III.16, level T"), E2, vars, phT, [k, m, la], 3, psi2, 0, 0));
+}
+
 \\ ---------------------------------------------------------------- III.12, III.13
 \\ III.12: xy + z, yz + x, zx + y squares.  Diophantus: the square x^2 + 6x + 9, third number 9, first x, second x + 6; then
 \\ 10x + 54, 10x + 6 squares, differing by 48: 64, 16, x = 1: (1, 7, 9).  Level L: the square (x + c)^2, third c^2, second

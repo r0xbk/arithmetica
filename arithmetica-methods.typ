@@ -937,6 +937,14 @@ signs of $c$ and $d$ can be changed independently, with $kappa$ following.
 _On the family (F1)._ III.11 is III.10 at $a |-> -a$, and Diophantus' map for III.11 is that for III.10 at
 $a |-> -a$ (Comp.): one construction.
 
+_Level T._ Diophantus has a better third number elsewhere: the "regular" one, $z = x + y + 2u$ when $x y + a = u^2$.
+It is the third number of his indeterminate triples in IV.19, and of the Porism in V.3 ("twice their sum minus 1"); in
+Heath's note to III.10 it is Euler's. With it, $y z + a = (u + y)^2$ and $x z + a = (u + x)^2$, so the remaining double
+equation has a known solution. Moving along its conic from there, as in the Lemma to VI.15, frees one more parameter.
+_Outcome: birational_ for III.10 and III.11 (Comp.), with the parameters the first number, the square $u^2$, and the
+slope. So both threefolds are rational over $QQ$, which sharpens the inventory
+(`arithmetica-rationality-threefolds.typ`, Theorem 1).
+
 == III.12 and III.13 <sec-III12>
 
 _Problems (Heath, p. 161)._ Three numbers such that the product of any two plus (III.12), or minus (III.13), the
@@ -978,6 +986,9 @@ _Maps._
 _On the family (F2)._ Write the conditions as $(A + epsilon)(B + epsilon) - 1 = sq$. One formula gives the second
 method of III.15 at $epsilon = 1$ and Diophantus' III.16 at $epsilon = -1$, with his values (Comp.): one
 construction, of degree 2.
+
+_Level T._ In the variables $A plus.minus 1$ etc. both problems are III.11 with $a = 1$, and the regular third number of
+IV.19 and V.3 gives a birational map, as there (Comp.).
 
 == IV.19 <sec-IV19>
 
@@ -1094,11 +1105,11 @@ cube roots, and positivity (cubes between $0$ and $1$) is what sends Diophantus 
   [II.34, II.35], [birational], [], [one construction],
   [III.1], [a surface], [T: birational (so rational over $QQ$)], [in the series of II.34, II.35],
   [III.2, III.3, III.4], [birational], [], [one construction],
-  [III.10, III.11], [degree 4], [], [one construction on (F1)],
+  [III.10, III.11], [degree 4], [T: birational (the regular third number of IV.19, V.3)], [one construction on (F1)],
   [III.12], [a surface], [], [],
   [III.13], [a single point], [R: a curve], [],
-  [III.15], [a curve (first method); degree 2 (second)], [], [second method: one construction with III.16],
-  [III.16], [degree 2], [], [likewise],
+  [III.15], [a curve (first method); degree 2 (second)], [T: birational], [second method: one construction with III.16],
+  [III.16], [degree 2], [T: birational], [likewise],
   [IV.19], [a surface (the regular triples)], [], [],
   [III.19 (fourfold)], [birational], [], [],
   [IV.6], [birational], [], [],
