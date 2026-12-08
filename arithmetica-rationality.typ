@@ -21,7 +21,7 @@
 
 #v(3mm)
 
-In the note `arithmetica-methods.typ`, Diophantus' constructions for IV.32, VI.3--5, VI.14 and VI.15 turned out to be
+In the note `arithmetica-methods.typ` (on the branch `diophantus-methods`), Diophantus' constructions for IV.32, VI.3--5, VI.14 and VI.15 turned out to be
 dominant maps from the plane of degree 2 or 4. Such a map shows that the surface is _unirational_ over $QQ$. It does not
 show whether the surface is _rational_ over $QQ$, i.e. whether there is a birational map from the plane, a
 parametrization that reaches almost every rational point exactly once. All these surfaces are rational over
