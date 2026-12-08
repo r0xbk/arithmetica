@@ -920,6 +920,251 @@ print("--- series ---");
     poldisc(fh) != 0, poldisc(f2) != 0);
 }
 
+\\ ================================================================ Batch 5: threefolds and fourfolds
+print("--- threefolds and fourfolds ---");
+
+\\ ---------------------------------------------------------------- II.32, II.33
+\\ II.32: A^2 + B, B^2 + C, C^2 + A squares (u, v, w).  Diophantus: x, 2x + 1, 4x + 3 (two conditions), then
+\\ (4x + 3)^2 + x = (4x - 4)^2, x = 7/57: numbers 7/57, 71/57, 199/57.
+\\ II.33: A^2 - B etc.  Diophantus: x + 1, 2x + 1, 4x + 1 (two conditions), then 16x^2 + 7x = 25x^2, x = 7/9.
+\\ The family (F2): A^2 + ep B = u^2, B^2 + ep C = v^2, C^2 + ep A = w^2.  Phi_ep(la, mu, nu): u = A + la,
+\\ v = B + mu, w = C + nu: three linear equations ep B - 2 la A = la^2, ep C - 2 mu B = mu^2, ep A - 2 nu C = nu^2.
+{
+  my(E = [A^2 + ep*B - u^2, B^2 + ep*C - v^2, C^2 + ep*A - w^2], vars = [A, B, C, u, v, w]);
+  my(S = matsolve([-2*la, ep, 0; 0, -2*mu, ep; ep, 0, -2*nu], [la^2; mu^2; nu^2]));
+  my(Phi = [S[1, 1], S[2, 1], S[3, 1], S[1, 1] + la, S[2, 1] + mu, S[3, 1] + nu]);
+  report("II.32/33 family, ep symbolic", E, vars, Phi, [la, mu, nu], 3, [u - A, v - B, w - C], 0, 0);
+  report("II.32", substvec(E, [ep], [1]), vars, substvec(Phi, [ep], [1]), [la, mu, nu], 3, [u - A, v - B, w - C], [1, 1, -7], [7/57, 71/57, 199/57]);
+  \\ II.33, level L: la = mu = 1 kept (the last step needs the constant term (2 mu la^2 - mu^2)^2 - la to vanish),
+  \\ the last square (rho x)^2: a line through x = 0
+  my(x3 = 7/(rho^2 - 16), phiL = [x3 + 1, 2*x3 + 1, 4*x3 + 1, x3, x3 + 1 - 1 + x3, rho*x3]);
+  phiL[5] = 2*x3;   \\ v = B - 1
+  report("II.33, level L", substvec(E, [ep], [-1]), vars, phiL, [rho], 3, 0, [5], [16/9, 23/9, 37/9]);
+  my(nuL = substvec(w - C, vars, phiL));
+  printf("II.33, level L, is Phi_-1(-1, -1, nu(rho)): %s\n", if (substvec(Phi, [ep, la, mu, nu], [-1, -1, -1, nuL]) == phiL, "yes", "NO"));
+  printf("II.33, level T (the last step of II.32): Phi_-1 is birational (above); Diophantus' first steps are u - A = v - B = -1 = ep\n");
+}
+
+\\ ---------------------------------------------------------------- II.34, II.35, III.1
+\\ II.34: x_i^2 + s squares (s = sum).  Diophantus: ((m - n)/2)^2 + mn is a square; 12 = 1.12 = 2.6 = 3.4; numbers
+\\ 11/2 x, 2x, 1/2 x, sum 12 x^2, so 8x = 12x^2, x = 2/3: numbers 11/3, 4/3, 1/3.
+\\ II.35: x_i^2 - s; ((m + n)/2)^2 - mn; numbers 13/2 x, 4x, 7/2 x, sum 12 x^2: x = 7/6: 91/12, 14/3, 49/12.
+\\ Level L: N = 12 free (rule (i)), and its three factorizations m_i . N/m_i free (rule (ii): "a number separable into
+\\ two factors in three ways").  The family x_i^2 + ep s = u_i^2: x_i = (m_i - ep N/m_i) x/2, u_i = (m_i + ep N/m_i) x/2,
+\\ sum N x^2.  Scaling (N, m_i) -> (t^2 N, t m_i) does not change the numbers, so m_1 = 1.
+{
+  my(E = [A^2 + ep*(A + B + C) - u^2, B^2 + ep*(A + B + C) - v^2, C^2 + ep*(A + B + C) - w^2], vars = [A, B, C, u, v, w]);
+  my(ms = [1, m, n], xs = vector(3, i, (ms[i] - ep*N/ms[i])/2), x0 = vecsum(xs)/N);
+  my(Phi = concat(xs*x0, vector(3, i, (ms[i] + ep*N/ms[i])/2*x0)));
+  my(psi = [(A + B + C)/(u + A)^2, (v + B)/(u + A), (w + C)/(u + A)]);
+  report("II.34/35 family, ep symbolic", E, vars, Phi, [N, m, n], 3, psi, 0, 0);
+  report("II.34", substvec(E, [ep], [1]), vars, substvec(Phi, [ep], [1]), [N, m, n], 3, psi, [1/12, 1/2, 1/3], [11/3, 4/3, 1/3]);
+  report("II.35", substvec(E, [ep], [-1]), vars, substvec(Phi, [ep], [-1]), [N, m, n], 3, psi, [1/12, 1/2, 1/3], [91/12, 14/3, 49/12]);
+}
+\\ III.1: s - x_i^2 squares.  Diophantus: two squares x^2, 4x^2, sum 5x^2 = s; x, 2x two of the numbers; 5 = (2/5)^2 + (11/5)^2
+\\ (II.9), the third (2/5) x; 17/5 x = 5 x^2, x = 17/25: numbers 17/25, 34/25, 34/125.
+\\ Level L: the squares p^2, q^2 free, the numbers p x, q x, and the third a point (a, b) of a^2 + b^2 = p^2 + q^2 by II.9
+\\ (the chord through (p, q) of slope k).  Scaling (p, q) changes nothing, so p = 1.  Level T: the second number too by
+\\ II.9 (slope k2), instead of the swap q x.
+III1pt(p0, q0, kk) = my(xi = -2*(p0 + kk*q0)/(1 + kk^2)); [p0 + xi, q0 + kk*xi];
+{
+  my(E = [A + B + C - A^2 - u^2, A + B + C - B^2 - v^2, A + B + C - C^2 - w^2], vars = [A, B, C, u, v, w]);
+  my(N0 = 1 + q^2, P3 = III1pt(1, q, k), x0 = (1 + q + P3[1])/N0);
+  my(phiL = [x0, q*x0, P3[1]*x0, q*x0, x0, P3[2]*x0]);
+  report("III.1, level L", E, vars, phiL, [q, k], 3, 0, [2, -1/3], [17/25, 34/25, 34/125]);
+  my(P2 = III1pt(1, q, k2), xT = (1 + P2[1] + P3[1])/N0);
+  my(phiT = [xT, P2[1]*xT, P3[1]*xT, q*xT, P2[2]*xT, P3[2]*xT]);
+  my(psiT = [u/A, (v/A - u/A)/(B/A - 1), (w/A - u/A)/(C/A - 1)]);
+  report("III.1, level T", E, vars, phiT, [q, k2, k], 3, psiT, 0, 0);
+}
+
+\\ ---------------------------------------------------------------- III.2, III.3, III.4
+\\ III.2: s^2 + x_i squares: s = x, numbers 3x^2, 8x^2, 15x^2, 26 x^2 = x.  III.3: s^2 - x_i: s = 4x, numbers 7x^2, 12x^2, 15x^2,
+\\ 34 x^2 = 4x.  III.4: x_i - s^2: s = x, numbers 2x^2, 5x^2, 10x^2, 17 x^2 = x.
+\\ The family s^2 + ep x_i = de u_i^2 (III.2: (1, 1), III.3: (-1, 1), III.4: (-1, -1)): u_i = k_i s, x_i = ep (de k_i^2 - 1) s^2,
+\\ and the sum gives s = 1/(ep sum (de k_i^2 - 1)).  Level L: k_i free (rule (ii), the stated conditions).
+{
+  my(Fam = (e0, d0) -> my(xs = vector(3, i, e0*(d0*[k, m, n][i]^2 - 1)), s0 = 1/vecsum(xs)); concat(xs*s0^2, [k, m, n]*s0));
+  my(Ef = (e0, d0) -> [(A + B + C)^2 + e0*A - d0*u^2, (A + B + C)^2 + e0*B - d0*v^2, (A + B + C)^2 + e0*C - d0*w^2], vars = [A, B, C, u, v, w]);
+  my(psi = [u/(A + B + C), v/(A + B + C), w/(A + B + C)]);
+  report("III.2", Ef(1, 1), vars, Fam(1, 1), [k, m, n], 3, psi, [2, 3, 4], [3/676, 8/676, 15/676]);
+  report("III.3", Ef(-1, 1), vars, Fam(-1, 1), [k, m, n], 3, psi, [3/4, 1/2, 1/4], [28/289, 48/289, 60/289]);
+  report("III.4", Ef(-1, -1), vars, Fam(-1, -1), [k, m, n], 3, psi, [1, 2, 3], [2/289, 5/289, 10/289]);
+}
+
+\\ ---------------------------------------------------------------- III.10, III.11
+\\ III.10: xy + a, yz + a, zx + a squares (a = 12).  Diophantus: xy = 25 - 12, yz = 16 - 12; then 52 x^2 + 12 must be a
+\\ square, and 52 = 4 . 13 is not one; "the product is a square if both are squares": two squares c^2, d^2 with
+\\ c^2 + a, d^2 + a squares: 4, 1/4.  Numbers 4x, 1/x, x/4, and x^2 + 12 = (x + 3)^2, x = 1/2: (2, 2, 1/8).
+\\ III.11: the same with -a (a = 10): c^2 = 30 1/4, d^2 = 12 1/4, and 5929 x^2 - 160 = (77 x - 2)^2, x = 41/77.
+\\ Level L: c = (f - a/f)/2 (so c^2 + a = ((f + a/f)/2)^2, the method of II.34), d likewise with g, and the last square
+\\ (c d x + ka)^2.  III.11 is the member a -> -a of the same family (F1).
+III10(aa) =
+{
+  my(c = (f - aa/f)/2, d = (g - aa/g)/2, x0 = (aa - ka^2)/(2*c*d*ka));
+  [c^2*x0, 1/x0, d^2*x0, (f + aa/f)/2, (g + aa/g)/2, c*d*x0 + ka];
+}
+{
+  my(E = (aa) -> [A*B + aa - u^2, B*C + aa - v^2, C*A + aa - w^2], vars = [A, B, C, u, v, w]);
+  report("III.10", E(a), vars, III10(a), [f, g, ka], 3, 0, 0, 0);
+  printf("III.10: Diophantus' (a, f, g, ka) = (12, 6, 4, 3) give %s\n", Str(substvec(III10(a), [a, f, g, ka], [12, 6, 4, 3])[1..3]));
+  report("III.11", E(-a), vars, III10(-a), [f, g, ka], 3, 0, 0, 0);
+  printf("III.11: Diophantus' (a, f, g, ka) = (10, 10, 5, -1/2) give %s\n", Str(substvec(III10(-a), [a, f, g, ka], [10, 10, 5, -1/2])[1..3]));
+  \\ the degree at the generic point P: c = +-sqrt(AB) (AB = c^2), f = u + c, d = +-sqrt(BC), g = v + d, ka = w - c d x
+  my(P = substvec(III10(a), [f, g, ka], [zg1, zg2, zg3]), c0 = (zg1 - a/zg1)/2, d0 = (zg2 - a/zg2)/2, cnt = 0);
+  if (P[1]*P[2] != c0^2 || P[2]*P[3] != d0^2, error("III.10: AB, BC"));
+  foreach([c0, -c0], cc, foreach([d0, -d0], dd, my(ff = P[4] + cc, gg = P[5] + dd, kk = P[6] - cc*dd/P[2]);
+    if (substvec(III10(a), [f, g, ka], [ff, gg, kk]) == P, cnt++)));
+  printf("III.10 (and III.11): degree %d (exact, generic point, a symbolic); the image lies in {AB, BC squares}\n", cnt);
+}
+
+\\ ---------------------------------------------------------------- III.12, III.13
+\\ III.12: xy + z, yz + x, zx + y squares.  Diophantus: the square x^2 + 6x + 9, third number 9, first x, second x + 6; then
+\\ 10x + 54, 10x + 6 squares, differing by 48: 64, 16, x = 1: (1, 7, 9).  Level L: the square (x + c)^2, third c^2, second
+\\ x + 2c; the two squares differ by D = 2c(c^2 - 1), split as (r - s)(r + s) with r - s = de.  (The square (al x + c)^2
+\\ with al != 1 makes the difference depend on x, which his next step does not allow: al keeps its value.)
+{
+  my(E = [A*B + C - u^2, B*C + A - v^2, C*A + B - w^2], vars = [A, B, C, u, v, w]);
+  my(D = 2*c*(c^2 - 1), r0 = (de + D/de)/2, s0 = (D/de - de)/2, x0 = (s0^2 - 2*c)/(c^2 + 1));
+  report("III.12", E, vars, [x0, x0 + 2*c, c^2, x0 + c, r0, s0], [c, de], 3, 0, [3, 4], [1, 7, 9]);
+}
+\\ III.13: xy - z, yz - x, zx - y squares.  Diophantus: x, x + 4, third 4x (so xy - z = x^2); then 4x^2 + 15x, 4x^2 - x - 4
+\\ squares, difference 4(4x + 1), and ((4x + 5)/2)^2 = 4x^2 + 15x: x = 5/4, (5/4, 21/4, 5).  In general x, x + 2c, 2cx: the
+\\ split d e = 2c (2cx + 1) gives a linear equation only if (la c)^2 = 2c for d = la (2cx + 1), so c must be twice a square.
+\\ Level L: c = 2 kept, the split forced: a single point.  Level R: c = 2 si^2 (rule (ii) for the implicit condition).
+{
+  my(E = [A*B - C - u^2, B*C - A - v^2, C*A - B - w^2], vars = [A, B, C, u, v, w]);
+  my(c0 = 2*si^2, hs = ((2*c0*x + 1)/si + 2*c0*si)/2, eq = hs^2 - (2*c0*x^2 + (4*c0^2 - 1)*x));
+  if (poldegree(eq, x) != 1, error("III.13: not linear"));
+  my(x0 = -polcoef(eq, 0, x)/polcoef(eq, 1, x), hd = ((2*c0*x0 + 1)/si - 2*c0*si)/2);
+  my(phi = [x0, x0 + 2*c0, 2*c0*x0, x0, subst(hs, x, x0), hd]);
+  report("III.13, level R", E, vars, phi, [si], 3, 0, [1], [5/4, 21/4, 5]);
+  printf("III.13, level L: c = 2 and the split are forced, so Diophantus' point (5/4, 21/4, 5) only\n");
+}
+
+\\ ---------------------------------------------------------------- III.15, III.16
+\\ III.15: xy + x + y etc. squares.  First method: the Lemma a^2 (a+1)^2 + a^2 + (a+1)^2 = (a^2 + a + 1)^2; numbers 4, 9, x;
+\\ 5x + 4, 10x + 9 squares, difference 5(x + 1), ((x + 6)/2)^2 = 10x + 9: x = 28.  Level L: a free; x = 4(a^2 + a + 1).
+{
+  my(E = [A*B + A + B - u^2, B*C + B + C - v^2, C*A + C + A - w^2], vars = [A, B, C, u, v, w]);
+  my(x0 = 4*(a^2 + a + 1));
+  report("III.15, first method", E, vars, [a^2, (a + 1)^2, x0, a^2 + a + 1, (x0 + 2*a + 2)/2, (x0 - 2*a)/2], [a], 3, 0, [2], [4, 9, 28]);
+}
+\\ III.15, second method, and III.16: the family (A + ep)(B + ep) - 1 etc. squares (ep = 1: III.15, ep = -1: III.16).
+\\ Two numbers with (B + ep) = ka^2 (A + ep) (the stated ratio of squares, Diophantus' 4) and the product condition
+\\ (ka (A + ep))^2 - 1 = (ka (A + ep) - rho)^2; then Y = (A + ep)(C + ep) with Y - 1, ka^2 Y - 1 squares: the
+\\ difference ka^2 - 1 of ka^2 Y - 1 and ka^2 (Y - 1) is split as si . (ka^2 - 1)/si ("the usual method").
+III15(e0) =
+{
+  my(A0 = (rho^2 + 1)/(2*ka*rho) - e0, B0 = ka^2*(A0 + e0) - e0);
+  my(v2 = (si + (ka^2 - 1)/si)/2, v1 = ((ka^2 - 1)/si - si)/(2*ka), Y = v1^2 + 1, C0 = Y/(A0 + e0) - e0);
+  [A0, B0, C0, ka*(A0 + e0) - rho, v2, v1];
+}
+{
+  my(E = (e0) -> [(A + e0)*(B + e0) - 1 - u^2, (B + e0)*(C + e0) - 1 - v^2, (C + e0)*(A + e0) - 1 - w^2], vars = [A, B, C, u, v, w]);
+  report("III.15, second method", E(1), vars, III15(1), [ka, rho, si], 3, 0, 0, 0);
+  report("III.16", E(-1), vars, III15(-1), [ka, rho, si], 3, 0, 0, 0);
+  \\ Diophantus' values: III.15 (3/10, 21/5, 7/10) with ka = 2, rho = 5; III.16 (13/8, 7/2, 3) with ka = 2, rho = 2
+  foreach([[1, 5, [3/10, 21/5, 7/10]], [-1, 2, [13/8, 7/2, 3]]], c,
+    my(Q = substvec(III15(c[1]), [ka, rho], [2, c[2]]), ss = List());
+    foreach(nfroots(, numerator(Q[3] - c[3][3])), r, listput(ss, r));
+    printf("%s: ka = 2, rho = %d, si in %s give %s\n", if (c[1] == 1, "III.15", "III.16"), c[2], Str(Vec(ss)),
+      Str(apply(r -> substvec(Q, [si], [r])[1..3], Vec(ss)))));
+  \\ the degree: the point gives A + ep, B + ep, so ka^2 = (B + ep)/(A + ep), ka = +-; rho = ka (A + ep) - u; si from v, v1
+  my(P = substvec(III15(1), [ka, rho, si], [zg1, zg2, zg3]), cnt = 0);
+  foreach([zg1, -zg1], kk, my(rr = kk*(P[1] + 1) - P[4]);
+    foreach([1, -1], sgn, my(vv1 = sgn*P[6], vv2 = P[5], ssi = vv2 - kk*vv1);   \\ v2 + ka v1 = (ka^2 - 1)/si, v2 - ka v1 = si
+      if (iferr(substvec(III15(1), [ka, rho, si], [kk, rr, ssi]) == P, e, 0), cnt++)));
+  printf("III.15 (second method): degree %d (exact, generic point)\n", cnt);
+}
+
+\\ ---------------------------------------------------------------- IV.19
+\\ xy + 1 etc. squares, "indeterminately".  Diophantus: products (k x + 1)^2 - 1 and (l x + 1)^2 - 1 with the second number
+\\ x; the third condition is a square identically iff 4kl + 1 is a square and the middle coefficient fits, which needs k, l
+\\ consecutive ("any two consecutive numbers"); he takes 1, 2: (x + 2, x, 4x + 4).  Level L: k free and x free.
+{
+  my(E = [A*B + 1 - u^2, B*C + 1 - v^2, C*A + 1 - w^2], vars = [A, B, C, u, v, w]);
+  report("IV.19", E, vars, [k^2*x + 2*k, x, (k + 1)^2*x + 2*(k + 1), k*x + 1, (k + 1)*x + 1, k*(k + 1)*x + 2*k + 1], [k, x], 3, 0, 0, 0);
+}
+
+\\ ---------------------------------------------------------------- III.19 (a fourfold)
+\\ Four numbers with s^2 +- x_i squares.  Diophantus: four right triangles with a common hypotenuse h ("we saw how to divide a
+\\ square into two squares in an infinite number of ways", II.8); s = h x, x_i = 2 p_i b_i x^2, so s^2 +- x_i = (p_i +- b_i)^2 x^2.
+\\ He builds four triangles with hypotenuse 65.  Level L (the stated method of II.8): four points of the unit circle, slopes t_i.
+\\ The checks are split so that they stay small: with the scale X kept as a symbol, the numbers are 2 p_i b_i X^2 with
+\\ U_i = (p_i + b_i) X, V_i = (p_i - b_i) X, and their sum is X exactly when X = 1/(2 sum p_i b_i).  So the equations hold iff
+\\ X^2 +- 2 p_i b_i X^2 = (p_i +- b_i)^2 X^2, one variable t_i at a time; the inverse t_i = b_i/(1 + p_i), with
+\\ p_i +- b_i = (U_i, V_i)/s, is checked the same way.  An injective map from four parameters to the fourfold X is dominant.
+{
+  my(ok = 1, inv = 1, ts = [t1, t2, t3, t4]);
+  for (i = 1, 4, my(tt = ts[i], pp = (1 - tt^2)/(1 + tt^2), bb = 2*tt/(1 + tt^2), xi = 2*pp*bb*Xs^2, Ui = (pp + bb)*Xs, Vi = (pp - bb)*Xs);
+    if (Xs^2 + xi != Ui^2 || Xs^2 - xi != Vi^2, ok = 0);
+    my(p2 = (Ui + Vi)/(2*Xs), b2 = (Ui - Vi)/(2*Xs)); if (b2/(1 + p2) != tt, inv = 0));
+  printf("III.19: s^2 +- x_i squares: %s;  inverse t_i = b_i/(1 + p_i): %s;  so birational (level L)\n", if (ok, "yes", "NO"), if (inv, "verified", "FAILS"));
+  my(D = [39, 52; 25, 60; 33, 56; 16, 63], T = [1/2, 2/3, 4/7, 7/9], okD = 1);
+  for (i = 1, 4, my(tt = T[i]); if ([(1 - tt^2)/(1 + tt^2), 2*tt/(1 + tt^2)] != [D[i, 1], D[i, 2]]/65, okD = 0));
+  my(xx = 1/(2*sum(i = 1, 4, D[i, 1]*D[i, 2]/65^2)));
+  printf("III.19: Diophantus' triangles are t = 1/2, 2/3, 4/7, 7/9: %s; his first number %s\n", if (okD, "yes", "NO"), 2*D[1, 1]*D[1, 2]/65^2*xx^2);
+}
+
+\\ ---------------------------------------------------------------- IV.6, IV.7
+\\ IV.6: x^3 + m^2 = c^3, y^2 + m^2 = d^2 (the same square m^2 added to a cube and a square makes a cube and a square).
+\\ Diophantus: cube x^3, square 9x^2; 9 = 9 . 1 gives the added square ((9 - 1)/2)^2 x^2 = 16x^2; x^3 + 16x^2 = 8x^3, x = 16/7.
+\\ Level L: y = k x (rule (i)), m = (k^2/n - n)/2 x (II.10-like: the factors n, k^2/n), and the cube (t x)^3.
+{
+  my(E = [x^3 + z^2 - c^3, y^2 + z^2 - w^2], vars = [x, y, z, c, w]);
+  my(be = (k^2/n - n)/2, x0 = be^2/(t^3 - 1));
+  report("IV.6", E, vars, [x0, k*x0, be*x0, t*x0, (k^2/n + n)/2*x0], [k, n, t], 3, [y/x, w/x - z/x, c/x], [3, 1, 2], [16/7, 48/7, 64/7]);
+}
+\\ IV.7: x^3 + m^2 = d^2, y^2 + m^2 = c^3 ("the opposite").  Diophantus supposes y^2 + m^2 equal to the cube x^3 itself; then
+\\ x^3 = a^2 + b^2, m^2 = 2ab (so x^3 + m^2 = (a + b)^2, y = a - b), with 2ab a square: a, b = s, 2 k^2 s (his k = 1), and
+\\ (1 + 4k^4) s^2 a cube: s = (1 + 4k^4) l^3.  Level L: k, l free.  The image lies on {c = x}.
+{
+  my(E = [x^3 + z^2 - w^2, y^2 + z^2 - c^3], vars = [x, y, z, w, c]);
+  my(s0 = (1 + 4*k^4)*l^3, c0 = (1 + 4*k^4)*l^2);
+  report("IV.7", E, vars, [c0, s0*(2*k^2 - 1), 2*k*s0, s0*(1 + 2*k^2), c0], [k, l], 3, 0, [1, 1], [5, 5, 10]);
+}
+
+\\ ---------------------------------------------------------------- IV.38
+\\ s x triangular, s y a square, s z a cube (s = x + y + z).  Diophantus: s = X^2, numbers T/X^2, Q/X^2, K/X^2 with T + Q + K = X^4;
+\\ Q = (X^2 - 1)^2, K = 8, T = 2X^2 - 9; 8T + 1 = 16X^2 - 71 = (4X - 1)^2, X = 9: T = 153, Q = 6400, K = 8.
+\\ In general Q = (X^2 - be)^2, K = ta^3, and 8T + 1 = 16 be X^2 - (8 be^2 + 8 ta^3 - 1) must be a square: 16 be must be a
+\\ square.  Level L: be = 1 kept, ta and the last square (4X - rho)^2 free.  Level R: be = si^2.
+{
+  my(E = [(x + y + z)*x - n*(n + 1)/2, (x + y + z)*y - m^2, (x + y + z)*z - k^3], vars = [x, y, z, n, m, k]);
+  my(X0 = (8*si^4 + 8*ta^3 - 1 + rho^2)/(8*si*rho), T0 = 2*si^2*X0^2 - si^4 - ta^3);
+  my(phi = [T0/X0^2, (X0^2 - si^2)^2/X0^2, ta^3/X0^2, (4*si*X0 - rho - 1)/2, X0^2 - si^2, ta]);
+  report("IV.38, level R", E, vars, phi, [si, ta, rho], 3, 0, [1, 2, 1], [17/9, 6400/81, 8/81]);
+  report("IV.38, level L", E, vars, substvec(phi, [si], [1]), [ta, rho], 3, 0, [2, 1], [17/9, 6400/81, 8/81]);
+  \\ the degree at level R, at the generic point: X = +-sqrt(s), si = +-sqrt(X^2 - m), ta = k, rho = 4 si X - 2n - 1
+  my(P = substvec(phi, [si, ta, rho], [zg1, zg2, zg3]), X0 = substvec(X0, [si, ta, rho], [zg1, zg2, zg3]), cnt = 0);
+  if (P[1] + P[2] + P[3] != X0^2 || X0^2 - P[5] != zg1^2, error("IV.38: X, si"));
+  foreach([X0, -X0], XX, foreach([zg1, -zg1], ss, my(rr = 4*ss*XX - 2*P[4] - 1);
+    if (iferr(substvec(phi, [si, ta, rho], [ss, P[6], rr]) == P, e, 0), cnt++)));
+  printf("IV.38, level R: degree %d (exact, generic point)\n", cnt);
+}
+
+\\ ---------------------------------------------------------------- V.27, V.28
+\\ V.27: three squares, the sum of any two plus a a square (a = 15).  Diophantus: one square 9; the other two each + 24 a
+\\ square: the factor pairs 4/x, 6x and 3/x, 8x of 24, sides 2/x - 3x and 1 1/2/x - 4x; their sum + 15 = 6 1/4/x^2 + 25x^2 - 9
+\\ = 25x^2, x = 5/6.  V.28 (minus a, a = 13): one square 25, factors (3x, 4/x), (4x, 3/x) of 12, and the term in 1/x^2 kept.
+\\ In general: the first square c^2, D = c^2 + a, sides (al_i/x - (D/al_i) x)/2; the last step needs al_1^2 + al_2^2 to be a
+\\ square (his 4, 3), and then x = rho/(2c).  Level L: al_2/al_1 = 3/4 kept, c free.  Level R: al = (1 - ta^2, 2 ta).
+V27(aa) =
+{
+  my(al = [1 - ta^2, 2*ta], D = k^2 + aa, x0 = (1 + ta^2)/(2*k), S = vector(2, i, (al[i]/x0 - D/al[i]*x0)/2));
+  my(ga = D*(1 + ta^2)/(2*al[1]*al[2]));
+  [k, S[1], S[2], (al[1]/x0 + D/al[1]*x0)/2, ga*x0, (al[2]/x0 + D/al[2]*x0)/2];
+}
+{
+  my(E = (aa) -> [A^2 + B^2 + aa - u^2, B^2 + C^2 + aa - v^2, C^2 + A^2 + aa - w^2], vars = [A, B, C, u, v, w]);
+  report("V.27, level R", E(a), vars, V27(a), [k, ta], 3, 0, 0, 0);
+  report("V.27, level L", E(a), vars, substvec(V27(a), [ta], [1/3]), [k], 3, 0, 0, 0);
+  printf("V.27: Diophantus' (a, k, ta) = (15, 3, 1/3) give the sides %s\n", Str(substvec(V27(a), [a, k, ta], [15, 3, 1/3])[1..3]));
+  report("V.28, level R", E(-a), vars, V27(-a), [k, ta], 3, 0, 0, 0);
+  printf("V.28: Diophantus' (a, k, ta) = (13, 5, 1/3) give the sides %s\n", Str(substvec(V27(-a), [a, k, ta], [13, 5, 1/3])[1..3]));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

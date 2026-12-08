@@ -150,12 +150,32 @@ Not examined: level T, i.e. the other
 standard substitutions of the *Arithmetica* for a quartic with square end coefficients (they would give
 further isolated points).
 
-### Batch 5: threefolds and fourfolds ☐
+### Batch 5: threefolds and fourfolds ◐
 
-By family: the Fano threefolds of degree 8 (II.32-35, III.1-4, III.10-13, III.15, III.16, IV.19, V.27, V.28);
-the cubic threefolds V.15-17; the Calabi-Yau threefolds (V.3, V.4, V.21-26, IV.16, IV.17, IV.22, IV.23); the
-Kummer threefolds V.7, Lemma II to V.7, V.8; general type V.5, V.6; IV.6, IV.7, IV.38; the fourfolds III.19,
-IV.20.
+Regrouped by the inventory's geometry (the first grouping was loose): 5a rational threefolds (including the Fano
+threefolds of degree 8) and the rational fourfold III.19; 5b the cubic threefolds V.15-17; 5c the Calabi-Yau
+threefolds (IV.16, IV.17, IV.22, IV.23, V.3, V.4, V.21-26) and fourfold IV.20; 5d the Kummer threefolds (Lemma II to
+V.7, V.7, V.8) and the general-type threefolds V.5, V.6.
+
+5a ✓ (note §6):
+
+| Problem | Level L | Levels R, T | Family |
+|---|---|---|---|
+| II.32 / II.33 | birational / a curve | II.33 T: birational | one construction (Φ_ε), II.33 at L a slice |
+| II.34, II.35 | birational | | one construction |
+| III.1 | a surface | T (II.9 twice): birational, so **III.1 is rational over Q** (inventory: Q(i)) | in the II.34/35 series |
+| III.2, III.3, III.4 | birational | | one construction (with a twist) |
+| III.10, III.11 | degree 4 | | one construction on (F1) |
+| III.12 | a surface | | |
+| III.13 | a single point | R: a curve | |
+| III.15 | a curve (1st method), degree 2 (2nd) | | 2nd method = III.16's: one construction |
+| III.16 | degree 2 | | |
+| IV.19 | a surface (regular triples) | | |
+| III.19 (4-fold) | birational | | |
+| IV.6 | birational | | |
+| IV.7 | a surface (c = x) | | |
+| IV.38 | a surface | R: degree 4 | |
+| V.27, V.28 | a curve | R: a surface | one construction on (F1) |
 
 ### Families revisited (batches 1-3) ✓
 
