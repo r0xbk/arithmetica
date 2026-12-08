@@ -292,8 +292,10 @@ II.28, II.29. Series to read as families include II.14/II.15, II.26/II.27, II.28
   IV.13, VI.3-5), is the literal reading (L), its justification by an unstated condition (R), or the transfer
   of his own method from another problem (T) the faithful one? Undecided; all are reported.
 - Positivity: only used where it decides between alternatives (II.21); otherwise not analyzed yet.
-- Rationality over Q of the threefolds III.10, III.11, III.15, III.16 (rational over Q(√±a), Q(i)) and IV.7 (over
-  Q̄) is open; no analogue of Iskovskikh's criterion in dimension 3.
+- ✓ Rationality over Q of the threefolds (arithmetica-rationality-threefolds.typ, 2026-12-08): III.10, III.11, III.15,
+  III.16 rational over Q (Euler's / Diophantus' regular third number is a section of the conic bundle over xy + a = u²);
+  IV.7 not stably rational (IV.7 ~ Σ × A¹, Σ: D² = X³ + (t²+1)², Brauer class (−1, μ(μ+2)) on its conic bundle).
+  Open: unirationality of IV.7. For the methods note: III.10/11 (and III.15/16) birational at level T via IV.19/V.3.
 
 ## Found along the way
 
