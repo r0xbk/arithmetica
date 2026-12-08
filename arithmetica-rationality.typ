@@ -213,7 +213,10 @@ becomes a statement about $delta$.
 let $delta$ be the number of essential degenerate fibres (the sum of the degrees of the ramified places of its generic
 fibre).
 + If $delta <= 3$, $X$ is rational over $QQ$.
-+ If $delta = 4$, $X$ is not rational over $QQ$.]
++ If $delta = 4$, $X$ is not rational over $QQ$.
++ If $delta >= 5$, $X$ is not rational over $QQ$ either.
+So $X$ is rational over $QQ$ if and only if $delta <= 3$. (This is Iskovskikh's theorem for conic bundles; the surfaces
+of this note need only (a) and (b).)]
 
 _Proof._ Pass to a standard model; this does not change $QQ(X)$ or $delta$, and by Lang--Nishimura it still has a
 rational point. It has $K^2 = 8 - delta$ and $rho = 2$.
@@ -228,6 +231,24 @@ $E_i^2 = K dot E_i = -1$ and $E_i dot E_j = 0$, we get $D^2 = K dot D = -r$. Wit
 $ K dot D = 4 alpha - 2 beta = -r, quad D^2 = 4 alpha^2 - 4 alpha beta = -r. $
 Eliminating $beta$ gives $4 alpha^2 + 2 r alpha - r = 0$, whose discriminant $4(r^2 + 4r)$ must be a square. But
 $r^2 < r^2 + 4r < (r + 2)^2$, and $r^2 + 4r = (r + 1)^2$ would need $2r = 1$. So $alpha$ is irrational, a contradiction.
+
+(c) The same computation with $d = K^2 = 8 - delta$ in place of $4$ gives
+$ d alpha^2 + 2 r alpha - r = 0, quad "so" quad alpha = (-r plus.minus sqrt(r^2 + d r)) \/ d quad (d != 0). $
+One more fact helps: the fibre class $F$ is _nef_, i.e. $F dot C >= 0$ for every curve $C$, because fibres move in a
+pencil and can be taken disjoint from any given curve that is not itself in a fibre. Since $D$ is effective,
+$D dot F = -2 alpha >= 0$, so $alpha <= 0$. Now go through the values of $delta$.
+- $delta = 6, 7$ ($d = 2, 1$): $r^2 + d r$ lies strictly between $r^2$ and $(r + 1)^2$, so it is not a square, and
+  $alpha$ is irrational, a contradiction. The model is $QQ$-minimal, with $K^2 = 2$ or $1$.
+- $delta = 8$ ($d = 0$): the equation gives $alpha = 1\/2 > 0$. For $delta >= 9$ ($d < 0$) both roots, if real, are
+  positive, since $sqrt(r^2 + d r) < r$. Either way $alpha <= 0$ fails. The model is $QQ$-minimal, with $K^2 <= 0$.
+- $delta = 5$ ($d = 3$): $r^2 + 3r$ is a square only for $r = 1$, and then $alpha = -1$ (the root $alpha = 1\/3$ is
+  positive), $beta = -1$: a single $(-1)$-curve over $QQ$ in the class $-K - F$. This can happen. Blow up a $QQ$-minimal
+  del Pezzo surface of degree 4 at a rational point $P$ (not on a line); its hyperplane sections tangent at $P$ form a
+  conic bundle with $delta = 5$, and the exceptional curve over $P$ has class $-K - F$. If there is no such curve, the
+  model is $QQ$-minimal with $K^2 = 3$. If there is one, contracting it gives a surface with $rho = 1$ and $K^2 = 4$,
+  which cannot be contracted further (that would need $rho >= 2$), so it is $QQ$-minimal.
+
+In every case the $QQ$-minimal model has $K^2 <= 4$ and a rational point, and Theorem B says it is not rational.
 #h(1fr) $square$
 
 = IV.32 <sec-IV32>
