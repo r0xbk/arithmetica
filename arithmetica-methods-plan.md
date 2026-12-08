@@ -37,6 +37,22 @@ They are not canon: revise them whenever a problem calls for it, and say so in t
     Reported separately, never credited to Diophantus.
 - **Outcomes** (per level): birational; degree n > 1; subvariety (a curve, ...); failure. "Dense via a
   section" is *not* an outcome: multiples of a point on an elliptic curve are level M.
+- **Families** (part of the apparatus by the author's decision, 2026-12-08; note §1). A problem is read as a
+  member of a family 𝒳 → B on which the construction becomes a section:
+  - **(F1)** the given numbers vary;
+  - **(F2)** a series: consecutive problems that Diophantus states as variations of one another (a sign
+    changed, a term added, "as before"), or that a commentator in Heath extends (Fermat after VI.7). The
+    varying coefficients become parameters. Take the smallest natural family containing all members, and
+    name the commentator who suggested a member.
+
+  Rules:
+  - The family is ours and is never credited to Diophantus. The section is built from his steps, at a stated
+    level.
+  - A construction valid for every member is a section, which refines the outcome. One that needs a base
+    change or a subvariety of B is the family form of "failure".
+  - Members are compared by asking whether their solutions are restrictions of one section.
+  - Analysis is not construction. Fibre types, Mordell-Weil groups, heights and specializations are modern
+    analysis, not level M. Level M is only for constructing further points (e.g. multiples).
 
 ## Workflow per problem
 
@@ -48,7 +64,9 @@ They are not canon: revise them whenever a problem calls for it, and say so in t
    (birational) or the exact degree (all preimages of the generic point, over the function field);
    Diophantus' own numbers at his parameter values.
 4. Interpret geometrically (conic bundle, fibration, base change, ...) and compare with the geometry of X.
-5. Write the section in the note, and the row in the batch summary.
+5. Families: read the construction on (F1), and on (F2) if the problem belongs to a series. Is it a section?
+   Do the members' solutions come from one section? Where does it fail, and where does positivity fail?
+6. Write the section in the note, and the row in the batch summary.
 
 ## Batches
 
@@ -137,6 +155,19 @@ By family: the Fano threefolds of degree 8 (II.32-35, III.1-4, III.10-13, III.15
 the cubic threefolds V.15-17; the Calabi-Yau threefolds (V.3, V.4, V.21-26, IV.16, IV.17, IV.22, IV.23); the
 Kummer threefolds V.7, Lemma II to V.7, V.8; general type V.5, V.6; IV.6, IV.7, IV.38; the fourfolds III.19,
 IV.20.
+
+### Families to revisit (from batches 1-4)
+
+Series (F2) among the problems done so far, not yet read as families:
+
+| Series | What varies | Remark |
+|---|---|---|
+| II.20/II.21, II.22/II.23, II.24/II.25 | signs | the inventory's twists (Lemma 3.1); II.21 is a conic at L but birational at T |
+| VI.3, VI.4, VI.5 | area + a, area − a, a − area a square | at L only one square class of a: a base change on (F1) |
+| VI.12/VI.13 | area ± a leg | the same Lemma I triangle |
+| VI.14/VI.15 | area ∓ h and ∓ a leg | VI.14 at T uses the Lemma to VI.15: one section? |
+| VI.17-VI.22 | square / cube conditions on A + h, A + p, P, P + A | K3 and κ = 1 surfaces; single points vs curves |
+| IV.26/IV.27 | xy ± x, xy ± y cubes | twists (inventory) |
 
 ## Open questions (for the author)
 

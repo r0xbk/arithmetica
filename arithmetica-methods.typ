@@ -35,8 +35,8 @@ the inventory.
 
 #note[*Working assumptions.* The aim is to understand Diophantus' arguments in terms of modern
 algebraic geometry. Everything in this section is a tool for that purpose, and provisional: the
-two rules of the preprint, the levels of interpretation, and the classes of outcomes. They will be
-revised when a problem calls for it. Even the assumption that each of Diophantus' constructions
+two rules of the preprint, the levels of interpretation, the classes of outcomes, and the families on
+which a construction is read. They will be revised when a problem calls for it. Even the assumption that each of Diophantus' constructions
 amounts to a rational map from an affine space to $X$ is a working assumption.]
 
 *From a solution to a map.* The preprint @preprint (§1) reads Diophantus' solutions by two rules:
@@ -54,7 +54,7 @@ $phi : AA^m arrow.r.dashed X$ over $QQ$, and the points obtained are $phi(QQ^m)$
 it (12 in V.1, 6 in IV.32). We assume that he means the problem in general, and that he picks a
 value only for ease of exposition, since his notation allows only one unknown at a time. So a
 given number is a parameter of the variety: $X$ becomes a family $X_a$, and we also record any
-condition on $a$ that the construction needs.
+condition on $a$ that the construction needs. This is the first kind of family below.
 
 *Faithfulness.* The _Arithmetica_ is a textbook: Diophantus expects his readers to learn from his
 examples. So applying his own ideas where he does not tell us to stays faithful to the work, but
@@ -90,6 +90,30 @@ is reported at each level where it differs. The levels are a provisional classif
 In III.17 the image is a section of an elliptic fibration, and the preprint shows that it has
 infinite order, so that its multiples are Zariski dense. Multiples on an elliptic curve are not in
 the _Arithmetica_, so in this note that is a level-M fact, and the outcome is a curve.
+
+*Families.* A problem is often better understood as a member of a family $cal(X) -> B$, on which
+Diophantus' construction becomes a section. Two kinds of family are used:
+#enum(numbering: "(F1)",
+  [the family of the given numbers: $X_a$ over the space of the given numbers $a$;],
+  [the family of a series: Diophantus often states consecutive problems as variations of one another,
+  with a sign changed, a term added, or "as before". A commentator in Heath may extend such a series,
+  as Fermat does after VI.7. The coefficients that vary along the series then become parameters too,
+  and the problems become members of one family. We take the smallest natural family that contains
+  them all, and say which commentator, if any, suggested a member.])
+
+Four rules govern families:
+- _The family is ours._ It is an analytical device, never credited to Diophantus. The construction on
+  it is made from his steps only, at one of the levels above, and the level is stated as usual.
+- _A construction that works for every member_ gives a rational section $B arrow.r.dashed cal(X)$, and
+  in that case "section" refines the outcome. A construction that works only after a base change
+  $B' -> B$, or only over a subvariety of $B$, is what "failure" looks like on the family. An example
+  is VI.3--5 at level L, where $a$ must lie in one square class.
+- _Several members_ are compared by asking whether their solutions are restrictions of one section.
+  They are for VI.6, VI.8 and VI.10 (@sec-sections).
+- _Analysis is not construction._ What we prove about a section is modern analysis and may use any
+  mathematics: fibre types, the Mordell--Weil group, heights, infinite order, specializations. Such
+  facts are not credited to Diophantus, but they are not level M either. Level M classifies only the
+  constructions of further points, such as multiples of a section.
 
 *Status labels.* As in the inventory: a Lemma is proved by hand, and "Comp." marks an exact
 computation in `arithmetica-methods.gp`. For each map it checks that $phi$ lands on $X$, the rank
@@ -478,7 +502,7 @@ The given number $a$ is a parameter, so each problem defines a family of curves 
 
 A rational map from an affine space to a curve of genus one is constant. So on the curves of genus one
 every construction, at every level, gives finitely many points, and the question is which ones. With $a$ symbolic,
-each such point is a point over $QQ(a)$: a section of the family.
+each such point is a point over $QQ(a)$: a section of the family (F1).
 
 Each curve of genus one below has a Weierstrass model $E_a$ over $QQ(a)$, and a few _degenerate points_. These are the
 points of the smooth projective model that are not solutions, because a part or a leg is zero or the point
@@ -605,10 +629,10 @@ triangle $(28, 45, 53)$, and $630 x^2 plus.minus 81 x = 4$.
 
 == Diophantus' points as sections <sec-sections>
 
-On a single curve $X_a$, Diophantus' construction gives one point. If the problem is allowed to vary, the
-point becomes a section of a family, and that shows more of its structure.
+On a single curve $X_a$, Diophantus' construction gives one point. On the families of §1, the point becomes a
+section, and that shows more of its structure.
 
-*The given number.* As $a$ varies, the curves $X_a$ form a surface over the $a$-line. The given number
+*The given number (F1).* As $a$ varies, the curves $X_a$ form a surface over the $a$-line. The given number
 appears linearly, so the surface is rational, and the Weierstrass models above make it a rational elliptic
 surface: the Euler numbers of its singular fibres add up to 12. $P_D$ is a section, and Shioda's height
 pairing gives the following (Comp.):
@@ -627,7 +651,7 @@ reducible fibres that miss the zero section. Since the Néron--Severi lattice of
 is unimodular, no larger group is possible. So the group is already defined over $QQ(a)$, and Diophantus'
 point is a small combination of its shortest vectors.
 
-*The series VI.6--11.* Diophantus solves VI.6, VI.8 and VI.10 by different means:
+*The series VI.6--11 (F2).* Diophantus solves VI.6, VI.8 and VI.10 by different means:
 - in VI.6 and VI.8, a double equation in the legs $(m, 1)$;
 - in VI.10, the triangle from $1$ and $m + 1$, and the square of a quadratic.
 
@@ -642,13 +666,14 @@ step in VI.10 makes sense at this solution for every member: put $t = m + 1$, an
 square of $-(lambda + nu) m^2 + alpha m + L(1)$, where $alpha$ cancels the linear term. This defines one
 section $R$ over $QQ(lambda, mu, nu, a)$ (Comp.). Its restrictions to the three members are exactly
 Diophantus' solutions of VI.6, VI.8 and VI.10 (Comp.). So his three solutions are one construction, and the
-double equation of VI.6 and VI.8 is this step in other coordinates. The family is our device, not his, but
-the section is made from his steps alone.
+double equation of VI.6 and VI.8 is this step in other coordinates. As always, the family is our device, and
+the section is made from his steps alone: the step of VI.10, which in VI.6 and VI.8 gives the same point as
+his own double equation.
 
 *Fermat's third case.* After VI.6 ($"area" + xi = a$) and VI.7 ($"area" - xi = a$), with a leg $xi$, Fermat
 poses the third case, $xi - "area" = a$ (Heath, pp. 229--230, note). He observes that Diophantus and Bachet
-appear not to have known the solution, but that it can be solved "by our method". In the family this is
-VI.7 with $a = -b$.
+appear not to have known the solution, but that it can be solved "by our method". It is a member of the
+family suggested by Fermat: VI.7 with $a = -b$.
 
 Here Diophantus' section gives the triangle $(2b\/(b + 1), 1 - b, -(b^2 + 1)\/(b + 1))$, which has negative
 sides for $b > 1$. Among $n P_D + e T_2$ with $T_2 = (0, 0)$, $1 <= n <= 6$ and $e in {0, 1}$, the first
@@ -660,16 +685,16 @@ method: from a first value that makes a side negative, derive a fresh value that
 
 == Summary for the curves <sec-curves-summary>
 
-#table(columns: (auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
-  [*Problem*], [*Level L*], [*Level R*],
-  [IV.24], [a single point (the tangent at a degenerate point)], [three points, one positive],
-  [IV.25], [birational], [],
-  [VI.6, VI.7], [a single point (the two roots: one for each problem)], [],
-  [VI.8, VI.9], [a single point (likewise)], [],
-  [VI.10, VI.11], [a single point (likewise)], [three shapes, one positive at $a = 4$],
+#table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level R*], [*On the families*],
+  [IV.24], [a single point (the tangent at a degenerate point)], [three points, one positive], [(F1): a section, $-2T$ in $A_2^*$],
+  [IV.25], [birational], [], [],
+  [VI.6, VI.7], [a single point (the two roots: one for each problem)], [], [(F2): the section $R$ of VI.6--11],
+  [VI.8, VI.9], [a single point (likewise)], [], [(F2): the same $R$],
+  [VI.10, VI.11], [a single point (likewise)], [three shapes, one positive at $a = 4$], [(F2): the same $R$],
 )
 In the genus-one problems, Diophantus' point lies in the subgroup generated by the degenerate points, and it has
-infinite order. Its multiples are level M. With $a$ varying, the degenerate sections generate the whole Mordell--Weil
-group (@sec-sections), and the solutions of VI.6, VI.8 and VI.10 are restrictions of one section of the series VI.6--11.
+infinite order. Its multiples are level M. On (F1) the degenerate sections generate the whole Mordell--Weil
+group (@sec-sections). On (F2) the solutions of VI.6, VI.8 and VI.10 are restrictions of one section.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
