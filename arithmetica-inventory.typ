@@ -241,7 +241,7 @@ classification below therefore really has about half as many distinct varieties 
 == Rational threefolds and fourfolds <sec-rational>
 
 #thm[Lemma 3.2.][The following are rational over the field indicated.
-+ II.34 and II.35 over $QQ$, and III.1 over $QQ(i)$.
++ II.34, II.35 and III.1 over $QQ$.
 + III.2, III.3, III.4 over $QQ$.
 + III.10, III.11, III.15, III.16, IV.19 over $QQ(sqrt(a))$, with $a$ the given number and $a = -1$
   for III.15 and III.16, so IV.19 is rational over $QQ$.
@@ -251,8 +251,14 @@ classification below therefore really has about half as many distinct varieties 
 _Proof._ (a) II.34: $x^2 + s = u^2$ says $s = (u - x)(u + x)$. Put $u - x = alpha$, so
 $x = (s\/alpha - alpha)\/2$, and similarly $y, z$ with $beta, gamma$. Then $s = x + y + z$ becomes
 $s (2 - 1\/alpha - 1\/beta - 1\/gamma) = -(alpha + beta + gamma)$, so $s$, and with it
-everything, is a rational function of $(alpha, beta, gamma)$. II.35 is the same, and III.1
-($s = x^2 + u^2 = (x + i u)(x - i u)$) is the same over $QQ(i)$.
+everything, is a rational function of $(alpha, beta, gamma)$. II.35 is the same. III.1 says that
+the points $(x, u)$, $(y, v)$, $(z, w)$ lie on the circle $X^2 + U^2 = s$. Put $u = lambda x$, so
+$s = (1 + lambda^2) x^2$, and let $(y, v)$, $(z, w)$ be the second intersections of the circle with
+the lines through $(x, u)$ of slopes $mu$, $nu$: $y = x f(mu)$, $z = x f(nu)$ with
+$f(m) = (m^2 - 2 lambda m - 1)\/(1 + m^2)$. Then $s = x + y + z$ gives
+$x = (1 + f(mu) + f(nu))\/(1 + lambda^2)$, and the inverse is $lambda = u\/x$,
+$mu = (v - u)\/(y - x)$, $nu = (w - u)\/(z - x)$. (This is Diophantus' own construction, with II.9
+used for the second number as for the third.)
 
 (b) III.2: $x = u^2 - s^2$, $y = v^2 - s^2$, $z = w^2 - s^2$, and $s = x + y + z$ is the quadric
 $u^2 + v^2 + w^2 = 3 s^2 + s$, which is rational, being a quadric with the point $0$. III.3
@@ -909,7 +915,7 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
 = Book III <sec-b3>
 
 #bk(
-  [III.1], [$s - x^2$ etc. squares], [$s - x^2 = u^2$ etc.], [rational over $QQ(i)$], [L 3.2],
+  [III.1], [$s - x^2$ etc. squares], [$s - x^2 = u^2$ etc.], [rational over $QQ$], [L 3.2],
   [III.2], [$s^2 + x$ etc.], [$s^2 + x = u^2$ etc.], [rational: quadric $u^2 + v^2 + w^2 = 3s^2 + s$], [L 3.2],
   [III.3], [$s^2 - x$ etc.], [$s^2 - x = u^2$ etc.], [rational (quadric)], [L 3.2],
   [III.4], [$x - s^2$ etc.], [$x - s^2 = u^2$ etc.], [rational (quadric)], [L 3.2],
