@@ -696,6 +696,112 @@ q2w(f, e) = \\ w^2 = f(t), leading coefficient e^2; s = w - e t^2 - be t;  the m
       t0, ep, d, Str(nn), Str(tv2E(nn, vv)), if (#rel, rel[1], "?"), Str(subst(nn, a, 4)), Str(subst(nn, a, 5))))));
 }
 
+\\ ---------------------------------------------------------------- Batch 4: the families
+\\ (1) With the given number a varying, each genus-one problem is an elliptic surface over the a-line, and P_D a section.
+\\ Shioda's height pairing on these surfaces: h(P) = 2 + 2 (P.O) - sum of local contributions.  The fibre types come
+\\ from the valuations of c4, c6 and the discriminant (char 0, minimal model).  For a rational elliptic surface the
+\\ Neron-Severi lattice is unimodular, so det(T) det(MWL) = |torsion|^2, with T the lattice of the reducible fibres;
+\\ comparing with the lattice spanned by the degenerate sections shows that these generate the Mordell-Weil group.
+kod(v4, v6, vD) =   \\ [name, Euler number, rank and det of the root lattice]
+{
+  if (vD == 0, return(["I0", 0, 0, 1]));
+  if (v4 == 0, return([Str("I", vD), vD, vD - 1, vD]));
+  if (vD == 2, return(["II", 2, 0, 1])); if (vD == 3, return(["III", 3, 1, 2])); if (vD == 4, return(["IV", 4, 2, 3]));
+  if (vD == 6 && v4 >= 2 && v6 >= 3, return(["I0*", 6, 4, 4]));
+  if (vD > 6 && v4 == 2, return([Str("I", vD - 6, "*"), vD, vD - 2, 4]));
+  if (vD == 8, return(["IV*", 8, 6, 3])); if (vD == 9, return(["III*", 9, 7, 2])); if (vD == 10, return(["II*", 10, 8, 1]));
+  error("kod: not minimal? ", [v4, v6, vD]);
+}
+atinf(co) = vector(5, i, subst(co[i], a, 1/u) * u^[1, 2, 3, 4, 6][i]);   \\ the model at a = oo (u = 1/a)
+ptinf(P) = if (P == [0], P, [subst(P[1], a, 1/u)*u^2, subst(P[2], a, 1/u)*u^3]);
+fibres(co) = \\ [[pi, variable, model, degree, type], ...]: the places of bad reduction, including a = oo
+{
+  my(E = ellinit(co), L = List(), ci = atinf(co), Ei = ellinit(ci), vD = valuation(Ei.disc, u));
+  foreach(factor(E.disc)[, 1]~, pi, if (poldegree(pi, a) > 0,
+    listput(L, [pi, a, co, poldegree(pi, a), kod(valuation(E.c4, pi), valuation(E.c6, pi), valuation(E.disc, pi))])));
+  if (vD > 0, listput(L, [u, u, ci, 1, kod(valuation(Ei.c4, u), valuation(Ei.c6, u), vD)]));
+  Vec(L);
+}
+contr(pl, P) = \\ the local contribution: 0 on the identity component; for I_n, i = min(v(2y + a1 x + a3), n/2)
+{
+  my(pi = pl[1], co = pl[3], ty = pl[5], Q = if (pl[2] == u, ptinf(P), P), nm = ty[1]);
+  if (ty[3] == 0 || valuation(Q[1], pi) < 0, return(0));
+  my(Fx = 3*Q[1]^2 + 2*co[2]*Q[1] + co[4] - co[1]*Q[2], Fy = 2*Q[2] + co[1]*Q[1] + co[3]);
+  if (valuation(Fx, pi) <= 0 || valuation(Fy, pi) <= 0, return(0));
+  if (nm == "III", return(1/2)); if (nm == "IV", return(2/3)); if (nm == "I0*", return(1));
+  if (nm == "IV*", return(4/3)); if (nm == "III*", return(3/2));
+  if (Vec(nm)[#nm] != "*", my(n = ty[2], i = min(valuation(Fy, pi), n/2)); return(i*(n - i)/n));
+  error("contr: type ", nm);
+}
+PdotO(P) = \\ the poles of x, with their degrees, and at a = oo
+{
+  my(X = P[1], d = denominator(X), s = 0);
+  foreach(factor(d)[, 1]~, pi, if (poldegree(pi, a) > 0, s += poldegree(pi, a) * max(0, -valuation(X, pi)/2)));
+  if (X == 0, s, s + max(0, (poldegree(numerator(X), a) - poldegree(d, a) - 2)/2));
+}
+height(pls, P) = if (P == [0], 0, 2 + 2*PdotO(P) - sum(i = 1, #pls, pls[i][4]*contr(pls[i], P)));
+hpair(E, pls, P, Q) = (height(pls, elladd(E, P, Q)) - height(pls, P) - height(pls, Q))/2;
+\\ the surface: fibres, Euler number (12 for a rational elliptic surface), MW rank over Qbar(a) = 8 - rank T, the
+\\ heights of the named sections, and det(T) det(L) for the lattice L spanned by the sections B (with torsion tors)
+mwsurvey(name, co, named, B, tors) =
+{
+  my(E = ellinit(co), pls = fibres(co), eu = sum(i = 1, #pls, pls[i][4]*pls[i][5][2]));
+  my(rT = sum(i = 1, #pls, pls[i][4]*pls[i][5][3]), dT = prod(i = 1, #pls, pls[i][5][4]^pls[i][4]));
+  my(G = matrix(#B, #B, i, j, hpair(E, pls, B[i], B[j])));
+  printf("%s: fibres %s; Euler number %d; MW rank over Qbar(a) %d\n", name,
+    Str(apply(pl -> Str(pl[5][1], if (pl[2] == u, " at oo", Str(" at ", pl[1]))), pls)), eu, 8 - rT);
+  printf("%s: heights %s\n", name, Str(apply(T -> Str(T[1], ": ", height(pls, T[2])), named)));
+  printf("%s: Gram matrix of %d degenerate sections %s; det(T) det(L) / |torsion|^2 = %s (1: they generate MW)\n", name, #B,
+    Str(G), Str(dT*matdet(G)/tors^2));
+}
+{
+  my(toE = (x0, c0) -> [-c0, x0 - a/2]);
+  mwsurvey("IV.24", [0, 0, 0, -1, a^2/4],
+    [["(0,-1)", toE(0, -1)], ["(0,0)", toE(0, 0)], ["(0,1)", toE(0, 1)], ["(a,-1)", toE(a, -1)], ["(a,0)", toE(a, 0)], ["(a,1)", toE(a, 1)],
+     ["P_D", ellmul(ellinit([0, 0, 0, -1, a^2/4]), toE(0, -1), -2)]], [toE(0, -1), toE(0, 0)], 1);
+  mwsurvey("VI.6", [0, 1, 0, -a^2, 0], [["(a,a)", [a, a]], ["(-a,a)", [-a, a]], ["(0,0)", [0, 0]], ["P_D", [a^2, a^3]]], [[a, a]], 2);
+  my(E8 = ellinit([0, -1, 0, -(a + 1)^2, (a + 1)^2]), T8 = [0, -a - 1]);
+  mwsurvey("VI.8", [0, -1, 0, -(a + 1)^2, (a + 1)^2], [["T = (0,-a-1)", T8], ["(a+3,2a+4)", [a + 3, 2*a + 4]], ["(1-a,2a)", [1 - a, 2*a]],
+    ["(1,0)", [1, 0]], ["P_D", ellmul(E8, T8, 2)]], [T8], 4);
+  my(E10 = ellinit([0, 0, 0, -a^2, a^2]), P10 = elladd(E10, ellmul(E10, [-a, a], -2), [0, a]));
+  mwsurvey("VI.10", [0, 0, 0, -a^2, a^2], [["(-a,a)", [-a, a]], ["(a,a)", [a, a]], ["(0,a)", [0, a]], ["P_D", P10]], [[-a, a], [0, a]], 1);
+}
+
+\\ (2) The series VI.6-11 as one family: area + la leg1 + mu leg2 + nu h = a, with leg1 = k(t^2 - 1), leg2 = 2kt,
+\\ h = k(t^2 + 1).  Then k^2 t(t^2 - 1) + k L(t) = a with L = (la + nu) t^2 + 2 mu t + (nu - la), and w = 2t(t^2 - 1) k + L
+\\ satisfies w^2 = L^2 + 4 a t (t^2 - 1).  (la, mu, nu, a) and (s la, s mu, s nu, s^2 a) give the same curve, so the base
+\\ is three-dimensional.  VI.6 is (0, 1, 0) (Diophantus' leg 2a is of the form 2kt), VI.8 is (1, 1, 0), VI.10 is (1, 0, 1)
+\\ (his leg n^2 - 1); VI.7, VI.9, VI.11 are the same members, by s = -1.
+\\ The section R: Diophantus' step at the degenerate solution t = 1 (leg1 = 0, leg2 = h = a/(mu + nu)), w = L(1):
+\\ t = m + 1 and the square (-(la + nu) m^2 + al m + L(1))^2, al cancelling the linear term.
+{
+  my(Lt = (la + nu)*t^2 + 2*mu*t + (nu - la), F = Lt^2 + 4*a*t*(t^2 - 1));
+  my(g = subst(F, t, m + 1), c3 = polcoef(g, 3, m), c2 = polcoef(g, 2, m), c1 = polcoef(g, 1, m), L1 = subst(Lt, t, 1), s1 = la + nu);
+  my(al = c1/(2*L1), m1 = -(c2 - al^2 + 2*s1*L1)/(c3 + 2*s1*al), tR = m1 + 1, wR = -s1*m1^2 + al*m1 + L1);
+  printf("family: R lies on the curve over Q(la, mu, nu, a): %s\n", if (subst(F, t, tR) == wR^2, "yes", "NO"));
+  printf("family: t_R = %s\n", Str(factor(tR)));
+  my(kR = subst((wR - Lt)/(2*t*(t^2 - 1)), t, tR), tri = kR*[tR^2 - 1, 2*tR, tR^2 + 1]);
+  my(D6 = [a - 1, 2*a/(a + 1), (a^2 + 1)/(a + 1)], D8 = [(a - 1)/2, (2*a + 2)/(a + 3), (a^2 + 2*a + 5)/(2*a + 6)]);
+  my(D10 = [(a^3 + 5*a^2 - 16)/(3*a^2 + 14*a + 16), (2*a + 4)/(a + 3), (a^4 + 8*a^3 + 33*a^2 + 80*a + 80)/(3*a^3 + 23*a^2 + 58*a + 48)]);
+  foreach([["VI.6", [0, 1, 0], D6], ["VI.8", [1, 1, 0], D8], ["VI.10", [1, 0, 1], D10]], c,
+    printf("family: R at %s is Diophantus' triangle of %s (as computed above): %s\n", Str(c[2]), c[1],
+      if (substvec(tri, [la, mu, nu], c[2]) == c[3], "yes", "NO")));
+}
+
+\\ (3) Fermat's third case (Heath's note to VI.7): a leg minus the area is b, i.e. VI.7 at a = -b.  Diophantus' point there
+\\ has negative sides; which small combinations n P_D + e T2 (T2 = (0, 0)) give positive triangles?  (Level M.)
+{
+  foreach([2, 3, 5, 7], b0,
+    my(a0 = -b0, E = ellinit([0, 1, 0, -a0^2, 0]), found = List());
+    my(p0 = 2*a0/(a0 - 1), q0 = a0 + 1, h0 = (a0^2 + 1)/(a0 - 1), t0 = p0/(h0 - q0), k0 = (h0 - q0)/2);
+    my(PD = [a0*t0, a0*(t0*(t0^2 - 1)*k0 - t0)]);
+    for (n = 1, 6, foreach([0, 1], e2, my(P = elladd(E, ellmul(E, PD, n), ellmul(E, [0, 0], e2)));
+      if (P != [0] && P[1] != 0 && P[1]^2 != a0^2, my(tt = P[1]/a0, kk = (P[2]/a0 + tt)/(tt*(tt^2 - 1)), T = kk*[2*tt, tt^2 - 1, tt^2 + 1]);
+        if (T[1] > 0 && T[2] > 0 && T[3] > 0, listput(found, Str(n, " P_D", if (e2, " + T2", ""), ": ", T))))));
+    printf("leg - area = %d: Diophantus' point gives %s; positive among n P_D + e T2 (1 <= n <= 6): %s\n", b0, Str([p0, q0, h0]),
+      if (#found, found[1], "none")));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

@@ -55,7 +55,7 @@ VI.14, level T: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.14, level T: degree 2 (exact, generic point)
 VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = 2*ka^4 - 2*ka^2: yes
 VI.15, level L: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  Diophantus' parameters [2, 16] give [8/77, 15/77]
-VI.15, level L: degree 2 (exact, generic point)   [2 ms]
+VI.15, level L: degree 2 (exact, generic point)   [3 ms]
 VI.18: Diophantus' point (legs 24121185/628864, 2) lies on X: yes
 VI.18: s^2 = c^3 + 2 has rank between 1 and 1; the tangent at (-1, 1) meets it again in [17/4, 71/8]
 VI.20: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [16/9, 7]
@@ -98,4 +98,25 @@ VI.10, level R, base -1, signs (1, 1): the triangle from (1, -a); on E_a [1, 1] 
 VI.10, level R, base -1, signs (1, -1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (-2*a^4 + 11*a^3 - 12*a^2 - 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = 2 (a, a) + -1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
 VI.10, level R, base -1, signs (-1, 1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (2*a^4 - 11*a^3 + 12*a^2 + 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = -2 (a, a) + 1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
 VI.10, level R, base -1, signs (-1, -1): the triangle from (1, -a); on E_a [1, -1] = -1 (-a, a) + 1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+IV.24: fibres ["I1 at 27*a^4 - 64", "IV* at oo"]; Euler number 12; MW rank over Qbar(a) 2
+IV.24: heights ["(0,-1): 2/3", "(0,0): 2/3", "(0,1): 2/3", "(a,-1): 2/3", "(a,0): 2/3", "(a,1): 2/3", "P_D: 8/3"]
+IV.24: Gram matrix of 2 degenerate sections [2/3, -1/3; -1/3, 2/3]; det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.6: fibres ["I4 at a", "I1 at 4*a^2 + 1", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 1
+VI.6: heights ["(a,a): 1/4", "(-a,a): 1/4", "(0,0): 0", "P_D: 1"]
+VI.6: Gram matrix of 1 degenerate sections Mat(1/4); det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.8: fibres ["I2 at a", "I2 at a + 1", "I2 at a + 2", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 1
+VI.8: heights ["T = (0,-a-1): 1/2", "(a+3,2a+4): 1/2", "(1-a,2a): 1/2", "(1,0): 0", "P_D: 2"]
+VI.8: Gram matrix of 1 degenerate sections Mat(1/2); det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.10: fibres ["IV at a", "I1 at 4*a^2 - 27", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 2
+VI.10: heights ["(-a,a): 1/3", "(a,a): 1/3", "(0,a): 1/3", "P_D: 7/3"]
+VI.10: Gram matrix of 2 degenerate sections [1/3, -1/6; -1/6, 1/3]; det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+family: R lies on the curve over Q(la, mu, nu, a): yes
+family: t_R = [(mu + nu)*la + (nu*mu + (nu^2 + a)), 1; (2*mu + 2*nu)*la + a, 1; mu + nu, -1; (2*mu + 2*nu)*la^2 + (2*mu^2 + 6*nu*mu + (4*nu^2 + a))*la + (2*nu*mu^2 + (4*nu^2 + a)*mu + (2*nu^3 + 2*a*nu)), -1]
+family: R at [0, 1, 0] is Diophantus' triangle of VI.6 (as computed above): yes
+family: R at [1, 1, 0] is Diophantus' triangle of VI.8 (as computed above): yes
+family: R at [1, 0, 1] is Diophantus' triangle of VI.10 (as computed above): yes
+leg - area = 2: Diophantus' point gives [4/3, -1, -5/3]; positive among n P_D + e T2 (1 <= n <= 6): 2 P_D + T2: [80/21, 19/20, 1649/420]
+leg - area = 3: Diophantus' point gives [3/2, -2, -5/2]; positive among n P_D + e T2 (1 <= n <= 6): 2 P_D + T2: [45/2, 26/15, 677/30]
+leg - area = 5: Diophantus' point gives [5/3, -4, -13/3]; positive among n P_D + e T2 (1 <= n <= 6): 3 P_D + T2: [221160/22001, 22231/22116, 4915568281/486574116]
+leg - area = 7: Diophantus' point gives [7/4, -6, -25/4]; positive among n P_D + e T2 (1 <= n <= 6): 4 P_D + T2: [171536121575/23826440853, 1357438744/24505160225, 4203644569035157531993/583870750694250671925]
 fibredeg test on II.20: degree 1
