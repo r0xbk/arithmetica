@@ -802,6 +802,112 @@ mwsurvey(name, co, named, B, tors) =
       if (#found, found[1], "none")));
 }
 
+\\ ================================================================ Series (F2), batches 1-3
+\\ For each series: a family containing its members, Diophantus' constructions on it, and the comparison.
+print("--- series ---");
+
+\\ II.20/II.21: A^2 + ep B = u^2, B^2 + ep A = v^2 (ep = 1, -1).  Phi_ep(la, nu): u = A + la, v = B + nu, two linear
+\\ equations for A, B: ep B - 2 la A = la^2, ep A - 2 nu B = nu^2.
+{
+  my(E = [A^2 + ep*B - u^2, B^2 + ep*A - v^2], vars = [A, B, u, v]);
+  my(S = matsolve([-2*la, ep; ep, -2*nu], [la^2; nu^2]), Phi = [S[1, 1], S[2, 1], S[1, 1] + la, S[2, 1] + nu]);
+  report("II.20/21 family, ep symbolic", E, vars, Phi, [la, nu], 2, [u - A, v - B], 0, 0);
+  my(x0 = (mu^2 - la^4)/(4*la^3 - 4*la*mu + 1), phi20 = [x0, 2*la*x0 + la^2, x0 + la, 2*la*x0 + mu]);
+  my(xa = (nu^2 - la^4 + la)/(4*la^3 - 1 - 4*la*nu), phi21T = [xa + la, 2*la*xa + la^2, xa, 2*la*xa + nu]);
+  my(xb = 3/(mu^2 - 4), phi21L = [xb + 1, 2*xb + 1, xb, mu*xb]);
+  printf("II.20 is Phi_1(la, mu - la^2): %s\n", if (substvec(Phi, [ep, nu], [1, mu - la^2]) == phi20, "yes", "NO"));
+  printf("II.21, level T, is Phi_-1(-la, nu - la^2): %s\n", if (substvec(Phi, [ep, la, nu], [-1, -la, nu - la^2]) == phi21T, "yes", "NO"));
+  my(nub = substvec(v - B, vars, phi21L));
+  printf("II.21, level L, is Phi_-1(-1, nu(mu)), on the conic u - A = -1 = ep: %s\n",
+    if (substvec(Phi, [ep, la, nu], [-1, -1, nub]) == phi21L, "yes", "NO"));
+  printf("II.20: Diophantus' first step u - A = 1 = ep as well (la = 1)\n");
+}
+\\ II.22/II.23: A^2 + ep(A + B) = u^2, B^2 + ep(A + B) = v^2.  Phi_ep(la, nu): u = A + la, v = B + nu.
+{
+  my(E = [A^2 + ep*(A + B) - u^2, B^2 + ep*(A + B) - v^2], vars = [A, B, u, v]);
+  my(S = matsolve([ep - 2*la, ep; ep, ep - 2*nu], [la^2; nu^2]), Phi = [S[1, 1], S[2, 1], S[1, 1] + la, S[2, 1] + nu]);
+  report("II.22/23 family, ep symbolic", E, vars, Phi, [la, nu], 2, [u - A, v - B], 0, 0);
+  my(x0 = (mu^2 - la^4 - la^2)/(2*(2*la - 1)*(la^2 - mu) + 2*la), phi22 = [x0, (2*la - 1)*x0 + la^2, x0 + la, (2*la - 1)*x0 + mu]);
+  my(x3 = -(mu^2 + la^2/(2*la - 1))/(1 + 1/(2*la - 1) + 2*mu), B3 = (x3 + la^2)/(2*la - 1), phi23 = [x3, B3, x3 + mu, B3 - la]);
+  printf("II.22 is Phi_1(la, mu - la^2): %s;  II.23 is Phi_-1(mu, -la): %s\n",
+    if (substvec(Phi, [ep, nu], [1, mu - la^2]) == phi22, "yes", "NO"), if (substvec(Phi, [ep, la, nu], [-1, mu, -la]) == phi23, "yes", "NO"));
+}
+\\ II.24/II.25: (A + B)^2 + ep A = u^2, (A + B)^2 + ep B = v^2.  Phi_ep(s, t): A = (s^2 - 1) x^2/ep, B = (t^2 - 1) x^2/ep,
+\\ A + B = x, so x = ep/(s^2 + t^2 - 2); u = s x, v = t x.
+{
+  my(E = [(A + B)^2 + ep*A - u^2, (A + B)^2 + ep*B - v^2], vars = [A, B, u, v]);
+  my(x0 = ep/(s^2 + t^2 - 2), Phi = [(s^2 - 1)*x0^2/ep, (t^2 - 1)*x0^2/ep, s*x0, t*x0]);
+  report("II.24/25 family, ep symbolic", E, vars, Phi, [s, t], 2, [u/(A + B), v/(A + B)], 0, 0);
+  my(x4 = 1/(s^2 + t^2 - 2), phi24 = [(s^2 - 1)*x4^2, (t^2 - 1)*x4^2, s*x4, t*x4]);
+  my(x5 = 1/(2 - s^2 - t^2), phi25 = [(1 - s^2)*x5^2, (1 - t^2)*x5^2, s*x5, t*x5]);
+  printf("II.24 is Phi_1(s, t): %s;  II.25 is Phi_-1(s, t): %s\n", if (substvec(Phi, [ep], [1]) == phi24, "yes", "NO"),
+    if (substvec(Phi, [ep], [-1]) == phi25, "yes", "NO"));
+}
+\\ VI.3, VI.4, VI.5: area + d = u^2 over the d-line (F1).  Negating the triangle keeps the area; negating one leg changes
+\\ its sign.  So VI.4 (area - a) is the member d = -a, and VI.5 (a - area = u^2) is the member d = a after negating one leg.
+{
+  my(P3 = phiVI(3, si, nu), P4 = phiVI(4, si, nu), P5 = phiVI(5, si, nu));
+  my(P3m = substvec(P3, [a], [-a]));
+  printf("VI.3 at a -> -a is VI.4 with the triangle negated (same si, nu): %s\n", if (P3m == [-P4[1], -P4[2], -P4[3], P4[4]], "yes", "NO"));
+  printf("VI.5 is VI.3 with the leg b negated (same si, nu): %s\n", if (P5 == [P3[1], -P3[2], P3[3], P3[4]], "yes", "NO"));
+}
+\\ VI.12/VI.13: area + eps leg (both legs) squares; negating the triangle maps one to the other.
+{
+  my(m0 = (ka^2 + 6*ka + 3)/(ka^2 - 3), x0 = 4/(m0^2 - 6), x1 = 4/(6 - m0^2));
+  my(phi12 = [4*x0, 3*x0, 5*x0, m0*x0, 2*(3 - ka*(m0 - 1))/(m0^2 - 6)], phi13 = [4*x1, 3*x1, 5*x1, m0*x1, 2*(3 - ka*(m0 - 1))/(6 - m0^2)]);
+  printf("VI.13 is VI.12 negated (same ka): %s\n", if (phi13 == -phi12, "yes", "NO"));
+}
+\\ VI.14/VI.15: area - h, area - p squares and area + h, area + p squares.  Phi(ka, k) = VI.14 at level T (the Lemma to
+\\ VI.15 on the conic z^2 h p - A p (h - p) = square, through z0 = ka(ka^2 - 1)).
+{
+  my(T = VI1415(ka, 0), hp = T[1]*T[2], z0 = ka*(ka^2 - 1), w0 = 2*ka^2*(ka^2 - 1));
+  my(mu0 = -2*(k*w0 + hp*z0)/(hp - k^2), z1 = mu0 + z0);
+  my(x14 = T[2]/(T[4] - z1^2), phi14 = [T[2]*x14, T[3]*x14, T[1]*x14, (k*mu0 - w0)/(T[4] - z1^2), z1*x14]);
+  my(x15 = T[2]/(z1^2 - T[4]), phi15 = [T[2]*x15, T[3]*x15, T[1]*x15, (k*mu0 - w0)/(z1^2 - T[4]), z1*x15]);
+  my(E15 = [p^2 + b^2 - h^2, p*b/2 + h - u^2, p*b/2 + p - v^2], vars = [p, b, h, u, v]);
+  printf("VI.15 (level L) is VI.14 (level T) negated: %s, and lands on X(VI.15): %s\n", if (phi15 == -phi14, "yes", "NO"),
+    if (substvec(E15, vars, phi15) == [0, 0, 0], "yes", "NO"));
+  \\ VI.14 at level L: the known point itself, z = z0: the limit k -> oo
+  my(xL = T[2]/(T[4] - z0^2), phi14L = [T[2]*xL, T[3]*xL, T[1]*xL, w0/(T[4] - z0^2), z0*xL]);
+  my(lim = subst(substvec(phi14, [k], [1/j]), j, 0));
+  printf("VI.14, level L, is VI.14 (level T) at k = oo: %s\n", if (lim == [phi14L[1], phi14L[2], phi14L[3], lim[4], phi14L[5]] && lim[4]^2 == phi14L[4]^2, "yes", "NO"));
+  \\ positivity: x > 0 needs z^2 < area (VI.14) or z^2 > area (VI.15); at Diophantus' ka = 2 the known point z0 = 6 has
+  \\ z0^2 = 36 < 60 = area of (8, 15, 17)
+  printf("ka = 2: z0^2 = %d, area %d\n", subst(z0^2, ka, 2), subst(T[4], ka, 2));
+}
+\\ IV.26/IV.27: AB + ep A = u^3, AB + ep B = v^3 (ep = 1, -1).  C1_ep(m): A = m^3 x, B = x^2 - ep, AB + ep B = (m x - 1)^3.
+\\ The translation tau(A, B) = (A + 1, B + 1) maps X_1 to X_-1: (A + 1)(B + 1) - (A + 1) = AB + B, and so on.
+{
+  my(C1 = (e1) -> my(x1 = (3*m + e1*m^3)/(3*m^2 + e1)); [m^3*x1, x1^2 - e1, m*x1, m*x1 - 1]);
+  my(E1 = (e1) -> [A*B + e1*A - u^3, A*B + e1*B - v^3], vars = [A, B, u, v]);
+  my(x0 = (m^3 + 3*m)/(3*m^2 + 1), phi26 = [m^3*x0, x0^2 - 1, m*x0, m*x0 - 1], phi27 = [m^3*x0 + 1, x0^2, m*x0, m*x0 - 1]);
+  printf("IV.26 is C1_1: %s;  C1_-1 lands on X_-1: %s\n", if (C1(1) == phi26, "yes", "NO"), if (substvec(E1(-1), vars, C1(-1)) == [0, 0], "yes", "NO"));
+  my(c2 = subst(C1(-1), m, 2));
+  printf("IV.27: C1_-1 at Diophantus' m = 2 (his first attempt 8x, x^2 + 1) gives x = %s: A = %s, negative\n", 2*subst((3*m - m^3)/(3*m^2 - 1), m, 2)/2, c2[1]);
+  \\ A > 0 and A > 1 (so that AB - B = B(A - 1) > 0): A - 1 = -(m^2 - 1)^3/(3m^2 - 1)
+  printf("C1_-1: A - 1 = -(m^2 - 1)^3/(3m^2 - 1): %s\n", if (C1(-1)[1] - 1 == -(m^2 - 1)^3/(3*m^2 - 1), "yes", "NO"));
+  my(c45 = subst(C1(-1), m, 4/5));
+  printf("C1_-1 at m = 4/5: A = %s, B = %s, AB - A = %s, AB - B = %s\n", c45[1], c45[2], c45[1]*c45[2] - c45[1], c45[1]*c45[2] - c45[2]);
+  my(tau = (P) -> [P[1] + 1, P[2] + 1, P[4], P[3]]);
+  \\ tau maps X_1 to X_-1 (exchanging the two cubes): E_-1(tau(P)) = E_1(P) with the equations swapped
+  printf("tau maps X_1 to X_-1: %s;  IV.27 is tau(IV.26), with the same m: %s\n",
+    if (substvec(E1(-1), vars, tau([A, B, u, v])) == [A*B + B - v^3, A*B + A - u^3], "yes", "NO"),
+    if (tau(phi26) == vecextract(phi27, [1, 2, 4, 3]), "yes", "NO"));
+}
+\\ VI.17-VI.22: the forms A + L for the triangles of Diophantus' devices.  D2 (VI.19, VI.20): the triangle from the odd
+\\ number 2x + 1, divided by x + 1.  D3 (VI.21): the triangle from x, 1, with the perimeter made a square, x = 2/(m^2 - 2).
+{
+  my(T = [(2*x + 1)/(x + 1), 2*x, (2*x^2 + 2*x + 1)/(x + 1)], Ar = T[1]*T[2]/2, Pm = vecsum(T));
+  printf("D2: P = %s; A + p = %s, A + b = %s, A + h = %s, A + P = %s\n", Str(Pm), Str(Ar + T[1]), Str(factor(Ar + T[2])),
+    Str(factor(Ar + T[3])), Str(factor(Ar + Pm)));
+  my(x0 = 2/(m^2 - 2), T3 = [2*x0, x0^2 - 1, x0^2 + 1], A3 = T3[1]*T3[2]/2, P3 = vecsum(T3));
+  printf("D3: A + P = 2 m^4/(m^2 - 2)^3: %s; A + (x^2 - 1) = -m^4 (m^2 - 4)/(m^2 - 2)^3: %s\n",
+    if (A3 + P3 == 2*m^4/(m^2 - 2)^3, "yes", "NO"), if (A3 + T3[2] == -m^4*(m^2 - 4)/(m^2 - 2)^3, "yes", "NO"));
+  my(fh = numerator(A3 + T3[3]), f2 = numerator(A3 + T3[1]));
+  printf("D3: A + h = (%s)/(m^2 - 2)^3, A + 2x = (%s)/(m^2 - 2)^3; squarefree: %s, %s\n", Str(fh), Str(f2),
+    poldisc(fh) != 0, poldisc(f2) != 0);
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

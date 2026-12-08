@@ -156,18 +156,20 @@ the cubic threefolds V.15-17; the Calabi-Yau threefolds (V.3, V.4, V.21-26, IV.1
 Kummer threefolds V.7, Lemma II to V.7, V.8; general type V.5, V.6; IV.6, IV.7, IV.38; the fourfolds III.19,
 IV.20.
 
-### Families to revisit (from batches 1-4)
+### Families revisited (batches 1-3) ✓
 
-Series (F2) among the problems done so far, not yet read as families:
+Note §6. Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are not.
 
-| Series | What varies | Remark |
+| Series | Family | Result |
 |---|---|---|
-| II.20/II.21, II.22/II.23, II.24/II.25 | signs | the inventory's twists (Lemma 3.1); II.21 is a conic at L but birational at T |
-| VI.3, VI.4, VI.5 | area + a, area − a, a − area a square | at L only one square class of a: a base change on (F1) |
-| VI.12/VI.13 | area ± a leg | the same Lemma I triangle |
-| VI.14/VI.15 | area ∓ h and ∓ a leg | VI.14 at T uses the Lemma to VI.15: one section? |
-| VI.17-VI.22 | square / cube conditions on A + h, A + p, P, P + A | K3 and κ = 1 surfaces; single points vs curves |
-| IV.26/IV.27 | xy ± x, xy ± y cubes | twists (inventory) |
+| II.20/II.21 | sign ε | one map Φ_ε (u − A, v − B); II.21 at L is the slice λ = ε; Diophantus' first step is u − A = ε in both |
+| II.22/II.23 | sign ε | one map (u − A, v − B) |
+| II.24/II.25 | sign ε | one map (u/(A + B), v/(A + B)) |
+| VI.3, VI.4, VI.5 | (F1): area + d = u², with the triangle negated (VI.4) or one leg negated (VI.5) | one map, same parameters; at L a base change (one square class) |
+| VI.12/VI.13 | sign | one map (negation) |
+| VI.14/VI.15 | sign | one map: VI.15 (L) = VI.14 (T) negated; VI.14 (L) = its limit k → ∞; positivity (z² ≶ A) splits it and forces the Lemma in VI.15 |
+| IV.26/IV.27 | sign; translation τ(A, B) = (A + 1, B + 1) | IV.27 = τ(IV.26); IV.26's construction at ε = −1 is IV.27's discarded first attempt, positive for 1/√3 < m < 1 |
+| VI.17-VI.22 | linear form L, two families (□/cube swapped) | devices tied to L (D1: h, D2: a leg, D3/D4: P); no common construction; shared devices across the swap |
 
 ## Open questions (for the author)
 
