@@ -133,8 +133,9 @@ better model where the closure is bad (§3.6).
   [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
     never used as a step in a proof.],
   [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
-  [P 3.17], [rationality over $QQ$, proved in `arithmetica-rationality.typ` (summarized in Proposition 3.17): by hand
-    from Iskovskikh's criterion, with the residues computed exactly in `arithmetica-rationality.gp`.],
+  [P 3.17, P 3.18], [rationality over $QQ$, proved in `arithmetica-rationality.typ` (surfaces, summarized in
+    Proposition 3.17) and `arithmetica-rationality-threefolds.typ` (IV.7, Proposition 3.18): by hand from Iskovskikh's
+    criterion resp. the Brauer group, with the residues computed exactly in the companion `.gp` files.],
   [Pre], [treated in the preprint @preprint (classification as stated there).],
   [Claim], [conditional: the hypothesis is stated in the row or in §3.],
   [Conj.], [expected, not proved.],
@@ -206,8 +207,8 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
   [II.32, II.33], [Fano, $(2,2,2) subset PP^6$, $6$ points $c D_4$ (terminal); rational over $QQ$ (it contains planes)], [Cert. C, C 3.15],
   [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational (a fibration in quartic del Pezzo surfaces)], [Cert. C, C 3.15],
   [II.34, II.35, III.1], [rational; their $(2,2,2)$ models have 18 nodes and a cone over a quartic del Pezzo], [L 3.2, Cert. C, D],
-  [III.2--4, III.10, III.11, III.15, III.16, IV.19, IV.6, IV.38], [rational (over $QQ(sqrt(a))$ for III.10, III.11, III.15, III.16)], [L 3.2],
-  [IV.7], [rational over $overline(QQ)$ (isotrivial)], [L 3.8],
+  [III.2--4, III.10, III.11, III.15, III.16, IV.19, IV.6, IV.38], [rational over $QQ$], [L 3.2],
+  [IV.7], [rational over $overline(QQ)$ (isotrivial), but not stably rational over $QQ$], [L 3.8, P 3.18],
   [IV.16, IV.17], [Calabi--Yau, $(2,2,2,2) subset PP^7$, a $(ZZ\/2)^4$-cover of $PP^3$; canonical, singular along a curve], [C 3.11],
   [IV.22, IV.23], [Calabi--Yau, sextic in $PP(1,1,1,1,2)$; canonical, singular along curves; K3-fibred], [C 3.10],
   [V.5, V.6], [general type: $(ZZ\/2)^8$- and $(ZZ\/2)^9$-covers of $(PP^1)^3$; V.5 fibred over $"Km"(E times E)$ in curves of genus 25], [C 3.14],
@@ -246,8 +247,7 @@ classification below therefore really has about half as many distinct varieties 
 #thm[Lemma 3.2.][The following are rational over the field indicated.
 + II.34, II.35 and III.1 over $QQ$.
 + III.2, III.3, III.4 over $QQ$.
-+ III.10, III.11, III.15, III.16, IV.19 over $QQ(sqrt(a))$, with $a$ the given number and $a = -1$
-  for III.15 and III.16, so IV.19 is rational over $QQ$.
++ III.10, III.11, III.15, III.16 and IV.19 over $QQ$, for every value of the given number.
 + IV.6 and IV.38 over $QQ$.
 + III.19, a fourfold, over $QQ$.]
 
@@ -269,9 +269,12 @@ and III.4 are the same with signs changed.
 
 (c) For III.10, given $(x, y, u)$ on the rational surface $x y + a = u^2$, the conditions on $z$
 are $y z + a = v^2$, $x z + a = w^2$. Eliminating $z$ gives the conic $x (v^2 - a) = y(w^2 - a)$
-over the function field of the surface, with the point $v = w = sqrt(a)$, and then
-$z = (v^2 - a)\/y$. A conic bundle with a section over a rational surface is rational. The other
-problems are this one up to Lemma 3.1.
+over the function field of the surface, and then $z = (v^2 - a)\/y$. The conic has the point
+$(v, w) = (u + y, u + x)$, which comes from Euler's third number $z = x + y + 2u$ (Heath, p. 160,
+note; it is also Diophantus' regular third number in IV.19 and V.3). A conic bundle with a section
+over a rational surface is rational. III.11 is the case $-a$, and IV.19 the case $a = 1$. III.15 and
+III.16 are the case $a = -1$ after $x |-> x plus.minus 1$ etc. The parametrization is written out and
+checked in `arithmetica-rationality-threefolds.typ`, Theorem 1.
 
 (d) IV.6 asks for $x^3 + m^2 = c^3$ and $y^2 + m^2 = d^2$. The first is the surface
 $m^2 = c^3 - x^3$, parametrized by $c = lambda x$, $x = (lambda^3 - 1) nu^2$,
@@ -457,6 +460,8 @@ discrepancy $-1\/3$. So $3 K_(tilde(S)) tilde -sum C_i$, which is anti-effective
 multiple of $K_(tilde(S))$ is effective: $kappa(tilde(S)) = -infinity$. With $q = 0$, Castelnuovo's
 criterion (@beauville, Thm. V.1) makes $tilde(S)$ rational. (With the action $(rho, rho^(-1))$ instead, $S$ would be a K3
 surface; the signs above matter.) #h(1fr) $square$
+
+Over $QQ$, IV.7 is not even stably rational (Proposition 3.18).
 
 *Computation 3.9 (VI.12--15).* The singular points are $8 A_1$ and one point $(0 : 0 : 0 : 1 : 0 : 0)$
 for VI.12 and VI.13, and $A_2 + 4 A_1$ and the same point for VI.14 and VI.15 (Cert. A). At that
@@ -802,7 +807,7 @@ $H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So
 intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
 Prokhorov's non-rational ones @prokhorov1 @prokhorov2, which have class groups of rank at most 3.
 
-== Rationality over $QQ$ of the geometrically rational surfaces <sec-ratq>
+== Rationality over $QQ$ of the geometrically rational surfaces and of IV.7 <sec-ratq>
 
 #thm[Proposition 3.17.][
 + IV.32 with given number $a in.not {0, plus.minus 1}$ is rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a
@@ -818,6 +823,15 @@ $delta = 3$ for VI.14 and VI.15 (computed in `arithmetica-rationality.gp`). Isko
 @iskovskikh-minimal then gives non-rationality for $delta = 4$ and rationality for $delta <= 3$. For VI.14 and VI.15
 there is also a direct proof: the generic conic is isomorphic over $QQ(t)$ to the pencil of plane conics through
 $(plus.minus sqrt(2) : plus.minus i : 1)$. #h(1fr) $square$
+
+#thm[Proposition 3.18.][IV.7 is not stably rational over $QQ$; in particular it is not rational over $QQ$.]
+
+_Proof._ `arithmetica-rationality-threefolds.typ`, Theorem 2. Put $m = (t^2 + 1) s^3$, $c = (t^2 + 1) s^2$, $y = t m$,
+$x = s^2 X$, $d = s^3 D$: then IV.7 is birational to $Sigma times AA^1$ with $Sigma : D^2 = X^3 + (t^2 + 1)^2$, a rational
+elliptic surface. The lines through its 3-torsion section $(0, t^2 + 1)$ make $Sigma$ a conic bundle over a line, whose
+generic conic is ramified, with residue $-1$, at three places of total degree 4. The class $(-1, mu(mu + 2))$ of the
+base is unramified on $Sigma$ and not constant (computed in `arithmetica-rationality-threefolds.gp`), so
+$"Br"(Sigma) != "Br"(QQ)$. The Brauer group is a stable birational invariant @colliot-skorobogatov. #h(1fr) $square$
 
 == The K3 criterion <sec-k3crit>
 
@@ -944,13 +958,13 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [III.7], [A.P., sums of pairs squares], [$x + z = 2y$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$], [cone over the conic $a^2 + b^2 = 2c^2$: rational surface], [el.],
   [III.8], [$x + y + a$, ..., $s + a$ squares], [$x + y + a = u_1^2$, ..., $s + a = u_4^2$], [quadric $u_1^2 + u_2^2 + u_3^2 - 2u_4^2 = a$: rational], [el.],
   [III.9], [the same with $-a$], [$x + y - a = u_1^2$, ...], [quadric threefold], [el.],
-  [III.10], [$x y + a$ etc. squares ($a = 12$)], [$x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$], [rational over $QQ(sqrt(a))$], [L 3.2],
-  [III.11], [$x y - a$ etc. ($a = 10$)], [$x y - a = u^2$ etc.], [rational over $QQ(sqrt(-a))$], [L 3.2],
+  [III.10], [$x y + a$ etc. squares ($a = 12$)], [$x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$], [rational over $QQ$], [L 3.2],
+  [III.11], [$x y - a$ etc. ($a = 10$)], [$x y - a = u^2$ etc.], [rational over $QQ$], [L 3.2],
   [III.12], [$x y + z$ etc.], [$x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$], [Fano $(2,2,2) subset PP^6$, 24 nodes; *rational*], [Cert. C, C 3.15],
   [III.13], [$x y - z$ etc.], [signs changed], [Fano, 24 nodes ($tilde.equiv$ III.12); *rational*], [Cert. C, C 3.15],
   [III.14], [$x y + z^2$ etc. (homogeneous)], [$x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$], [*smooth K3*, degree 8 in $PP^5$], [Cert. A, L 3.16],
-  [III.15], [$x y + x + y$ etc.], [$(x+1)(y+1) - 1 = u^2$ etc.], [rational over $QQ(i)$ ($tilde.equiv$ III.11, $a = 1$)], [L 3.2],
-  [III.16], [$x y - x - y$ etc.], [$(x-1)(y-1) - 1 = u^2$ etc.], [rational over $QQ(i)$], [L 3.2],
+  [III.15], [$x y + x + y$ etc.], [$(x+1)(y+1) - 1 = u^2$ etc.], [rational over $QQ$ ($tilde.equiv$ III.11, $a = 1$)], [L 3.2],
+  [III.16], [$x y - x - y$ etc.], [$(x-1)(y-1) - 1 = u^2$ etc.], [rational over $QQ$], [L 3.2],
   [III.17], [$x y + x + y$, $x y + x$, $x y + y$], [$x y + x + y = u^2$, $x y + x = v^2$, $x y + y = w^2$], [*K3*, $2A_3 + 9A_1$, $rho = 20$], [Cert. A, L 3.16, C 3.12],
   [III.18], [$x y - x$, $x y - y$, $x y - x - y$], [signs changed], [*K3* ($tilde.equiv$ III.17 over $QQ$)], [Cert. A, L 3.1],
   [III.19], [four numbers, $s^2 plus.minus x_i$ squares], [$s^2 + x_i = u_i^2$, $s^2 - x_i = v_i^2$ ($i = 1..4$)], [rational fourfold], [L 3.2],
@@ -967,7 +981,7 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [IV.4], [$u^2 + m$ the square of $u + m$], [$u^2 + m = (u + m)^2$], [line $m = 1 - 2u$], [el.],
   [IV.5], [$u + m$ the square of $u^2 + m$], [$u + m = (u^2 + m)^2$], [conic $w^2 - w = u - u^2$ ($w = u^2 + m$)], [el.],
   [IV.6], [add $m^2$ to a cube and a square: cube, square], [$x^3 + m^2 = c^3$, $y^2 + m^2 = d^2$], [rational threefold], [L 3.2],
-  [IV.7], [the same, "opposite"], [$x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$], [rational over $overline(QQ)$], [L 3.8],
+  [IV.7], [the same, "opposite"], [$x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$], [rational over $overline(QQ)$; not stably rational over $QQ$], [L 3.8, P 3.18],
   [IV.8], [add $m$ to a cube and its side: "the same"], [$x^3 + m = (x + m)^3$], [conic $3x^2 + 3 x m + m^2 = 1$], [el.],
   [IV.9], ["opposite"], [$x^3 + m = c$, $x + m = c^3$], [conic $x^2 - x c + c^2 = 1$], [el.],
   [IV.10], [two cubes, sum = sum of sides], [$x^3 + y^3 = x + y$], [conic $x^2 - x y + y^2 = 1$], [el.],
@@ -1085,8 +1099,8 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
 - Isomorphisms between different problems are studied only in Lemma 3.1 (twists), in
   Computation 3.12 (V.1 and III.17) and in Computation 3.15 (III.12 and V.27).
 - The arithmetic over $QQ$ (rational points, Brauer--Manin) is not treated, apart from the
-  twists and _diorismoi_ mentioned and the rationality over $QQ$ of the surfaces of Proposition 3.17. Rationality over
-  $QQ$ of the threefolds III.10, III.11, III.15, III.16 and IV.7 is open.
+  twists and _diorismoi_ mentioned, and rationality over $QQ$: of the surfaces of Proposition 3.17, of III.10, III.11,
+  III.15, III.16 (Lemma 3.2) and of IV.7 (Proposition 3.18). Whether IV.7 is unirational over $QQ$ is open.
 - The singularity computations use Diophantus' values of the parameters. For other values
   there is only Evidence (one further value for V.3 gives the same result), except where the
   parameter scales away over $overline(QQ)$ (V.1, V.2 and VI.3--5, Lemma 3.1) or is kept
@@ -1124,7 +1138,9 @@ are run with $N = 16$ for this reason. Then
   seven associated points, the del Pezzo fibration of V.27).
 
 `gp -q -s 1G arithmetica-rationality.gp < /dev/null` (a second) computes the residues for Proposition 3.17; output
-in `results/arithmetica-rationality-gp.txt`.
+in `results/arithmetica-rationality-gp.txt`. `gp -q -s 1G arithmetica-rationality-threefolds.gp < /dev/null` checks the
+parametrization of Lemma 3.2(c) and the Brauer class of Proposition 3.18; output in
+`results/arithmetica-rationality-threefolds-gp.txt`.
 
 Finally `arithmetica-inventory-count.c` (C, about 10 seconds) counts the points of III.12 over
 $FF_p$; output in `results/arithmetica-inventory-count.txt`. The certificates (Cert.) are

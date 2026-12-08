@@ -1,0 +1,22 @@
+=== III.10, III.11, III.15, III.16
+Euler's point lies on the fibre conic: yes
+III.10 (a symbolic): the map (x, u, la) lands on X: yes; Jacobian rank 3; inverse (x, u, (w - u - x)/(v - u - y)): verified (birational)
+III.15: the translated map gives (A + 1)(B + 1) - 1 = u^2 etc.: yes
+III.16: the translated map gives (A + -1)(B + -1) - 1 = u^2 etc.: yes
+=== IV.7
+y^2 + m^2 = c^3 identically: yes;  x^3 + m^2 - d^2 = s^6 (X^3 + (t^2+1)^2 - D^2): yes;  inverse: verified
+Sigma: v(b), v(disc) at t^2 + 1: 2, 4;  at oo: 2, 4  (type IV: 2, 4; Euler numbers 4 + 4 + 4 = 12)
+  the section (0, t^2 + 1) has order 3
+Sigma along D = T^2 + 1 + mu X: (D^2 - X^3 - (T^2+1)^2)/X = -(X^2 - mu^2 X - 2 mu (T^2 + 1)): yes
+  and = -((X - mu^2/2)^2 - 2 mu T^2 - mu(mu^3 + 8)/4): yes
+Sigma, fibred over mu (= t here): delta = 4
+  at t = 0: residue -1, NOT a square
+  at t + 2 = 0: residue -4, NOT a square
+  at t^2 - 2*t + 4 = 0: residue 2*t, NOT a square
+  at t = oo: residue 1/64, a square
+the class (-1, mu(mu + 2)) is unramified on Sigma: yes (checked at 4 places)
+  its residue at t: -1
+  its residue at t + 2: -1
+  its residue at oo: 1
+it is not constant: yes;  it does not differ from the class of the conic by a constant: yes
+the conic's class and (-1, mu(mu^3 + 8)) have the same residues: yes

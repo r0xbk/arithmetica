@@ -20,6 +20,9 @@ surfaces, both by their transcendental lattices and by counting points modulo 11
 are rational over ℚ. Each is fibred in conics. The residues of the generic conic over ℚ(t) and Iskovskikh's criterion
 decide the question, and the document explains the mathematics in detail.
 
+`arithmetica-rationality-threefolds.typ` (`.pdf`): the same for the threefolds III.10, III.11, III.15, III.16 (rational
+over ℚ, by Euler's third number) and IV.7 (not stably rational over ℚ, by a Brauer class).
+
 Statements are labelled by how they are established. A Lemma is proved by hand. A Computation is an
 exact computer-assisted proof. Cert. marks a computation that outputs a certificate, which a separate
 program checks. Evidence is support that is not a proof, and no proof uses it.
@@ -36,6 +39,7 @@ program checks. Evidence is support that is not a proof, and no proof uses it.
 | `arithmetica-inventory-types.gp` | checks them and classifies every singular point by exact power series (PARI/GP only) | `arithmetica-inventory-types.txt` |
 | `arithmetica-inventory-count.c` | point counts of the 24-nodal Fano threefold (Evidence) | `arithmetica-inventory-count.txt` |
 | `arithmetica-rationality.gp` | residues of the conic fibrations of IV.32, VI.3–5, VI.12–15 (PARI/GP) | `arithmetica-rationality-gp.txt` |
+| `arithmetica-rationality-threefolds.gp` | the parametrization of III.10 and the Brauer class for IV.7 (PARI/GP) | `arithmetica-rationality-threefolds-gp.txt` |
 
 Run everything from the repository root:
 
@@ -50,6 +54,8 @@ gp -q -s 4G arithmetica-inventory-types.gp < /dev/null > results/arithmetica-inv
 cc -O2 -o /tmp/aic arithmetica-inventory-count.c && /tmp/aic 73 97 193 241 > results/arithmetica-inventory-count.txt
 typst compile arithmetica-rationality.typ
 gp -q -s 1G arithmetica-rationality.gp < /dev/null > results/arithmetica-rationality-gp.txt
+typst compile arithmetica-rationality-threefolds.typ
+gp -q -s 1G arithmetica-rationality-threefolds.gp < /dev/null > results/arithmetica-rationality-threefolds-gp.txt
 ```
 
 The certificates in `results/` can be checked with PARI/GP alone, without Singular. The checks need
