@@ -15,11 +15,11 @@ IV.32: Diophantus' (n, t, la) = (6, 2, 5) give [5/3, 5/3, 8/3]
 IV.32: degree of phi 2 (exact, generic point, n symbolic)   [3 ms]
 VI.3, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.3: Diophantus' (a, si, nu) = [5, 10, 5] give the triangle [48/53, 331151/31800, 332401/31800]
-VI.3, level R: degree 4 (exact, generic point, a symbolic)   [8 ms]
+VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.3, level L (a = 5): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [5] give [48/53]
 VI.4, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.4: Diophantus' (a, si, nu) = [6, 6, 2] give the triangle [16/7, 4015/504, 4177/504]
-VI.4, level R: degree 4 (exact, generic point, a symbolic)   [8 ms]
+VI.4, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
 VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
 VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
@@ -43,4 +43,17 @@ VI.17: s^2 = c^3 - 2: rank between 1 and 1, torsion []; (3, 5) on it: 1
 VI.19: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [8/5, 3]
 VI.22: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
 VI.22: Diophantus' k = 2 gives the area 39424/225 and the triangle [448/25, 176/9, 5968/225]
+--- other surfaces ---
+Lemma I to VI.12: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+Lemma I to VI.12: Diophantus' x = 1 (la = oo) gives the triangle (3, 4, 5): on X
+VI.12: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3] give [16/19, 12/19]
+VI.13: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+VI.13: Diophantus' triangle (12/5, 16/5, 4) is on X: yes
+VI.14: m^2 h p - A p (h - p) is the square of a polynomial in ka: yes
+VI.14, level L: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [8/3, 5]
+VI.14, level T: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+VI.14, level T: degree 2 (exact, generic point)
+VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = 2*ka^4 - 2*ka^2: yes
+VI.15, level L: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  Diophantus' parameters [2, 16] give [8/77, 15/77]
+VI.15, level L: degree 2 (exact, generic point)   [2 ms]
 fibredeg test on II.20: degree 1

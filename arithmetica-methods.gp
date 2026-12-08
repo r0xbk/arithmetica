@@ -376,6 +376,106 @@ print("--- K3 surfaces ---");
   printf("VI.22: Diophantus' k = 2 gives the area %s and the triangle %s\n", Str(substvec(m0, [k], [2])), Str(substvec(phi, [k], [2])[1..3]));
 }
 
+\\ ================================================================ Batch 3: other surfaces
+print("--- other surfaces ---");
+
+\\ Lemma I to VI.12: a right triangle (lesser leg p, greater b) with b - p, b and area + p squares (r, s, w).
+\\ Diophantus: the triangle formed from x, 2x (legs 4x^2, 3x^2), which makes b and b - p squares; then
+\\ 6x^4 + 3x^2 = x^2 (6x^2 + 3) must be a square: "one such number is 1, and there are an infinite number of others".
+\\ Level L (the condition is stated): 6x^2 + 3 = y^2 through (1, 3): y = 3 + la (x - 1).
+{
+  my(E = [p^2 + b^2 - h^2, b - p - r^2, b - s^2, p*b/2 + p - w^2], vars = [p, b, h, r, s, w]);
+  my(x0 = (la^2 - 6*la + 6)/(la^2 - 6), y0 = 3 + la*(x0 - 1));
+  my(phi = [3*x0^2, 4*x0^2, 5*x0^2, x0, 2*x0, x0*y0]);
+  report("Lemma I to VI.12", E, vars, phi, [la], 2, 0, 0, 0);
+  printf("Lemma I to VI.12: Diophantus' x = 1 (la = oo) gives the triangle (3, 4, 5): %s\n", if (substvec(E, vars, [3, 4, 5, 1, 2, 3]) == vector(4), "on X", "NOT on X"));
+}
+
+\\ VI.12: area + either leg a square.  Diophantus: the auxiliary triangle (3, 4, 5) of Lemma I, so the triangle (3x, 4x, 5x);
+\\ 6x^2 + 4x = m^2 x^2 gives x = 4/(m^2 - 6), and then 6x^2 + 3x is a square iff 12 m^2 + 24 is one, which Lemma II
+\\ solves (12 + 24 = 36): m = 5, x = 4/19, triangle (12/19, 16/19, 20/19).
+\\ Level L: Lemma II's method, 3 m^2 + 6 = (3 - ka (m - 1))^2 (Diophantus' ka = 3), so m = (ka^2 + 6 ka + 3)/(ka^2 - 3).
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + p - u^2, p*b/2 + b - v^2], vars = [p, b, h, u, v]);
+  my(m0 = (ka^2 + 6*ka + 3)/(ka^2 - 3), x0 = 4/(m0^2 - 6));
+  my(phi = [4*x0, 3*x0, 5*x0, m0*x0, 2*(3 - ka*(m0 - 1))/(m0^2 - 6)]);
+  report("VI.12", E, vars, phi, [ka], 2, 0, [3], [16/19, 12/19]);
+}
+
+\\ VI.13: area minus either leg a square.  Diophantus: the triangle (3x, 4x, 5x) of Lemma I; 6x^2 - 4x = m^2 x^2 gives
+\\ x = 4/(6 - m^2), and then 12 m^2 + 24 must be a square: m = 1, x = 4/5, triangle (12/5, 16/5, 4); "or, if we do not
+\\ wish to use the value 1 for m, let m = y + 1" (Lemma II).  Level L: m as in VI.12 (Diophantus' m = 1 is ka = oo).
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 - p - u^2, p*b/2 - b - v^2], vars = [p, b, h, u, v]);
+  my(m0 = (ka^2 + 6*ka + 3)/(ka^2 - 3), x0 = 4/(6 - m0^2));
+  my(phi = [4*x0, 3*x0, 5*x0, m0*x0, 2*(3 - ka*(m0 - 1))/(6 - m0^2)]);
+  report("VI.13", E, vars, phi, [ka], 2, 0, 0, 0);
+  printf("VI.13: Diophantus' triangle (12/5, 16/5, 4) is on X: %s\n", if (substvec(E, vars, [16/5, 12/5, 4, 4/5, 2*3/5]) == vector(3), "yes", "NO"));
+}
+
+\\ VI.14: area minus the hypotenuse and minus a leg squares.  With the triangle (h x, p x, b x) and area - p x = m^2 x^2,
+\\ the other condition needs m^2 h p - (pb/2) p (h - p) to be a square.  Diophantus forms the triangle from the similar
+\\ plane numbers 4, 1 (generally ka^2, 1): (8, 15, 17), with m = 6 = ka (ka^2 - 1); x = 1/(ka^2 - 1) = 1/3, and the
+\\ triangle (8/3, 5, 17/3).  Level L: ka free.
+VI1415(ka0, z0) = \\ the triangle from (ka0^2, 1) with legs p = 2 ka0^2 (the one in the first condition), b, and z0
+{
+  my(hh = ka0^4 + 1, pp = 2*ka0^2, bb = ka0^4 - 1, AA = pp*bb/2);
+  [hh, pp, bb, AA];
+}
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 - h - u^2, p*b/2 - p - v^2], vars = [p, b, h, u, v]);
+  my(T = VI1415(ka, 0), m0 = ka*(ka^2 - 1), x0 = T[2]/(T[4] - m0^2));
+  my(w = sqrt(0));
+  my(phi = [T[2]*x0, T[3]*x0, T[1]*x0, 0, m0*x0]);
+  \\ area - h x is a square: (A p^2 - h p (A - m^2))/(A - m^2)^2; its numerator m^2 h p - A p (h - p) is a square
+  my(N = m0^2*T[1]*T[2] - T[4]*T[2]*(T[1] - T[2]), rN = issquare(N, &w));
+  phi[4] = if (rN, w/(T[4] - m0^2), 0);
+  printf("VI.14: m^2 h p - A p (h - p) is the square of a polynomial in ka: %s\n", if (rN, "yes", "NO"));
+  report("VI.14, level L", E, vars, phi, [ka], 2, 0, [2], [8/3, 5]);
+}
+
+\\ VI.14, level T: the Lemma to VI.15 (moving along the conic m^2 h p - A p (h - p) = square from the known point) is
+\\ Diophantus' own method; with it the second coefficient k is free here too, and x = p/(A - z^2).
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 - h - u^2, p*b/2 - p - v^2], vars = [p, b, h, u, v]);
+  my(T = VI1415(ka, 0), hp = T[1]*T[2], z0 = ka*(ka^2 - 1), w0 = 2*ka^2*(ka^2 - 1));
+  my(mu0 = -2*(k*w0 + hp*z0)/(hp - k^2), z1 = mu0 + z0, x0 = T[2]/(T[4] - z1^2));
+  my(phi = [T[2]*x0, T[3]*x0, T[1]*x0, (k*mu0 - w0)/(T[4] - z1^2), z1*x0]);
+  report("VI.14, level T", E, vars, phi, [ka, k], 2, 0, 0, 0);
+  my(P = substvec(phi, [ka, k], [zg1, zg2]), cnt = 0);
+  if ((P[3] + P[2])/P[1] != zg1^2, error("VI.14: ka^2 is not (h + b)/p"));
+  foreach([zg1, -zg1], kk, my(Tk = VI1415(kk, 0), xk = P[1]/Tk[2], zk = P[5]/xk);
+    my(muk = zk - kk*(kk^2 - 1), w0k = 2*kk^2*(kk^2 - 1), kk2 = (P[4]*(Tk[4] - zk^2) + w0k)/muk);
+    if (substvec(phi, [ka, k], [kk, kk2]) == P, cnt++));
+  printf("VI.14, level T: degree %d (exact, generic point)\n", cnt);
+}
+
+\\ VI.15: area plus the hypotenuse and plus a leg squares.  Now the square z^2 must exceed the area; with (8, 15, 17)
+\\ and z = 6 too small, the Lemma to VI.15 finds a larger one on 136 z^2 - 4320 = square: z = mu + 6, the square
+\\ (k mu - 24)^2 with k = 16 gives mu = 20, z = 26; then 60x^2 + 8x = 676 x^2, x = 1/77: triangle (8/77, 15/77, 17/77).
+\\ Level L: the triangle "as before" (ka free, as in VI.14), the known point z0 = ka (ka^2 - 1) with its square root w0,
+\\ and the Lemma's free k.
+{
+  my(E = [p^2 + b^2 - h^2, p*b/2 + h - u^2, p*b/2 + p - v^2], vars = [p, b, h, u, v]);
+  my(T = VI1415(ka, 0), hp = T[1]*T[2], Q = (zz) -> zz^2*hp - T[4]*T[2]*(T[1] - T[2]));
+  my(z0 = ka*(ka^2 - 1), w0, ok = issquare(Q(z0), &w0));
+  if (subst(w0, ka, 2) < 0, w0 = -w0);   \\ the root with Diophantus' sign: 24 at ka = 2
+  printf("VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = %s: %s\n", Str(w0), if (ok, "yes", "NO"));
+  my(mu0 = -2*(k*w0 + hp*z0)/(hp - k^2), z1 = mu0 + z0, x0 = T[2]/(z1^2 - T[4]));
+  my(r1 = (k*mu0 - w0)/(z1^2 - T[4]));   \\ area + h x = (k mu - w0)^2 / (z^2 - A)^2
+  my(phi = [T[2]*x0, T[3]*x0, T[1]*x0, r1, z1*x0]);
+  report("VI.15, level L", E, vars, phi, [ka, k], 2, 0, [2, 16], [8/77, 15/77]);
+  \\ the degree, at the generic point P = phi(zg1, zg2): P determines ka^2 = (h + b)/p, then x = p/(2 ka^2), z = (last
+  \\ coordinate)/x, and k from the line through (z0, w0).  So the preimages are among ka = +-ka0; test both.
+  my(t0 = getwalltime(), P = substvec(phi, [ka, k], [zg1, zg2]), cnt = 0);
+  if ((P[3] + P[2])/P[1] != zg1^2, error("VI.15: ka^2 is not (h + b)/p"));
+  foreach([zg1, -zg1], kk, my(Tk = VI1415(kk, 0), hpk = Tk[1]*Tk[2], xk = P[1]/Tk[2], zk = P[5]/xk);
+    my(z0k = kk*(kk^2 - 1), w0k = subst(w0, ka, kk), muk = zk - z0k);
+    my(kk2 = (P[4]*(zk^2 - Tk[4]) + w0k)/muk);
+    if (substvec(phi, [ka, k], [kk, kk2]) == P, cnt++));
+  printf("VI.15, level L: degree %d (exact, generic point)   [%d ms]\n", cnt, getwalltime() - t0);
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

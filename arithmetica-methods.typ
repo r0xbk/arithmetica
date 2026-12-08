@@ -374,4 +374,55 @@ one free parameter, and the image is a rational curve (Comp.); in VI.17 it is a 
 At level T a curve is still the most one can get. Whether another method of the _Arithmetica_ gives more
 points of $s^2 + 2 = c^3$ in VI.17 has not been examined.
 
+= Other surfaces <sec-other>
+
+The remaining surfaces: II.31 and V.29 (in the preprint), VI.12--15 (rational, with a simple
+elliptic singularity), Lemma I to VI.12 (elliptic ruled), VI.18, VI.20, VI.21, VI.23 (Kodaira
+dimension 1) and VI.24 (general type).
+
+== Lemma I to VI.12, VI.12 and VI.13 <sec-VI12>
+
+_Lemma I (Heath, p. 232)._ A right triangle whose greater leg $b$, difference of legs $b - p$, and
+area plus lesser leg are squares. The triangle formed from $x$, $2x$ has legs $4x^2$, $3x^2$, which
+makes $b$ and $b - p$ squares, and then $6 x^2 + 3$ must be a square: "one such number is 1, and there
+are an infinite number of others". The condition is stated, so its generic solution is level L:
+_outcome: a rational curve_ (Comp.). All its triangles are similar to $(3, 4, 5)$. Geometrically, the
+surface is ruled over the elliptic curve $C$ of the inventory (Lemma 3.6), the ratio $2$ is one rational
+point of $C$, and the curve is the conic over it. Fermat's triangles of other shapes are not in the
+_Arithmetica_ (level M).
+
+_VI.12 and VI.13 (Heath, pp. 233--236)._ Area plus (VI.12), or minus (VI.13), either leg a square. The
+auxiliary triangle is the $(3, 4, 5)$ of Lemma I, so the triangle is $(3x, 4x, 5x)$; the first condition
+gives $x = 4\/(m^2 minus.plus 6)$, and the second needs $12 m^2 + 24$ to be a square, which Lemma II
+solves ($12 + 24 = 36$): VI.12 takes $m = 5$, triangle $(12\/19, 16\/19, 20\/19)$; VI.13 takes $m = 1$,
+triangle $(12\/5, 16\/5, 4)$, and adds "if we do not wish to use the value 1 for $m$, let $m = y + 1$".
+With Lemma II's method $3m^2 + 6 = (3 - kappa (m - 1))^2$, _outcome: a rational curve_ for both
+(Comp.). The shape is fixed, since Lemma I gives no other.
+
+== VI.14 and VI.15 <sec-VI14>
+
+_Problems (Heath, pp. 236--239)._ Area minus the hypotenuse and minus a leg (VI.14), or plus the
+hypotenuse and plus a leg (VI.15), squares.
+
+_Solutions._ For a triangle $(h x, p x, b x)$ with area $A x^2$, the condition on the leg gives
+$x = p\/(A minus.plus m^2)$, and the condition on the hypotenuse then needs
+$m^2 h p - A p (h - p)$ to be a square. VI.14: the triangle $(3, 4, 5)$ fails ($15$ is not a sum of two
+squares), so Diophantus forms the triangle from the "similar plane numbers" $4, 1$, which gives
+$(8, 15, 17)$ with $m = 6$, and the triangle $(8\/3, 5, 17\/3)$. VI.15: the same triangle, but now the
+square must exceed the area, and the Lemma to VI.15 moves along the conic $136 z^2 - 4320 = sq$ from
+$z = 6$: $z = mu + 6$ and the square $(16 mu - 24)^2$ give $z = 26$, $x = 1\/77$, and the triangle
+$(8\/77, 15\/77, 17\/77)$.
+
+_Maps._ The similar plane numbers are generically $kappa^2, 1$; then $(h, p, b) = (kappa^4 + 1, 2 kappa^2,
+kappa^4 - 1)$, the known point of the conic is $z_0 = kappa (kappa^2 - 1)$ with square root
+$w_0 = 2 kappa^2 (kappa^2 - 1)$, and the Lemma's coefficient $k$ is free.
+- VI.14, _level L:_ $kappa$ only, $m = z_0$. _Outcome: a rational curve_ (Comp.).
+- VI.14, _level T:_ with the Lemma to VI.15, $kappa$ and $k$. _Outcome: degree 2_ (Comp.).
+- VI.15, _level L:_ the triangle "as before" ($kappa$ free, as in VI.14) and the Lemma's $k$; Diophantus
+  has $(kappa, k) = (2, 16)$. _Outcome: degree 2_ (Comp.).
+
+In both degree-2 cases the two preimages of a point are $(kappa, k)$ and $(-kappa, k')$: the point
+determines $kappa^2 = (h + b)\/p$, and then $x$, $z$ and $k$. Whether these surfaces are rational over $QQ$ is
+not settled here.
+
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
