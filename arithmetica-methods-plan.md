@@ -117,7 +117,7 @@ beyond III.17 (infinite order of the sections).
 | VI.20, VI.21, VI.23 (κ = 1) | ✓ | a rational curve | |
 | VI.24 (general type) | ✓ | a rational curve (v = w) | |
 
-Level R gives the same as L here. Open: rationality over Q of VI.14, VI.15.
+Level R gives the same as L here. VI.14, VI.15 are rational over Q and VI.12, VI.13 are not (arithmetica-rationality.typ).
 
 ### Batch 4: curves ✓
 
@@ -276,7 +276,10 @@ II.28, II.29. Series to read as families include II.14/II.15, II.26/II.27, II.28
 
 ### Batch 10: loose ends (optional) ☐
 
-- Rationality over Q where Diophantus gives degree 2 or 4: IV.32, VI.3-5, VI.14, VI.15.
+- ✓ Rationality over Q where Diophantus gives degree 2 or 4 (done first, 2026-12-08, in the separate document
+  `arithmetica-rationality.typ`): IV.32 rational iff n - 1, -(n+1) or n² - 1 is a square (not for n = 6); VI.3-5 iff
+  ±a is a square (not at Diophantus' values); VI.12, VI.13 not rational; VI.14, VI.15 rational (the pencil of conics
+  through (±√2 : ±i : 1)). Tool: the conic over Q(t), its residues, delta, Iskovskikh's criterion.
 - Level T where it was not examined: VI.17 (another method for s² + 2 = c³), the curves of Batch 4 (other quartic
   substitutions), and the levels R/T that Batch 5 skipped.
 - The Mordell-Weil group of the VI.6-11 family over its three-dimensional base.
@@ -289,7 +292,8 @@ II.28, II.29. Series to read as families include II.14/II.15, II.26/II.27, II.28
   IV.13, VI.3-5), is the literal reading (L), its justification by an unstated condition (R), or the transfer
   of his own method from another problem (T) the faithful one? Undecided; all are reported.
 - Positivity: only used where it decides between alternatives (II.21); otherwise not analyzed yet.
-- Rationality over Q of IV.32 and VI.3-5 (where Diophantus gives degree 2 resp. 4) is not settled.
+- Rationality over Q of the threefolds III.10, III.11, III.15, III.16 (rational over Q(√±a), Q(i)) and IV.7 (over
+  Q̄) is open; no analogue of Iskovskikh's criterion in dimension 3.
 
 ## Found along the way
 

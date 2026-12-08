@@ -356,8 +356,9 @@ $(t, lambda) = (2, 5)$.
 _Outcome: degree 2_ at level L, for every $n$ (Comp.; the degree is computed exactly at the generic
 point, with $n$ symbolic). The two preimages of a point are $(t, lambda)$ and
 $(-t, u - t v)$. This is the parametrization of the preprint: the conic bundle $P_2 = "const"$ has no
-section, and Diophantus' condition is the base change $t |-> (t^2 + 1)\/(t^2 - 1)$. Whether the
-surface is rational over $QQ$ is not settled.
+section, and Diophantus' condition is the base change $t |-> (t^2 + 1)\/(t^2 - 1)$. The surface is rational
+over $QQ$ iff $n - 1$, $-(n + 1)$ or $n^2 - 1$ is a square, so not for $n = 6$, where degree 2 is optimal
+(`arithmetica-rationality.typ`, Theorem 1).
 
 == VI.3, VI.4 and VI.5 <sec-VI3>
 
@@ -387,9 +388,9 @@ not say so.
   preimages of a point have $m = plus.minus m_0$ and $sigma = plus.minus sqrt(2 a c)$; the point
   itself determines $m^2$, $N$ and the scale $x$.
 
-The two nodes of these surfaces are conjugate over $QQ(sqrt(plus.minus a))$ (inventory, Cert. A),
-so projection from a node does not decide whether the surfaces are rational over $QQ$, and that
-is not settled here.
+The two nodes of these surfaces are conjugate over $QQ(sqrt(plus.minus a))$ (inventory, Cert. A). The
+surfaces are rational over $QQ$ only when $plus.minus a$ is a square, so not at Diophantus' values, where degree 4 is
+optimal (`arithmetica-rationality.typ`, Theorem 2).
 
 _On the family (F1)._ All three problems lie in the family $"area" + d = u^2$, over the $d$-line:
 - negating the triangle keeps its area, so VI.4 ($"area" - a = u^2$) is the member $d = -a$;
@@ -564,8 +565,10 @@ $w_0 = 2 kappa^2 (kappa^2 - 1)$, and the Lemma's coefficient $k$ is free.
   has $(kappa, k) = (2, 16)$. _Outcome: degree 2_ (Comp.).
 
 In both degree-2 cases the two preimages of a point are $(kappa, k)$ and $(-kappa, k')$: the point
-determines $kappa^2 = (h + b)\/p$, and then $x$, $z$ and $k$. Whether these surfaces are rational over $QQ$ is
-not settled here.
+determines $kappa^2 = (h + b)\/p$, and then $x$, $z$ and $k$. These surfaces are rational over $QQ$: their shape
+fibration is the pencil of conics through four conjugate points of the plane (`arithmetica-rationality.typ`,
+Theorem 4). So a birational parametrization exists, and Diophantus' degree 2 is not optimal. VI.12 and VI.13, by
+contrast, are not rational over $QQ$ (Theorem 3 there).
 
 _On the family (F2)._ Negation identifies VI.14 and VI.15. Write $Phi(kappa, k)$ for VI.14 at level T. Then
 (Comp.):
