@@ -1,0 +1,93 @@
+=== IV.32
+the conic (t-1)u^2 - (t+1)v^2 + 2t(n-t) = 0 is the fibre: yes
+  residue at t = 0: -1
+  residue at t = 1: n - 1
+  residue at t = -1: -1/(n + 1)
+  residue at t = n: (n + 1)/(n - 1)
+  residue at t = oo: 1
+IV.32, n = 6: delta = 4
+  at t + 1 = 0: residue -1/7, NOT a square
+  at t - 1 = 0: residue 5, NOT a square
+  at t - 6 = 0: residue 7/5, NOT a square
+  at t = 0: residue -1, NOT a square
+  at t = oo: residue 1, a square
+IV.32, n = 2: delta = 3
+  at t + 1 = 0: residue -1/3, NOT a square
+  at t - 1 = 0: residue 1, a square
+  at t - 2 = 0: residue 3, NOT a square
+  at t = 0: residue -1, NOT a square
+  at t = oo: residue 1, a square
+IV.32, n = 5/4: delta = 2
+  at t + 1 = 0: residue -4/9, NOT a square
+  at t - 1 = 0: residue 1/4, a square
+  at t = 0: residue -1, NOT a square
+  at t - 5/4 = 0: residue 9, a square
+  at t = oo: residue 1, a square
+IV.32, n = -2: delta = 3
+  at t + 1 = 0: residue 1, a square
+  at t - 1 = 0: residue -3, NOT a square
+  at t = 0: residue -1, NOT a square
+  at t + 2 = 0: residue 1/3, NOT a square
+  at t = oo: residue 1, a square
+IV.32, n = 6, pulled back along t = (w^2 + 1)/(w^2 - 1): delta = 0
+  at t = 0: residue 1/49, a square
+  at t^2 + 1 = 0: residue -1, a square
+  at t^2 - 7/5 = 0: residue 7/5, a square
+  at t - 1 = 0: residue 1, a square
+  at t + 1 = 0: residue 1, a square
+  at t = oo: residue 25, a square
+=== VI.3, VI.4, VI.5
+VI.3, a = 5: delta = 4
+  at t - 1 = 0: residue 1/5, NOT a square
+  at t = 0: residue 1/5, NOT a square
+  at t + 1 = 0: residue 1/5, NOT a square
+  at t = oo: residue 125, NOT a square
+VI.4, a = 6: delta = 4
+  at t - 1 = 0: residue -1/6, NOT a square
+  at t = 0: residue -1/6, NOT a square
+  at t + 1 = 0: residue -1/6, NOT a square
+  at t = oo: residue -216, NOT a square
+VI.5, a = 10: delta = 4
+  at t - 1 = 0: residue 1/10, NOT a square
+  at t = 0: residue 1/10, NOT a square
+  at t + 1 = 0: residue 1/10, NOT a square
+  at t = oo: residue 1000, NOT a square
+VI.3, a = 4 (a square): delta = 0
+  at t - 1 = 0: residue 1/4, a square
+  at t = 0: residue 1/4, a square
+  at t + 1 = 0: residue 1/4, a square
+  at t = oo: residue 64, a square
+VI.3, a = 5, pulled back along t = w^2: delta = 4
+  at t - 1 = 0: residue 1/5, NOT a square
+  at t = 0: residue 1/25, a square
+  at t + 1 = 0: residue 1/5, NOT a square
+  at t^2 + 1 = 0: residue 1/5, NOT a square
+  at t = oo: residue 15625, a square
+=== VI.12-15
+VI.14 and VI.15 give proportional conics: yes;  VI.12 and VI.13 too: yes
+VI.14, VI.15: delta = 3
+  at t^2 + 1 = 0: residue 1/2*t, a square
+  at t = 0: residue 1/2, NOT a square
+  at t - 1 = 0: residue 1, a square
+  at t + 1 = 0: residue -1, NOT a square
+  at t = oo: residue -8, NOT a square
+VI.12, VI.13: delta = 4
+  at t = 0: residue -2, NOT a square
+  at t - 1 = 0: residue -2, NOT a square
+  at t + 1 = 0: residue -2, NOT a square
+  at t^2 - 2*t - 1 = 0: residue 1, a square
+  at t = oo: residue -1/8, NOT a square
+VI.14, pulled back along t = w^2: delta = 0
+  at t^4 + 1 = 0: residue 1/2*t^2, a square
+  at t = 0: residue 1/4, a square
+  at t - 1 = 0: residue 1, a square
+  at t + 1 = 0: residue 1, a square
+  at t^2 + 1 = 0: residue -1, a square
+  at t = oo: residue 64, a square
+the pencil of conics through (+-sqrt 2 : +-i : 1), at s = (t+1)/(2t): delta = 3
+  at t = 0: residue 1/2, NOT a square
+  at t + 1 = 0: residue -1, NOT a square
+  at t = oo: residue -2, NOT a square
+  VI.14 and the pencil have the same residue at every place (5 places): yes
+  at t = 2 the two algebras have the same Hilbert symbols at oo and at [-1, 2, 3, 5]: yes
+  (the symbols of VI.14 there: [[0, 1], [2, -1], [3, -1], [5, 1]])

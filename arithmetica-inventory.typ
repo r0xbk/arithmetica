@@ -111,7 +111,7 @@ $overline(QQ)$ (Lemma 3.1) or is kept symbolic (IV.32, VI.6--11). Throughout:
 
 *Classification.* Varieties are classified geometrically, over $overline(QQ)$, up to birational
 equivalence unless singularities are listed. Remarks about $QQ$ are added where they matter (a
-_diorismos_, a twist). An equation system that is homogeneous, like III.14, is classified as a
+_diorismos_, a twist, rationality over $QQ$). An equation system that is homogeneous, like III.14, is classified as a
 projective variety. Otherwise the projective closure is used, homogenized with $z$ or $t$, or a
 better model where the closure is bad (§3.6).
 
@@ -133,6 +133,8 @@ better model where the closure is bad (§3.6).
   [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
     never used as a step in a proof.],
   [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
+  [P 3.17], [rationality over $QQ$, proved in `arithmetica-rationality.typ` (summarized in Proposition 3.17): by hand
+    from Iskovskikh's criterion, with the residues computed exactly in `arithmetica-rationality.gp`.],
   [Pre], [treated in the preprint @preprint (classification as stated there).],
   [Claim], [conditional: the hypothesis is stated in the row or in §3.],
   [Conj.], [expected, not proved.],
@@ -152,8 +154,8 @@ singularities are rational double points (Cert. A), hence a del Pezzo surface of
   [II.24, II.25], [$A_1$], [twists],
   [II.30], [$A_1$], [],
   [IV.13], [$2 A_1$], [],
-  [IV.32], [smooth], [preprint; smooth for every $a in.not {0, -1}$ (G3)],
-  [VI.3, VI.4, VI.5], [$2A_1$], [one surface over $overline(QQ)$ (scale $z$)],
+  [IV.32], [smooth], [preprint; smooth for every $a in.not {0, -1}$ (G3); rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square, so not for $a = 6$ (P 3.17)],
+  [VI.3, VI.4, VI.5], [$2A_1$], [one surface over $overline(QQ)$ (scale $z$); rational over $QQ$ iff $plus.minus a$ is a square, so not for Diophantus' $a$ (P 3.17)],
 )
 V.29, $w^2 = x^4 + y^4 + z^4$, is a smooth del Pezzo surface of degree 2 (preprint; Cert. B).
 II.31 is rational but not del Pezzo: it has a point of embedding dimension 4 (preprint;
@@ -189,7 +191,8 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
 - *Elliptic ruled*: Lemma I to VI.12 is a conic bundle over the genus-one curve
   $sigma^2 = 2t(1 + 2t - t^2)$ (Lemma 3.6).
 - *Rational, but $K$-trivial models*: VI.12--15 are complete intersections of three quadrics in
-  $PP^5$ with a simple elliptic singularity $tilde(E)_7$ (C 3.9).
+  $PP^5$ with a simple elliptic singularity $tilde(E)_7$ (C 3.9). Over $QQ$, VI.14 and VI.15 are rational and VI.12
+  and VI.13 are not (P 3.17).
 
 == Threefolds and fourfolds
 
@@ -799,6 +802,23 @@ $H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So
 intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
 Prokhorov's non-rational ones @prokhorov1 @prokhorov2, which have class groups of rank at most 3.
 
+== Rationality over $QQ$ of the geometrically rational surfaces <sec-ratq>
+
+#thm[Proposition 3.17.][
++ IV.32 with given number $a in.not {0, plus.minus 1}$ is rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a
+  square; so not for Diophantus' $a = 6$.
++ VI.3 and VI.5 are rational over $QQ$ iff $a$ is a square, VI.4 iff $-a$ is; so none of them for Diophantus' values.
++ VI.12 and VI.13 are not rational over $QQ$ (they are over $QQ(sqrt(-2))$).
++ VI.14 and VI.15 are rational over $QQ$.]
+
+_Proof._ `arithmetica-rationality.typ`, Theorems 1--4. Each surface is fibred in conics, over the second part
+in IV.32 and over the shape of the triangle in Book VI. The residues of the generic conic over $QQ(t)$ give the number
+$delta$ of degenerate fibres that cannot be simplified over $QQ$: $delta = 4$ in the non-rational cases and
+$delta = 3$ for VI.14 and VI.15 (computed in `arithmetica-rationality.gp`). Iskovskikh's criterion
+@iskovskikh-minimal then gives non-rationality for $delta = 4$ and rationality for $delta <= 3$. For VI.14 and VI.15
+there is also a direct proof: the generic conic is isomorphic over $QQ(t)$ to the pencil of plane conics through
+$(plus.minus sqrt(2) : plus.minus i : 1)$. #h(1fr) $square$
+
 == The K3 criterion <sec-k3crit>
 
 #thm[Lemma 3.16 (K3 criterion).][Let $X$ be a surface over a field $k$ of characteristic 0, either a
@@ -972,7 +992,7 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [IV.29], [four squares, $sum x_i^2 + sum x_i = a$], [$sum x_i^2 + sum x_i = a$], [quadric threefold: rational], [el.],
   [IV.30], [$sum x_i^2 - sum x_i = a$], [], [quadric threefold], [el.],
   [IV.31], [divide 1; $(x + a)(y + b)$ a square], [$x + y = 1$, $(x + a)(y + b) = u^2$], [conic], [el.],
-  [IV.32], [divide $a$; $x y plus.minus z$ squares], [$s = a$, $x y + z = u^2$, $x y - z = v^2$], [dP4, smooth ($a in.not {0, -1}$)], [Pre, Cert. A, G3],
+  [IV.32], [divide $a$; $x y plus.minus z$ squares], [$s = a$, $x y + z = u^2$, $x y - z = v^2$], [dP4, smooth ($a in.not {0, -1}$); over $QQ$ rational iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square], [Pre, Cert. A, G3, P 3.17],
   [IV.33], [two numbers, fractions in given ratios], [$x + f y = m(y - f y)$, $y + f x = n(x - f x)$], [two lines (homogeneous in $x, y$; quadratic condition on $f$)], [el.],
   [Lem. IV.34], [$x y + x + y = a$ indeterminately], [$(x + 1)(y + 1) = a + 1$], [conic], [el.],
   [IV.34], [$x y + x + y$ etc. given], [$(x+1)(y+1) = a + 1$ etc.], [points (rational iff $product (a_i + 1) = sq$)], [el.],
@@ -1028,9 +1048,9 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
 #bk(
   [VI.1], [$h - p$, $h - b$ cubes], [$2k = c_1^3$, $k(t - 1)^2 = c_2^3$], [rational surface (cone over a cuspidal cubic)], [el.],
   [VI.2], [$h + p$, $h + b$ cubes], [$2 k t^2 = c_1^3$, $k(t + 1)^2 = c_2^3$], [rational surface], [el.],
-  [VI.3], [$A + a$ a square ($a = 5$)], [$p^2 + b^2 = h^2$, $p b + 2a = 2u^2$], [dP4, $2A_1$], [Cert. A],
-  [VI.4], [$A - a$ ($a = 6$)], [], [dP4, $2A_1$], [Cert. A],
-  [VI.5], [$a - A$ ($a = 10$)], [], [dP4, $2A_1$], [Cert. A],
+  [VI.3], [$A + a$ a square ($a = 5$)], [$p^2 + b^2 = h^2$, $p b + 2a = 2u^2$], [dP4, $2A_1$; over $QQ$ rational iff $a$ is a square], [Cert. A, P 3.17],
+  [VI.4], [$A - a$ ($a = 6$)], [], [dP4, $2A_1$; over $QQ$ rational iff $-a$ is a square], [Cert. A, P 3.17],
+  [VI.5], [$a - A$ ($a = 10$)], [], [dP4, $2A_1$; over $QQ$ rational iff $a$ is a square], [Cert. A, P 3.17],
   [VI.6], [$A + p = a$], [$k^2 t(t^2 - 1) + k(t^2 - 1) = a$], [genus 1 ($a != 0$)], [Comp. G2],
   [VI.7], [$A - p = a$], [], [the same curve], [Comp. G2],
   [VI.8], [$A + p + b = a$], [], [genus 1 ($a in.not {0, -1, -2}$)], [Comp. G2],
@@ -1039,11 +1059,11 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [VI.11], [$A - h - p = a$], [], [genus 1], [Comp. G2],
   [Lem. I VI.12], [$b - p$, $b$, $A + p$ squares], [$b - p = sq$, $b = sq$, $A + p = sq$], [*elliptic ruled surface*], [L 3.6],
   [Lem. II VI.12], [$a + b = sq$ $=>$ infinitely many $a x^2 + b = sq$], [$a x^2 + b = y^2$], [conic with a point], [el.],
-  [VI.12], [$A + p$, $A + b$ squares], [$p b + 2p = 2u^2$, $p b + 2b = 2v^2$], [rational ($8A_1 + tilde(E)_7$)], [C 3.9],
-  [VI.13], [$A - p$, $A - b$], [], [rational ($tilde.equiv$ VI.12)], [C 3.9],
+  [VI.12], [$A + p$, $A + b$ squares], [$p b + 2p = 2u^2$, $p b + 2b = 2v^2$], [rational ($8A_1 + tilde(E)_7$); not over $QQ$], [C 3.9, P 3.17],
+  [VI.13], [$A - p$, $A - b$], [], [rational ($tilde.equiv$ VI.12); not over $QQ$], [C 3.9, P 3.17],
   [Lem. VI.15], [from one $a x^2 - b = sq$, a larger one], [$a x^2 - b = y^2$], [conic], [el.],
-  [VI.14], [$A - h$, $A - p$], [], [rational ($A_2 + 4A_1 + tilde(E)_7$)], [C 3.9],
-  [VI.15], [$A + h$, $A + p$], [], [rational ($tilde.equiv$ VI.14)], [C 3.9],
+  [VI.14], [$A - h$, $A - p$], [], [rational ($A_2 + 4A_1 + tilde(E)_7$), also over $QQ$], [C 3.9, P 3.17],
+  [VI.15], [$A + h$, $A + p$], [], [rational ($tilde.equiv$ VI.14), also over $QQ$], [C 3.9, P 3.17],
   [VI.16], [rational angle bisector], [], [conic], [el.],
   [VI.17], [$A + h$ square, $P$ cube], [$A + h = sq$, $P = c^3$], [*K3* (elliptic, $j = 0$)], [Comp. G1],
   [VI.18], [$A + h$ cube, $P$ square], [], [$kappa = 1$ (elliptic, $chi = 3$)], [Comp. G1],
@@ -1065,7 +1085,8 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
 - Isomorphisms between different problems are studied only in Lemma 3.1 (twists), in
   Computation 3.12 (V.1 and III.17) and in Computation 3.15 (III.12 and V.27).
 - The arithmetic over $QQ$ (rational points, Brauer--Manin) is not treated, apart from the
-  twists and _diorismoi_ mentioned.
+  twists and _diorismoi_ mentioned and the rationality over $QQ$ of the surfaces of Proposition 3.17. Rationality over
+  $QQ$ of the threefolds III.10, III.11, III.15, III.16 and IV.7 is open.
 - The singularity computations use Diophantus' values of the parameters. For other values
   there is only Evidence (one further value for V.3 gives the same result), except where the
   parameter scales away over $overline(QQ)$ (V.1, V.2 and VI.3--5, Lemma 3.1) or is kept
@@ -1101,6 +1122,9 @@ are run with $N = 16$ for this reason. Then
 - Part G7, the point counts of V.1 and III.17 over $FF_(11)$ and $FF_5$;
 - Part G8, the checks of Computation 3.15 (the planes in II.32, the diagonal form of III.12, the
   seven associated points, the del Pezzo fibration of V.27).
+
+`gp -q -s 1G arithmetica-rationality.gp < /dev/null` (a second) computes the residues for Proposition 3.17; output
+in `results/arithmetica-rationality-gp.txt`.
 
 Finally `arithmetica-inventory-count.c` (C, about 10 seconds) counts the points of III.12 over
 $FF_p$; output in `results/arithmetica-inventory-count.txt`. The certificates (Cert.) are
