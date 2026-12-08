@@ -177,6 +177,13 @@ V.7, V.7, V.8) and the general-type threefolds V.5, V.6.
 | IV.38 | a surface | R: degree 4 | |
 | V.27, V.28 | a curve | R: a surface | one construction on (F1) |
 
+5b ✓ (cubic threefolds, note §6.12):
+
+| Problem | Level L | Level R | Family |
+|---|---|---|---|
+| V.15, V.17 | a surface | degree 2 (a smooth cubic threefold is not rational, so 2 is minimal) | one construction |
+| V.16 | a single point (Porism: 4³ − 3³ = (40/91)³ + (303/91)³) | | = V.17 with u ↦ −u; positivity forces the Porism |
+
 ### Families revisited (batches 1-3) ✓
 
 In the note: the overview table in §1.1, and a paragraph "On the family" in the section of each problem.

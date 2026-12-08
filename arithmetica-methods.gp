@@ -1165,6 +1165,41 @@ V27(aa) =
   printf("V.28: Diophantus' (a, k, ta) = (13, 5, 1/3) give the sides %s\n", Str(substvec(V27(-a), [a, k, ta], [13, 5, 1/3])[1..3]));
 }
 
+\\ ---------------------------------------------------------------- V.15, V.16, V.17 (cubic threefolds)
+\\ V.15: s^3 + x_i cubes; V.16: s^3 - x_i cubes; V.17: x_i - s^3 cubes (s = the sum).  With the cube (k_i s)^3 the numbers are
+\\ x_i = (k_i^3 + de) s^3 (V.15: de = -1; V.17: de = 1; V.16 is V.17 with k -> -k), and the sum gives sum k_i^3 + 3 de = si^2,
+\\ s = 1/si.  V.15: sides 2, 3, 4 give 96, not a square; Diophantus takes the sides m + 1, 2 - m, 2 (the m^3 cancel, and the
+\\ m^2 coefficient 9 is a square) and 9m^2 - 9m + 14 = (3m - 4)^2, m = 2/15; then 2916 x^2 = 225.  V.17: sides m, 3 - m, 1 and
+\\ 9m^2 - 27m + 31 = (3m - 7)^2, m = 6/5, x = 5/17.  In general the sides m, 3 ka^2 - m (the m^2 coefficient 9 ka^2 a square)
+\\ and ga, and the square (ta - 3 ka m)^2.  Level L: ka = 1 (his 3), ga and ta free.  Level R: ka free.
+V1517(de) =
+{
+  my(m0 = (27*ka^6 + ga^3 + 3*de - ta^2)/(27*ka^4 - 6*ka*ta), ks = [m0, 3*ka^2 - m0, ga], s0 = 1/(ta - 3*ka*m0));
+  concat(vector(3, i, (ks[i]^3 + de)*s0^3), ks*s0);
+}
+{
+  my(E = (de) -> my(S = A + B + C); [A - de*S^3 - u^3, B - de*S^3 - v^3, C - de*S^3 - w^3], vars = [A, B, C, u, v, w]);
+  report("V.15, level R", E(-1), vars, V1517(-1), [ka, ga, ta], 3, 0, [1, 2, 7], [769/78732, 18577/157464, 875/5832]);
+  report("V.15, level L", E(-1), vars, substvec(V1517(-1), [ka], [1]), [ga, ta], 3, 0, [2, 7], [769/78732, 18577/157464, 875/5832]);
+  report("V.17, level R", E(1), vars, V1517(1), [ka, ga, ta], 3, 0, [1, 1, 7], [341/4913, 854/4913, 250/4913]);
+  \\ the degree at level R, at the generic point: si = 1/s, k_i = u_i/s; ka^2 = (k_1 + k_2)/3, so ka = +-; ta = si + 3 ka k_1
+  foreach([-1, 1], de, my(P = substvec(V1517(de), [ka, ga, ta], [zg1, zg2, zg3]), S = P[1] + P[2] + P[3], cnt = 0);
+    if ((P[4] + P[5])/S/3 != zg1^2, error("V.15/17: ka"));
+    foreach([zg1, -zg1], kk, my(tt = 1/S + 3*kk*P[4]/S);
+      if (iferr(substvec(V1517(de), [ka, ga, ta], [kk, P[6]/S, tt]) == P, e, 0), cnt++));
+    printf("%s, level R: degree %d (exact, generic point)\n", if (de == -1, "V.15", "V.17"), cnt));
+}
+\\ V.16: Diophantus needs three positive cubes less than 1 with 3 - their sum a square.  He takes the square 2 1/4, so the
+\\ cubes sum to 3/4, i.e. 162 = 5^3 + 4^3 - 3^3 in sixths; "we have it in the Porisms" that the difference of two cubes is a sum
+\\ of two cubes: 4^3 - 3^3 = (40/91)^3 + (303/91)^3 (the tangent construction, as Vieta writes it); then s = 2/3.
+{
+  my(E = (de) -> my(S = A + B + C); [A - de*S^3 - u^3, B - de*S^3 - v^3, C - de*S^3 - w^3], vars = [A, B, C, u, v, w]);
+  my(k3 = [5/6, 40/91/6, 303/91/6], s0 = 2/3, P = concat(vector(3, i, (1 - k3[i]^3)*s0^3), k3*s0));
+  printf("V.16: 4^3 - 3^3 = (40/91)^3 + (303/91)^3: %s; sum of the cubes %s; Diophantus' point on X: %s; numbers %s\n",
+    if (4^3 - 3^3 == (40/91)^3 + (303/91)^3, "yes", "NO"), vecsum(vector(3, i, k3[i]^3)),
+    if (substvec(E(1), vars, [P[1], P[2], P[3], -P[4], -P[5], -P[6]]) == [0, 0, 0], "yes", "NO"), Str(P[1..3]));
+}
+
 \\ test of fibredeg on II.20 (birational, so degree 1)
 {
   my(x0 = (mu^2 - la^4) / (4*la^3 - 4*la*mu + 1));

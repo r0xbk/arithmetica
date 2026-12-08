@@ -850,7 +850,7 @@ group (@sec-sections). On (F2) the solutions of VI.6, VI.8 and VI.10 are restric
 = Threefolds and fourfolds <sec-3folds>
 
 The rational threefolds of the inventory come first, among them the Fano threefolds of degree 8 (II.32, II.33,
-III.12, III.13, V.27, V.28), together with the rational fourfold III.19. For a threefold a construction can be
+III.12, III.13, V.27, V.28), together with the rational fourfold III.19; then the cubic threefolds V.15--17. For a threefold a construction can be
 birational or of some degree, or its image can be a surface, a curve or a point; all three occur. The problems
 come in series, and each series is treated as one family (F2).
 
@@ -1048,7 +1048,38 @@ The last step needs $alpha_1^2 + alpha_2^2$ to be a square, as his $4^2 + 3^2$ i
 _On the family (F1)._ V.28 is V.27 at $a |-> -a$, and Diophantus' squares $25$, $169\/16$, $4$ come from the same map,
 with the same ratio (Comp.): one construction.
 
-== Summary for the rational threefolds and fourfolds <sec-3folds-summary>
+== V.15, V.16 and V.17: cubic threefolds <sec-V15>
+
+_Problems (Heath, pp. 212--215)._ Three numbers such that the cube of their sum $s$ plus each (V.15), minus each (V.16),
+or each minus it (V.17), is a cube. The inventory finds smooth cubic threefolds. V.16 and V.17 are the same variety:
+change the sign of the cube roots.
+
+_Solutions._
+- V.15: the sides $2, 3, 4$ give the numbers $7x^3$, $26x^3$, $63x^3$, whose sum $96 x^3 = x$ needs $96$ to be a
+  square. So Diophantus looks for three cubes, each minus 1, with a square sum. He takes the sides $m + 1$, $2 - m$
+  and $2$: the terms in $m^3$ cancel, and the coefficient $9$ of $m^2$ is a square. Then
+  $9m^2 - 9m + 14 = (3m - 4)^2$ gives $m = 2\/15$, and $x = 5\/18$.
+- V.17: likewise, with the sides $m$, $3 - m$, $1$ and $(3m - 7)^2$: $m = 6\/5$, $x = 5\/17$.
+- V.16: the cubes must lie between $0$ and $1$, and $3$ minus their sum must be a square. He takes the square
+  $2 1\/4$, so that $162 = 5^3 + 4^3 - 3^3$ (in sixths), and "we have it in the Porisms" that a difference of two
+  cubes is a sum of two cubes: $4^3 - 3^3 = (40\/91)^3 + (303\/91)^3$, as Vieta writes it. Bachet thought the
+  square $2 1\/4$ was found by accident; Fermat disagreed and suggested a method (Heath, p. 213, note).
+
+_Maps._ In general the sides are $m$, $3 kappa^2 - m$ and $gamma$, so that the coefficient $9 kappa^2$ of $m^2$ is a
+square, and the square is $(tau - 3 kappa m)^2$.
+- V.15 and V.17 at level L: $kappa = 1$ (his $3$), with $gamma$ and $tau$ free. _Outcome: a rational surface_ for
+  each (Comp.).
+- V.15 and V.17 at level R: $kappa$ free. _Outcome: degree 2_ for each (Comp.): the point determines only
+  $kappa^2$. A smooth cubic threefold is not rational over $CC$ (Clemens--Griffiths), so degree 2 is the least a
+  dominant map can have. This is the classical degree-2 unirational parametrization, found by Diophantus' own steps.
+- V.16 at level L: the square $2 1\/4$ and the decomposition $162 = 5^3 + 4^3 - 3^3$ are tied to his values, and the
+  Porism is applied once. _Outcome: a single point_ (Comp.).
+
+_On the family (F2)._ The series is $x_i - delta s^3 = u_i^3$ with $delta = -1$ (V.15) and $delta = 1$ (V.17, and V.16
+after changing the sign of $u$). One formula gives V.15 and V.17: one construction. For V.16 it gives negative
+cube roots, and positivity (cubes between $0$ and $1$) is what sends Diophantus to the Porism.
+
+== Summary for the rational and cubic threefolds and the fourfold III.19 <sec-3folds-summary>
 
 #table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Problem*], [*Level L*], [*Levels R, T*], [*On its family*],
@@ -1068,6 +1099,8 @@ with the same ratio (Comp.): one construction.
   [IV.7], [a surface ($c = x$)], [], [],
   [IV.38], [a surface], [R: degree 4], [],
   [V.27, V.28], [a curve], [R: a surface], [one construction on (F1)],
+  [V.15, V.17 (cubic)], [a surface], [R: degree 2], [one construction],
+  [V.16 (cubic)], [a single point (the Porism)], [], [V.17 with the cube roots negated; positivity decides],
 )
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
