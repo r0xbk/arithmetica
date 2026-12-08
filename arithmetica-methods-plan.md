@@ -37,7 +37,8 @@ They are not canon: revise them whenever a problem calls for it, and say so in t
     Reported separately, never credited to Diophantus.
 - **Outcomes** (per level): birational; degree n > 1; subvariety (a curve, ...); failure. "Dense via a
   section" is *not* an outcome: multiples of a point on an elliptic curve are level M.
-- **Families** (part of the apparatus by the author's decision, 2026-12-08; note §1). A problem is read as a
+- **Families** (part of the apparatus by the author's decision, 2026-12-08: the central idea of the note, stated
+  in the introduction and in §1.1 "Problems in families", and read in the section of each problem). A problem is read as a
   member of a family 𝒳 → B on which the construction becomes a section:
   - **(F1)** the given numbers vary;
   - **(F2)** a series: consecutive problems that Diophantus states as variations of one another (a sign
@@ -158,7 +159,8 @@ IV.20.
 
 ### Families revisited (batches 1-3) ✓
 
-Note §6. Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are not.
+In the note: the overview table in §1.1, and a paragraph "On the family" in the section of each problem.
+Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are not.
 
 | Series | Family | Result |
 |---|---|---|
@@ -168,6 +170,8 @@ Note §6. Each sign pair is one construction on its family, and so is VI.3-5. VI
 | VI.3, VI.4, VI.5 | (F1): area + d = u², with the triangle negated (VI.4) or one leg negated (VI.5) | one map, same parameters; at L a base change (one square class) |
 | VI.12/VI.13 | sign | one map (negation) |
 | VI.14/VI.15 | sign | one map: VI.15 (L) = VI.14 (T) negated; VI.14 (L) = its limit k → ∞; positivity (z² ≶ A) splits it and forces the Lemma in VI.15 |
+| III.17/III.18 | sign | one map: III.18 = III.17 negated, A and B exchanged, t ↦ −1/t |
+| V.1/V.2 | (F1): a ↦ −a | one map; the backtrack in V.2 is positivity on the family |
 | IV.26/IV.27 | sign; translation τ(A, B) = (A + 1, B + 1) | IV.27 = τ(IV.26); IV.26's construction at ε = −1 is IV.27's discarded first attempt, positive for 1/√3 < m < 1 |
 | VI.17-VI.22 | linear form L, two families (□/cube swapped) | devices tied to L (D1: h, D2: a leg, D3/D4: P); no common construction; shared devices across the swap |
 

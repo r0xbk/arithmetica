@@ -12,7 +12,7 @@ II.30: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (b
 IV.13: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [3, -1] give [3024, 5624]
 IV.32: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 IV.32: Diophantus' (n, t, la) = (6, 2, 5) give [5/3, 5/3, 8/3]
-IV.32: degree of phi 2 (exact, generic point, n symbolic)   [3 ms]
+IV.32: degree of phi 2 (exact, generic point, n symbolic)   [2 ms]
 VI.3, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.3: Diophantus' (a, si, nu) = [5, 10, 5] give the triangle [48/53, 331151/31800, 332401/31800]
 VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
@@ -55,7 +55,7 @@ VI.14, level T: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 VI.14, level T: degree 2 (exact, generic point)
 VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = 2*ka^4 - 2*ka^2: yes
 VI.15, level L: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  Diophantus' parameters [2, 16] give [8/77, 15/77]
-VI.15, level L: degree 2 (exact, generic point)   [2 ms]
+VI.15, level L: degree 2 (exact, generic point)   [3 ms]
 VI.18: Diophantus' point (legs 24121185/628864, 2) lies on X: yes
 VI.18: s^2 = c^3 + 2 has rank between 1 and 1; the tangent at (-1, 1) meets it again in [17/4, 71/8]
 VI.20: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [16/9, 7]
@@ -129,6 +129,8 @@ II.22/23 family, ep symbolic: phi lands on X: yes;  rank 2 (dim X = 2): dominant
 II.22 is Phi_1(la, mu - la^2): yes;  II.23 is Phi_-1(mu, -la): yes
 II.24/25 family, ep symbolic: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
 II.24 is Phi_1(s, t): yes;  II.25 is Phi_-1(s, t): yes
+III.18 negated and exchanged is III.17 at t -> -1/t: yes
+V.2 is V.1 at a -> -a (same ka): yes
 VI.3 at a -> -a is VI.4 with the triangle negated (same si, nu): yes
 VI.5 is VI.3 with the leg b negated (same si, nu): yes
 VI.13 is VI.12 negated (same ka): yes

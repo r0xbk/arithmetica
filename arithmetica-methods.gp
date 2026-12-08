@@ -843,6 +843,18 @@ print("--- series ---");
   printf("II.24 is Phi_1(s, t): %s;  II.25 is Phi_-1(s, t): %s\n", if (substvec(Phi, [ep], [1]) == phi24, "yes", "NO"),
     if (substvec(Phi, [ep], [-1]) == phi25, "yes", "NO"));
 }
+\\ III.17/III.18: AB + ep(A + B), AB + ep A, AB + ep B squares.  III.18 negated, with A and B (and v, w) exchanged, is
+\\ III.17 at t -> -1/t.  V.1/V.2: V.2 is V.1 at a -> -a (F1); the numbers agree, the square roots up to sign.
+{
+  my(x7 = (16*t^2 + 1)/(16*t^4 - 8*t^2), phi17 = [x7, t^2*x7 - 1, t*x7 + 1/(4*t), t*x7, t*x7 - 1/(4*t)]);
+  my(x8 = (16 + t^2)/(8*t^2 - 16), phi18 = [x8 + 1, t^2*x8, t*x8 - t/4, t*x8 + t/4, t*x8]);
+  my(sw = [-phi18[2], -phi18[1], phi18[3], phi18[5], phi18[4]], P = substvec(phi17, [t], [-1/t]));
+  printf("III.18 negated and exchanged is III.17 at t -> -1/t: %s\n", if (P[1..2] == sw[1..2] && vector(3, i, P[2 + i]^2) == vector(3, i, sw[2 + i]^2), "yes", "NO"));
+  my(V1 = (aa) -> my(s0 = (ka + aa/ka)/2, r0 = (ka - aa/ka)/2, x0 = (s0^2/4 + aa)/s0); [s0^2, s0*x0, x0^2, r0, s0/2, x0 - s0/2]);
+  my(V2 = (aa) -> my(s0 = (aa/ka - ka)/2, r0 = (aa/ka + ka)/2, x0 = (s0^2/4 - aa)/s0); [s0^2, s0*x0, x0^2, r0, s0/2, x0 - s0/2]);
+  my(P1 = V1(-a), Q2 = V2(a));
+  printf("V.2 is V.1 at a -> -a (same ka): %s\n", if (P1[1..3] == Q2[1..3] && vector(3, i, P1[3 + i]^2) == vector(3, i, Q2[3 + i]^2), "yes", "NO"));
+}
 \\ VI.3, VI.4, VI.5: area + d = u^2 over the d-line (F1).  Negating the triangle keeps the area; negating one leg changes
 \\ its sign.  So VI.4 (area - a) is the member d = -a, and VI.5 (a - area = u^2) is the member d = a after negating one leg.
 {

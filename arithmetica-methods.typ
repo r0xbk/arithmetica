@@ -14,7 +14,7 @@
 #align(center)[
   #text(size: 16pt, weight: "bold")[Which rational points do Diophantus' solutions give?]
   #v(2mm)
-  #text(size: 10pt)[The constructions of the _Arithmetica_, read as maps to the varieties of its
+  #text(size: 10pt)[The constructions of the _Arithmetica_, read on the families of varieties of its
   problems]
   #v(1mm)
   #text(size: 9pt, style: "italic")[companion file: `arithmetica-methods.gp`; output in
@@ -31,15 +31,76 @@ curve on it. The preprint answered the question for six problems (II.20, II.31, 
 IV.32, V.29). This note extends it, starting with the problems whose geometry needed an argument in
 the inventory.
 
-= Conventions <sec-conv>
+The central idea of this note is that a problem can be varied. Diophantus states each problem with
+particular numbers, and often as one of a series of variations. So we read each problem as a member of
+a family of varieties, and his solution as a construction on that family (@sec-families). This turns a
+point into a section, and it lets us compare his solutions of different problems. Several of them
+turn out to be one construction, and where they are not, the family shows why.
+
+= Framework <sec-conv>
 
 #note[*Working assumptions.* The aim is to understand Diophantus' arguments in terms of modern
 algebraic geometry. Everything in this section is a tool for that purpose, and provisional: the
-two rules of the preprint, the levels of interpretation, the classes of outcomes, and the families on
-which a construction is read. They will be revised when a problem calls for it. Even the assumption that each of Diophantus' constructions
-amounts to a rational map from an affine space to $X$ is a working assumption.]
+families in which problems are read, the two rules of the preprint, the levels of interpretation, and
+the classes of outcomes. They will be revised when a problem calls for it. Even the assumption that
+each of Diophantus' constructions amounts to a rational map from an affine space to $X$ is a working
+assumption.]
 
-*From a solution to a map.* The preprint @preprint (§1) reads Diophantus' solutions by two rules:
+== Problems in families <sec-families>
+
+A problem of the _Arithmetica_ is not a single variety. Diophantus states it with particular numbers,
+and he often places it in a series of problems that differ by a sign or a term. So we read every
+problem as a member of a family of varieties $cal(X) -> B$, and his solution as a construction on the
+family. A point found for one member then becomes a section, whose properties can be studied. The
+solutions of different members can also be compared, which shows when two of his solutions are one
+construction. Two kinds of variation are used:
+#enum(numbering: "(F1)",
+  [_The given numbers._ Many problems contain a "given number", and Diophantus always picks a value
+  for it (12 in V.1, 6 in IV.32). We assume that he means the problem in general, and that he picks a
+  value only for ease of exposition, since his notation allows only one unknown at a time. So a given
+  number $a$ is a parameter: the problem defines a family $X_a$ over the space of the given numbers,
+  and we record any condition on $a$ that the construction needs.],
+  [_The series._ Diophantus often states consecutive problems as variations of one another, with a sign
+  changed, a term added, or "as before". A commentator in Heath may extend such a series, as Fermat does
+  after VI.7. The coefficients that vary along the series then become parameters too, and the problems
+  become members of one family. We take the smallest natural family that contains them all, and say
+  which commentator, if any, suggested a member.])
+
+When only a sign varies, rescaling the unknowns (by $-1$, or by a cube) usually identifies the members
+(inventory, Lemma 3.1). The family then puts Diophantus' solutions of the members on one variety, where
+they can be compared. Sometimes another isomorphism is the one that relates them, as in IV.26 and IV.27.
+
+Four rules govern families:
+- _The family is ours._ It is an analytical device, never credited to Diophantus. The construction on
+  it is made from his steps only, at one of the levels of @sec-levels, and the level is stated as usual.
+- _A construction that works for every member_ gives a rational section $B arrow.r.dashed cal(X)$, or a
+  rational map over $B$. In that case "section" refines the outcome (@sec-outcomes). A construction that
+  works only after a base change $B' -> B$, or only over a subvariety of $B$, is what "failure" looks like
+  on the family. An example is VI.3--5 at level L, where $a$ must lie in one square class.
+- _Several members_ are compared by asking whether their solutions are restrictions of one construction.
+- _Analysis is not construction._ What we prove about a section is modern analysis and may use any
+  mathematics: fibre types, the Mordell--Weil group, heights, infinite order, specializations. Such
+  facts are not credited to Diophantus, but they are not level M either. Level M classifies only the
+  constructions of further points, such as multiples of a section.
+
+What the families show so far:
+
+#table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Family*], [*Diophantus' solutions on it*], [*See*],
+  [II.20, II.21], [one construction; II.21 at level L is a slice of the map of II.20], [@sec-II21],
+  [II.22, II.23; II.24, II.25], [one construction each], [@sec-II22, @sec-II24],
+  [VI.3, VI.4, VI.5], [one construction on (F1), after negating the triangle or a leg; at level L only after a base change], [@sec-VI3],
+  [III.17, III.18; V.1, V.2], [one construction each], [@sec-k3-series],
+  [IV.26, IV.27], [one construction through the translation $(A, B) |-> (A + 1, B + 1)$; the attempt that Diophantus discards in IV.27 works for other values], [@sec-k3-series],
+  [VI.12, VI.13; VI.14, VI.15], [one construction each; in VI.14 and VI.15 positivity splits it, and forces the Lemma in VI.15], [@sec-VI12, @sec-VI14],
+  [VI.17--VI.22], [no common construction: each device is tied to its linear form, and the devices are shared across the swap of square and cube], [@sec-VI17-22],
+  [IV.24, VI.6--11 (F1)], [sections of rational elliptic surfaces; the degenerate sections generate the Mordell--Weil group], [@sec-sections],
+  [VI.6--VI.11 (F2)], [one section gives all three of Diophantus' solutions; Fermat's third case needs its multiples (level M)], [@sec-sections],
+)
+
+== From a solution to a map <sec-map>
+
+The preprint @preprint (§1) reads Diophantus' solutions by two rules:
 #enum(numbering: "(i)",
   [at each point where Diophantus makes a seemingly arbitrary choice, substitute a general
   parameter;],
@@ -49,14 +110,11 @@ amounts to a rational map from an affine space to $X$ is a working assumption.]
 
 Rule (ii) is recursive, with rule (i) as its base case. The result is assumed to be a rational map
 $phi : AA^m arrow.r.dashed X$ over $QQ$, and the points obtained are $phi(QQ^m)$ (where $phi$ is defined).
+On a family, the parameters of the family are kept symbolic, and $phi$ is a rational map over the base.
 
-*Given numbers.* Many problems contain a "given number", and Diophantus always picks a value for
-it (12 in V.1, 6 in IV.32). We assume that he means the problem in general, and that he picks a
-value only for ease of exposition, since his notation allows only one unknown at a time. So a
-given number is a parameter of the variety: $X$ becomes a family $X_a$, and we also record any
-condition on $a$ that the construction needs. This is the first kind of family below.
+== Faithfulness <sec-levels>
 
-*Faithfulness.* The _Arithmetica_ is a textbook: Diophantus expects his readers to learn from his
+The _Arithmetica_ is a textbook: Diophantus expects his readers to learn from his
 examples. So applying his own ideas where he does not tell us to stays faithful to the work, but
 adding ideas of our own does not. The rules leave room for interpretation, and how much of it is
 acceptable is not settled here. Instead every problem is read at up to four levels, and the outcome
@@ -75,7 +133,9 @@ is reported at each level where it differs. The levels are a provisional classif
     Fermat's iteration. Reported separately, and never credited to Diophantus.],
 )
 
-*Outcomes.* For each level, with $X$ of dimension $d$, provisionally:
+== Outcomes <sec-outcomes>
+
+For each level, with $X$ of dimension $d$, provisionally:
 
 #table(columns: (auto, 1fr, auto), stroke: 0.4pt + luma(170), inset: 4pt,
   [*Outcome*], [*Meaning*], [*In the preprint*],
@@ -91,32 +151,12 @@ In III.17 the image is a section of an elliptic fibration, and the preprint show
 infinite order, so that its multiples are Zariski dense. Multiples on an elliptic curve are not in
 the _Arithmetica_, so in this note that is a level-M fact, and the outcome is a curve.
 
-*Families.* A problem is often better understood as a member of a family $cal(X) -> B$, on which
-Diophantus' construction becomes a section. Two kinds of family are used:
-#enum(numbering: "(F1)",
-  [the family of the given numbers: $X_a$ over the space of the given numbers $a$;],
-  [the family of a series: Diophantus often states consecutive problems as variations of one another,
-  with a sign changed, a term added, or "as before". A commentator in Heath may extend such a series,
-  as Fermat does after VI.7. The coefficients that vary along the series then become parameters too,
-  and the problems become members of one family. We take the smallest natural family that contains
-  them all, and say which commentator, if any, suggested a member. The series of §§2--4 are in
-  @sec-series.])
+On a family, the outcome is reported for its members, and a section or a base change (@sec-families)
+refines it.
 
-Four rules govern families:
-- _The family is ours._ It is an analytical device, never credited to Diophantus. The construction on
-  it is made from his steps only, at one of the levels above, and the level is stated as usual.
-- _A construction that works for every member_ gives a rational section $B arrow.r.dashed cal(X)$, and
-  in that case "section" refines the outcome. A construction that works only after a base change
-  $B' -> B$, or only over a subvariety of $B$, is what "failure" looks like on the family. An example
-  is VI.3--5 at level L, where $a$ must lie in one square class.
-- _Several members_ are compared by asking whether their solutions are restrictions of one section.
-  They are for VI.6, VI.8 and VI.10 (@sec-sections).
-- _Analysis is not construction._ What we prove about a section is modern analysis and may use any
-  mathematics: fibre types, the Mordell--Weil group, heights, infinite order, specializations. Such
-  facts are not credited to Diophantus, but they are not level M either. Level M classifies only the
-  constructions of further points, such as multiples of a section.
+== Labels and sources <sec-labels>
 
-*Status labels.* As in the inventory: a Lemma is proved by hand, and "Comp." marks an exact
+_Status labels._ As in the inventory: a Lemma is proved by hand, and "Comp." marks an exact
 computation in `arithmetica-methods.gp`. For each map it checks that $phi$ lands on $X$, the rank
 of its Jacobian matrix over $QQ("parameters")$ (equal to $dim X$ exactly when $phi$ is dominant,
 since $X$ is irreducible), an inverse map where $phi$ is birational, and that Diophantus' values of
@@ -124,7 +164,7 @@ the parameters give his numbers. Where $phi$ is not birational, its degree is co
 the generic point: all parameter values mapping to $phi("generic parameters")$ are found, over the
 function field, and counted.
 
-*Sources.* The solutions are read in Heath @heath, and checked in Tannery's Greek text @tannery
+_Sources._ The solutions are read in Heath @heath, and checked in Tannery's Greek text @tannery
 where a reading depends on the wording. Plain-text copies of both are in `sources/`.
 
 = Quartic del Pezzo surfaces <sec-dp4>
@@ -188,6 +228,19 @@ The three levels differ.
 
 So II.21 gives a conic at levels L and R, and a birational parametrization at level T.
 
+_On the family (F2)._ II.20 and II.21 form a series: $A^2 + epsilon B = u^2$, $B^2 + epsilon A = v^2$, with
+$epsilon = plus.minus 1$, and negation identifies the members. Put $u - A = lambda$ and $v - B = nu$; then two
+linear equations give $A$ and $B$. This map $Phi_epsilon (lambda, nu)$ is birational for every $epsilon$
+(Comp.). In its terms (Comp.):
+- II.20 is $Phi_1 (lambda, mu - lambda^2)$;
+- II.21 at level T is $Phi_(-1) (-lambda, nu - lambda^2)$;
+- II.21 at level L is $Phi_(-1)$ on the line $lambda = -1$.
+
+Diophantus' first step is the same conic $u - A = epsilon$ in both problems ($lambda = 1$ in II.20,
+$lambda = -1$ in II.21). In II.20 his second step leaves $lambda$ free. In II.21 it is a line through a point,
+which needs $lambda = epsilon$, and that is why the literal reading keeps $lambda$. So his two solutions are one
+construction, and the level-T reading of II.21 is the whole of it.
+
 == II.22 and II.23 <sec-II22>
 
 _Problems._ To find two numbers such that the square of either added to (II.22), or minus (II.23),
@@ -206,6 +259,11 @@ the leading term:
   $u = x + mu$; Diophantus has $(lambda, mu) = (1, -3)$. Inverse: $lambda = B - v$, $mu = u - A$.
 
 _Outcome: birational_ at level L, for both (Comp.).
+
+_On the family (F2)._ The series is $A^2 + epsilon (A + B) = u^2$, $B^2 + epsilon (A + B) = v^2$. Again
+$u - A = lambda$ and $v - B = nu$ give a map $Phi_epsilon$, birational for every $epsilon$. II.22 is
+$Phi_1 (lambda, mu - lambda^2)$, and II.23 is $Phi_(-1) (mu, -lambda)$ (Comp.). In II.23 Diophantus starts
+from the other condition, but the map is the same: one construction.
 
 == II.24 and II.25 <sec-II24>
 
@@ -229,6 +287,10 @@ free.
 
 _Outcome: birational_ at level L, for both (Comp.). The device is the one of II.31 in the preprint:
 the unknown enters as the scale $x^2$ of the numbers, so that the last equation is linear.
+
+_On the family (F2)._ The series is $(A + B)^2 + epsilon A = u^2$, $(A + B)^2 + epsilon B = v^2$. Here
+$u = s (A + B)$ and $v = t (A + B)$ give $Phi_epsilon (s, t)$. II.24 is $Phi_1$, and II.25 is $Phi_(-1)$
+(Comp.): one construction.
 
 == II.30 <sec-II30>
 
@@ -324,20 +386,31 @@ The two nodes of these surfaces are conjugate over $QQ(sqrt(plus.minus a))$ (inv
 so projection from a node does not decide whether the surfaces are rational over $QQ$, and that
 is not settled here.
 
+_On the family (F1)._ All three problems lie in the family $"area" + d = u^2$, over the $d$-line:
+- negating the triangle keeps its area, so VI.4 ($"area" - a = u^2$) is the member $d = -a$;
+- negating one leg changes the sign of the area, so VI.5 ($a - "area" = u^2$) is the member $d = a$, with
+  one leg negated.
+
+Diophantus' three maps (level R) are one map, with the same parameters (Comp.). The map of VI.4 is that of
+VI.3 at $a |-> -a$, with the triangle negated, and the map of VI.5 is that of VI.3 with one leg negated. This
+explains his $N = 1\/m + c m$ in VI.5, against $N = m + c\/m$ in VI.3: the leg $m^2 - 1\/m^2$ changes sign
+under $m |-> 1\/m$. At level L his number $c$ (10, 3 or 5) is kept. Then the map exists only where $2 a c$ is
+a square, that is, over one square class of $a$: a base change of the $d$-line.
+
 == Summary for the quartic del Pezzo surfaces <sec-dp4-summary>
 
-#table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
-  [*Problem*], [*Level L*], [*Level R*], [*Level T*],
-  [II.20], [birational], [], [],
-  [II.21], [a conic], [three conics, one with positive numbers], [birational (method of II.20)],
-  [II.22, II.23], [birational], [], [],
-  [II.24, II.25], [birational], [], [],
-  [II.30], [birational], [], [],
-  [IV.13], [birational], [], [],
-  [IV.32], [degree 2], [], [],
-  [VI.3, VI.4, VI.5], [a curve (failure outside one square class of $a$)], [degree 4], [],
+#table(columns: (auto, auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level R*], [*Level T*], [*On its family*],
+  [II.20], [birational], [], [], [one construction with II.21],
+  [II.21], [a conic], [three conics, one with positive numbers], [birational (method of II.20)], [L: a slice of the map of II.20; T: all of it],
+  [II.22, II.23], [birational], [], [], [one construction],
+  [II.24, II.25], [birational], [], [], [one construction],
+  [II.30], [birational], [], [], [],
+  [IV.13], [birational], [], [], [],
+  [IV.32], [degree 2], [], [], [(F1): for every $n$],
+  [VI.3, VI.4, VI.5], [a curve (failure outside one square class of $a$)], [degree 4], [], [one construction on (F1); at L a base change],
 )
-An empty cell means the same outcome as the level to its left.
+An empty level cell means the same outcome as the level to its left.
 
 = K3 surfaces <sec-k3>
 
@@ -389,12 +462,47 @@ one free parameter, and the image is a rational curve (Comp.); in VI.17 it is a 
   only its point $(5, 3)$ is found. So the construction gives a single point; the other rational
   points of that curve, by the chord-and-tangent method, are level M.
 
+== The series among the K3 problems <sec-k3-series>
+
+_III.17 and III.18 (F2)._ The series is $A B + epsilon (A + B)$, $A B + epsilon A$ and $A B + epsilon B$ squares,
+and negation identifies the members. III.18 is III.17 negated, with the two numbers exchanged, at
+$t |-> -1\/t$ (Comp.). Diophantus squares $A B + A$ in III.17 but $A B - B$ in III.18, and that is the
+exchange. So the two are one construction, and his solutions are its values at $t = 2$ and $t = -1\/2$.
+
+_V.1 and V.2 (F1)._ "Minus $a$" and "plus $a$" are one family over the line of the given number, since V.2 is
+V.1 at $a |-> -a$. Diophantus' map for V.2 is his map for V.1 at $a |-> -a$, with the same $kappa$ (Comp.; the
+square roots agree up to sign). So the two are one construction, and his backtrack in V.2 ("absurd", and then a
+square $s_0^2 > 4a$) is positivity on that family.
+
+_IV.26 and IV.27 (F2)._ The series is $A B + epsilon A = u^3$, $A B + epsilon B = v^3$. Its two members are
+isomorphic in two ways: by negation, and by the translation $tau(A, B) = (A + 1, B + 1)$. The translation maps
+$X_1$ to $X_(-1)$, since $(A + 1)(B + 1) - (A + 1) = A B + B$ (Comp.).
+
+The construction $C_epsilon$ of IV.26 ($A = m^3 x$, $B = x^2 - epsilon$, $A B + epsilon B = (m x - 1)^3$) works
+in both members:
+- At $epsilon = -1$ it is exactly Diophantus' first attempt in IV.27, "$8x$ and $x^2 + 1$". He abandons it as
+  "impossible", because at $m = 2$ it gives $x = -2\/11$.
+- But $A - 1 = -(m^2 - 1)^3\/(3m^2 - 1)$, so for $1\/sqrt(3) < m < 1$ all the numbers and both cubes are
+  positive. For example, $m = 4\/5$ gives $A = 15104\/14375$ and $B = 68921\/13225$, with cubes
+  $(944\/575)^3$ and $(369\/575)^3$ (Comp.).
+- His actual solution of IV.27 is $tau$ of his solution of IV.26, for every $m$ (Comp.):
+  $125\/13 = 112\/13 + 1$ and $196\/169 = 27\/169 + 1$.
+
+So IV.27 is one construction with IV.26, through $tau$ and not through the sign. The construction carried over
+by the sign, which he discarded, works for other values of $m$.
+
+VI.17, VI.19 and VI.22 belong to the series VI.17--22, which is treated with VI.18 in @sec-VI17-22.
+
 == Summary for the K3 surfaces <sec-k3-summary>
 
-#table(columns: (auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
-  [*Problem*], [*Outcome (levels L and R)*],
-  [III.14, III.17, III.18, IV.18, IV.26, IV.27, IV.28, V.1, V.2, VI.19, VI.22], [a rational curve],
-  [VI.17], [a single point],
+#table(columns: (auto, auto, 1fr), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Outcome (levels L and R)*], [*On its family*],
+  [III.14, IV.18, IV.28], [a rational curve], [],
+  [III.17, III.18], [a rational curve], [one construction (III.18: negated, the numbers exchanged)],
+  [IV.26, IV.27], [a rational curve], [one construction, through $(A, B) |-> (A + 1, B + 1)$],
+  [V.1, V.2], [a rational curve], [one construction on (F1), $a |-> -a$],
+  [VI.19, VI.22], [a rational curve], [series VI.17--22: devices tied to the linear form],
+  [VI.17], [a single point], [likewise],
 )
 At level T a curve is still the most one can get. Whether another method of the _Arithmetica_ gives more
 points of $s^2 + 2 = c^3$ in VI.17 has not been examined.
@@ -424,6 +532,10 @@ triangle $(12\/5, 16\/5, 4)$, and adds "if we do not wish to use the value 1 for
 With Lemma II's method $3m^2 + 6 = (3 - kappa (m - 1))^2$, _outcome: a rational curve_ for both
 (Comp.). The shape is fixed, since Lemma I gives no other.
 
+_On the family (F2)._ Negating the triangle maps VI.12 to VI.13, and Diophantus' map for VI.13 is his map for
+VI.12, negated, with the same $kappa$ (Comp.): one construction. The sign of $m^2 - 6$ decides which member a
+value of $kappa$ serves with positive numbers.
+
 == VI.14 and VI.15 <sec-VI14>
 
 _Problems (Heath, pp. 236--239)._ Area minus the hypotenuse and minus a leg (VI.14), or plus the
@@ -450,6 +562,16 @@ In both degree-2 cases the two preimages of a point are $(kappa, k)$ and $(-kapp
 determines $kappa^2 = (h + b)\/p$, and then $x$, $z$ and $k$. Whether these surfaces are rational over $QQ$ is
 not settled here.
 
+_On the family (F2)._ Negation identifies VI.14 and VI.15. Write $Phi(kappa, k)$ for VI.14 at level T. Then
+(Comp.):
+- VI.15 at level L is $Phi$, negated;
+- VI.14 at level L is the limit $k -> infinity$ of $Phi$: the known point $z_0$ itself.
+
+So the two problems are one construction, and positivity splits it. The scale is $x = p\/(A - z^2)$ in VI.14
+and $p\/(z^2 - A)$ in VI.15, so VI.14 needs $z^2 < A$ and VI.15 needs $z^2 > A$. At Diophantus'
+$kappa = 2$ the known point has $z_0^2 = 36 < 60 = A$. It serves VI.14 directly but not VI.15, and that is
+exactly why VI.15 needs the Lemma. The level-T reading of VI.14 is the construction of VI.15.
+
 == VI.18, VI.20, VI.21 and VI.23 <sec-VI18>
 
 These four surfaces have Kodaira dimension 1 (inventory, Comp. G1), so they are not unirational, and
@@ -470,6 +592,29 @@ Diophantus' constructions can give at most curves.
 - _VI.23 (Heath, p. 246)._ The legs $x$, $x^2$ make two conditions automatic, and $x^2 + 1 = (x - 2)^2$
   remains. With $(x - lambda)^2$: _outcome: a rational curve_ (Comp.).
 
+== The series VI.17--VI.22 <sec-VI17-22>
+
+As in VI.6--11 (@sec-sections), a linear form $L$ varies, and there are two families (F2):
+- $A + L = sq$ and $P = "cube"$, containing VI.17 ($L = h$), VI.19 ($L$ a leg) and VI.22 ($L = P$);
+- $A + L = "cube"$ and $P = sq$, containing VI.18, VI.20 and VI.21, with the same three forms.
+
+The exponents cannot vary, so VI.17 and VI.18 are not members of one family. Diophantus' devices are tied to
+$L$:
+- _D1_ (VI.17, VI.18): legs $2$ and $x$, so that the area is $x$, and the hypotenuse is the power minus $x$.
+  The perimeter is then the power plus $2$. This needs $L = h$: otherwise the hypotenuse is not free to
+  choose, or $x$ does not cancel in $P$.
+- _D2_ (VI.19, VI.20): the triangle from the odd number $2x + 1$, divided by $x + 1$. Then $A + p = 2x + 1$ and
+  $P = 2(2x + 1)$. For the other leg, for $h$ and for $P$, $A + L$ is not linear in $x$ (Comp.).
+- _D3_ (VI.21): the triangle from $x, 1$, with the perimeter made a square, $x = 2\/(m^2 - 2)$. Then
+  $A + P = 2m^4\/(m^2 - 2)^3$, a cube when $2m$ is one. For the other forms the condition becomes
+  $f(m) = "cube"$, with $f$ squarefree of degree 3, 4 or 6: a curve of positive genus (Comp.).
+- _D4_ (VI.22): $P = 64$, then the area. It uses only $A$ and $P$, so it needs $L = P$.
+
+So, unlike VI.6--11, his devices do not carry over within a family: each uses a feature of its own $L$. The
+series pairs its problems by device instead, across the swap of square and cube. VI.17 and VI.18 share D1, and
+VI.19 and VI.20 share D2 (one family of triangles, then different conditions on it). VI.21 and VI.22 use
+different devices.
+
 == VI.24 <sec-VI24>
 
 _Problem (Heath, p. 246)._ A right triangle with one leg a cube $u^3$, the other $v^3 - v$, and the
@@ -483,15 +628,16 @@ curves (the Bombieri--Lang conjecture), and this is one of them.
 
 == Summary for the other surfaces <sec-other-summary>
 
-#table(columns: (auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
-  [*Problem*], [*Level L*], [*Level T*],
-  [Lemma I to VI.12], [a rational curve], [],
-  [VI.12, VI.13], [a rational curve], [],
-  [VI.14], [a rational curve], [degree 2 (Lemma to VI.15)],
-  [VI.15], [degree 2], [],
-  [VI.18], [a single point (one tangent step)], [],
-  [VI.20, VI.21, VI.23], [a rational curve], [],
-  [VI.24], [a rational curve], [],
+#table(columns: (auto, auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
+  [*Problem*], [*Level L*], [*Level T*], [*On its family*],
+  [Lemma I to VI.12], [a rational curve], [], [],
+  [VI.12, VI.13], [a rational curve], [], [one construction],
+  [VI.14], [a rational curve], [degree 2 (Lemma to VI.15)], [one construction with VI.15; positivity splits it],
+  [VI.15], [degree 2], [], [likewise],
+  [VI.18], [a single point (one tangent step)], [], [series VI.17--22: devices tied to the linear form],
+  [VI.20, VI.21], [a rational curve], [], [likewise],
+  [VI.23], [a rational curve], [], [],
+  [VI.24], [a rational curve], [], [],
 )
 Level R gives the same as level L in these problems. II.31 (birational) and V.29 (a rational curve) are
 in the preprint.
@@ -630,8 +776,8 @@ triangle $(28, 45, 53)$, and $630 x^2 plus.minus 81 x = 4$.
 
 == Diophantus' points as sections <sec-sections>
 
-On a single curve $X_a$, Diophantus' construction gives one point. On the families of §1, the point becomes a
-section, and that shows more of its structure.
+On a single curve $X_a$, Diophantus' construction gives one point. On its families (@sec-families) the point
+becomes a section, and that shows more of its structure.
 
 *The given number (F1).* As $a$ varies, the curves $X_a$ form a surface over the $a$-line. The given number
 appears linearly, so the surface is rational, and the Weierstrass models above make it a rational elliptic
@@ -697,127 +843,5 @@ method: from a first value that makes a side negative, derive a fresh value that
 In the genus-one problems, Diophantus' point lies in the subgroup generated by the degenerate points, and it has
 infinite order. Its multiples are level M. On (F1) the degenerate sections generate the whole Mordell--Weil
 group (@sec-sections). On (F2) the solutions of VI.6, VI.8 and VI.10 are restrictions of one section.
-
-= Series of problems <sec-series>
-
-This section reads the series (F2) among the problems of §§2--4 as families. In most of them only a sign varies.
-Then rescaling the unknowns identifies the members (inventory, Lemma 3.1), so the family view compares
-Diophantus' solutions of the members on one surface. The question is whether they are one construction. The
-series VI.6--11 is in @sec-sections.
-
-== The sign pairs of Book II <sec-series-II>
-
-_II.20 and II.21._ The family is $A^2 + epsilon B = u^2$, $B^2 + epsilon A = v^2$. Put $u - A = lambda$ and
-$v - B = nu$; then two linear equations give $A$ and $B$. This map $Phi_epsilon (lambda, nu)$ is birational for
-every $epsilon$, with inverse $(u - A, v - B)$ (Comp.). In terms of it (Comp.):
-- II.20 is $Phi_1 (lambda, mu - lambda^2)$;
-- II.21 at level T is $Phi_(-1) (-lambda, nu - lambda^2)$;
-- II.21 at level L is $Phi_(-1)$ on the line $lambda = -1$.
-
-In both problems Diophantus' first step is the same conic, $u - A = epsilon$. In II.20 his second step leaves
-$lambda$ free. In II.21 his second step, a line through a point, needs $lambda = epsilon$, which is why the
-literal reading keeps it. So the two solutions are one construction, and the level-T reading of II.21 is the
-whole of it.
-
-_II.22 and II.23._ The family is $A^2 + epsilon (A + B) = u^2$, $B^2 + epsilon (A + B) = v^2$, and again
-$Phi_epsilon$ is given by $u - A = lambda$ and $v - B = nu$, birational for every $epsilon$ (Comp.). II.22 is
-$Phi_1 (lambda, mu - lambda^2)$, and II.23 is $Phi_(-1) (mu, -lambda)$ (Comp.). In II.23 Diophantus starts from
-the other condition, but the map is the same.
-
-_II.24 and II.25._ The family is $(A + B)^2 + epsilon A = u^2$, $(A + B)^2 + epsilon B = v^2$. Here
-$Phi_epsilon (s, t)$ is given by $u = s (A + B)$ and $v = t (A + B)$. II.24 is $Phi_1$, and II.25 is $Phi_(-1)$
-(Comp.).
-
-So each pair of Book II is one construction.
-
-== VI.3, VI.4 and VI.5 <sec-series-VI3>
-
-All three problems lie in the family (F1) $"area" + d = u^2$, over the $d$-line:
-- negating the triangle keeps its area, so VI.4 ($"area" - a = u^2$) is the member $d = -a$;
-- negating one leg changes the sign of the area, so VI.5 ($a - "area" = u^2$) is the member $d = a$, with
-  one leg negated.
-
-Diophantus' three maps (level R) are one map, with the same parameters (Comp.): the map of VI.4 is that of
-VI.3 at $a |-> -a$ with the triangle negated, and the map of VI.5 is that of VI.3 with one leg negated. This explains his
-$N = 1\/m + c m$ in VI.5 against $N = m + c\/m$ in VI.3: the leg $m^2 - 1\/m^2$ changes sign under
-$m |-> 1\/m$.
-
-At level L, his number $c$ (10, 3 or 5) is kept. Then the map exists only where $2 a c$ is a square, that is,
-over one square class of $a$: a base change of the $d$-line, the family form of the failure recorded in
-@sec-VI3.
-
-== VI.12 and VI.13, VI.14 and VI.15 <sec-series-VI12>
-
-_VI.12 and VI.13._ Negating the triangle maps one surface to the other, and Diophantus' map for VI.13 is his map
-for VI.12, negated, with the same parameter $kappa$ (Comp.). The sign of $m^2 - 6$ decides which member a value
-of $kappa$ serves with positive numbers.
-
-_VI.14 and VI.15._ Negation identifies these two as well. Write $Phi(kappa, k)$ for VI.14 at level T, the Lemma
-to VI.15 on the conic $z^2 h p - A p (h - p) = sq$ through the known point $z_0 = kappa (kappa^2 - 1)$. Then
-(Comp.):
-- VI.15 at level L is $Phi$, negated;
-- VI.14 at level L is the limit $k -> infinity$ of $Phi$: the known point itself.
-
-So the two problems are one construction, and positivity splits it. The scale is $x = p\/(A - z^2)$ in VI.14 and
-$p\/(z^2 - A)$ in VI.15, so VI.14 needs $z^2 < A$ and VI.15 needs $z^2 > A$. At Diophantus' $kappa = 2$ the known
-point has $z_0^2 = 36 < 60 = A$. It serves VI.14 directly but not VI.15, and that is exactly why VI.15 needs the
-Lemma.
-
-== IV.26 and IV.27 <sec-series-IV26>
-
-The family is $A B + epsilon A = u^3$, $A B + epsilon B = v^3$. Its two members are isomorphic in two ways: by
-negation, and by the translation $tau(A, B) = (A + 1, B + 1)$. The translation maps $X_1$ to $X_(-1)$, since
-$(A + 1)(B + 1) - (A + 1) = A B + B$ (Comp.).
-
-The construction $C_epsilon$ of IV.26 ($A = m^3 x$, $B = x^2 - epsilon$, $A B + epsilon B = (m x - 1)^3$) works
-in both members:
-- At $epsilon = -1$ it is exactly Diophantus' first attempt in IV.27, "$8x$ and $x^2 + 1$". He abandons it as
-  "impossible", because at $m = 2$ it gives $x = -2\/11$.
-- But $A - 1 = -(m^2 - 1)^3\/(3m^2 - 1)$, so for $1\/sqrt(3) < m < 1$ all the numbers and both cubes are
-  positive. For example, $m = 4\/5$ gives $A = 15104\/14375$ and $B = 68921\/13225$, with cubes
-  $(944\/575)^3$ and $(369\/575)^3$ (Comp.).
-- His actual solution of IV.27 is $tau$ of his solution of IV.26, for every $m$ (Comp.):
-  $125\/13 = 112\/13 + 1$ and $196\/169 = 27\/169 + 1$.
-
-So IV.27 is one construction with IV.26, through $tau$ and not through the sign. The construction carried over
-by the sign, which he discarded, works for other values of $m$.
-
-== VI.17--VI.22 <sec-series-VI17>
-
-As in VI.6--11, the linear form $L$ varies, and there are two families:
-- $A + L = sq$ and $P = "cube"$, containing VI.17 ($L = h$), VI.19 ($L$ a leg) and VI.22 ($L = P$);
-- $A + L = "cube"$ and $P = sq$, containing VI.18, VI.20 and VI.21, with the same three forms.
-
-The exponents cannot vary, so VI.17 and VI.18 are not members of one family. Diophantus' devices are tied to
-$L$:
-- _D1_ (VI.17, VI.18): legs $2$ and $x$, so that the area is $x$, and the hypotenuse is the power minus $x$.
-  The perimeter is then the power plus $2$. This needs $L = h$: otherwise the hypotenuse is not free to
-  choose, or $x$ does not cancel in $P$.
-- _D2_ (VI.19, VI.20): the triangle from the odd number $2x + 1$, divided by $x + 1$. Then $A + p = 2x + 1$ and
-  $P = 2(2x + 1)$. For the other leg, for $h$ and for $P$, $A + L$ is not linear in $x$ (Comp.).
-- _D3_ (VI.21): the triangle from $x, 1$, with the perimeter made a square, $x = 2\/(m^2 - 2)$. Then
-  $A + P = 2m^4\/(m^2 - 2)^3$, a cube when $2m$ is one. For the other forms the cube condition becomes a
-  cube times $f(m)$, with $f$ squarefree of degree 3, 4 or 6, a curve of positive genus (Comp.).
-- _D4_ (VI.22): $P = 64$, then the area: it uses only $A$ and $P$, so it needs $L = P$.
-
-So, unlike VI.6--11, his devices do not carry over within a family: each uses a feature of its own $L$. The
-pairing of the series is by device, across the swap of square and cube. VI.17 and VI.18 share D1, and VI.19
-and VI.20 share D2 (one family of triangles, then different conditions on it). VI.21 and VI.22 use different
-devices.
-
-== Summary for the series <sec-series-summary>
-
-#table(columns: (auto, auto, auto), stroke: 0.4pt + luma(170), inset: 4pt,
-  [*Series*], [*Family*], [*Diophantus' solutions*],
-  [II.20, II.21], [sign $epsilon$], [one construction; II.21 at L is the slice $lambda = epsilon$],
-  [II.22, II.23], [sign $epsilon$], [one construction],
-  [II.24, II.25], [sign $epsilon$], [one construction],
-  [VI.3, VI.4, VI.5], [(F1), with the triangle or a leg negated], [one construction; at L a base change],
-  [VI.6--VI.11], [the linear form, and $a$], [one section (@sec-sections)],
-  [VI.12, VI.13], [sign], [one construction],
-  [VI.14, VI.15], [sign], [one construction; positivity splits it (and forces the Lemma in VI.15)],
-  [IV.26, IV.27], [sign; also the translation $tau$], [one construction through $tau$; the discarded attempt works for $1\/sqrt(3) < m < 1$],
-  [VI.17--VI.22], [the linear form; squares and cubes swapped], [no common construction; devices shared across the swap],
-)
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
