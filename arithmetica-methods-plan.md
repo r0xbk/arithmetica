@@ -223,6 +223,66 @@ Each sign pair is one construction on its family, and so is VI.3-5. VI.17-22 are
 | IV.26/IV.27 | sign; translation τ(A, B) = (A + 1, B + 1) | IV.27 = τ(IV.26); IV.26's construction at ε = −1 is IV.27's discarded first attempt, positive for 1/√3 < m < 1 |
 | VI.17-VI.22 | linear form L, two families (□/cube swapped) | devices tied to L (D1: h, D2: a leg, D3/D4: P); no common construction; shared devices across the swap |
 
+## The rest of the Arithmetica (batches 6-10)
+
+The inventory has 197 rows (Books I-VI, with the lemmas). Batches 1-5 and the preprint cover the 86 rows whose
+geometry needed an argument. The other **111** are all marked "el." in the inventory: their varieties are points,
+lines, conics, quadrics or other obviously rational varieties. For these, which points Diophantus gets is usually
+easy, so the plan is to be quick where the answer is routine, and to let the families do the work:
+
+- **Points** (dimension 0) become sections over the space of their given numbers (F1). The questions are where the
+  section is defined (the *diorismoi*: a base change or a subvariety of the base, i.e. failure in the family sense)
+  and where its numbers are positive.
+- **Lines, conics, quadrics**: is the construction birational (a free parameter by rule (i) or (ii)), or does
+  Diophantus fix the parameter and get a single point? A conic needs a known point; which one he uses, and
+  whether his parametrization reaches all of it, is the content.
+- **Series** (F2): most of these problems come in series (sign pairs, "as before"), which are read as one family
+  from the start.
+
+Write-up: one compact table per series (problem, construction in a line, free parameters, outcome at L, family /
+diorismos, Comp.), and prose only for the cases that teach something. gp checks as before (`report()`); Heath's
+page images wherever the OCR garbles numbers.
+
+Batches by book, in Heath's order; the note gets sections by geometry (points; lines and conics; quadrics and other
+rational varieties), each organized by series.
+
+### Batch 6: Book I (39) ☐
+
+I.1-39: linear and quadratic problems, points except for the "line through 0" problems I.22-25 and the conic
+I.14. The point of this batch is (F1): each solution as a rational section in the given numbers, and its
+*diorismoi* (I.5, I.6, I.27, I.28, I.30, ...) as the locus where it exists or is positive.
+
+### Batch 7: Book II, the elementary part (23) ☐
+
+II.1-19 and II.26-29: conics (II.8 "divide a square into two squares", II.9, II.10, ...), lines (II.2, II.5,
+II.17), points (II.6, II.18), the conic II.19, the quadric surfaces II.14, II.15, and the rational surfaces
+II.28, II.29. Series to read as families include II.14/II.15, II.26/II.27, II.28/II.29, and the opening pairs.
+
+### Batch 8: Books III and IV, the elementary part (33) ☐
+
+- Quadrics: III.5-9, III.20, III.21, IV.29, IV.30.
+- Book IV:
+  - quadratics and conics: IV.1-5, and the series IV.8-12 (conics x² ± xy + y² = 1);
+  - IV.14, IV.15, IV.21, IV.31, IV.33;
+  - the lemmas and problems IV.34-36 (points that are rational only under a condition: a diorismos), IV.37;
+  - IV.39, IV.40.
+
+### Batch 9: Books V and VI, the elementary part (16) ☐
+
+- V.9-14: the series with Diophantus' own arithmetic conditions (V.9: 2a + 1 a sum of two squares; V.11:
+  a != 8n + 2), quadric surfaces and a quadric threefold.
+- Lemma I to V.7, V.18-20, and V.30 (the wine problem, with inequalities).
+- VI.1, VI.2, Lemma II to VI.12, Lemma to VI.15, VI.16.
+
+### Batch 10: loose ends (optional) ☐
+
+- Rationality over Q where Diophantus gives degree 2 or 4: IV.32, VI.3-5, VI.14, VI.15.
+- Level T where it was not examined: VI.17 (another method for s² + 2 = c³), the curves of Batch 4 (other quartic
+  substitutions), and the levels R/T that Batch 5 skipped.
+- The Mordell-Weil group of the VI.6-11 family over its three-dimensional base.
+- A systematic positivity pass over all batches.
+- The Arabic books (Sesiano's edition) are not in `sources/`, and are out of scope unless the author wants them.
+
 ## Open questions (for the author)
 
 - **Which level counts?** When Diophantus' specific value is exactly what makes his next step work (II.21,
