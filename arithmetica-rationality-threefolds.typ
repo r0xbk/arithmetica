@@ -228,8 +228,9 @@ _Residues_ (Comp.):
 )
 
 So $delta = 1 + 1 + 2 = 4$. By Proposition 1(b) of the companion note, $Sigma$ is not rational over $QQ$ ($Sigma$ has the
-rational point $T$). That does not yet decide IV.7: a non-rational surface can become rational after multiplying by a
-line. The Brauer group decides it.
+rational point $T$). That does not yet decide IV.7, because rationality of surfaces is not a stable property: some non-rational
+surfaces become rational after multiplying by a projective space (`arithmetica-stable-rationality.typ`; whether a line
+can suffice is not known). The Brauer group decides it.
 
 == The Brauer class
 
