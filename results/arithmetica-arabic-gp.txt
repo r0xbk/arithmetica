@@ -111,4 +111,16 @@ V.10      answer [15, 5] for [a, m] = [10, 65/8]: a solution
 V.11      answer [6, 2] for [a, m] = [4, 28]: a solution
 V.12      answer [6, 2] for [a, m] = [8, 52]: a solution
 
+== Part D: the curves of VI.11 and VI.17
+VI.11     (x^3 + x^6 - s^2)(1/u, Y/u^3) * u^6 = u^3 + (-Y^2 + 1)
+VI.11     E: Y^2 = u^3 + 1, conductor 36, rank bounds [0, 0] (2-descent), torsion [6, [6]]
+VI.11     E(Q) = multiples of [2, 3]: [[2, 3], [0, 1], [-1, 0], [0, -1], [2, -3], [0]]
+VI.11     the cubes c = (1/u)^3 for u != 0: [-1, 1/8, "-"]
+VI.11     Diophantus' (k, c) = (3, 2) with k^2 - 1 = c^3 is the point [2, 3] of order 6
+VI.17     y^2 = x^6 + x^2 + 1: disc [-1, 1; 2, 6; 31, 2], so genus 2
+VI.17     E_a: Y^2 = u^3 + u + 1 (u = x^2): conductor 496, rank [1, 1], torsion 1, generator [0, 1]
+VI.17     E_b: Y^2 = v^3 + v^2 + 1 (v = 1/x^2, Y = y/x^3): conductor 248, rank [1, 1], torsion 1, generator [0, 1]
+VI.17     Diophantus' x = 1/2: (1/4, 9/8) = [-2] * [0, 1] on E_a, (4, 9) = [-3] * [0, 1] on E_b
+VI.17     x with y^2 = f(x) rational, |num| <= 1000, den <= 300: [0, -1/2, 1/2] (Evidence)
+
 Failures: 0

@@ -6,6 +6,7 @@
 \\         F(phi) = 0 identically and psi(phi) = id, with the given numbers kept symbolic.
 \\ Part B. Diophantus' answers: they satisfy the equations; the parameters (t, s, ...) that give them.
 \\ Part C. The determinate problems IV.15, IV.17-22, V.7-12: the points and the diorismoi.
+\\ Part D. The curves of VI.11 (elliptic, rank 0) and VI.17 (genus 2).
 
 nfail = 0;
 \\ F: equations (vector), X: unknowns, T: parameters, P: X as functions of T, I: T as functions of X
@@ -254,6 +255,48 @@ pt(name, F, X, V, G) =
   pt("V.10", [x - y - a, x^3 - y^3 - m*(x + y)^2], [x, y], [15, 5], [[a, m], [10, 65/8]]);
   pt("V.11", [x - y - a, x^3 + y^3 - m*(x + y)], [x, y], [6, 2], [[a, m], [4, 28]]);
   pt("V.12", [x + y - a, x^3 - y^3 - m*(x - y)], [x, y], [6, 2], [[a, m], [8, 52]]);
+}
+
+print("\n== Part D: the curves of VI.11 and VI.17");
+{
+  my(E, T, G, E1, E2, r1, r2, P1, P2, pts, f, n1, n2);
+  \\ VI.11: a cube c = x^3 with c + c^2 = s^2. The map (x, s) -> (u, Y) = (1/x, s/x^3) is
+  \\ birational onto E: Y^2 = u^3 + 1, with inverse (u, Y) -> (1/u, Y/u^3).
+  f = substvec(x^3 + x^6 - s^2, [x, s], [1/u, Y/u^3]) * u^6;
+  printf("VI.11     (x^3 + x^6 - s^2)(1/u, Y/u^3) * u^6 = %s\n", f);
+  if (f != u^3 + 1 - Y^2, nfail++);
+  E = ellinit([0, 0, 0, 0, 1]);
+  printf("VI.11     E: Y^2 = u^3 + 1, conductor %s, rank bounds %s (2-descent), torsion %s\n",
+         ellglobalred(E)[1], ellrank(E)[1..2], elltors(E)[1..2]);
+  if (ellrank(E)[2] != 0, nfail++);
+  G = elltors(E)[3][1];
+  T = vector(6, k, ellmul(E, G, k));
+  printf("VI.11     E(Q) = multiples of %s: %s\n", G, T);
+  printf("VI.11     the cubes c = (1/u)^3 for u != 0: %s\n",
+         Set(vector(6, k, if(#T[k] == 2 && T[k][1] != 0, (1/T[k][1])^3, "-"))));
+  \\ Diophantus: side of the square 3 Cubes, because 3^2 - 1 = 8 = 2^3: the point (u, Y) = (2, 3)
+  printf("VI.11     Diophantus' (k, c) = (3, 2) with k^2 - 1 = c^3 is the point %s of order %s\n",
+         [2, 3], ellorder(E, [2, 3]));
+  \\ VI.17: the squares x^2, x^4, x^8 with x^2 + x^4 + x^8 = s^2; y = s/x
+  f = x^6 + x^2 + 1;
+  printf("VI.17     y^2 = %s: disc %s, so genus 2\n", f, factor(poldisc(f)));
+  E1 = ellinit([0, 0, 0, 1, 1]); E2 = ellinit([0, 1, 0, 0, 1]);
+  r1 = ellrank(E1); r2 = ellrank(E2);
+  P1 = ellsaturation(E1, r1[4], 100)[1]; P2 = ellsaturation(E2, r2[4], 100)[1];
+  printf("VI.17     E_a: Y^2 = u^3 + u + 1 (u = x^2): conductor %s, rank %s, torsion %s, generator %s\n",
+         ellglobalred(E1)[1], r1[1..2], elltors(E1)[1], P1);
+  printf("VI.17     E_b: Y^2 = v^3 + v^2 + 1 (v = 1/x^2, Y = y/x^3): conductor %s, rank %s, torsion %s, generator %s\n",
+         ellglobalred(E2)[1], r2[1..2], elltors(E2)[1], P2);
+  n1 = [n | n <- [-12..12], ellmul(E1, P1, n) == [1/4, 9/8]];
+  n2 = [n | n <- [-12..12], ellmul(E2, P2, n) == [4, 9]];
+  printf("VI.17     Diophantus' x = 1/2: (1/4, 9/8) = %s * %s on E_a, (4, 9) = %s * %s on E_b\n",
+         n1, P1, n2, P2);
+  \\ Evidence only: the known points are all the points of small height (completeness: Wetherell,
+  \\ Flynn-Wetherell, Tho)
+  pts = List();
+  for (d = 1, 300, for (m = -1000, 1000,
+    if (gcd(m, d) == 1 && issquare(m^6 + m^2*d^4 + d^6), listput(pts, m/d))));
+  printf("VI.17     x with y^2 = f(x) rational, |num| <= 1000, den <= 300: %s (Evidence)\n", Vec(pts));
 }
 
 print("\nFailures: ", nfail);

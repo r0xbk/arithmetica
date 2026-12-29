@@ -11,7 +11,12 @@ equations, and the algebro-geometric type of the variety it defines.
   `results/arithmetica-arabic-gp.txt`. All 50 parametrizations and all of Diophantus' answers check.
   Corrections to the first pass below: IV.15 and IV.17–22 are determinate (finite sets with a
   *diorismos*), not curves. V.11 and V.12 have an extra degenerate point (x = −y, resp. x = y).
-- Next: step 2 (VI.11, VI.17).
+- Step 2 (VI.11, VI.17) is done: §3 of the note, Part D of the gp file. VI.17's curve is a known
+  example: Wetherell (thesis, Berkeley 1997), Flynn–Wetherell (Manuscripta Math. 100 (1999),
+  519–533) and Tho (Indian J. Pure Appl. Math. 54 (2023), 760–765) proved
+  C(Q) = {∞±, (0, ±1), (±1/2, ±9/8)}. So Diophantus' answer is the only nontrivial solution.
+  In VI.11, Diophantus' auxiliary condition k² − 1 = cube is the Weierstrass equation of the curve.
+- Next: step 3 (V.13–16, the cubic surfaces).
 
 ## Question
 
@@ -110,9 +115,8 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
    (disc = −2⁶·31²). Its Jacobian is isogenous to E₁ × E₂, with E₁: y² = u³ + u + 1 (u = x²,
    N = 496) and E₂: y² = v³ + v² + 1 (v = 1/x², N = 248), both of rank 1. So the rank is 2, equal
    to the genus, and classical Chabauty does not apply. Known points: x = 0, ±1/2 (Diophantus'
-   x² = 1/4) and two at infinity. A search with |num| ≤ 1200, den ≤ 400 finds no others
-   (Evidence). To decide: look the curve up in the LMFDB, or prove completeness by elliptic
-   Chabauty over the cubic field of u³ + u + 1; otherwise state it as open.
+   x² = 1/4) and two at infinity. Settled in the literature (see Status): these are all.
+   The curve is not in the LMFDB (minimal discriminant −2¹⁴·31² > 10⁶).
 3. **V.13–16** (Diophantus' cubic surfaces). With y, z eliminated: V.13 u³ + v³ − 2x³ = m x² + a;
    V.14 2x³ − u³ − v³ = m x² − a; V.15 u³ − v³ = m x² − a; V.16 2x³ − u³ + v³ = m x² − a.
    - Diophantus puts u = x + α, v = x + β with α + β = m/3. These are the lines in the tangent
