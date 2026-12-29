@@ -1,0 +1,219 @@
+II.20: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [1, -2] give [3/13, 19/13]
+II.21, level L: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3] give [8/5, 11/5]
+II.21, level L: the image lies on the conic A - u = 1: yes
+II.21, level T: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
+II.21, level R: la^4 - la = s^2 is Y^2 = T^3 + 1: rank between 0 and 0, torsion [6]; la in [0, 1, -1/2, "oo"]
+II.21, level R: la = -1/2 gives A + B = -1/4, with A > 0 forcing B < -1/4
+II.22: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [1, -2] give [1/4, 5/4]
+II.23: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [1, -3] give [5/2, 7/2]
+II.24: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [2, 3] give [3/121, 8/121]
+II.25: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [1/2, 3/4] give [192/361, 112/361]
+II.30: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [2/3, 1/3] give [7/6, 91/6]
+IV.13: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational);  Diophantus' parameters [3, -1] give [3024, 5624]
+IV.32: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+IV.32: Diophantus' (n, t, la) = (6, 2, 5) give [5/3, 5/3, 8/3]
+IV.32: degree of phi 2 (exact, generic point, n symbolic)   [3 ms]
+VI.3, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+VI.3: Diophantus' (a, si, nu) = [5, 10, 5] give the triangle [48/53, 331151/31800, 332401/31800]
+VI.3, level R: degree 4 (exact, generic point, a symbolic)   [7 ms]
+VI.3, level L (a = 5): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [5] give [48/53]
+VI.4, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+VI.4: Diophantus' (a, si, nu) = [6, 6, 2] give the triangle [16/7, 4015/504, 4177/504]
+VI.4, level R: degree 4 (exact, generic point, a symbolic)   [6 ms]
+VI.4, level L (a = 6): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [16/7]
+VI.5, level R: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+VI.5: Diophantus' (a, si, ta) = [10, 10, 16] give the triangle [2/129, 13653333/275200, 40960001/825600]
+VI.5, level R: degree 4 (exact, generic point, a symbolic)   [9 ms]
+VI.5, level L (a = 10): phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [16] give [2/129]
+--- K3 surfaces ---
+III.17: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [65/224, 9/56]
+III.17: the curve is a section of the elliptic fibration v/A = t: yes
+III.18: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [9/4, 5]
+IV.18: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [1/16, 262143/4096]
+IV.26: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [112/13, 27/169]
+IV.27: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [125/13, 196/169]
+IV.28: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [91/64, 27/8]
+V.1: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+V.1: Diophantus' (a, ka) = (12, 12) give [169/4, 361/16, 130321/10816]
+V.2: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+V.2: Diophantus' (a, ka) = (20, 1) give [361/4, 41/16, 1681/23104]
+III.14: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [-5] give [9/73, 328/73]
+VI.17: Diophantus' point [2, 621/50, 629/50] lies on X: yes
+VI.17: s^2 = c^3 - 2: rank between 1 and 1, torsion []; (3, 5) on it: 1
+VI.19: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [8/5, 3]
+VI.22: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+VI.22: Diophantus' k = 2 gives the area 39424/225 and the triangle [448/25, 176/9, 5968/225]
+--- other surfaces ---
+Lemma I to VI.12: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+Lemma I to VI.12: Diophantus' x = 1 (la = oo) gives the triangle (3, 4, 5): on X
+VI.12: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3] give [16/19, 12/19]
+VI.13: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1
+VI.13: Diophantus' triangle (12/5, 16/5, 4) is on X: yes
+VI.14: m^2 h p - A p (h - p) is the square of a polynomial in ka: yes
+VI.14, level L: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [8/3, 5]
+VI.14, level T: phi lands on X: yes;  rank 2 (dim X = 2): dominant
+VI.14, level T: degree 2 (exact, generic point)
+VI.15: z0 = ka (ka^2 - 1) is a point of the conic, with square root w0 = 2*ka^4 - 2*ka^2: yes
+VI.15, level L: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  Diophantus' parameters [2, 16] give [8/77, 15/77]
+VI.15, level L: degree 2 (exact, generic point)   [2 ms]
+VI.18: Diophantus' point (legs 24121185/628864, 2) lies on X: yes
+VI.18: s^2 = c^3 + 2 has rank between 1 and 1; the tangent at (-1, 1) meets it again in [17/4, 71/8]
+VI.20: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [16/9, 7]
+VI.21: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [3/2] give [1024/217, 215055/47089]
+VI.23: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [2] give [3/4, 9/16]
+VI.24: phi lands on X: yes;  rank 1 (dim X = 2): image of dimension 1;  Diophantus' parameters [1] give [2, 2]
+IV.24: x = (6*a^2 - 8)/a^3, c = (2*a^2 - 4)/a^2 on X: yes;  at a = 6: parts [26/27, 136/27]
+IV.24: E_a = [0, 0, 0, -1, 1/4*a^2];  degenerate points on E_a: yes;  P_D = [(-2*a^2 + 4)/a^2, (-a^4 + 12*a^2 - 16)/(2*a^3)] on E_a: yes
+IV.24: P_D = ["-2 (0, -1)", "2 (a, -1)", "-1 (0, -1) + 1 (a, -1)"]
+IV.24: at a = 6: order of P_D infinite, rank between 2 and 2, torsion []
+IV.24, level R, side m x + 0: x = 1/a^3, c = -1/a^2
+IV.24, level R, side m x + 1: x = (-6*a^2 - 8)/a^3, c = (-2*a^2 - 4)/a^2
+IV.25: phi lands on X: yes;  rank 1 (dim X = 1): dominant;  inverse: verified (birational)
+IV.25: Diophantus (m, a) = (5/3, 4) gives [25/23, 27/23, 40/23]
+IV.25: A < B < C for m in (1.3949, 1.7162); Diophantus' m = 5/3 = 1.6667
+VI.6: triangle (p, b, h) = [2*a/(a + 1), a - 1, (a^2 + 1)/(a + 1)] on X: yes;  at a = 7: [7/4, 6, 25/4]
+VI.7: triangle (p, b, h) = [2*a/(a - 1), a + 1, (a^2 + 1)/(a - 1)] on X: yes;  at a = 7: [7/3, 8, 25/3]
+VI.6: E_a = [0, 1, 0, -a^2, 0];  degenerate points on E_a: yes;  P_D = [a^2, a^3] on E_a: yes
+VI.6: P_D = ["-2 (a, a)", "2 (a, -a)", "-2 (-a, a)"]
+VI.6: at a = 7: order of P_D infinite, rank between 1 and 1, torsion [2]
+VI.7: the negated triangle of VI.7 is the other root of VI.6, the point -P_D: yes
+VI.8: triangle (p, b, h) = [1/2*a - 1/2, (2*a + 2)/(a + 3), (a^2 + 2*a + 5)/(2*a + 6)] on X: yes;  at a = 6: [5/2, 14/9, 53/18]
+VI.9: triangle (p, b, h) = [(a^2 + 3*a)/(a + 1), 4*a/(a - 1), (a^3 + 2*a^2 + 5*a)/(a^2 - 1)] on X: yes;  at a = 6: [54/7, 24/5, 318/35]
+VI.8: E_a = [0, -1, 0, -a^2 - 2*a - 1, a^2 + 2*a + 1];  degenerate points on E_a: yes;  P_D = [1/4*a^2 + 1/2*a + 5/4, -1/8*a^3 - 3/8*a^2 + 1/8*a + 3/8] on E_a: yes
+VI.8: P_D = ["2 t=0,+", "2 t=1,-", "2 t=-1,-"]
+VI.8: at a = 6: order of P_D infinite, rank between 1 and 1, torsion [2, 2]
+VI.8: the degenerate points: ["t=0,+: [0, -a - 1]", "t=0,-: [1, 0]", "t=1,+: [a + 1, 0]", "t=1,-: [a + 3, 2*a + 4]", "t=-1,+: [-a - 1, 0]", "t=-1,-: [-a + 1, 2*a]", "oo+: [a^2 + 2*a + 1, -a^3 - 3*a^2 - 2*a]", "oo- (= O): [0]"]
+VI.9: the negated triangle of VI.9 is the other root of VI.8 (same t, -w): yes
+VI.10: triangle (p, b, h) = [(a^3 + 5*a^2 - 16)/(3*a^2 + 14*a + 16), (2*a + 4)/(a + 3), (a^4 + 8*a^3 + 33*a^2 + 80*a + 80)/(3*a^3 + 23*a^2 + 58*a + 48)] on X: yes;  at a = 4: [16/15, 12/7, 212/105]
+VI.11: triangle (p, b, h) = [(a^2 + 3*a)/(a + 2), (6*a^3 + 28*a^2 + 32*a)/(a^3 + 5*a^2 - 16), (a^5 + 8*a^4 + 33*a^3 + 80*a^2 + 80*a)/(a^4 + 7*a^3 + 10*a^2 - 16*a - 32)] on X: yes;  at a = 4: [14/3, 15/2, 53/6]
+VI.10: E_a = [0, 0, 0, -a^2, a^2];  degenerate points on E_a: yes;  P_D = [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (2*a^4 + 11*a^3 + 12*a^2 - 8*a)/(a^3 + 6*a^2 + 12*a + 8)] on E_a: yes
+VI.10: P_D = ["-2 (-a, a) + 1 (0, a)", "-2 (-a, a) + -1 (0, -a)", "2 (-a, -a) + 1 (0, a)"]
+VI.10: at a = 4: order of P_D infinite, rank between 1 and 1, torsion []
+VI.11: the negated triangle of VI.11 is the other root of VI.10, -P_D: yes
+VI.10, level R, base 1, signs (1, 1): the triangle from (1, -a); on E_a [1, -1] = -1 (-a, a) + 1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base 1, signs (1, -1): the triangle from (1, (a^2 + 4*a + 4)/(3*a + 8)); on E_a [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (-2*a^4 - 11*a^3 - 12*a^2 + 8*a)/(a^3 + 6*a^2 + 12*a + 8)] = 2 (-a, a) + -1 (0, a);  at a = 4: n = 9/5, at a = 5: n = 49/23
+VI.10, level R, base 1, signs (-1, 1): the triangle from (1, (a^2 + 4*a + 4)/(3*a + 8)); on E_a [(-3*a^2 - 8*a)/(a^2 + 4*a + 4), (2*a^4 + 11*a^3 + 12*a^2 - 8*a)/(a^3 + 6*a^2 + 12*a + 8)] = -2 (-a, a) + 1 (0, a);  at a = 4: n = 9/5, at a = 5: n = 49/23
+VI.10, level R, base 1, signs (-1, -1): the triangle from (1, -a); on E_a [1, 1] = 1 (-a, a) + -1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base -1, signs (1, 1): the triangle from (1, -a); on E_a [1, 1] = 1 (-a, a) + -1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+VI.10, level R, base -1, signs (1, -1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (-2*a^4 + 11*a^3 - 12*a^2 - 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = 2 (a, a) + -1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
+VI.10, level R, base -1, signs (-1, 1): the triangle from (1, (a^2 - 4*a + 4)/(3*a - 8)); on E_a [(-3*a^2 + 8*a)/(a^2 - 4*a + 4), (2*a^4 - 11*a^3 + 12*a^2 + 8*a)/(a^3 - 6*a^2 + 12*a - 8)] = -2 (a, a) + 1 (0, a);  at a = 4: n = 1, at a = 5: n = 9/7
+VI.10, level R, base -1, signs (-1, -1): the triangle from (1, -a); on E_a [1, -1] = -1 (-a, a) + 1 (a, a);  at a = 4: n = -4, at a = 5: n = -5
+IV.24: fibres ["I1 at 27*a^4 - 64", "IV* at oo"]; Euler number 12; MW rank over Qbar(a) 2
+IV.24: heights ["(0,-1): 2/3", "(0,0): 2/3", "(0,1): 2/3", "(a,-1): 2/3", "(a,0): 2/3", "(a,1): 2/3", "P_D: 8/3"]
+IV.24: Gram matrix of 2 degenerate sections [2/3, -1/3; -1/3, 2/3]; det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.6: fibres ["I4 at a", "I1 at 4*a^2 + 1", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 1
+VI.6: heights ["(a,a): 1/4", "(-a,a): 1/4", "(0,0): 0", "P_D: 1"]
+VI.6: Gram matrix of 1 degenerate sections Mat(1/4); det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.8: fibres ["I2 at a", "I2 at a + 1", "I2 at a + 2", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 1
+VI.8: heights ["T = (0,-a-1): 1/2", "(a+3,2a+4): 1/2", "(1-a,2a): 1/2", "(1,0): 0", "P_D: 2"]
+VI.8: Gram matrix of 1 degenerate sections Mat(1/2); det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+VI.10: fibres ["IV at a", "I1 at 4*a^2 - 27", "I0* at oo"]; Euler number 12; MW rank over Qbar(a) 2
+VI.10: heights ["(-a,a): 1/3", "(a,a): 1/3", "(0,a): 1/3", "P_D: 7/3"]
+VI.10: Gram matrix of 2 degenerate sections [1/3, -1/6; -1/6, 1/3]; det(T) det(L) / |torsion|^2 = 1 (1: they generate MW)
+family: R lies on the curve over Q(la, mu, nu, a): yes
+family: t_R = [(mu + nu)*la + (nu*mu + (nu^2 + a)), 1; (2*mu + 2*nu)*la + a, 1; mu + nu, -1; (2*mu + 2*nu)*la^2 + (2*mu^2 + 6*nu*mu + (4*nu^2 + a))*la + (2*nu*mu^2 + (4*nu^2 + a)*mu + (2*nu^3 + 2*a*nu)), -1]
+family: R at [0, 1, 0] is Diophantus' triangle of VI.6 (as computed above): yes
+family: R at [1, 1, 0] is Diophantus' triangle of VI.8 (as computed above): yes
+family: R at [1, 0, 1] is Diophantus' triangle of VI.10 (as computed above): yes
+leg - area = 2: Diophantus' point gives [4/3, -1, -5/3]; positive among n P_D + e T2 (1 <= n <= 6): 2 P_D + T2: [80/21, 19/20, 1649/420]
+leg - area = 3: Diophantus' point gives [3/2, -2, -5/2]; positive among n P_D + e T2 (1 <= n <= 6): 2 P_D + T2: [45/2, 26/15, 677/30]
+leg - area = 5: Diophantus' point gives [5/3, -4, -13/3]; positive among n P_D + e T2 (1 <= n <= 6): 3 P_D + T2: [221160/22001, 22231/22116, 4915568281/486574116]
+leg - area = 7: Diophantus' point gives [7/4, -6, -25/4]; positive among n P_D + e T2 (1 <= n <= 6): 4 P_D + T2: [171536121575/23826440853, 1357438744/24505160225, 4203644569035157531993/583870750694250671925]
+--- series ---
+II.20/21 family, ep symbolic: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
+II.20 is Phi_1(la, mu - la^2): yes
+II.21, level T, is Phi_-1(-la, nu - la^2): yes
+II.21, level L, is Phi_-1(-1, nu(mu)), on the conic u - A = -1 = ep: yes
+II.20: Diophantus' first step u - A = 1 = ep as well (la = 1)
+II.22/23 family, ep symbolic: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
+II.22 is Phi_1(la, mu - la^2): yes;  II.23 is Phi_-1(mu, -la): yes
+II.24/25 family, ep symbolic: phi lands on X: yes;  rank 2 (dim X = 2): dominant;  inverse: verified (birational)
+II.24 is Phi_1(s, t): yes;  II.25 is Phi_-1(s, t): yes
+III.18 negated and exchanged is III.17 at t -> -1/t: yes
+V.2 is V.1 at a -> -a (same ka): yes
+VI.3 at a -> -a is VI.4 with the triangle negated (same si, nu): yes
+VI.5 is VI.3 with the leg b negated (same si, nu): yes
+VI.13 is VI.12 negated (same ka): yes
+VI.15 (level L) is VI.14 (level T) negated: yes, and lands on X(VI.15): yes
+VI.14, level L, is VI.14 (level T) at k = oo: yes
+ka = 2: z0^2 = 36, area 60
+IV.26 is C1_1: yes;  C1_-1 lands on X_-1: yes
+IV.27: C1_-1 at Diophantus' m = 2 (his first attempt 8x, x^2 + 1) gives x = -2/11: A = -16/11, negative
+C1_-1: A - 1 = -(m^2 - 1)^3/(3m^2 - 1): yes
+C1_-1 at m = 4/5: A = 15104/14375, B = 68921/13225, AB - A = 841232384/190109375, AB - B = 50243409/190109375
+tau maps X_1 to X_-1: yes;  IV.27 is tau(IV.26), with the same m: yes
+D2: P = 4*x + 2; A + p = 2*x + 1, A + b = [x, 1; x + 1, -1; 4*x + 3, 1], A + h = [x + 1, -1; 4*x^2 + 3*x + 1, 1], A + P = [x + 1, -1; 2*x + 1, 1; 3*x + 2, 1]
+D3: A + P = 2 m^4/(m^2 - 2)^3: yes; A + (x^2 - 1) = -m^4 (m^2 - 4)/(m^2 - 2)^3: yes
+D3: A + h = (m^6 - 8*m^4 + 24*m^2 - 16)/(m^2 - 2)^3, A + 2x = (2*m^4 - 8*m^2 + 16)/(m^2 - 2)^3; squarefree: 1, 1
+--- threefolds and fourfolds ---
+II.32/33 family, ep symbolic: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+II.32: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [1, 1, -7] give [7/57, 71/57, 199/57]
+II.33, level L: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [5] give [16/9, 23/9, 37/9]
+II.33, level L, is Phi_-1(-1, -1, nu(rho)): yes
+II.33, level T (the last step of II.32): Phi_-1 is birational (above); Diophantus' first steps are u - A = v - B = -1 = ep
+II.34/35 family, ep symbolic: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+II.34: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [1/12, 1/2, 1/3] give [11/3, 4/3, 1/3]
+II.35: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [1/12, 1/2, 1/3] give [91/12, 14/3, 49/12]
+III.1, level L: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [2, -1/3] give [17/25, 34/25, 34/125]
+III.1, level T: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+III.2: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [2, 3, 4] give [3/676, 2/169, 15/676]
+III.3: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [3/4, 1/2, 1/4] give [28/289, 48/289, 60/289]
+III.4: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [1, 2, 3] give [2/289, 5/289, 10/289]
+III.10: phi lands on X: yes;  rank 3 (dim X = 3): dominant
+III.10: Diophantus' (a, f, g, ka) = (12, 6, 4, 3) give [2, 2, 1/8]
+III.11: phi lands on X: yes;  rank 3 (dim X = 3): dominant
+III.11: Diophantus' (a, f, g, ka) = (10, 10, 5, -1/2) give [451/28, 77/41, 287/44]
+III.10 (and III.11): degree 4 (exact, generic point, a symbolic); the image lies in {AB, BC squares}
+III.10, level T: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+III.11, level T: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+III.15, level T: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+III.16, level T: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational)
+III.12: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [3, 4] give [1, 7, 9]
+III.13, level R: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [1] give [5/4, 21/4, 5]
+III.13, level L: c = 2 and the split are forced, so Diophantus' point (5/4, 21/4, 5) only
+III.15, first method: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [4, 9, 28]
+III.15, second method: phi lands on X: yes;  rank 3 (dim X = 3): dominant
+III.16: phi lands on X: yes;  rank 3 (dim X = 3): dominant
+III.15: ka = 2, rho = 5, si in [-5, -3/5, 3/5, 5] give [[3/10, 21/5, 7/10], [3/10, 21/5, 7/10], [3/10, 21/5, 7/10], [3/10, 21/5, 7/10]]
+III.16: ka = 2, rho = 2, si in [-3, -1, 1, 3] give [[13/8, 7/2, 3], [13/8, 7/2, 3], [13/8, 7/2, 3], [13/8, 7/2, 3]]
+III.15 (second method): degree 2 (exact, generic point)
+IV.19: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2
+III.19: s^2 +- x_i squares: yes;  inverse t_i = b_i/(1 + p_i): verified;  so birational (level L)
+III.19: Diophantus' triangles are t = 1/2, 2/3, 4/7, 7/9: yes; his first number 714025/6792576
+IV.6: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  inverse: verified (birational);  Diophantus' parameters [3, 1, 2] give [16/7, 48/7, 64/7]
+IV.7: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [1, 1] give [5, 5, 10]
+IV.38, level R: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  Diophantus' parameters [1, 2, 1] give [17/9, 6400/81, 8/81]
+IV.38, level L: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [2, 1] give [17/9, 6400/81, 8/81]
+IV.38, level R: degree 4 (exact, generic point)
+V.27, level R: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2
+V.27, level L: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+V.27: Diophantus' (a, k, ta) = (15, 3, 1/3) give the sides [3, -1/10, -23/15]
+V.28, level R: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2
+V.28: Diophantus' (a, k, ta) = (13, 5, 1/3) give the sides [5, 13/4, 2]
+V.15, level R: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  Diophantus' parameters [1, 2, 7] give [769/78732, 18577/157464, 875/5832]
+V.15, level L: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [2, 7] give [769/78732, 18577/157464, 875/5832]
+V.17, level R: phi lands on X: yes;  rank 3 (dim X = 3): dominant;  Diophantus' parameters [1, 1, 7] give [341/4913, 854/4913, 250/4913]
+V.15, level R: degree 2 (exact, generic point)
+V.17, level R: degree 2 (exact, generic point)
+V.16: 4^3 - 3^3 = (40/91)^3 + (303/91)^3: yes; sum of the cubes 3/4; Diophantus' point on X: yes; numbers [91/729, 162707336/549353259, 185121/753571]
+IV.16: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [1] give [2817/208]
+IV.17: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+IV.20: phi lands on X: yes;  rank 2 (dim X = 4): image of dimension 2;  Diophantus' parameters [1, -4] give [1/16, 33/16, 17/4, 105/16]
+IV.22, level L: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [1, 17/3, 5/12]
+IV.22, level R: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [1, 2] give [1, 17/3, 5/12]
+IV.23: phi lands on X: yes;  rank 2 (dim X = 3): image of dimension 2;  Diophantus' parameters [1, 1] give [17/8, 1, 25/8]
+V.3: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+V.3: Diophantus' (a, rho) = (5, 13) give [2861/676, 7645/676, 5084/169]
+V.4: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+V.21 (and V.24): phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [16/9, 100/9, 4/25]
+V.22: x = 65/48, the squares [625/676, 169/100, 169/144]: product minus each a square: yes
+V.23: x = 48/65, the squares [676/625, 100/169, 144/169]: each minus the product a square: yes
+Lemma II to V.7: the three areas are equal: yes
+Lemma II to V.7: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [7/3, 7/5, 8/7]
+V.7: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1;  Diophantus' parameters [2] give [203/48, 259/48, 791/96]
+V.8: phi lands on X: yes;  rank 1 (dim X = 3): image of dimension 1
+V.8: Diophantus' rho = 2 gives [781543/255380, 781543/109520, 781543/67280]
+V.5: the Porism's numbers satisfy all conditions identically in rho: yes; Diophantus' value gives [25/9, 64/9, 196/9]
+V.6: the Porism's numbers plus 2 satisfy all conditions identically in rho: yes; Diophantus' value gives [59/25, 114/25, 246/25]
+V.5, V.6: one parameter rho, so a rational curve; the derivative of the first number in rho is nonzero: yes
+fibredeg test on II.20: degree 1
