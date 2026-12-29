@@ -5,6 +5,14 @@ Working plan for a new note, `arithmetica-arabic.typ` (with `arithmetica-arabic.
 Arabic what `arithmetica-inventory.typ` does for the six Greek books: every problem as a system of
 equations, and the algebro-geometric type of the variety it defines.
 
+## Status
+
+- Step 1 (Book IV, V.1–12) is done: `arithmetica-arabic.typ` (draft), `arithmetica-arabic.gp`,
+  `results/arithmetica-arabic-gp.txt`. All 50 parametrizations and all of Diophantus' answers check.
+  Corrections to the first pass below: IV.15 and IV.17–22 are determinate (finite sets with a
+  *diorismos*), not curves. V.11 and V.12 have an extra degenerate point (x = −y, resp. x = y).
+- Next: step 2 (VI.11, VI.17).
+
 ## Question
 
 Are the problems of the Arabic books of a much simpler geometric type than those of the Greek books
@@ -67,7 +75,8 @@ are toric.
 | IV.1–4 | x³ ± y³ = □, x² ± y² = cube | rational surfaces (lemma; C a line) |
 | IV.5–9.2 | binomial: x²y² = cube, x²y³ = □, ... | toric surfaces |
 | IV.10–13 | x³ ± m x² = □ or cube | rational plane cubics |
-| IV.14–22 | a x = cube, b x = □ or = the side of the cube, ... | rational curves (graphs) |
+| IV.14, IV.16 | a x = cube, b x = □; a x = cube, a y = its side | rational curves |
+| IV.15, IV.17–22 | a power and its side from two given multipliers | finite; *diorismos* |
 | IV.23–33, cor. | x^p ± m y^q = □ or cube, two monomials | rational surfaces (lemma; C a conic with a point) |
 | IV.34–44 | two conditions; one unknown (IV.36–39) or two | conics; rational surfaces (C: e.g. Z² + W² = 2) |
 | V.1–6 | x⁴ ± m y³ = □, x⁴ ± n y³ = □′, and with y⁹ | rational surfaces, as IV.40–44 |

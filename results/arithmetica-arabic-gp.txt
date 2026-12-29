@@ -1,0 +1,114 @@
+== Part A: Book IV and V.1-6, parametrizations and inverses (given numbers symbolic)
+IV.1      equations ok, inverse ok
+IV.2      equations ok, inverse ok
+IV.3      equations ok, inverse ok
+IV.4      equations ok, inverse ok
+IV.5      equations ok, inverse ok
+IV.6      equations ok, inverse ok
+IV.7      equations ok, inverse ok
+IV.8-9    equations ok, inverse ok
+IV.9.1    equations ok, inverse ok
+IV.9.2    equations ok, inverse ok
+IV.10     equations ok, inverse ok
+IV.11     equations ok, inverse ok
+IV.12     equations ok, inverse ok
+IV.13     equations ok, inverse ok
+IV.14     equations ok, inverse ok
+IV.16     equations ok, inverse ok
+IV.23     equations ok, inverse ok
+IV.24     equations ok, inverse ok
+IV.25     equations ok, inverse ok
+IV.26a    equations ok, inverse ok
+IV.26b    equations ok, inverse ok
+IV.27     equations ok, inverse ok
+IV.28     equations ok, inverse ok
+IV.29     equations ok, inverse ok
+IV.30     equations ok, inverse ok
+IV.31     equations ok, inverse ok
+IV.32     equations ok, inverse ok
+IV.33     equations ok, inverse ok
+IV.33v1   equations ok, inverse ok
+IV.33v2   equations ok, inverse ok
+IV.34     equations ok, inverse ok
+IV.35     equations ok, inverse ok
+IV.40     equations ok, inverse ok
+IV.41     equations ok, inverse ok
+V.1       equations ok, inverse ok
+V.2       equations ok, inverse ok
+V.3       equations ok, inverse ok
+IV.42a    equations ok, inverse ok
+IV.43     equations ok, inverse ok
+IV.44a    equations ok, inverse ok
+IV.44b    equations ok, inverse ok
+IV.42b    equations ok, inverse ok
+IV.44c    equations ok, inverse ok
+V.4       equations ok, inverse ok
+V.5       equations ok, inverse ok
+V.6       equations ok, inverse ok
+IV.36     equations ok, inverse ok
+IV.37     equations ok, inverse ok
+IV.38     equations ok, inverse ok
+IV.39     equations ok, inverse ok
+
+== Part B: Diophantus' answers (sides of the cubes and squares) and their parameters
+IV.1      answer [8, 4, 24]: on the variety, parameters [2, 6]
+IV.2      answer [14, 7, 49]: on the variety, parameters [2, 7]
+IV.3      answer [10, 5, 5]: on the variety, parameters [2, 1]
+IV.4      answer [15, 3, 6]: on the variety, parameters [5, 1/2]
+IV.5      answer [2, 4, 4]: on the variety, parameters [2, 2]
+IV.6      answer [4, 2, 16]: on the variety, parameters [2, 2]
+IV.7      answer [32, 8, 128]: on the variety, parameters [2, 32]
+IV.8-9    answer [2, 8, 64]: on the variety, parameters [4, 2]
+IV.10     answer [6, 24]: on the variety, parameters [4]
+IV.11     answer [10, 20]: on the variety, parameters [2]
+IV.12     answer [10/7, 20/7]: on the variety, parameters [2]
+IV.13     answer [8, 4]: on the variety, parameters [1/2]
+IV.14     answer [4/5, 2, 2]: on the variety, parameters [1]
+IV.16     answer [2700, 3, 30]: on the variety, parameters [3]
+IV.23     answer [27/17, 54/17, 81/17]: on the variety, parameters [1/2, 3/2]
+IV.24     answer [50/3, 25/3, 125/3]: on the variety, parameters [2, 5]
+IV.25     answer [3, 6, 45]: on the variety, parameters [2, 2]
+IV.26b    answer [20, 100, 6000]: on the variety, parameters [1/2, 5]
+IV.27     answer [4, 32, 96]: on the variety, parameters [5, 2]
+IV.28     answer [1/2, 1, 3/2]: on the variety, parameters [3/2, 1/2]
+IV.29     answer [20, 800, 960000]: on the variety, parameters [3/2, 2]
+IV.30     answer [20, 800, 320000]: on the variety, parameters [1/2, 2]
+IV.31     answer [12, 288, 41472]: on the variety, parameters [1/2, 2]
+IV.32     answer [7/3, 686/27, 16807/81]: on the variety, parameters [2, 7]
+IV.33     answer [4, 32, 256]: on the variety, parameters [1/2, 1]
+IV.34     answer [65/4, 65/2, 585/8, 455/8]: on the variety, parameters [4, 2]
+IV.35     answer [96/25, 192/25, 1344/125, 192/125]: on the variety, parameters [-2, 2]
+IV.36     answer [21, 105, 84]: on the variety, parameters [9]
+IV.37     answer [439/9, 9658/27, 10097/27]: on the variety, parameters [15]
+IV.38     answer [14, 42, 28]: on the variety, parameters [5]
+IV.39     answer [3/4, 9/8, 15/8]: on the variety, parameters [4]
+IV.44c    answer [47, 4418, 4879681, 43917129]: on the variety, parameters [5/2, 2]
+V.1       answer [98, 49, 3087, 1715]: on the variety, parameters [-1, 2]
+V.2       answer [64, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
+V.3       answer [1, 2, 2, 3]: on the variety, parameters [1/2, 1/2]
+V.4       answer [4, 32, 1536, 512]: on the variety, parameters [-1, 2]
+V.5       answer [4, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
+V.6       answer [8, 192, 20480, 28672]: on the variety, parameters [1/2, 3]
+
+== Part C: the determinate problems (finite sets) and their diorismoi
+IV.15     answer [25/16, 5/2] for [a, b] = [10, 4]: a solution
+IV.17     eliminant [a, 1; y, 2; a*y^2 - m, 1; a*y^2 + m, 1]: y^2 = +-m/a (diorismos: m a a square)
+IV.17     answer [40, 2, 20] for [a, m] = [5, 20]: a solution
+IV.18     eliminant [a, 1; y, 3; a*y^3 - m^3, 1]: y^3 = m^3/a (diorismos: a a cube)
+IV.18     answer [9/2, 3/2, 27] for [a, m] = [8, 3]: a solution
+IV.19     a x = u^3, b x = u: [u, 1; a - b*u^2, 1], so u^2 = a/b (diorismos: a b a square)
+IV.19     answer [2/5, 2] for [a, b] = [20, 5]: a solution
+IV.20     answer [2, 40] for [a, b] = [200, 5]: a solution
+IV.21     answer [3/2, 9/2] for [a, b] = [81/2, 2]: a solution
+IV.22     answer [3/2, 27/4] for [a, b] = [729/8, 2]: a solution
+V.7       x + y = a: x^3 + y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
+V.8       x - y = a: x^3 - y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
+V.9-10    d^2 = a^3/(4m - 3a);  V.11-12  d^2 = 4m - 3a^2 (and the point x + y = 0, resp. x = y)
+V.7       answer [12, 8] for [a, b] = [20, 2240]: a solution
+V.8       answer [13, 3] for [a, b] = [10, 2170]: a solution
+V.9       answer [12, 8] for [a, m] = [20, 140]: a solution
+V.10      answer [15, 5] for [a, m] = [10, 65/8]: a solution
+V.11      answer [6, 2] for [a, m] = [4, 28]: a solution
+V.12      answer [6, 2] for [a, m] = [8, 52]: a solution
+
+Failures: 0
