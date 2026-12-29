@@ -7,6 +7,9 @@
 \\ Part B. Diophantus' answers: they satisfy the equations; the parameters (t, s, ...) that give them.
 \\ Part C. The determinate problems IV.15, IV.17-22, V.7-12: the points and the diorismoi.
 \\ Part D. The curves of VI.11 (elliptic, rank 0) and VI.17 (genus 2).
+\\ Part E. The cubic surfaces V.13-16: normal form u^3 + v^3 = g(x, t), smoothness, Diophantus'
+\\         tangent-plane construction, the 27 lines over the splitting field, their Galois orbits
+\\         and the Picard rank rho over Q.
 
 nfail = 0;
 \\ F: equations (vector), X: unknowns, T: parameters, P: X as functions of T, I: T as functions of X
@@ -297,6 +300,158 @@ print("\n== Part D: the curves of VI.11 and VI.17");
   for (d = 1, 300, for (m = -1000, 1000,
     if (gcd(m, d) == 1 && issquare(m^6 + m^2*d^4 + d^6), listput(pts, m/d))));
   printf("VI.17     x with y^2 = f(x) rational, |num| <= 1000, den <= 300: %s (Evidence)\n", Vec(pts));
+}
+
+print("\n== Part E: the cubic surfaces V.13-16");
+\\ The 27 lines of S_g: u^3 + v^3 = g(x, t), for a binary cubic g without repeated factor, given
+\\ dehomogenized (t = 1; degree 2 if t divides g). With w a primitive cube root of unity and
+\\ g = c0 l1 l2 l3 (linear forms l_j = p_j x + q_j t), the lines are
+\\   u + w^i v = 0, l_j = 0                                  (9 lines), and
+\\   u + w^i v = lam_i l_sig(i)  (i = 0, 1, 2)                (18 lines),
+\\ for the 6 bijections sig and the 3 solutions of sum_i w^i lam_i l_sig(i) = 0, prod lam_i = c0.
+\\ They are computed in the splitting field K of (x^2 + x + 1) g (x^3 - disc g); the Galois group
+\\ of K acts on them. Points (u : v : x : t); a line is the row space of a 2 x 4 matrix.
+yK = varlower("yK");
+\\ reduced echelon form of a 2 x 4 matrix of rank 2 over K (so equal lines give equal matrices)
+canon(A) =
+{
+  my(B);
+  for (j1 = 1, 3, for (j2 = j1 + 1, 4,
+    B = matrix(2, 2, i, k, A[i, if (k == 1, j1, j2)]);
+    if (matdet(B) != 0, return(B^(-1) * A))));
+  error("rank < 2");
+}
+\\ returns [K, lines, intersection matrix, orbits, rho, number of failed checks]
+lines27(g) =
+{
+  my(c0 = pollead(g), D, Kpol, K, om, rts, lf, L = List(), w, n, th, lam, F, M, G, perms,
+     orb, seen, E, A, pt, bad = 0);
+  D = if (poldegree(g) == 3, poldisc(g), c0^2 * poldisc(g));
+  Kpol = subst(polredbest(nfsplitting((x^2 + x + 1) * g * (x^3 - D))), x, yK);
+  K = nfinit(Kpol);
+  om = Mod(lift(nfroots(K, x^2 + x + 1)[1]), Kpol);
+  rts = apply(r -> Mod(lift(r), Kpol), nfroots(K, g));
+  lf = vector(#rts, j, [1, -rts[j]]);
+  if (#rts == 2, lf = concat(lf, [[0, 1]]));
+  if (#lf != 3, error("g does not split in K"));
+  for (i = 0, 2, for (j = 1, 3, listput(L, canon([1, om^i, 0, 0; 0, 0, lf[j][1], lf[j][2]]))));
+  forperm(3, s,
+    w = [lf[s[2]][1]*lf[s[3]][2] - lf[s[3]][1]*lf[s[2]][2],
+         lf[s[3]][1]*lf[s[1]][2] - lf[s[1]][1]*lf[s[3]][2],
+         lf[s[1]][1]*lf[s[2]][2] - lf[s[2]][1]*lf[s[1]][2]];
+    n = c0 / (w[1] * w[2] * w[3]);
+    th = apply(r -> Mod(lift(r), Kpol), nfroots(K, x^3 - lift(n)));
+    if (#th != 3, error("the cube roots are not in K"));
+    for (k = 1, 3,
+      lam = vector(3, i, om^(1 - i) * th[k] * w[i]);
+      listput(L, canon([1, 1, -lam[1]*lf[s[1]][1], -lam[1]*lf[s[1]][2];
+                        1, om, -lam[2]*lf[s[2]][1], -lam[2]*lf[s[2]][2]]))));
+  L = Vec(L);
+  \\ each line lies on S (F vanishes on the line through two of its points), and they are distinct
+  F = u^3 + v^3 - substvec(g, [x], [x / t]) * t^3;
+  for (i = 1, 27, A = matker(L[i]); pt = A[, 1] + 'tau * A[, 2];
+    if (substvec(F, [u, v, x, t], Vec(pt)) != 0, bad++));
+  if (#Set(L) != 27, bad++);
+  \\ intersection matrix: two lines meet iff their four equations are dependent
+  M = matrix(27, 27, i, j, if (i == j, -1, matdet(matconcat([L[i]; L[j]])) == 0));
+  \\ a smooth cubic surface: each line meets exactly 10 others, and the classes span rank 7
+  for (i = 1, 27, if (vecsum(M[i, ]) != 9, bad++));
+  if (matrank(M) != 7, bad++);
+  \\ the Galois action, as permutations of the 27 lines
+  G = nfgaloisconj(K);
+  if (#G != poldegree(Kpol), bad++);
+  perms = vector(#G, k, my(sg = G[k]);
+    vector(27, i, my(B = canon(apply(e -> if (type(e) == "t_POLMOD",
+                                      Mod(lift(nfgaloisapply(K, sg, e)), Kpol), e), L[i])), j0 = 0);
+      for (j = 1, 27, if (B == L[j], j0 = j)); if (!j0, bad++); j0));
+  orb = List(); seen = vector(27);
+  for (i = 1, 27, if (!seen[i],
+    my(O = Set(vector(#perms, k, perms[k][i]))); for (k = 1, #O, seen[O[k]] = 1); listput(orb, O)));
+  orb = Vec(orb);
+  \\ rho = rank of the Galois-invariant part of Pic, spanned by the orbit sums
+  E = matrix(27, #orb, i, k, setsearch(orb[k], i) > 0);
+  [K, L, M, orb, matrank(E~ * M * E), bad]
+}
+\\ is there a Galois-stable set of at least two pairwise skew lines? (an orbit of two or more
+\\ pairwise skew lines, or two skew rational lines; contracting it gives degree >= 5)
+skewset(R) =
+{
+  my(M = R[3], O = R[4], r = [o[1] | o <- O, #o == 1], s = 0);
+  for (k = 1, #O, if (#O[k] > 1 && matrix(#O[k], #O[k], i, j, M[O[k][i], O[k][j]]) == -matid(#O[k]), s = 1));
+  for (i = 1, #r, for (j = i + 1, #r, if (M[r[i], r[j]] == 0, s = 1)));
+  s;
+}
+{
+  my(P, R, el, g, ok, f, sol, Fh, gr, P0, Q0, on, rat, sk);
+  \\ name, system (x^3 the cube, y and z the two numbers, u^3 and v^3 the cubes), y and z from the
+  \\ first two equations, the sign change to the normal form, g, Diophantus' (m, a), his side x
+  \\ and cubes u, v, his substitution (u, v) in x with a parameter al, his al, the point P0 at
+  \\ infinity of his lines
+  P = [
+    ["V.13", [x^3 + y - u^3, x^3 + z - v^3, y + z - m*x^2 - a], [u^3 - x^3, v^3 - x^3],
+     [-u, -v, -x], 2*x^3 - m*x^2 - a, [9, 30], [7/5, 17/5, 12/5], [x + al, x + m/3 - al], 2, [1, 1, 1, 0]],
+    ["V.14", [x^3 - y - u^3, x^3 - z - v^3, y + z - m*x^2 + a], [x^3 - u^3, x^3 - v^3],
+     [u, v, x], 2*x^3 - m*x^2 + a, [9, 26], [7/3, 1/3, 4/3], [x - al, x - m/3 + al], 2, [1, 1, 1, 0]],
+    ["V.15", [x^3 + y - u^3, x^3 - z - v^3, y + z - m*x^2 + a], [u^3 - x^3, x^3 - v^3],
+     [u, -v, x], m*x^2 - a, [9, 18], [3, 4, 1], [x + al, x + al - m/3], 1, [1, 1, 1, 0]],
+    ["V.16", [x^3 - y - u^3, z - x^3 - v^3, y + z - m*x^2 + a], [x^3 - u^3, x^3 + v^3],
+     [u, -v, x], 2*x^3 - m*x^2 + a, [9, 16], [5/3, 2/3, 1/3], [x - al, m/3 - al - x], 1, [1, -1, 1, 0]]];
+  for (k = 1, 4,
+    my(nm = P[k][1], S = P[k][2], yz = P[k][3], sg = P[k][4], gk = P[k][5], ma = P[k][6], V = P[k][7]);
+    \\ eliminate y, z; the sign change gives +-(u^3 + v^3 - g)
+    el = substvec(S[3], [y, z], yz);
+    f = substvec(el, [u, v, x], sg) / (u^3 + v^3 - gk);
+    ok = (f == 1 || f == -1);
+    printf("%-9s eliminated: %s = 0; with (u, v, x) -> %s: u^3 + v^3 = %s  %s\n", nm, el, sg, gk,
+           if (ok, "ok", "FAIL"));
+    if (!ok, nfail++);
+    \\ smoothness: the binary cubic g(x, t) has no repeated factor iff its discriminant is nonzero
+    f = if (poldegree(gk, x) == 3, poldisc(gk, x), pollead(gk, x)^2 * poldisc(gk, x));
+    printf("%-9s disc g = %s, factors %s; for (m, a) = %s: %s, so S is smooth\n", nm, f,
+           factor(f)[, 1]~, ma, substvec(f, [m, a], ma));
+    if (substvec(f, [m, a], ma) == 0, nfail++);
+    \\ Diophantus' answer, with y and z
+    pt(nm, S, [x, y, z, u, v], concat(V[1], concat(substvec(yz, [x, u, v], V), V[2..3])), [[m, a], ma]);
+    \\ his substitution: the x^3 and x^2 terms cancel, leaving a linear equation for x
+    f = substvec(el, [u, v], P[k][8]);
+    sol = -polcoef(f, 0, x) / polcoef(f, 1, x);
+    ok = (poldegree(f, x) == 1) && (substvec(sol, [m, a, al], concat(ma, P[k][9])) == V[1]);
+    printf("%-9s (u, v) = %s: linear in x, x = %s; al = %s gives x = %s  %s\n", nm, P[k][8], sol,
+           P[k][9], substvec(sol, [m, a, al], concat(ma, P[k][9])), if (ok, "ok", "FAIL"));
+    if (!ok, nfail++);
+    \\ his lines all pass through P0 at infinity and lie in the tangent plane to S at P0
+    Fh = substvec(el, [x, u, v], [x/t, u/t, v/t]) * t^3;
+    P0 = P[k][10];
+    gr = substvec([deriv(Fh, u), deriv(Fh, v), deriv(Fh, x), deriv(Fh, t)], [u, v, x, t], P0);
+    Q0 = concat(substvec(P[k][8], [x], [0]), [0, 1]);
+    ok = (substvec(Fh, [u, v, x, t], P0) == 0) && (gr * Q0~ == 0);
+    printf("%-9s P0 = %s on S, tangent plane %s . (u, v, x, t) = 0 contains the lines  %s\n", nm, P0, gr,
+           if (ok, "ok", "FAIL"));
+    if (!ok, nfail++);
+    \\ the 27 lines for Diophantus' numbers
+    g = substvec(gk, [m, a], ma);
+    R = lines27(g);
+    nfail += R[6];
+    printf("%-9s 27 lines over K of degree %s: on S, distinct, 10 meeting each, rank 7: %s\n", nm,
+           poldegree(R[1].pol), if (R[6] == 0, "ok", "FAIL"));
+    printf("%-9s Galois orbits of sizes %s, rho = %s\n", nm, apply(O -> #O, R[4]), R[5]);
+    rat = [R[2][O[1]] | O <- R[4], #O == 1];
+    printf("%-9s rational lines (rows: equations in u, v, x, t of the normal form): %s\n", nm, rat);
+    printf("%-9s a Galois-stable set of two or more pairwise skew lines: %s\n", nm,
+           if (skewset(R), "yes", "none"));
+    \\ P0 in the coordinates of the normal form, and the lines through it
+    Q0 = concat(vector(3, j, P0[j] * sg[j] / [u, v, x][j]), [P0[4]]);
+    on = [i | i <- [1..27], R[2][i] * Q0~ == 0];
+    printf("%-9s P0 = %s in the normal form; lines through it: %s\n", nm, Q0, #on));
+  \\ V.16: the rational line x = 4, u = v of its normal form is x = 4, u = w in Diophantus' terms
+  f = substvec(2*x^3 - u^3 + v^3 - m*x^2 + a, [m, a, x, v], [9, 16, 4, u]);
+  printf("V.16      2 x^3 - u^3 + w^3 - 9 x^2 + 16 at x = 4, w = u: %s (the cube 64 for every u)\n", f);
+  if (f != 0, nfail++);
+  \\ other given numbers can make the surface rational: V.15 with m = a = 2, u^3 - v^3 = 2 x^2 - 2
+  R = lines27(2*x^2 - 2);
+  nfail += R[6];
+  printf("V.15      with (m, a) = (2, 2): K of degree %s, orbits %s, rho = %s, a Galois-stable set of two or more pairwise skew lines: %s\n",
+         poldegree(R[1].pol), apply(O -> #O, R[4]), R[5], if (skewset(R), "yes", "none"));
 }
 
 print("\nFailures: ", nfail);

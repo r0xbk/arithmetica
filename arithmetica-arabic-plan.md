@@ -16,7 +16,18 @@ equations, and the algebro-geometric type of the variety it defines.
   519–533) and Tho (Indian J. Pure Appl. Math. 54 (2023), 760–765) proved
   C(Q) = {∞±, (0, ±1), (±1/2, ±9/8)}. So Diophantus' answer is the only nontrivial solution.
   In VI.11, Diophantus' auxiliary condition k² − 1 = cube is the Weierstrass equation of the curve.
-- Next: step 3 (V.13–16, the cubic surfaces).
+- Step 3 (V.13–16) is done: §4 of the note, Part E of the gp file. All four become
+  u³ + v³ = g(x, t) after sign changes (V.14 and V.16 are one family). Smooth iff g has no
+  repeated factor. The 27 lines are explicit; computed exactly over the splitting field, with
+  the Galois action: V.13, V.14 have ρ = 1; V.15, V.16 have ρ = 2 and one rational line (V.15:
+  u = v at infinity; V.16: x = 4, u = w, which gives positive solutions with the cube 64). So
+  for Diophantus' numbers none is rational over Q (Iskovskikh; for V.15/16 contract the line to a
+  minimal quartic del Pezzo), all are unirational. His substitutions are the lines through a
+  point P0 at infinity in the tangent plane there (V.13, V.14, V.16: a nodal cubic, P0 on no
+  line; V.15: P0 on the rational line, so the section is that line plus a conic, a fibre of the
+  conic bundle). The V.13 diorismos (m/3)³ < 4a is exactly positivity of x. Other given numbers
+  can give rational surfaces (V.15 with m = a = 2: lines over Q(ω), ρ = 4).
+- Next: step 4 (VI.18–21, time-boxed).
 
 ## Question
 
@@ -86,7 +97,7 @@ are toric.
 | IV.34–44 | two conditions; one unknown (IV.36–39) or two | conics; rational surfaces (C: e.g. Z² + W² = 2) |
 | V.1–6 | x⁴ ± m y³ = □, x⁴ ± n y³ = □′, and with y⁹ | rational surfaces, as IV.40–44 |
 | V.7–12 | x ± y = a, x³ ± y³ = b or m(x ∓ y)^k | finite sets; *diorismos* |
-| **V.13–16** | m x² ± a = y + z, x³ ± y and ±(x³ − z) cubes | **cubic surfaces**, e.g. u³ + v³ − 2x³ = m x² + a |
+| **V.13–16** | m x² ± a = y + z, x³ ± y and ±(x³ − z) cubes | **smooth cubic surfaces**, e.g. u³ + v³ − 2x³ = m x² + a; not rational over Q (for Diophantus' numbers) |
 | VI.1–7 | cube and square with sides in a given ratio | conics |
 | VI.8–10 | product of a cube and a square ± its side = □ | rational surfaces |
 | **VI.11** | c + c² = □, c = x³ | **elliptic curve** Y² = u³ + 1 |
@@ -119,15 +130,10 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
    The curve is not in the LMFDB (minimal discriminant −2¹⁴·31² > 10⁶).
 3. **V.13–16** (Diophantus' cubic surfaces). With y, z eliminated: V.13 u³ + v³ − 2x³ = m x² + a;
    V.14 2x³ − u³ − v³ = m x² − a; V.15 u³ − v³ = m x² − a; V.16 2x³ − u³ + v³ = m x² − a.
-   - Diophantus puts u = x + α, v = x + β with α + β = m/3. These are the lines in the tangent
-     plane at the point (1 : 1 : 1 : 0) at infinity, so he parametrizes the tangent-plane section,
-     a nodal cubic curve. This is the classical construction behind the unirationality of cubic
-     surfaces.
-   - To do: certify smoothness for his values, and compute the Galois action on the 27 lines. A
-     minimal cubic surface (Picard rank 1) is not rational over Q (Segre).
-   - V.15 contains the rational line u = v, t = 0, hence a conic bundle with 5 singular fibres. Its
-     rationality is decided by Iskovskikh's criterion, as in `arithmetica-rationality.typ`.
-   - These are the Arabic counterpart of the cubic threefolds G V.15–17.
+   - Done (see Status): smooth; ρ = 1, 1, 2, 2; not rational over Q for Diophantus' numbers;
+     unirational. Diophantus parametrizes the tangent-plane section at a point at infinity.
+   - These are the Arabic counterpart of the cubic threefolds G V.15–17 (three numbers there,
+     two here).
 4. **VI.18–20**, w² = x²y²z² ± (x² + y² + z²) and the reversed sign. Its closure is a double cover
    of P³ branched along a sextic that is singular along the lines x = t = 0 and the like (a
    sextic double solid, so K = −H if the singularities are mild). It is also a conic bundle over
