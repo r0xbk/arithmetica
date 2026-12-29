@@ -40,9 +40,8 @@
 
 #v(3mm)
 
-#note[*Draft.* Done: Books IV and V, and VI.11, VI.17 and VI.18--21. Still to come: the rest of
-Book VI, Book VII, the summary and the comparison with the Greek books (working plan:
-`arithmetica-arabic-plan.md`).]
+#note[*Draft.* Done: all problems of Books IV--VII. Still to come: the summary and the comparison
+with the Greek books (working plan: `arithmetica-arabic-plan.md`).]
 
 #v(2mm)
 
@@ -54,18 +53,20 @@ six Greek books. Each problem is written as a system of equations, and the varie
 classified.
 
 The question behind the note is whether the Arabic books are of a simpler geometric type than the
-Greek ones. For Book IV and V.1--12 the answer is clear. Every problem defines a finite set, a
-rational curve or a rational surface, and every positive-dimensional one is rational over $QQ$. One
-lemma (§@sec-lemma) does almost all of the work. The exceptions found so far are four cubic
-surfaces at the end of Book V (§@sec-cubics) and, in Book VI, two curves, three threefolds and a
-surface (§@sec-curves, §@sec-vi18). The cubic surfaces V.13--16 are rational over
+Greek ones. For all but ten of the problems the type is simple: each defines a finite set or a
+variety that is rational over $QQ$ (in three cases a union of such), a curve, a surface or a
+threefold. This holds for every problem of Books IV and VII. One lemma (§@sec-lemma) and a few
+conics do almost all of the work. The exceptions are four cubic surfaces at the end of Book V
+(§@sec-cubics) and, in Book VI, two curves, three threefolds and a surface (§@sec-curves,
+§@sec-vi18). The cubic surfaces V.13--16 are rational over
 $overline(QQ)$ but, for Diophantus' numbers, not over $QQ$. In them Diophantus uses the
 tangent-plane construction behind the unirationality of cubic surfaces. In VI.11 he finds the only
 positive solution on an elliptic curve of rank 0. VI.17 is the genus-2 curve
 $y^2 = x^6 + x^2 + 1$, whose rational points Wetherell determined @wetherell @flynn-wetherell.
 VI.18--20 are one threefold up to twists, a Fano threefold with four nodes, unirational over $QQ$
 and without Brauer obstruction; whether it is rational is not decided here. VI.21 is an elliptic
-surface of Kodaira dimension 1 whose rational points are Zariski dense.
+surface of Kodaira dimension 1 whose rational points are Zariski dense. Book VII is entirely
+rational (§@sec-b7).
 
 = Conventions <sec-conv>
 
@@ -90,8 +91,10 @@ rationality over $QQ$ added where it is decided. Labels: _el._ means immediate f
 _L 2.1_ means by the lemma of §@sec-lemma. _A_, _C_, _D_, _E_ and _F_ refer to Parts A, C, D, E and
 F of `arithmetica-arabic.gp` (§@sec-repro): Part A checks a parametrization and its inverse, Part
 C the points of a determinate problem, Part D the curves of §@sec-curves, Part E the cubic
-surfaces of §@sec-cubics, and Part F the problems VI.18--21 of §@sec-vi18. _Sing_ refers to the
-Singular script `arithmetica-arabic.sing`, which finds the singular points in §@sec-vi18.
+surfaces of §@sec-cubics, Part F the problems VI.18--21 of §@sec-vi18, and Part G the
+parametrizations and answers for the rest of Book VI and for Book VII. _Sing_ refers to the
+Singular script `arithmetica-arabic.sing`, which finds the singular points in §@sec-vi18 and for
+VII.17.
 _Evidence_ is support
 that is not a proof, such as a search for points of small height. A _diorismos_ is a condition that Diophantus
 states on the given numbers for a solution to exist.
@@ -564,6 +567,103 @@ $x = y$) is a degenerate solution, which the text does not consider.
 V.13--16 define cubic surfaces (§@sec-cubics). Their types are for Diophantus' numbers, and other
 given numbers can change them.
 
+= Book VI <sec-b6>
+
+In VI.1--10 the cube is $x^3$ and the square is $y^2$; in VI.12--16 the two squares are
+$x^2 > y^2$. "Rational" means rational over $QQ$. The problems are on @co, pp. 392--413.
+
+#bk(
+  [VI.1], [a cube and a square, sides in ratio $m$; the sum of their squares a square], [$x = m y$, $x^6 + y^4 = z^2$], [rational curve: conic $W^2 = m^6 y^2 + 1$, $W = z\/y^2$], [el., G],
+  [VI.2], [the same, the difference], [$x = m y$, $x^6 - y^4 = z^2$], [rational curve: $W^2 = m^6 y^2 - 1$], [el., G],
+  [VI.3], [the same, the other difference], [$x = m y$, $y^4 - x^6 = z^2$], [rational curve: $W^2 = 1 - m^6 y^2$], [el., G],
+  [VI.4], [sides in ratio $m$; the square of the cube plus their product a square], [$x = m y$, $x^6 + x^3 y^2 = z^2$], [rational curve: $W^2 = m^6 y^2 + m^3 y$], [el., G],
+  [VI.5], [equal sides; their product plus the square of the square], [$x = y$, $x^5 + x^4 = z^2$], [rational curve: $W^2 = x + 1$, $W = z\/x^2$], [el., G],
+  [VI.6], [equal sides; the product minus the square of the cube], [$x = y$, $x^5 - x^6 = z^2$], [rational curve: $W^2 = x - x^2$], [el., G],
+  [VI.7], [equal sides; the product minus the square of the square], [$x = y$, $x^5 - x^4 = z^2$], [rational curve: $W^2 = x - 1$], [el., G],
+  [VI.8], [their product plus its side a square], [$x^3 y^2 = s^2$, $s^2 + s = t^2$], [rational surface: $x = u^2$, $y = s\/u^3$, conic $s^2 + s = t^2$], [el., G],
+  [VI.9], [the product minus its side], [$x^3 y^2 = s^2$, $s^2 - s = t^2$], [as VI.8], [el., G],
+  [VI.10], [the side minus the product], [$x^3 y^2 = s^2$, $s - s^2 = t^2$], [as VI.8], [el., G],
+  [VI.11], [a cube plus its square a square], [$x^6 + x^3 = s^2$], [elliptic curve $Y^2 = u^3 + 1$, rank 0 (§@sec-curves)], [§@sec-curves, D],
+  [VI.12], [two squares; the greater divided by the smaller, added to either, a square], [$x^2 + x^2\/y^2 = z^2$, $y^2 + x^2\/y^2 = w^2$], [rational surface: $y^2 + 1 = (y z\/x)^2$, then a conic in $x$], [el., G],
+  [VI.13], [the quotient subtracted from either], [$x^2 - x^2\/y^2 = z^2$, $y^2 - x^2\/y^2 = w^2$], [rational surface: $y^2 - 1 = sq$], [el., G],
+  [VI.14], [either subtracted from the quotient], [$x^2\/y^2 - x^2 = z^2$, $x^2\/y^2 - y^2 = w^2$], [rational surface: $1 - y^2 = sq$], [el., G],
+  [VI.15], [the difference added to either], [$2x^2 - y^2 = z^2$ (the other condition always holds)], [rational surface; $C$: $2 - Y^2 = Z^2$, $Y = y\/x$], [L 2.1, G],
+  [VI.16], [the difference subtracted from either], [$2y^2 - x^2 = z^2$ (the other always holds)], [rational surface; $C$: $2 - X^2 = Z^2$], [L 2.1, G],
+  [VI.17], [three squares, each the side of the next; sum a square], [$x^2 + x^4 + x^8 = s^2$], [curve of genus 2 (§@sec-curves)], [§@sec-curves, D],
+  [VI.18], [three squares; their product plus their sum a square], [$w^2 = x^2 y^2 z^2 + (x^2 + y^2 + z^2)$], [Fano threefold with four nodes; unirational; rationality open (§@sec-vi18)], [§@sec-vi18, F],
+  [VI.19], [the product minus the sum], [$w^2 = x^2 y^2 z^2 - (x^2 + y^2 + z^2)$], [the same up to a twist], [§@sec-vi18, F],
+  [VI.20], [the sum minus the product], [$w^2 = (x^2 + y^2 + z^2) - x^2 y^2 z^2$], [the same up to a twist], [§@sec-vi18, F],
+  [VI.21], [two squares; their sum plus the square of either a square], [$x^4 + x^2 + y^2 = z^2$, $y^4 + x^2 + y^2 = w^2$], [elliptic surface of Kodaira dimension 1; rational points dense (§@sec-vi18)], [§@sec-vi18, F],
+  [VI.22], [two squares; sum a square, product a cube], [$x^2 + y^2 = z^2$, $x^2 y^2 = u^3$], [rational surface; $C$: $X^2 + 1 = Z^2$, $X = x\/y$], [L 2.1, G],
+  [VI.23], [two squares; $a^2$ divided by each, the sum a square; the sum of all three a square], [$a^2\/x^2 + a^2\/y^2 = z^2$, $x^2 + y^2 + a^2 = w^2$], [rational surface: $x^2 + y^2 = s^2$, $s^2 + a^2 = w^2$, $s = x y z\/a$], [el., G],
+)
+
+*Remarks.*
+- In VI.1--7 the ratio of the sides leaves one unknown, so each problem is a curve: a conic in
+  $y$ (or $x$) and $W = z\/y^2$ with a rational point. Diophantus' ratios are $m = 2$ in VI.1--3
+  and $m = 5$ in VI.4.
+- In VI.8--10 "its side" requires the product $x^3 y^2$ to be a square, which makes the side of
+  the cube a square, $x = u^2$. Then $s = u^3 y$ is free, and the condition is a conic in
+  $(s, t)$. Diophantus takes the cube 64 in all three.
+- In VI.12--14 the first condition involves only the smaller square, so the surface is a conic
+  bundle over a rational curve, with a section. In VI.13 Diophantus first divides the smaller
+  square by the greater, notices this, and solves the problem again as stated (@co,
+  pp. 403--404). Both solutions are in Part G.
+- In VI.15 and VI.16 one of the two conditions holds for all squares, $y^2 + (x^2 - y^2) = x^2$
+  and $x^2 - (x^2 - y^2) = y^2$, so a single quadric cone remains.
+- VI.22 has two solutions in the text, $(16\/9, 256\/81)$ and $(1\/36, 4\/81)$. In VI.23 the given
+  square is $a^2 = 9$.
+
+= Book VII <sec-b7>
+
+The problems are on @co, pp. 415--434.
+
+#bk(
+  [VII.1], [three cubes, sides in ratio $m$ and $m$; product a square], [$x = m y$, $y = m z$, $x^3 y^3 z^3 = s^2$], [rational curve: $z = q^2\/m$], [el., G],
+  [VII.2], [three cubes that are squares; product a square with a square side], [$x^6 y^6 z^6 = w^4$], [two toric threefolds, $(x y z)^3 = plus.minus w^2$], [el., G],
+  [VII.3], [a square with a square side as a sum of three cubes], [$w^4 = x^3 + y^3 + z^3$], [rational threefold; $C$ a graph (weights 3, 4)], [L 2.1, G],
+  [VII.4], [a cube with a square side as a sum of three squares], [$w^6 = x^2 + y^2 + z^2$], [rational threefold; $C$: $V^2 = X^2 + Y^2 + 1$, $V = w^3\/z$], [L 2.1, G],
+  [VII.5], [a cube with a cubic side, times a cube plus times a square, a square], [$x^9 y^3 + x^9 z^2 = s^2$], [rational threefold: $y^3 + z^2 = x r^2$, $r = s\/x^5$], [el., G],
+  [VII.6], [two squares, sum a square, product $m$ times the sum], [$x^2 + y^2 = z^2$, $x^2 y^2 = m(x^2 + y^2)$], [conic $(c\/x)^2 + (c\/y)^2 = 1$ if $m = c^2$; otherwise no nonzero rational point (_diorismos_ $m = sq$)], [el., G],
+  [VII.7], [a square with a cubic side in three parts, any two adding to a square], [$x + y = p^2$, $y + z = q^2$, $z + x = r^2$, $x + y + z = w^6$], [rational threefold: $p^2 + q^2 + r^2 = 2 w^6$; $C$: $P^2 + Q^2 + 1 = 2 V^2$], [L 2.1, G],
+  [VII.8], [a square with a cubic side plus a number, and plus twice it: squares], [$x^6 + y = z^2$, $x^6 + 2y = w^2$], [rational surface; $C$: $2 Z^2 - 1 = W^2$, $Z = z\/x^3$], [L 2.1, G],
+  [VII.9], [the same, minus], [$x^6 - y = z^2$, $x^6 - 2y = w^2$], [rational surface; $C$: $2 Z^2 - 1 = W^2$], [L 2.1, G],
+  [VII.10], [plus the number and minus it], [$x^6 + y = z^2$, $x^6 - y = w^2$], [rational surface; $C$: $Z^2 + W^2 = 2$], [L 2.1, G],
+  [VII.11], [divide $a^2$ in two: $a^2$ plus one part and minus the other squares], [$x + y = a^2$, $a^2 + x = z^2$, $a^2 - y = w^2$], [conic $z^2 - w^2 = a^2$ ($x = w^2$)], [el., G],
+  [VII.12], [$a^2$ minus either part a square], [$x + y = a^2$, $a^2 - x = z^2$, $a^2 - y = w^2$], [conic $z^2 + w^2 = a^2$], [el., G],
+  [VII.13], [$a^2$ in three parts; $a^2$ plus each a square], [$x + y + z = a^2$, $a^2 + x = p^2$, $a^2 + y = q^2$, $a^2 + z = r^2$], [rational surface: the sphere $p^2 + q^2 + r^2 = 4a^2$], [el., G],
+  [VII.14], [$a^2$ minus each a square], [$x + y + z = a^2$, $a^2 - x = p^2$, ...], [rational surface: $p^2 + q^2 + r^2 = 2a^2$], [el., G],
+  [VII.15], [$a^2$ in four parts; $a^2$ minus two of them and plus the other two squares], [$w + x + y + z = a^2$, $a^2 - w = p^2$, $a^2 - x = q^2$, $a^2 + y = r^2$, $a^2 + z = s^2$], [rational threefold: the quadric $r^2 + s^2 - p^2 - q^2 = a^2$], [el., G],
+  [VII.16], [three squares in proportion; the differences squares], [$x z = y^2$, $y^2 - x^2 = p^2$, $z^2 - y^2 = q^2$], [reducible: the second condition follows from the first, $q = plus.minus y p\/x$; rational components], [el., G],
+  [VII.17], [four squares in proportion; sum a square], [$w z = x y$, $w^2 + x^2 + y^2 + z^2 = s^2$], [rational threefold: the cone over a quartic del Pezzo surface with four nodes], [L 2.1, G, Sing],
+  [VII.18], [four squares in proportion; the three differences squares], [$w z = x y$, $x^2 - w^2 = p^2$, $y^2 - x^2 = q^2$, $z^2 - y^2 = r^2$], [reducible: the third condition follows from the first, $r = plus.minus y p\/w$; rational components], [el., G],
+)
+
+*Remarks.*
+- VII.1--5 and VII.7 are about powers whose sides are powers, as "a square with a cubic side",
+  which makes the exponents grow ($w^6$, $x^9$). The equations stay weighted homogeneous or
+  linear in one unknown, and the varieties are rational. In VII.8--10 Diophantus fixes the square
+  to be $64 = (2^3)^2$; Part G parametrizes the general problem.
+- In VII.4 the three parts in the text are wrong by a factor $49\/9$ (@co, p. 418, n. 4); the
+  corrected parts are on the variety. In VII.14 the third part should be two units and
+  $166\/169$, not eleven (@co, p. 429, n. 20).
+- After VII.11 Diophantus remarks that $a^2$ cannot be divided into two parts such that $a^2$
+  plus either part is a square (@co, p. 427). He is right: the two conditions add up to
+  $z^2 + w^2 = 3a^2$, and 3 is not a sum of two rational squares (Part G).
+- VII.6 is a curve with a _diorismos_. The ratio of the product to the sum is $(x y\/z)^2$, so $m$
+  must be a square, as Diophantus says, and for $m = c^2$ the curve is a conic with rational
+  points.
+- In VII.16 and VII.18 Diophantus observes that, for squares in proportion, one difference being
+  a square implies that the other is (@co, pp. 431, 433). In the equations this is the
+  reducibility: with $w = c$, $x = d$, $y = b c$, $z = b d$, the differences
+  $x^2 - w^2 = d^2 - c^2$ and $z^2 - y^2 = b^2 (d^2 - c^2)$ differ by the square $b^2$.
+- VII.17: on $w z = x y$, a copy of $PP^1 times PP^1$, the sum of the four squares factors as
+  $(1 + b^2)(c^2 + d^2)$, so $s^2 = (1 + b^2)(c^2 + d^2)$ is a conic bundle over the $b$-line with
+  the section $(c, d) = (1, b)$. The surface has four ordinary double points, over $QQ(i)$ (Comp.
+  Sing).
+- After VII.15 Diophantus describes the same problem with eight parts, four added and four
+  subtracted; that is again a quadric with a rational point, and rational.
+
 = Reproducing <sec-repro>
 
 All files named here are in the repository #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`],
@@ -588,14 +688,18 @@ and all commands are run from its root. `gp -q -s 1G arithmetica-arabic.gp < /de
   Brauer class of the conic bundle, the eight points where their residues are nonzero, and the
   linear algebra over $FF_2$; for VI.21, the genus-1 fibration, the Jacobian $E_lambda$, its
   minimal discriminant and $chi = 3$, Diophantus' curve as a bisection, and the infinite order of
-  his point on $E_8$.
+  his point on $E_8$;
+- Part G, the rest of Book VI and Book VII: for each of the 35 positive-dimensional problems a
+  parametrization that satisfies the equations identically and an inverse, with the given numbers
+  symbolic; Diophantus' answers with their parameters; and his remark after VII.11.
 
 The output is in `results/arithmetica-arabic-gp.txt`, and its last line counts the failures (0).
 
 `Singular -q arithmetica-arabic.sing` (Singular 4.4.1, under a second) computes, with exact
 arithmetic, the singular points of the branch surface of VI.18--20 in all eight charts of
 $(PP^1)^3$, those of the quartic of the double-solid model, and those of the closure of VI.21 in
-$PP(1, 1, 1, 2, 2)$, with the type of each (Milnor number and corank, or the tangent cone). The
-output is in `results/arithmetica-arabic-sing.txt`.
+$PP(1, 1, 1, 2, 2)$, and those of the quartic del Pezzo surface of VII.17, with the type of each
+(Milnor number and corank, the Hessian, or the tangent cone). The output is in
+`results/arithmetica-arabic-sing.txt`.
 
 #bibliography("arithmetica-arabic.bib", title: "References", style: "springer-mathphys")

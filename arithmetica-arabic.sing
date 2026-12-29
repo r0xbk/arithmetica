@@ -1,5 +1,6 @@
-// arithmetica-arabic.sing: singularities of the models of VI.18-21 (Arabic books of the
-// Arithmetica, numbering of Christianidis & Oaks). Companion of arithmetica-arabic.typ, §5.
+// arithmetica-arabic.sing: singularities of the models of VI.18-21 and VII.17 (Arabic books of the
+// Arithmetica, numbering of Christianidis & Oaks). Companion of arithmetica-arabic.typ, §5 and
+// the Book VII table (VII.17).
 // Run from the repository root (Singular 4.x; tested with 4.4.1):
 //   Singular -q arithmetica-arabic.sing > results/arithmetica-arabic-sing.txt
 // Exact arithmetic over Q. A singular point is reported by its minimal associated prime;
@@ -167,4 +168,33 @@ list C5 = minAssGTZ(TC);
 for (k = 1; k <= size(C5); k++) { "     " + string(C5[k]) + ", degree " + string(mult(std(C5[k]))); }
 "   the two conics meet in: " + string(minAssGTZ(C5[1] + C5[2]));
 "   multiplicity of S there: " + string(mult(std(TC)));
+
+// ---------------------------------------------------------------------------------------
+// Part 4. VII.17: four squares w^2 : x^2 :: y^2 : z^2 with a square sum. The component w z = x y
+// is the cone over the surface D: w z = x y, w^2 + x^2 + y^2 + z^2 = s^2 in P^4, an intersection
+// of two quadrics. Expected: four singular points, of type A1 (over Q(i)).
+// ---------------------------------------------------------------------------------------
+"";
+"=== Part 4: VII.17, the quartic del Pezzo surface D in P^4 ===";
+ring R4 = 0, (w, x, y, z, s), dp;
+ideal I4 = w*z - x*y, w^2 + x^2 + y^2 + z^2 - s^2;
+ideal J4 = std(I4 + minor(jacob(I4), 2));
+"projective singular locus: dimension " + string(dim(J4) - 1) + ", degree " + string(mult(J4));
+list P4 = minAssGTZ(J4);
+for (k = 1; k <= size(P4); k++) { "   " + string(P4[k]); }
+// local type at (w : x : y : z : s) = (i : 1 : -1 : i : 0), a point of the second component; the
+// others are its images under the symmetries (w, z) <-> (z, w), x <-> y and i <-> -i. In the chart
+// x = 1 the first equation gives y = w z; translate the point to the origin and take the Hessian
+// there (over Q(i)): corank 0 means an ordinary double point
+ring R4i = (0, i), (w, z, s), dp;
+minpoly = i^2 + 1;
+poly g4 = w^2 + 1 + w^2*z^2 + z^2 - s^2;
+poly h4 = subst(subst(g4, w, w + i), z, z + i);
+matrix H4 = jacob(jacob(h4));
+int v;
+for (v = 1; v <= 3; v++) { H4 = subst(H4, var(v), 0); }
+"   at (i : 1 : -1 : i : 0), chart x = 1 (y = w z): value " + string(subst(subst(subst(h4, w, 0), z, 0), s, 0))
+  + ", gradient " + string(subst(subst(subst(jacob(h4), w, 0), z, 0), s, 0))
+  + ", corank of the Hessian " + string(3 - rank(H4));
+if (rank(H4) == 3) { "   so an ordinary double point (type A1)"; } else { "   NOT an ordinary double point"; }
 quit;

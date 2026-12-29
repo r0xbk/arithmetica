@@ -40,7 +40,16 @@ equations, and the algebro-geometric type of the variety it defines.
   Jacobian Y² = X(X + c)(X + cλ⁴), c = 1 + λ², χ = 3, fibres 2 I8 + 2 I2 + 2 I2*; so κ = 1,
   p_g = 2, q = 0. Diophantus' conic (y = 1/2) is a bisection, and his point has infinite order
   on the fibre λ = 8; with Mazur, S(Q) is Zariski dense.
-- Next: step 5 (Book VII and the rest of Book VI).
+- Step 5 (the rest of Book VI, and Book VII) is done: §8–9 of the note (tables and remarks), Part G
+  of the gp file (35 parametrizations with inverses, all of Diophantus' answers), and Part 4 of the
+  Singular script (VII.17). The first pass held. All are rational over Q: conics in VI.1–7 and
+  VII.11–12, conic bundles in VI.8–14, VI.23, quadrics in VII.13–15, the lemma in VI.15–16, VI.22,
+  VII.3–4, VII.7–10; VII.2 is toric (two components), VII.6 needs m = □ (diorismos). VII.16 and
+  VII.18 are reducible (one difference condition follows from another, as Diophantus remarks).
+  VII.17 is the cone over a quartic del Pezzo surface with 4 nodes, a conic bundle with a section.
+  Diophantus' remark after VII.11 (no division with "plus" twice) is correct: z² + w² = 3a².
+  Text slips noted by C&O: VII.4 parts (factor 49/9), VII.14 third part (2 166/169, not 11).
+- Next: step 6 (summary and comparison with the Greek books, README entry).
 
 ## Question
 

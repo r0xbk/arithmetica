@@ -187,4 +187,81 @@ VI.21     every v(disc) < 12, so minimal; sum of the Euler numbers 36 = 12 chi, 
 VI.21     his curve is a bisection: lam = 4k/(5 - k^2), x = 1/(2 lam), w = (2 + k lam)/(4 lam), on S: ok; k = 2 gives lam = 8, (m, Y) = [8, 144]
 VI.21     lam = 8: his point is [559520, 28392000] on [0, -532220, 0, -283534950400, 150902971301888000] (j agrees), of infinite order (height 1.1691): ok
 
+== Part G: the rest of Book VI and Book VII, parametrizations and Diophantus' answers
+VI.1      equations ok, inverse ok
+VI.2      equations ok, inverse ok
+VI.3      equations ok, inverse ok
+VI.4      equations ok, inverse ok
+VI.5      equations ok, inverse ok
+VI.6      equations ok, inverse ok
+VI.7      equations ok, inverse ok
+VI.8      equations ok, inverse ok
+VI.9      equations ok, inverse ok
+VI.10     equations ok, inverse ok
+VI.12     equations ok, inverse ok
+VI.13     equations ok, inverse ok
+VI.14     equations ok, inverse ok
+VI.15     equations ok, inverse ok
+VI.16     equations ok, inverse ok
+VI.22     equations ok, inverse ok
+VI.23     equations ok, inverse ok
+VII.1     equations ok, inverse ok
+VII.2     equations ok, inverse ok
+VII.3     equations ok, inverse ok
+VII.4     equations ok, inverse ok
+VII.5     equations ok, inverse ok
+VII.6     equations ok, inverse ok
+VII.7     equations ok, inverse ok
+VII.8     equations ok, inverse ok
+VII.9     equations ok, inverse ok
+VII.10    equations ok, inverse ok
+VII.11    equations ok, inverse ok
+VII.12    equations ok, inverse ok
+VII.13    equations ok, inverse ok
+VII.14    equations ok, inverse ok
+VII.15    equations ok, inverse ok
+VII.16    equations ok, inverse ok
+VII.17    equations ok, inverse ok
+VII.18    equations ok, inverse ok
+-- Diophantus' answers (sides), and the parameters above that give them
+VI.1      answer [1/3, 1/6, 5/108]: on the variety, parameters [4]
+VI.2      answer [5/12, 5/24, 25/432]: on the variety, parameters [1/3]
+VI.3      answer [1/5, 1/10, 3/500]: on the variety, parameters [-4]
+VI.4      answer [625/251, 125/251, 246093750/15813251]: on the variety, parameters [126]
+VI.5      answer [3, 18]: on the variety, parameters [2]
+VI.6      answer [1/2, 1/8]: on the variety, parameters [1]
+VI.7      answer [2, 4]: on the variety, parameters [1]
+VI.8      answer [4, 2/9, 16/9, 20/9]: on the variety, parameters [2, 5/4]
+VI.9      answer [4, 8/15, 64/15, 56/15]: on the variety, parameters [2, 7/8]
+VI.10     answer [4, 1/10, 4/5, 2/5]: on the variety, parameters [2, 1/2]
+VI.12     answer [108/25, 12/5, 117/25, 3]: on the variety, parameters [1/5, 1/3]
+VI.13     answer [20/9, 5/3, 16/9, 1]: on the variety, parameters [1/3, -1/2]
+VI.13'    answer [5/4, 15/16, 1, 9/16]: on the variety, parameters []
+VI.14     answer [116/125, 4/5, 87/125, 21/25]: on the variety, parameters [-1/2, 32/125]
+VI.15     answer [5/2, 1/2, 7/2]: on the variety, parameters [5/2, -1/2]
+VI.16     answer [7/2, 5/2, 1/2]: on the variety, parameters [5/2, -2]
+VI.22     answer [4/3, 16/9, 20/9, 16/9]: on the variety, parameters [1/2, 4/3]
+VI.22'    answer [1/6, 2/9, 5/18, 1/9]: on the variety, parameters [1/2, 2/3]
+VI.23     answer [16/5, 12/5, 25/16, 5]: on the variety, parameters [1, 1/3]
+VII.1     answer [8, 4, 2, 512]: on the variety, parameters [2]
+VII.2     answer [1/2, 2, 4, 8]: on the variety, parameters [1/2, 2, 2]
+VII.3     answer [73, 146, 292, 73]: on the variety, parameters [1/4, 1/2, 4]
+VII.4     answer [49/9, 98/9, 98/27, 7/3]: on the variety, parameters [3/5, 6/5, 7/3]
+VII.5     answer [2, 7, 7, 448]: on the variety, parameters [7, 7, 14]
+VII.6     answer [5, 15/4, 25/4]: on the variety, parameters [1/2]
+VII.7     answer [15558480, 62233920, 7973721, 8820, 8379, 4851, 21]: on the variety, parameters [9/10, 19/10, 21]
+VII.7'    answer [20480/441, 5120/441, 2624/441, 160/21, 88/21, 152/21, 2]: on the variety, parameters [1/2, 11/2, 2]
+VII.8     answer [2, 1536, 40, 56]: on the variety, parameters [2, 3/2]
+VII.9     answer [2, 1536/49, 40/7, 8/7]: on the variety, parameters [2, 3]
+VII.10    answer [2, 1536/25, 56/5, 8/5]: on the variety, parameters [2, -2]
+VII.11    answer [225/16, 175/16, 25/4, 15/4]: on the variety, parameters [5/2]
+VII.12    answer [9, 16, 4, 3]: on the variety, parameters [1/3]
+VII.13    answer [11, 7199/841, 4575/841, 6, 168/29, 160/29]: on the variety, parameters [42/29, 40/29]
+VII.14    answer [2200/169, 9, 504/169, 45/13, 4, 61/13]: on the variety, parameters [13/20, -61/20]
+VII.15    answer [575/144, 275/36, 625/144, 325/36, 55/12, 25/6, 65/12, 35/6]: on the variety, parameters [11, 10, 14]
+VII.16    answer [1, 5/4, 25/16, 3/4, 15/16]: on the variety, parameters [1, 2]
+VII.17    answer [1, 12/5, 4/3, 16/5, 13/3]: on the variety, parameters [4/3, 7/4, 16/15]
+VII.18    answer [3, 5, 13, 65/3, 4, 12, 52/3]: on the variety, parameters [3, 1/3, 1/5]
+VII.11    remark: (a^2 + x) + (a^2 + y) = 3 a^2, and the conic z^2 + w^2 = 3 has no rational point (Hilbert symbol (-1,3)_3 = -1): ok
+
 Failures: 0

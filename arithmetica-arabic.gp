@@ -15,6 +15,9 @@
 \\         class of the conic bundle (no unramified class); for VI.21 the elliptic fibration
 \\         y = lam x (chi = 3, so S is properly elliptic) and Diophantus' curve as a bisection
 \\         of infinite order. Singularities: arithmetica-arabic.sing.
+\\ Part G. The rest of Book VI (VI.1-10, VI.12-16, VI.22-23) and Book VII: a parametrization and its
+\\         inverse for each positive-dimensional problem (given numbers symbolic), and Diophantus'
+\\         answers with the parameters that give them.
 
 nfail = 0;
 \\ F: equations (vector), X: unknowns, T: parameters, P: X as functions of T, I: T as functions of X
@@ -569,6 +572,253 @@ print("\n== Part F: VI.18-21");
   ok = ok && ellisoncurve(Ew, Pw) && (ellorder(Ew, Pw) == 0) && (Ew.j == subst(E.j, lam, 8));
   printf("VI.21     lam = 8: his point is %s on %s (j agrees), of infinite order (height %.4f): %s\n",
          Pw, Ew[1..5], ellheight(Ew, Pw), if (ok, "ok", "FAIL"));
+  if (!ok, nfail++);
+}
+
+print("\n== Part G: the rest of Book VI and Book VII, parametrizations and Diophantus' answers");
+\\ VI.1-3: a cube x^3 and a square y^2 with x = m y; x^6 +- y^4 = +- z^2 is a conic in (y, W = z/y^2)
+{
+  my(Y = 2*q/(m^6 - q^2));
+chk("VI.1", [x - m*y, x^6 + y^4 - z^2], X3, [q],
+    [m*Y, Y, (1 + q*Y)*Y^2], [(z/y^2 - 1)/y]);
+}
+{
+  my(Y = (q + 1/q)/(2*m^3));
+chk("VI.2", [x - m*y, x^6 - y^4 - z^2], X3, [q],
+    [m*Y, Y, (1/q - q)/2*Y^2], [m^3*y - z/y^2]);
+}
+{
+  my(Y = -2*q/(q^2 + m^6));
+chk("VI.3", [x - m*y, y^4 - x^6 - z^2], X3, [q],
+    [m*Y, Y, (1 + q*Y)*Y^2], [(z/y^2 - 1)/y]);
+}
+\\ VI.4: x = m y, x^3 y^2 + x^6 = z^2: W^2 = m^6 y^2 + m^3 y, W = z/y^2, through (0, 0)
+{
+  my(Y = m^3/(q^2 - m^6));
+chk("VI.4", [x - m*y, x^3*y^2 + x^6 - z^2], X3, [q],
+    [m*Y, Y, q*Y^3], [z/y^3]);
+}
+\\ VI.5-7: equal sides x = y; W = z/x^2
+chk("VI.5", [x^5 + x^4 - z^2], [x, z], [q], [q^2 - 1, q*(q^2 - 1)^2], [z/x^2]);
+chk("VI.6", [x^5 - x^6 - z^2], [x, z], [q], [1/(q^2 + 1), q/(q^2 + 1)^3], [z/x^3]);
+chk("VI.7", [x^5 - x^4 - z^2], [x, z], [q], [q^2 + 1, q*(q^2 + 1)^2], [z/x^2]);
+\\ VI.8-10: the product x^3 y^2 must be a square s^2 (so x = u^2, s = u^3 y), and s^2 +- s = t^2
+\\ (resp. s - s^2 = t^2) is a conic through (0, 0): t = q s
+{
+  my(S8 = 1/(q^2 - 1), S9 = 1/(1 - q^2), S10 = 1/(1 + q^2));
+  chk("VI.8", [x^3*y^2 - s^2, s^2 + s - t^2], [x, y, s, t], [u, q], [u^2, S8/u^3, S8, q*S8], [s/(x*y), t/s]);
+  chk("VI.9", [x^3*y^2 - s^2, s^2 - s - t^2], [x, y, s, t], [u, q], [u^2, S9/u^3, S9, q*S9], [s/(x*y), t/s]);
+  chk("VI.10", [x^3*y^2 - s^2, s - s^2 - t^2], [x, y, s, t], [u, q], [u^2, S10/u^3, S10, q*S10], [s/(x*y), t/s]);
+}
+\\ VI.12-14: two squares x^2 > y^2. The first condition involves y only: y^2 +- 1 or 1 - y^2 is a square
+\\ (Z = y z/x); the second is a conic in (x, V = w y) with a rational point
+{
+  my(Y, Zc, V, Xx);
+  Y = (1/k - k)/2; Zc = (1/k + k)/2; Xx = 2*q*Y^2/(1 - q^2); V = Y^2 + q*Xx;
+  chk("VI.12", [x^2 + x^2/y^2 - z^2, y^2 + x^2/y^2 - w^2], X4, [k, q], [Xx, Y, Zc*Xx/Y, V/Y],
+      [y*z/x - y, (w*y - y^2)/x]);
+  Y = (k + 1/k)/2; Zc = (1/k - k)/2; Xx = -2*q*Y^2/(1 + q^2); V = Y^2 + q*Xx;
+  chk("VI.13", [x^2 - x^2/y^2 - z^2, y^2 - x^2/y^2 - w^2], X4, [k, q], [Xx, Y, Zc*Xx/Y, V/Y],
+      [y - y*z/x, (w*y - y^2)/x]);
+  Y = -2*k/(1 + k^2); Zc = 1 + k*Y; Xx = (q + Y^4/q)/2; V = (Y^4/q - q)/2;
+  chk("VI.14", [x^2/y^2 - x^2 - z^2, x^2/y^2 - y^2 - w^2], X4, [k, q], [Xx, Y, Zc*Xx/Y, V/Y],
+      [(y*z/x - 1)/y, x - w*y]);
+}
+\\ VI.15-16: the second condition is automatic (y^2 + (x^2 - y^2) = x^2, resp. x^2 - (x^2 - y^2) = y^2);
+\\ the first is the cone 2 x^2 - y^2 = z^2, resp. 2 y^2 - x^2 = z^2, over a conic with the point (1, 1)
+{
+  my(hh = -2*(1 + k)/(1 + k^2));
+  chk("VI.15", [2*x^2 - y^2 - z^2], X3, [s, k], [s, s*(1 + hh), s*(1 + k*hh)], [x, (z - x)/(y - x)]);
+  chk("VI.16", [2*y^2 - x^2 - z^2], X3, [s, k], [s*(1 + hh), s, s*(1 + k*hh)], [y, (z - y)/(x - y)]);
+}
+\\ VI.22: x^2 + y^2 = z^2, x^2 y^2 = u^3; weights (3, 3, 3, 4), mu = u/x; X = x/y on X^2 + 1 = Z^2
+{
+  my(Xc0 = (1/k - k)/2, Zc0 = (1/k + k)/2);
+  chk("VI.22", [x^2 + y^2 - z^2, x^2*y^2 - u^3], [x, y, z, u], [k, mu],
+      [Xc0^2*mu^3, Xc0*mu^3, Zc0*Xc0*mu^3, Xc0^2*mu^4], [(z - x)/y, u/x]);
+}
+\\ VI.23: a^2/x^2 + a^2/y^2 = z^2, x^2 + y^2 + a^2 = w^2; with s = x y z/a: x^2 + y^2 = s^2, s^2 + a^2 = w^2
+{
+  my(S = (a^2/k - k)/2, W = (a^2/k + k)/2, Xx, Yy);
+  Xx = S*(1 - q^2)/(1 + q^2); Yy = S*2*q/(1 + q^2);
+  chk("VI.23", [a^2/x^2 + a^2/y^2 - z^2, x^2 + y^2 + a^2 - w^2], X4, [k, q], [Xx, Yy, a*S/(Xx*Yy), W],
+      [w - x*y*z/a, y/(x + x*y*z/a)]);
+}
+\\ VII.1: three cubes with x = m y, y = m z, x^3 y^3 z^3 = s^2: z = q^2/m, x y z = q^6
+chk("VII.1", [x - m*y, y - m*z, x^3*y^3*z^3 - s^2], [x, y, z, s], [q], [m*q^2, q^2, q^2/m, q^9], [s/y^4]);
+\\ VII.2: three cubes that are squares, x^6 y^6 z^6 = w^4: two toric components (x y z)^3 = +- w^2
+chk("VII.2", [x^6*y^6*z^6 - w^4], X4, [x, y, q], [x, y, q^2/(x*y), q^3], [x, y, w/(x*y*z)]);
+\\ VII.3: w^4 = x^3 + y^3 + z^3; weights (3; 4, 4, 4); the weight-0 variety is a graph
+{
+  my(Wg = al^3 + be^3 + 1);
+chk("VII.3", [w^4 - x^3 - y^3 - z^3], [x, y, z, w], [al, be, mu],
+    [al*Wg*mu^4, be*Wg*mu^4, Wg*mu^4, Wg*mu^3], [x/z, y/z, z/w]);
+}
+\\ VII.4: w^6 = x^2 + y^2 + z^2; weights (1; 3, 3, 3); weight-0 variety V^2 = X^2 + Y^2 + 1 (V = w^3/z)
+{
+  my(hh = 2/(al^2 + be^2 - 1), Zz);
+  Zz = mu^3/(1 + hh);
+  chk("VII.4", [w^6 - x^2 - y^2 - z^2], [x, y, z, w], [al, be, mu], [al*hh*Zz, be*hh*Zz, Zz, mu],
+      [x/z/(w^3/z - 1), y/z/(w^3/z - 1), w]);
+}
+\\ VII.5: x^9 (y^3 + z^2) = s^2: y^3 + z^2 = x r^2 with r = s/x^5, so x is a function of (y, z, r)
+{
+  my(Xx = (y^3 + z^2)/r^2);
+chk("VII.5", [x^9*y^3 + x^9*z^2 - s^2], [x, y, z, s], [y, z, r],
+    [Xx, y, z, Xx^5*r], [y, z, s/x^5]);
+}
+\\ VII.6: x^2 + y^2 = z^2, x^2 y^2 = m (x^2 + y^2); rational points only if m = c^2 is a square
+\\ (diorismos), and then (c/x)^2 + (c/y)^2 = 1
+{
+  my(U = (1 - q^2)/(1 + q^2), V = 2*q/(1 + q^2));
+  chk("VII.6", [x^2 + y^2 - z^2, x^2*y^2 - c^2*(x^2 + y^2)], X3, [q], [c/U, c/V, c^2/(U*V*c)],
+      [(c/y)/(1 + c/x)]);
+}
+\\ VII.7: x + y = p^2, y + z = q^2, z + x = r^2, x + y + z = w^6, so p^2 + q^2 + r^2 = 2 w^6;
+\\ weight-0 variety P^2 + Q^2 + 1 = 2 V^2 (V = w^3/r), lines through (1, 0, 1)
+{
+  my(hh = (4 - 2*al)/(al^2 + be^2 - 2), R, P1, Q1);
+  R = mu^3/(1 + hh); P1 = (1 + al*hh)*R; Q1 = be*hh*R;
+  chk("VII.7", [x + y - p^2, y + z - q^2, z + x - r^2, x + y + z - w^6], [x, y, z, p, q, r, w], [al, be, mu],
+      [(P1^2 + R^2 - Q1^2)/2, (P1^2 + Q1^2 - R^2)/2, (Q1^2 + R^2 - P1^2)/2, P1, Q1, R, mu],
+      [(p/r - 1)/(w^3/r - 1), (q/r)/(w^3/r - 1), w]);
+}
+\\ VII.8-10: a square x^6 with x^6 + y, x^6 + 2y (resp. -, and +-) squares; Z = z/x^3, W = w/x^3, y = (Z^2 - 1) x^6
+{
+  my(F8, F9, F10);
+  F8 = ZWone(1, 2); F9 = ZWone(-1, -2); F10 = ZWone(1, -1);
+  chk("VII.8", [x^6 + y - z^2, x^6 + 2*y - w^2], X4, [x, k], [x, (F8[1]^2 - 1)*x^6, F8[1]*x^3, F8[2]*x^3],
+      [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+  chk("VII.9", [x^6 - y - z^2, x^6 - 2*y - w^2], X4, [x, k], [x, (1 - F9[1]^2)*x^6, F9[1]*x^3, F9[2]*x^3],
+      [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+  chk("VII.10", [x^6 + y - z^2, x^6 - y - w^2], X4, [x, k], [x, (F10[1]^2 - 1)*x^6, F10[1]*x^3, F10[2]*x^3],
+      [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+}
+\\ VII.11-12: divide a^2 = x + y; conics
+{
+  my(W = (a^2/q - q)/2);
+chk("VII.11", [x + y - a^2, a^2 + x - z^2, a^2 - y - w^2], X4, [q],
+    [W^2, a^2 - W^2, (a^2/q + q)/2, W], [z - w]);
+}
+{
+  my(Zz = a*(1 - q^2)/(1 + q^2), W = 2*a*q/(1 + q^2));
+chk("VII.12", [x + y - a^2, a^2 - x - z^2, a^2 - y - w^2], X4, [q],
+    [W^2, Zz^2, Zz, W], [w/(a + z)]);
+}
+\\ VII.13-15: quadrics p^2 + q^2 + r^2 = 4 a^2, = 2 a^2, and r^2 + s^2 - p^2 - q^2 = a^2
+{
+  my(S2 = al^2 + be^2, P, Q, R, hh);
+  P = 2*a*(S2 - 1)/(S2 + 1); Q = 4*a*al/(S2 + 1); R = 4*a*be/(S2 + 1);
+  chk("VII.13", [x + y + z - a^2, a^2 + x - p^2, a^2 + y - q^2, a^2 + z - r^2], [x, y, z, p, q, r], [al, be],
+      [P^2 - a^2, Q^2 - a^2, R^2 - a^2, P, Q, R], [q/(2*a - p), r/(2*a - p)]);
+  hh = -2*a*(1 + al)/(1 + al^2 + be^2); P = a + hh; Q = a + al*hh; R = be*hh;
+  chk("VII.14", [x + y + z - a^2, a^2 - x - p^2, a^2 - y - q^2, a^2 - z - r^2], [x, y, z, p, q, r], [al, be],
+      [a^2 - P^2, a^2 - Q^2, a^2 - R^2, P, Q, R], [(q - a)/(p - a), r/(p - a)]);
+  hh = -2*a/(1 + ga^2 - al^2 - be^2);
+  chk("VII.15", [w + x + y + z - a^2, a^2 - w - p^2, a^2 - x - q^2, a^2 + y - r^2, a^2 + z - s^2],
+      [w, x, y, z, p, q, r, s], [al, be, ga],
+      [a^2 - (al*hh)^2, a^2 - (be*hh)^2, (a + hh)^2 - a^2, (ga*hh)^2 - a^2, al*hh, be*hh, a + hh, ga*hh],
+      [p/(r - a), q/(r - a), s/(r - a)]);
+}
+\\ VII.16: squares x^2 : y^2 :: y^2 : z^2 (x z = y^2), y^2 - x^2 = p^2, z^2 - y^2 = q^2. The second
+\\ condition follows from the first (Diophantus' remark): q = +- y p / x. Component q = y p/x:
+{
+  my(rho = (k + 1/k)/2, P = (k - 1/k)/2);
+  chk("VII.16", [x*z - y^2, y^2 - x^2 - p^2, z^2 - y^2 - q^2, q*x - y*p], [x, y, z, p, q], [t, k],
+      [t, t*rho, t*rho^2, t*P, t*rho*P], [x, (y + p)/x]);
+}
+\\ VII.17: w^2 : x^2 :: y^2 : z^2 (w z = x y), w^2 + x^2 + y^2 + z^2 = s^2. With w = c, x = d, y = b c,
+\\ z = b d: (1 + b^2)(c^2 + d^2) = s^2 = A^2 + B^2, A = c - b d, B = d + b c
+{
+  my(A = lm*(1 - e^2), B = lm*2*e, C, D);
+  C = (A + b*B)/(1 + b^2); D = (B - b*A)/(1 + b^2);
+  chk("VII.17", [w*z - x*y, w^2 + x^2 + y^2 + z^2 - s^2], [w, x, y, z, s], [b, e, lm],
+      [C, D, b*C, b*D, lm*(1 + e^2)],
+      [y/w, (x + y)/(w - x*y/w + s), s/(1 + ((x + y)/(w - x*y/w + s))^2)]);
+}
+\\ VII.18: four squares w^2 : x^2 :: y^2 : z^2, with x^2 - w^2, y^2 - x^2, z^2 - y^2 squares. With
+\\ w = c, x = d, y = b c, z = b d the third condition follows from the first: r = +- b p. Component r = b p:
+{
+  my(D = (e + 1/e)/2, Bb, Q);
+  Bb = D*(f + 1/f)/2; Q = D*(1/f - f)/2;
+  chk("VII.18", [w*z - x*y, x^2 - w^2 - p^2, y^2 - x^2 - q^2, z^2 - y^2 - r^2, r*w - y*p],
+      [w, x, y, z, p, q, r], [c, e, f],
+      [c, c*D, Bb*c, Bb*c*D, c*(1/e - e)/2, c*Q, Bb*c*(1/e - e)/2], [w, (x - p)/w, (y - q)/x]);
+}
+print("-- Diophantus' answers (sides), and the parameters above that give them");
+dio("VI.1", [x - m*y, x^6 + y^4 - z^2], X3, [1/3, 1/6, rt((1/3)^6 + (1/6)^4)], [(z/y^2 - 1)/y], [[m], [2]]);
+dio("VI.2", [x - m*y, x^6 - y^4 - z^2], X3, [5/12, 5/24, rt((5/12)^6 - (5/24)^4)], [m^3*y - z/y^2], [[m], [2]]);
+dio("VI.3", [x - m*y, y^4 - x^6 - z^2], X3, [1/5, 1/10, rt((1/10)^4 - (1/5)^6)], [(z/y^2 - 1)/y], [[m], [2]]);
+{
+dio("VI.4", [x - m*y, x^3*y^2 + x^6 - z^2], X3, [625/251, 125/251, rt((625/251)^3*(125/251)^2 + (625/251)^6)],
+    [z/y^3], [[m], [5]]);
+}
+dio("VI.5", [x^5 + x^4 - z^2], [x, z], [3, 18], [z/x^2]);
+dio("VI.6", [x^5 - x^6 - z^2], [x, z], [1/2, 1/8], [z/x^3]);
+dio("VI.7", [x^5 - x^4 - z^2], [x, z], [2, 4], [z/x^2]);
+dio("VI.8", [x^3*y^2 - s^2, s^2 + s - t^2], [x, y, s, t], [4, 2/9, 16/9, 20/9], [s/(x*y), t/s]);
+dio("VI.9", [x^3*y^2 - s^2, s^2 - s - t^2], [x, y, s, t], [4, 8/15, 64/15, 56/15], [s/(x*y), t/s]);
+dio("VI.10", [x^3*y^2 - s^2, s - s^2 - t^2], [x, y, s, t], [4, 1/10, 4/5, 2/5], [s/(x*y), t/s]);
+dio("VI.12", [x^2 + x^2/y^2 - z^2, y^2 + x^2/y^2 - w^2], X4, [108/25, 12/5, 117/25, 3], [y*z/x - y, (w*y - y^2)/x]);
+dio("VI.13", [x^2 - x^2/y^2 - z^2, y^2 - x^2/y^2 - w^2], X4, [20/9, 5/3, 16/9, 1], [y - y*z/x, (w*y - y^2)/x]);
+\\ his first solution of VI.13 divides the smaller square by the greater: x^2 - y^2/x^2, y^2 - y^2/x^2
+dio("VI.13'", [x^2 - y^2/x^2 - z^2, y^2 - y^2/x^2 - w^2], X4, [5/4, 15/16, 1, 9/16], []);
+dio("VI.14", [x^2/y^2 - x^2 - z^2, x^2/y^2 - y^2 - w^2], X4, [116/125, 4/5, 87/125, 21/25], [(y*z/x - 1)/y, x - w*y]);
+dio("VI.15", [2*x^2 - y^2 - z^2], X3, [5/2, 1/2, 7/2], [x, (z - x)/(y - x)]);
+dio("VI.16", [2*y^2 - x^2 - z^2], X3, [7/2, 5/2, 1/2], [y, (z - y)/(x - y)]);
+dio("VI.22", [x^2 + y^2 - z^2, x^2*y^2 - u^3], [x, y, z, u], [4/3, 16/9, 20/9, 16/9], [(z - x)/y, u/x]);
+dio("VI.22'", [x^2 + y^2 - z^2, x^2*y^2 - u^3], [x, y, z, u], [1/6, 2/9, 5/18, 1/9], [(z - x)/y, u/x]);
+{
+dio("VI.23", [a^2/x^2 + a^2/y^2 - z^2, x^2 + y^2 + a^2 - w^2], X4, [16/5, 12/5, 25/16, 5],
+    [w - x*y*z/a, y/(x + x*y*z/a)], [[a], [3]]);
+}
+dio("VII.1", [x - m*y, y - m*z, x^3*y^3*z^3 - s^2], [x, y, z, s], [8, 4, 2, 512], [s/y^4], [[m], [2]]);
+dio("VII.2", [x^6*y^6*z^6 - w^4], X4, [1/2, 2, 4, 8], [x, y, w/(x*y*z)]);
+dio("VII.3", [w^4 - x^3 - y^3 - z^3], [x, y, z, w], [73, 146, 292, 73], [x/z, y/z, z/w]);
+dio("VII.4", [w^6 - x^2 - y^2 - z^2], [x, y, z, w], [49/9, 98/9, 98/27, 7/3], [x/z/(w^3/z - 1), y/z/(w^3/z - 1), w]);
+dio("VII.5", [x^9*y^3 + x^9*z^2 - s^2], [x, y, z, s], [2, 7, 7, 448], [y, z, s/x^5]);
+dio("VII.6", [x^2 + y^2 - z^2, x^2*y^2 - c^2*(x^2 + y^2)], X3, [5, 15/4, 25/4], [(c/y)/(1 + c/x)], [[c], [3]]);
+{
+dio("VII.7", [x + y - p^2, y + z - q^2, z + x - r^2, x + y + z - w^6], [x, y, z, p, q, r, w],
+    [15558480, 62233920, 7973721, 8820, 8379, 4851, 21], [(p/r - 1)/(w^3/r - 1), (q/r)/(w^3/r - 1), w]);
+}
+{
+dio("VII.7'", [x + y - p^2, y + z - q^2, z + x - r^2, x + y + z - w^6], [x, y, z, p, q, r, w],
+    [20480/441, 5120/441, 2624/441, 160/21, 88/21, 152/21, 2], [(p/r - 1)/(w^3/r - 1), (q/r)/(w^3/r - 1), w]);
+}
+dio("VII.8", [x^6 + y - z^2, x^6 + 2*y - w^2], X4, [2, 1536, 40, 56], [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+dio("VII.9", [x^6 - y - z^2, x^6 - 2*y - w^2], X4, [2, 1536/49, 40/7, 8/7], [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+dio("VII.10", [x^6 + y - z^2, x^6 - y - w^2], X4, [2, 1536/25, 56/5, 8/5], [x, (w/x^3 - 1)/(z/x^3 - 1)]);
+dio("VII.11", [x + y - a^2, a^2 + x - z^2, a^2 - y - w^2], X4, [225/16, 175/16, 25/4, 15/4], [z - w], [[a], [5]]);
+dio("VII.12", [x + y - a^2, a^2 - x - z^2, a^2 - y - w^2], X4, [9, 16, 4, 3], [w/(a + z)], [[a], [5]]);
+{
+dio("VII.13", [x + y + z - a^2, a^2 + x - p^2, a^2 + y - q^2, a^2 + z - r^2], [x, y, z, p, q, r],
+    [11, 7199/841, 4575/841, 6, 168/29, 160/29], [q/(2*a - p), r/(2*a - p)], [[a], [5]]);
+}
+{
+dio("VII.14", [x + y + z - a^2, a^2 - x - p^2, a^2 - y - q^2, a^2 - z - r^2], [x, y, z, p, q, r],
+    [2200/169, 9, 504/169, 45/13, 4, 61/13], [(q - a)/(p - a), r/(p - a)], [[a], [5]]);
+}
+{
+dio("VII.15", [w + x + y + z - a^2, a^2 - w - p^2, a^2 - x - q^2, a^2 + y - r^2, a^2 + z - s^2],
+    [w, x, y, z, p, q, r, s], [575/144, 1100/144, 625/144, 1300/144, 55/12, 50/12, 65/12, 70/12],
+    [p/(r - a), q/(r - a), s/(r - a)], [[a], [5]]);
+}
+dio("VII.16", [x*z - y^2, y^2 - x^2 - p^2, z^2 - y^2 - q^2], [x, y, z, p, q], [1, 5/4, 25/16, 3/4, 15/16], [x, (y + p)/x]);
+{
+dio("VII.17", [w*z - x*y, w^2 + x^2 + y^2 + z^2 - s^2], [w, x, y, z, s], [1, 12/5, 4/3, 16/5, 13/3],
+    [y/w, (x + y)/(w - x*y/w + s), s/(1 + ((x + y)/(w - x*y/w + s))^2)]);
+}
+{
+dio("VII.18", [w*z - x*y, x^2 - w^2 - p^2, y^2 - x^2 - q^2, z^2 - y^2 - r^2], [w, x, y, z, p, q, r],
+    [3, 5, 13, 65/3, 4, 12, 52/3], [w, (x - p)/w, (y - q)/x]);
+}
+\\ VII.11, remark: with a^2 + y instead of a^2 - y the conditions give z^2 + w^2 = 3 a^2 (x = z^2 - a^2,
+\\ y = w^2 - a^2), which has no rational point with a != 0: 3 is not a sum of two rational squares
+{
+  my(ok = (substvec((a^2 + x) + (a^2 + y), [y], [a^2 - x]) == 3*a^2) && hilbert(-1, 3, 3) == -1);
+  printf("VII.11    remark: (a^2 + x) + (a^2 + y) = 3 a^2, and the conic z^2 + w^2 = 3 has no rational point (Hilbert symbol (-1,3)_3 = -1): %s\n",
+         if (ok, "ok", "FAIL"));
   if (!ok, nfail++);
 }
 
