@@ -16,6 +16,13 @@ of general type (V.5–6), rational Fano threefolds of degree 8, and the Calabi�
 Diophantine quadruples (IV.20). It also proves that V.1 and III.17 are different singular K3
 surfaces, both by their transcendental lattices and by counting points modulo 11 (or 5).
 
+`arithmetica-arabic.typ` (`.pdf`, references in `arithmetica-arabic.bib`): the same for the four books that
+survive only in Arabic (Books IV–VII in the numbering of Christianidis and Oaks). Of the 103 problems, 93 are finite
+sets or varieties rational over ℚ, 38 of them by one lemma on weighted homogeneous equations. The exceptions are four
+smooth cubic surfaces, not rational over ℚ for Diophantus' numbers (V.13–16), an elliptic curve of rank 0 (VI.11), a
+curve of genus 2 (VI.17), a Fano threefold with four nodes whose rationality is open (VI.18–20), and an elliptic
+surface of Kodaira dimension 1 (VI.21). The Arabic books are of a much simpler type than the Greek ones.
+
 `arithmetica-rationality.typ` (`.pdf`): which of the geometrically rational surfaces IV.32, VI.3–5 and VI.12–15
 are rational over ℚ. Each is fibred in conics. The residues of the generic conic over ℚ(t) and Iskovskikh's criterion
 decide the question, and the document explains the mathematics in detail.
@@ -42,6 +49,8 @@ program checks. Evidence is support that is not a proof, and no proof uses it.
 | `arithmetica-inventory-types.sing` | writes certificates for the singular loci of the models (Singular) | `arithmetica-inventory-types-data.gp` |
 | `arithmetica-inventory-types.gp` | checks them and classifies every singular point by exact power series (PARI/GP only) | `arithmetica-inventory-types.txt` |
 | `arithmetica-inventory-count.c` | point counts of the 24-nodal Fano threefold (Evidence) | `arithmetica-inventory-count.txt` |
+| `arithmetica-arabic.gp` | the Arabic books: parametrizations and inverses, Diophantus' answers, VI.11 and VI.17, the 27 lines of V.13–16, VI.18–21 (PARI/GP) | `arithmetica-arabic-gp.txt` |
+| `arithmetica-arabic.sing` | the Arabic books: singular points for VI.18–21 and VII.17 (Singular) | `arithmetica-arabic-sing.txt` |
 | `arithmetica-rationality.gp` | residues of the conic fibrations of IV.32, VI.3–5, VI.12–15 (PARI/GP) | `arithmetica-rationality-gp.txt` |
 | `arithmetica-rationality-threefolds.gp` | the parametrization of III.10 and the Brauer class for IV.7 (PARI/GP) | `arithmetica-rationality-threefolds-gp.txt` |
 | `arithmetica-stable-rationality.gp` | Brauer groups of the conic bundles with δ = 4 (PARI/GP) | `arithmetica-stable-rationality-gp.txt` |
@@ -57,6 +66,9 @@ gp -q -s 4G arithmetica-inventory-cert.gp < /dev/null > results/arithmetica-inve
 Singular -q arithmetica-inventory-types.sing                                            # a few seconds
 gp -q -s 4G arithmetica-inventory-types.gp < /dev/null > results/arithmetica-inventory-types.txt
 cc -O2 -o /tmp/aic arithmetica-inventory-count.c && /tmp/aic 73 97 193 241 > results/arithmetica-inventory-count.txt
+typst compile arithmetica-arabic.typ
+gp -q -s 1G arithmetica-arabic.gp < /dev/null > results/arithmetica-arabic-gp.txt     # ~10 s
+Singular -q arithmetica-arabic.sing > results/arithmetica-arabic-sing.txt
 typst compile arithmetica-rationality.typ
 gp -q -s 1G arithmetica-rationality.gp < /dev/null > results/arithmetica-rationality-gp.txt
 typst compile arithmetica-rationality-threefolds.typ

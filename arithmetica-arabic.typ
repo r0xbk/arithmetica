@@ -33,15 +33,27 @@
   #v(1mm)
   #text(size: 9pt)[December 2026 (draft)]
   #v(1mm)
-  #text(size: 9pt, style: "italic")[The companion program (PARI/GP) and its output are in the
-  repository #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`]
+  #text(size: 9pt, style: "italic")[The companion programs (PARI/GP and Singular) and their output
+  are in the repository #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`]
   (§@sec-repro).]
 ]
 
 #v(3mm)
 
-#note[*Draft.* Done: all problems of Books IV--VII. Still to come: the summary and the comparison
-with the Greek books (working plan: `arithmetica-arabic-plan.md`).]
+#block(inset: (x: 1.2em))[
+  #set text(size: 9.5pt)
+  *Abstract.* Each of the 103 problems of the four books of Diophantus' _Arithmetica_ that survive
+  only in Arabic (Books IV--VII in the numbering of Christianidis and Oaks) is written as a system
+  of polynomial equations, and the variety it defines is classified. Ninety-three are finite sets
+  or varieties that are rational over $QQ$: curves, surfaces and threefolds. A single lemma on
+  weighted homogeneous equations accounts for 38 of them. The ten exceptions are four smooth cubic
+  surfaces that are not rational over $QQ$ for Diophantus' numbers (V.13--16), an elliptic curve of
+  rank 0 (VI.11), a curve of genus 2 (VI.17), a Fano threefold with four nodes, unirational over
+  $QQ$, whose rationality is left open (VI.18--20), and an elliptic surface of Kodaira dimension 1
+  with Zariski-dense rational points (VI.21). In the six Greek books, 46 of 200 items are not
+  rational even over $overline(QQ)$; in the Arabic books at most six are. So the Arabic books are
+  of a much simpler geometric type.
+]
 
 #v(2mm)
 
@@ -66,7 +78,7 @@ $y^2 = x^6 + x^2 + 1$, whose rational points Wetherell determined @wetherell @fl
 VI.18--20 are one threefold up to twists, a Fano threefold with four nodes, unirational over $QQ$
 and without Brauer obstruction; whether it is rational is not decided here. VI.21 is an elliptic
 surface of Kodaira dimension 1 whose rational points are Zariski dense. Book VII is entirely
-rational (§@sec-b7).
+rational (§@sec-b7). §@sec-summary counts the types and compares them with the Greek books.
 
 = Conventions <sec-conv>
 
@@ -663,6 +675,74 @@ The problems are on @co, pp. 415--434.
   Sing).
 - After VII.15 Diophantus describes the same problem with eight parts, four added and four
   subtracted; that is again a quadric with a rational point, and rational.
+
+= Summary and comparison with the Greek books <sec-summary>
+
+The four books have 103 problems in the numbering used here: 46 in Book IV (with IV.9.1 and
+IV.9.2), 16 in Book V, 23 in Book VI and 18 in Book VII. By type:
+
+#align(center, table(
+  columns: (auto, auto, auto, auto, auto, auto),
+  stroke: 0.4pt + luma(170),
+  inset: (x: 5pt, y: 2.5pt),
+  align: (left, center, center, center, center, center),
+  table.header([*Type*], [*IV*], [*V*], [*VI*], [*VII*], [*All*]),
+  [finite set (determinate problem)], [7], [6], [], [], [13],
+  [rational curve], [10], [], [7], [4], [21],
+  [rational surface], [29], [6], [10], [6], [51],
+  [rational threefold], [], [], [], [8], [8],
+  [smooth cubic surface, not rational over $QQ$ (§@sec-cubics)], [], [4], [], [], [4],
+  [elliptic curve of rank 0, curve of genus 2 (§@sec-curves)], [], [], [2], [], [2],
+  [Fano threefold with four nodes, rationality open (§@sec-vi18)], [], [], [3], [], [3],
+  [elliptic surface of Kodaira dimension 1 (§@sec-vi18)], [], [], [1], [], [1],
+  table.hline(stroke: 0.6pt),
+  [total], [46], [16], [23], [18], [103],
+))
+
+"Rational" means rational over $QQ$. Three of these varieties are reducible (VII.2, VII.16,
+VII.18), and then each component is rational; VII.6 needs its _diorismos_. The toric surfaces of
+IV.5--9.2 are counted as rational surfaces. The lemma of §@sec-lemma gives 38 of the 80 rational
+varieties, and most of the others are conics, quadrics with a rational point, or conic bundles
+with a section.
+
+So 93 of the 103 problems are elementary in the sense of this note, and only VI.11, VI.17, VI.21,
+and VI.18--20 if that threefold is not rational, define varieties that are not rational over
+$overline(QQ)$. In every exception Diophantus finds his solution on a rational point or a rational
+curve that the geometry explains. In VI.11 it is the generator of a group of order 6, the only
+positive solution. In VI.17 it is the only nontrivial point. In V.13--16 it is the
+tangent-plane section, in VI.18--20 a unirational parametrization, and in VI.21 a rational curve
+that meets the elliptic fibres in points of infinite order.
+
+== The Greek books
+
+The companion inventory @inventory classifies the 200 problems, lemmas and corollaries of the six
+Greek books. Of these, 46 define varieties that are not rational over $overline(QQ)$: seven curves
+of genus one (G IV.24, G VI.6--11), twelve K3 surfaces, four elliptic surfaces of Kodaira
+dimension 1, a surface of general type, an elliptic ruled surface, three cubic threefolds, twelve
+Calabi--Yau threefolds, the Kummer threefold of G V.7 with its lemma and its quotient G V.8, two
+threefolds of general type, and a Calabi--Yau fourfold. In the Arabic books there are no K3
+surfaces, no Calabi--Yau varieties and nothing of general type. The first reading is confirmed:
+the Arabic books are of a much simpler geometric type. The one point where they go beyond the
+Greek books is VI.17: the inventory of the Greek books contains no curve of genus 2 or more.
+
+The reason is visible in the equations. Most Arabic problems are about powers of one or two
+unknowns, as a cube and a square, or a square with a cubic side, and their equations are weighted
+homogeneous; the lemma reduces them to a line or a conic. Many Greek problems impose several
+conditions on symmetric expressions in three or four numbers, and each condition of the form
+"is a square" doubles the cover. Where the Arabic books have a problem of the Greek kind, the type
+rises with the number of conditions:
+- V.13--16 ask for two numbers, each of which added to a cube or subtracted from it gives a cube:
+  cubic surfaces. G V.15--17 ask the same for three numbers: cubic threefolds.
+- VI.18--20 ask for three squares whose product plus or minus their sum is a square, one
+  condition: a double cover of $(PP^1)^3$, a Fano threefold. G V.21--23 ask for three squares such
+  that their product plus each of them, minus each, or subtracted from each is a square, three
+  conditions: Calabi--Yau threefolds
+  birational to $E^3\/(ZZ\/2)^2$ (@inventory, Lemma 3.3).
+- VI.21 is a genus-one fibration with $chi = 3$, like G VI.18, VI.20, VI.21 and VI.23.
+
+Over $QQ$ the picture is similar in both. The Greek books have geometrically rational surfaces
+that are not rational over $QQ$ (the quartic del Pezzo surfaces G IV.32 and G VI.3--5, and
+G VI.12, VI.13), and the Arabic books have the cubic surfaces V.13--16, for Diophantus' numbers.
 
 = Reproducing <sec-repro>
 

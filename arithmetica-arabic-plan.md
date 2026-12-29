@@ -49,7 +49,12 @@ equations, and the algebro-geometric type of the variety it defines.
   VII.17 is the cone over a quartic del Pezzo surface with 4 nodes, a conic bundle with a section.
   Diophantus' remark after VII.11 (no division with "plus" twice) is correct: z² + w² = 3a².
   Text slips noted by C&O: VII.4 parts (factor 49/9), VII.14 third part (2 166/169, not 11).
-- Next: step 6 (summary and comparison with the Greek books, README entry).
+- Step 6 is done: §10 of the note (the count by type, the exceptions, the comparison with the
+  Greek inventory: 46 of 200 Greek items are not rational over Q̄, at most 6 of 103 Arabic ones;
+  no K3, Calabi–Yau or general type; VI.17 is the only curve of genus ≥ 2 in either inventory),
+  an abstract, and the README entry. Where the Arabic books have a Greek-type problem, the type
+  rises with the number of conditions (V.13–16 vs G V.15–17; VI.18–20 vs G V.21–23).
+- Open: the decisions for the author below; the rationality of VI.18–20; Lean proofs (optional).
 
 ## Question
 
