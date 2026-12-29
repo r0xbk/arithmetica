@@ -1,267 +1,271 @@
-== Part A: Book IV and V.1-6, parametrizations and inverses (given numbers symbolic)
-IV.1      equations ok, inverse ok
-IV.2      equations ok, inverse ok
-IV.3      equations ok, inverse ok
-IV.4      equations ok, inverse ok
-IV.5      equations ok, inverse ok
-IV.6      equations ok, inverse ok
-IV.7      equations ok, inverse ok
-IV.8-9    equations ok, inverse ok
-IV.9.1    equations ok, inverse ok
-IV.9.2    equations ok, inverse ok
-IV.10     equations ok, inverse ok
-IV.11     equations ok, inverse ok
-IV.12     equations ok, inverse ok
-IV.13     equations ok, inverse ok
-IV.14     equations ok, inverse ok
-IV.16     equations ok, inverse ok
-IV.23     equations ok, inverse ok
-IV.24     equations ok, inverse ok
-IV.25     equations ok, inverse ok
-IV.26a    equations ok, inverse ok
-IV.26b    equations ok, inverse ok
-IV.27     equations ok, inverse ok
-IV.28     equations ok, inverse ok
-IV.29     equations ok, inverse ok
-IV.30     equations ok, inverse ok
-IV.31     equations ok, inverse ok
-IV.32     equations ok, inverse ok
-IV.33     equations ok, inverse ok
-IV.33v1   equations ok, inverse ok
-IV.33v2   equations ok, inverse ok
-IV.34     equations ok, inverse ok
-IV.35     equations ok, inverse ok
-IV.40     equations ok, inverse ok
-IV.41     equations ok, inverse ok
-V.1       equations ok, inverse ok
-V.2       equations ok, inverse ok
-V.3       equations ok, inverse ok
-IV.42a    equations ok, inverse ok
-IV.43     equations ok, inverse ok
-IV.44a    equations ok, inverse ok
-IV.44b    equations ok, inverse ok
-IV.42b    equations ok, inverse ok
-IV.44c    equations ok, inverse ok
-V.4       equations ok, inverse ok
-V.5       equations ok, inverse ok
-V.6       equations ok, inverse ok
-IV.36     equations ok, inverse ok
-IV.37     equations ok, inverse ok
-IV.38     equations ok, inverse ok
-IV.39     equations ok, inverse ok
+== Part A: Book 4 and 5.1-6, parametrizations and inverses (given numbers symbolic)
+4.1       equations ok, inverse ok
+4.2       equations ok, inverse ok
+4.3       equations ok, inverse ok
+4.4       equations ok, inverse ok
+4.5       equations ok, inverse ok
+4.6       equations ok, inverse ok
+4.7       equations ok, inverse ok
+4.8-9     equations ok, inverse ok
+4.9.1     equations ok, inverse ok
+4.9.2     equations ok, inverse ok
+4.10      equations ok, inverse ok
+4.11      equations ok, inverse ok
+4.12      equations ok, inverse ok
+4.13      equations ok, inverse ok
+4.14      equations ok, inverse ok
+4.16      equations ok, inverse ok
+4.23      equations ok, inverse ok
+4.24      equations ok, inverse ok
+4.25      equations ok, inverse ok
+4.26a     equations ok, inverse ok
+4.26b     equations ok, inverse ok
+4.27      equations ok, inverse ok
+4.28      equations ok, inverse ok
+4.29      equations ok, inverse ok
+4.30      equations ok, inverse ok
+4.31      equations ok, inverse ok
+4.32      equations ok, inverse ok
+4.33      equations ok, inverse ok
+4.33v1    equations ok, inverse ok
+4.33v2    equations ok, inverse ok
+4.34      equations ok, inverse ok
+4.35      equations ok, inverse ok
+4.40      equations ok, inverse ok
+4.41      equations ok, inverse ok
+5.1       equations ok, inverse ok
+5.2       equations ok, inverse ok
+5.3       equations ok, inverse ok
+4.42a     equations ok, inverse ok
+4.43      equations ok, inverse ok
+4.44a     equations ok, inverse ok
+4.44b     equations ok, inverse ok
+4.42b     equations ok, inverse ok
+4.44c     equations ok, inverse ok
+5.4       equations ok, inverse ok
+5.5       equations ok, inverse ok
+5.6       equations ok, inverse ok
+4.36      equations ok, inverse ok
+4.37      equations ok, inverse ok
+4.38      equations ok, inverse ok
+4.39      equations ok, inverse ok
 
 == Part B: Diophantus' answers (sides of the cubes and squares) and their parameters
-IV.1      answer [8, 4, 24]: on the variety, parameters [2, 6]
-IV.2      answer [14, 7, 49]: on the variety, parameters [2, 7]
-IV.3      answer [10, 5, 5]: on the variety, parameters [2, 1]
-IV.4      answer [15, 3, 6]: on the variety, parameters [5, 1/2]
-IV.5      answer [2, 4, 4]: on the variety, parameters [2, 2]
-IV.6      answer [4, 2, 16]: on the variety, parameters [2, 2]
-IV.7      answer [32, 8, 128]: on the variety, parameters [2, 32]
-IV.8-9    answer [2, 8, 64]: on the variety, parameters [4, 2]
-IV.10     answer [6, 24]: on the variety, parameters [4]
-IV.11     answer [10, 20]: on the variety, parameters [2]
-IV.12     answer [10/7, 20/7]: on the variety, parameters [2]
-IV.13     answer [8, 4]: on the variety, parameters [1/2]
-IV.14     answer [4/5, 2, 2]: on the variety, parameters [1]
-IV.16     answer [2700, 3, 30]: on the variety, parameters [3]
-IV.23     answer [27/17, 54/17, 81/17]: on the variety, parameters [1/2, 3/2]
-IV.24     answer [50/3, 25/3, 125/3]: on the variety, parameters [2, 5]
-IV.25     answer [3, 6, 45]: on the variety, parameters [2, 2]
-IV.26b    answer [20, 100, 6000]: on the variety, parameters [1/2, 5]
-IV.27     answer [4, 32, 96]: on the variety, parameters [5, 2]
-IV.28     answer [1/2, 1, 3/2]: on the variety, parameters [3/2, 1/2]
-IV.29     answer [20, 800, 960000]: on the variety, parameters [3/2, 2]
-IV.30     answer [20, 800, 320000]: on the variety, parameters [1/2, 2]
-IV.31     answer [12, 288, 41472]: on the variety, parameters [1/2, 2]
-IV.32     answer [7/3, 686/27, 16807/81]: on the variety, parameters [2, 7]
-IV.33     answer [4, 32, 256]: on the variety, parameters [1/2, 1]
-IV.34     answer [65/4, 65/2, 585/8, 455/8]: on the variety, parameters [4, 2]
-IV.35     answer [96/25, 192/25, 1344/125, 192/125]: on the variety, parameters [-2, 2]
-IV.36     answer [21, 105, 84]: on the variety, parameters [9]
-IV.37     answer [439/9, 9658/27, 10097/27]: on the variety, parameters [15]
-IV.38     answer [14, 42, 28]: on the variety, parameters [5]
-IV.39     answer [3/4, 9/8, 15/8]: on the variety, parameters [4]
-IV.44c    answer [47, 4418, 4879681, 43917129]: on the variety, parameters [5/2, 2]
-V.1       answer [98, 49, 3087, 1715]: on the variety, parameters [-1, 2]
-V.2       answer [64, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
-V.3       answer [1, 2, 2, 3]: on the variety, parameters [1/2, 1/2]
-V.4       answer [4, 32, 1536, 512]: on the variety, parameters [-1, 2]
-V.5       answer [4, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
-V.6       answer [8, 192, 20480, 28672]: on the variety, parameters [1/2, 3]
+4.1       answer [8, 4, 24]: on the variety, parameters [2, 6]
+4.2       answer [14, 7, 49]: on the variety, parameters [2, 7]
+4.3       answer [10, 5, 5]: on the variety, parameters [2, 1]
+4.4       answer [15, 3, 6]: on the variety, parameters [5, 1/2]
+4.5       answer [2, 4, 4]: on the variety, parameters [2, 2]
+4.6       answer [4, 2, 16]: on the variety, parameters [2, 2]
+4.7       answer [32, 8, 128]: on the variety, parameters [2, 32]
+4.8-9     answer [2, 8, 64]: on the variety, parameters [4, 2]
+4.10      answer [6, 24]: on the variety, parameters [4]
+4.11      answer [10, 20]: on the variety, parameters [2]
+4.12      answer [10/7, 20/7]: on the variety, parameters [2]
+4.13      answer [8, 4]: on the variety, parameters [1/2]
+4.14      answer [4/5, 2, 2]: on the variety, parameters [1]
+4.16      answer [2700, 3, 30]: on the variety, parameters [3]
+4.23      answer [27/17, 54/17, 81/17]: on the variety, parameters [1/2, 3/2]
+4.24      answer [50/3, 25/3, 125/3]: on the variety, parameters [2, 5]
+4.25      answer [3, 6, 45]: on the variety, parameters [2, 2]
+4.26b     answer [20, 100, 6000]: on the variety, parameters [1/2, 5]
+4.27      answer [4, 32, 96]: on the variety, parameters [5, 2]
+4.28      answer [1/2, 1, 3/2]: on the variety, parameters [3/2, 1/2]
+4.29      answer [20, 800, 960000]: on the variety, parameters [3/2, 2]
+4.30      answer [20, 800, 320000]: on the variety, parameters [1/2, 2]
+4.31      answer [12, 288, 41472]: on the variety, parameters [1/2, 2]
+4.32      answer [7/3, 686/27, 16807/81]: on the variety, parameters [2, 7]
+4.33      answer [4, 32, 256]: on the variety, parameters [1/2, 1]
+4.34      answer [65/4, 65/2, 585/8, 455/8]: on the variety, parameters [4, 2]
+4.35      answer [96/25, 192/25, 1344/125, 192/125]: on the variety, parameters [-2, 2]
+4.36      answer [21, 105, 84]: on the variety, parameters [9]
+4.37      answer [439/9, 9658/27, 10097/27]: on the variety, parameters [15]
+4.38      answer [14, 42, 28]: on the variety, parameters [5]
+4.39      answer [3/4, 9/8, 15/8]: on the variety, parameters [4]
+4.44c     answer [47, 4418, 4879681, 43917129]: on the variety, parameters [5/2, 2]
+5.1       answer [98, 49, 3087, 1715]: on the variety, parameters [-1, 2]
+5.2       answer [64, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
+5.3       answer [1, 2, 2, 3]: on the variety, parameters [1/2, 1/2]
+5.4       answer [4, 32, 1536, 512]: on the variety, parameters [-1, 2]
+5.5       answer [4, 32, 2048, 1536]: on the variety, parameters [1/2, 2]
+5.6       answer [8, 192, 20480, 28672]: on the variety, parameters [1/2, 3]
 
 == Part C: the determinate problems (finite sets) and their diorismoi
-IV.15     answer [25/16, 5/2] for [a, b] = [10, 4]: a solution
-IV.17     eliminant [a, 1; y, 2; a*y^2 - m, 1; a*y^2 + m, 1]: y^2 = +-m/a (diorismos: m a a square)
-IV.17     answer [40, 2, 20] for [a, m] = [5, 20]: a solution
-IV.18     eliminant [a, 1; y, 3; a*y^3 - m^3, 1]: y^3 = m^3/a (diorismos: a a cube)
-IV.18     answer [9/2, 3/2, 27] for [a, m] = [8, 3]: a solution
-IV.19     a x = u^3, b x = u: [u, 1; a - b*u^2, 1], so u^2 = a/b (diorismos: a b a square)
-IV.19     answer [2/5, 2] for [a, b] = [20, 5]: a solution
-IV.20     answer [2, 40] for [a, b] = [200, 5]: a solution
-IV.21     answer [3/2, 9/2] for [a, b] = [81/2, 2]: a solution
-IV.22     answer [3/2, 27/4] for [a, b] = [729/8, 2]: a solution
-V.7       x + y = a: x^3 + y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
-V.8       x - y = a: x^3 - y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
-V.9-10    d^2 = a^3/(4m - 3a);  V.11-12  d^2 = 4m - 3a^2 (and the point x + y = 0, resp. x = y)
-V.7       answer [12, 8] for [a, b] = [20, 2240]: a solution
-V.8       answer [13, 3] for [a, b] = [10, 2170]: a solution
-V.9       answer [12, 8] for [a, m] = [20, 140]: a solution
-V.10      answer [15, 5] for [a, m] = [10, 65/8]: a solution
-V.11      answer [6, 2] for [a, m] = [4, 28]: a solution
-V.12      answer [6, 2] for [a, m] = [8, 52]: a solution
+4.15      answer [25/16, 5/2] for [a, b] = [10, 4]: a solution
+4.17     eliminant [a, 1; y, 2; a*y^2 - m, 1; a*y^2 + m, 1]: y^2 = +-m/a (diorismos: m a a square)
+4.17      answer [40, 2, 20] for [a, m] = [5, 20]: a solution
+4.18     eliminant [a, 1; y, 3; a*y^3 - m^3, 1]: y^3 = m^3/a (diorismos: a a cube)
+4.18      answer [9/2, 3/2, 27] for [a, m] = [8, 3]: a solution
+4.19     a x = u^3, b x = u: [u, 1; a - b*u^2, 1], so u^2 = a/b (diorismos: a b a square)
+4.19      answer [2/5, 2] for [a, b] = [20, 5]: a solution
+4.20      answer [2, 40] for [a, b] = [200, 5]: a solution
+4.21      answer [3/2, 9/2] for [a, b] = [81/2, 2]: a solution
+4.22      answer [3/2, 27/4] for [a, b] = [729/8, 2]: a solution
+5.7       x + y = a: x^3 + y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
+5.8       x - y = a: x^3 - y^3 = 1/4*a^3 + 3/4*d^2*a, so d^2 = (4b - a^3)/(3a)
+5.9-10    d^2 = a^3/(4m - 3a);  5.11-12  d^2 = 4m - 3a^2 (and the point x + y = 0, resp. x = y)
+5.7       answer [12, 8] for [a, b] = [20, 2240]: a solution
+5.8       answer [13, 3] for [a, b] = [10, 2170]: a solution
+5.9       answer [12, 8] for [a, m] = [20, 140]: a solution
+5.10      answer [15, 5] for [a, m] = [10, 65/8]: a solution
+5.11      answer [6, 2] for [a, m] = [4, 28]: a solution
+5.12      answer [6, 2] for [a, m] = [8, 52]: a solution
 
-== Part D: the curves of VI.11 and VI.17
-VI.11     (x^3 + x^6 - s^2)(1/u, Y/u^3) * u^6 = u^3 + (-Y^2 + 1)
-VI.11     E: Y^2 = u^3 + 1, conductor 36, rank bounds [0, 0] (2-descent), torsion [6, [6]]
-VI.11     E(Q) = multiples of [2, 3]: [[2, 3], [0, 1], [-1, 0], [0, -1], [2, -3], [0]]
-VI.11     the cubes c = (1/u)^3 for u != 0: [-1, 1/8, "-"]
-VI.11     Diophantus' (k, c) = (3, 2) with k^2 - 1 = c^3 is the point [2, 3] of order 6
-VI.17     y^2 = x^6 + x^2 + 1: disc [-1, 1; 2, 6; 31, 2], so genus 2
-VI.17     E_a: Y^2 = u^3 + u + 1 (u = x^2): conductor 496, rank [1, 1], torsion 1, generator [0, 1]
-VI.17     E_b: Y^2 = v^3 + v^2 + 1 (v = 1/x^2, Y = y/x^3): conductor 248, rank [1, 1], torsion 1, generator [0, 1]
-VI.17     Diophantus' x = 1/2: (1/4, 9/8) = [-2] * [0, 1] on E_a, (4, 9) = [-3] * [0, 1] on E_b
-VI.17     x with y^2 = f(x) rational, |num| <= 1000, den <= 300: [0, -1/2, 1/2] (Evidence)
+== Part D: the curves of 6.11 and 6.17
+6.11     (x^3 + x^6 - s^2)(1/u, Y/u^3) * u^6 = u^3 + (-Y^2 + 1)
+6.11     E: Y^2 = u^3 + 1, conductor 36, rank bounds [0, 0] (2-descent), torsion [6, [6]]
+6.11     E(Q) = multiples of [2, 3]: [[2, 3], [0, 1], [-1, 0], [0, -1], [2, -3], [0]]
+6.11     the cubes c = (1/u)^3 for u != 0: [-1, 1/8, "-"]
+6.11     Diophantus' (k, c) = (3, 2) with k^2 - 1 = c^3 is the point [2, 3] of order 6
+6.17     y^2 = x^6 + x^2 + 1: disc [-1, 1; 2, 6; 31, 2], so genus 2
+6.17     E_a: Y^2 = u^3 + u + 1 (u = x^2): conductor 496, rank [1, 1], torsion 1, generator [0, 1]
+6.17     E_b: Y^2 = v^3 + v^2 + 1 (v = 1/x^2, Y = y/x^3): conductor 248, rank [1, 1], torsion 1, generator [0, 1]
+6.17     Diophantus' x = 1/2: (1/4, 9/8) = [-2] * [0, 1] on E_a, (4, 9) = [-3] * [0, 1] on E_b
+6.17     x with y^2 = f(x) rational, |num| <= 1000, den <= 300: [0, -1/2, 1/2] (Evidence)
 
-== Part E: the cubic surfaces V.13-16
-V.13      eliminated: -2*x^3 - m*x^2 + (-a + (u^3 + v^3)) = 0; with (u, v, x) -> [-u, -v, -x]: u^3 + v^3 = 2*x^3 - m*x^2 - a  ok
-V.13      disc g = -4*a*m^3 - 108*a^2, factors [a, m^3 + 27*a]; for (m, a) = [9, 30]: -184680, so S is smooth
-V.13      answer [7/5, 914/25, 277/25, 17/5, 12/5] for [m, a] = [9, 30]: a solution
-V.13      (u, v) = [x + al, x + (1/3*m - al)]: linear in x, x = (-m^3 + 9*al*m^2 - 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 2 gives x = 7/5  ok
-V.13      P0 = [1, 1, 1, 0] on S, tangent plane [3, 3, -6, -m] . (u, v, x, t) = 0 contains the lines  ok
-V.13      27 lines over K of degree 36: on S, distinct, 10 meeting each, rank 7: ok
-V.13      Galois orbits of sizes [3, 6, 18], rho = 1
-V.13      rational lines (rows: equations in u, v, x, t of the normal form): []
-V.13      a Galois-stable set of two or more pairwise skew lines: none
-V.13      P0 = [-1, -1, -1, 0] in the normal form; lines through it: 0
-V.14      eliminated: 2*x^3 - m*x^2 + (a + (-u^3 - v^3)) = 0; with (u, v, x) -> [u, v, x]: u^3 + v^3 = 2*x^3 - m*x^2 + a  ok
-V.14      disc g = 4*a*m^3 - 108*a^2, factors [a, m^3 - 27*a]; for (m, a) = [9, 26]: 2808, so S is smooth
-V.14      answer [7/3, 38/3, 31/3, 1/3, 4/3] for [m, a] = [9, 26]: a solution
-V.14      (u, v) = [x - al, x + (-1/3*m + al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 2 gives x = 7/3  ok
-V.14      P0 = [1, 1, 1, 0] on S, tangent plane [-3, -3, 6, -m] . (u, v, x, t) = 0 contains the lines  ok
-V.14      27 lines over K of degree 36: on S, distinct, 10 meeting each, rank 7: ok
-V.14      Galois orbits of sizes [3, 6, 18], rho = 1
-V.14      rational lines (rows: equations in u, v, x, t of the normal form): []
-V.14      a Galois-stable set of two or more pairwise skew lines: none
-V.14      P0 = [1, 1, 1, 0] in the normal form; lines through it: 0
-V.15      eliminated: -m*x^2 + (a + (u^3 - v^3)) = 0; with (u, v, x) -> [u, -v, x]: u^3 + v^3 = m*x^2 - a  ok
-V.15      disc g = 4*a*m^3, factors [a, m]; for (m, a) = [9, 18]: 52488, so S is smooth
-V.15      answer [3, 37, 26, 4, 1] for [m, a] = [9, 18]: a solution
-V.15      (u, v) = [x + al, x + (-1/3*m + al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m); al = 1 gives x = 3  ok
-V.15      P0 = [1, 1, 1, 0] on S, tangent plane [3, -3, 0, -m] . (u, v, x, t) = 0 contains the lines  ok
-V.15      27 lines over K of degree 12: on S, distinct, 10 meeting each, rank 7: ok
-V.15      Galois orbits of sizes [2, 1, 4, 2, 12, 6], rho = 2
-V.15      rational lines (rows: equations in u, v, x, t of the normal form): [[1, 1, 0, 0; 0, 0, 0, 1]]
-V.15      a Galois-stable set of two or more pairwise skew lines: none
-V.15      P0 = [1, -1, 1, 0] in the normal form; lines through it: 1
-V.16      eliminated: 2*x^3 - m*x^2 + (a + (-u^3 + v^3)) = 0; with (u, v, x) -> [u, -v, x]: u^3 + v^3 = 2*x^3 - m*x^2 + a  ok
-V.16      disc g = 4*a*m^3 - 108*a^2, factors [a, m^3 - 27*a]; for (m, a) = [9, 16]: 19008, so S is smooth
-V.16      answer [5/3, 13/3, 14/3, 2/3, 1/3] for [m, a] = [9, 16]: a solution
-V.16      (u, v) = [x - al, -x + (1/3*m - al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 1 gives x = 5/3  ok
-V.16      P0 = [1, -1, 1, 0] on S, tangent plane [-3, 3, 6, -m] . (u, v, x, t) = 0 contains the lines  ok
-V.16      27 lines over K of degree 12: on S, distinct, 10 meeting each, rank 7: ok
-V.16      Galois orbits of sizes [1, 2, 2, 4, 6, 12], rho = 2
-V.16      rational lines (rows: equations in u, v, x, t of the normal form): [[1, 1, 0, 0; 0, 0, 1, -4]]
-V.16      a Galois-stable set of two or more pairwise skew lines: none
-V.16      P0 = [1, 1, 1, 0] in the normal form; lines through it: 0
-V.16      2 x^3 - u^3 + w^3 - 9 x^2 + 16 at x = 4, w = u: 0 (the cube 64 for every u)
-V.15      with (m, a) = (2, 2): K of degree 2, orbits [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], rho = 4, a Galois-stable set of two or more pairwise skew lines: yes
+== Part E: the cubic surfaces 5.13-16
+5.13      eliminated: -2*x^3 - m*x^2 + (-a + (u^3 + v^3)) = 0; with (u, v, x) -> [-u, -v, -x]: u^3 + v^3 = 2*x^3 - m*x^2 - a  ok
+5.13      disc g = -4*a*m^3 - 108*a^2, factors [a, m^3 + 27*a]; for (m, a) = [9, 30]: -184680, so S is smooth
+5.13      answer [7/5, 914/25, 277/25, 17/5, 12/5] for [m, a] = [9, 30]: a solution
+5.13      (u, v) = [x + al, x + (1/3*m - al)]: linear in x, x = (-m^3 + 9*al*m^2 - 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 2 gives x = 7/5  ok
+5.13      P0 = [1, 1, 1, 0] on S, tangent plane [3, 3, -6, -m] . (u, v, x, t) = 0 contains the lines  ok
+5.13      27 lines over K of degree 36: on S, distinct, 10 meeting each, rank 7: ok
+5.13      Galois orbits of sizes [3, 6, 18], rho = 1
+5.13      rational lines (rows: equations in u, v, x, t of the normal form): []
+5.13      a Galois-stable set of two or more pairwise skew lines: none
+5.13      P0 = [-1, -1, -1, 0] in the normal form; lines through it: 0
+5.14      eliminated: 2*x^3 - m*x^2 + (a + (-u^3 - v^3)) = 0; with (u, v, x) -> [u, v, x]: u^3 + v^3 = 2*x^3 - m*x^2 + a  ok
+5.14      disc g = 4*a*m^3 - 108*a^2, factors [a, m^3 - 27*a]; for (m, a) = [9, 26]: 2808, so S is smooth
+5.14      answer [7/3, 38/3, 31/3, 1/3, 4/3] for [m, a] = [9, 26]: a solution
+5.14      (u, v) = [x - al, x + (-1/3*m + al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 2 gives x = 7/3  ok
+5.14      P0 = [1, 1, 1, 0] on S, tangent plane [-3, -3, 6, -m] . (u, v, x, t) = 0 contains the lines  ok
+5.14      27 lines over K of degree 36: on S, distinct, 10 meeting each, rank 7: ok
+5.14      Galois orbits of sizes [3, 6, 18], rho = 1
+5.14      rational lines (rows: equations in u, v, x, t of the normal form): []
+5.14      a Galois-stable set of two or more pairwise skew lines: none
+5.14      P0 = [1, 1, 1, 0] in the normal form; lines through it: 0
+5.15      eliminated: -m*x^2 + (a + (u^3 - v^3)) = 0; with (u, v, x) -> [u, -v, x]: u^3 + v^3 = m*x^2 - a  ok
+5.15      disc g = 4*a*m^3, factors [a, m]; for (m, a) = [9, 18]: 52488, so S is smooth
+5.15      answer [3, 37, 26, 4, 1] for [m, a] = [9, 18]: a solution
+5.15      (u, v) = [x + al, x + (-1/3*m + al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m); al = 1 gives x = 3  ok
+5.15      P0 = [1, 1, 1, 0] on S, tangent plane [3, -3, 0, -m] . (u, v, x, t) = 0 contains the lines  ok
+5.15      27 lines over K of degree 12: on S, distinct, 10 meeting each, rank 7: ok
+5.15      Galois orbits of sizes [2, 1, 4, 2, 12, 6], rho = 2
+5.15      rational lines (rows: equations in u, v, x, t of the normal form): [[1, 1, 0, 0; 0, 0, 0, 1]]
+5.15      a Galois-stable set of two or more pairwise skew lines: none
+5.15      P0 = [1, -1, 1, 0] in the normal form; lines through it: 1
+5.16      eliminated: 2*x^3 - m*x^2 + (a + (-u^3 + v^3)) = 0; with (u, v, x) -> [u, -v, x]: u^3 + v^3 = 2*x^3 - m*x^2 + a  ok
+5.16      disc g = 4*a*m^3 - 108*a^2, factors [a, m^3 - 27*a]; for (m, a) = [9, 16]: 19008, so S is smooth
+5.16      answer [5/3, 13/3, 14/3, 2/3, 1/3] for [m, a] = [9, 16]: a solution
+5.16      (u, v) = [x - al, -x + (1/3*m - al)]: linear in x, x = (m^3 - 9*al*m^2 + 27*al^2*m + 27*a)/(9*m^2 - 54*al*m + 162*al^2); al = 1 gives x = 5/3  ok
+5.16      P0 = [1, -1, 1, 0] on S, tangent plane [-3, 3, 6, -m] . (u, v, x, t) = 0 contains the lines  ok
+5.16      27 lines over K of degree 12: on S, distinct, 10 meeting each, rank 7: ok
+5.16      Galois orbits of sizes [1, 2, 2, 4, 6, 12], rho = 2
+5.16      rational lines (rows: equations in u, v, x, t of the normal form): [[1, 1, 0, 0; 0, 0, 1, -4]]
+5.16      a Galois-stable set of two or more pairwise skew lines: none
+5.16      P0 = [1, 1, 1, 0] in the normal form; lines through it: 0
+5.16      2 x^3 - u^3 + w^3 - 9 x^2 + 16 at x = 4, w = u: 0 (the cube 64 for every u)
+5.15      with (m, a) = (2, 2): K of degree 2, orbits [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], rho = 4, a Galois-stable set of two or more pairwise skew lines: yes
 
-== Part F: VI.18-21
-VI.18     answer [1, 3/4, 12/5, 13/4]: a solution
-VI.18     A = y^2*x^2 + 1 is a square on x y = (k^2 - 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[2, 5/4, 1/4]]
-VI.19     answer [1, 5/4, 7, 5]: a solution
-VI.19     A = y^2*x^2 - 1 is a square on x y = (k^2 + 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, -3/4, 41/4], [2, 3/4, -1/4]]
-VI.20     answer [2, 2/5, 79/30, 129/50]: a solution
-VI.20     A = -y^2*x^2 + 1 is a square on x y = 2*k/(k^2 + 1); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, 3/5, 1], [2, -3/5, 104/25]]
-VI.18-20  VI.20 = -(VI.19); x -> zeta^3 x etc. maps VI.18 to zeta^2 (VI.19), zeta = zeta_8: ok
-VI.18-20  with x, y, z -> 1/x, 1/y, 1/z (times x^2 y^2 z^2): [(y^2 + z^2)*x^2 + (z^2*y^2 + 1), (-y^2 - z^2)*x^2 + (-z^2*y^2 + 1), (y^2 + z^2)*x^2 + (z^2*y^2 - 1)]
-VI.18     odd points of the residues r_1..r_4: 8 points, each on two of the G_j; admissible J: only {} and {1,2,3,4} (= alpha), so no unramified class
-VI.21     answer [1/16, 1/2, 129/256, 9/16]: a solution
-VI.21     y = 1/2: x^4 + x^2 + y^2 = (x^2 + 1/2)^2, and w^2 = x^2 + 5/16 with w = x + 1/2 gives x = 1/16: ok
-VI.21     y = lam x: genus-1 fibres z1^2 = x^2 + c, w1^2 = lam^4 x^2 + c; plane model Y^2 = lam^4 (m^2 - c)^2 + 4 c m^2: ok
-VI.21     Jacobian: [0, -2*lam^6 - 2*lam^4 + 4*lam^2 + 4, 0, -4*lam^12 - 8*lam^10 - 4*lam^8, 8*lam^18 + 24*lam^16 + 8*lam^14 - 40*lam^12 - 48*lam^10 - 16*lam^8]
-VI.21     isomorphic over Q(lam) to Y^2 = X (X + c) (X + c lam^4) (c4, c6 ratios 16, 64 = 2^4, 2^6)
-VI.21     N = 3; places [p, v(c4), v(c6), v(disc)]: [[lam - 1, 0, 0, 2], [lam, 0, 0, 8], [lam + 1, 0, 0, 2], [lam^2 + 1, 2, 3, 8], ["oo", 0, 0, 8]]
-VI.21     every v(disc) < 12, so minimal; sum of the Euler numbers 36 = 12 chi, chi = 3  ok
-VI.21     his curve is a bisection: lam = 4k/(5 - k^2), x = 1/(2 lam), w = (2 + k lam)/(4 lam), on S: ok; k = 2 gives lam = 8, (m, Y) = [8, 144]
-VI.21     lam = 8: his point is [559520, 28392000] on [0, -532220, 0, -283534950400, 150902971301888000] (j agrees), of infinite order (height 1.1691): ok
+== Part F: 6.18-21
+6.18      answer [1, 3/4, 12/5, 13/4]: a solution
+6.18      A = y^2*x^2 + 1 is a square on x y = (k^2 - 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[2, 5/4, 1/4]]
+6.19      answer [1, 5/4, 7, 5]: a solution
+6.19      A = y^2*x^2 - 1 is a square on x y = (k^2 + 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, -3/4, 41/4], [2, 3/4, -1/4]]
+6.20      answer [2, 2/5, 79/30, 129/50]: a solution
+6.20      A = -y^2*x^2 + 1 is a square on x y = 2*k/(k^2 + 1); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, 3/5, 1], [2, -3/5, 104/25]]
+6.18-20  6.20 = -(6.19); x -> zeta^3 x etc. maps 6.18 to zeta^2 (6.19), zeta = zeta_8: ok
+6.18-20  with x, y, z -> 1/x, 1/y, 1/z (times x^2 y^2 z^2): [(y^2 + z^2)*x^2 + (z^2*y^2 + 1), (-y^2 - z^2)*x^2 + (-z^2*y^2 + 1), (y^2 + z^2)*x^2 + (z^2*y^2 - 1)]
+6.18     odd points of the residues r_1..r_4: 8 points, each on two of the G_j; admissible J: only {} and {1,2,3,4} (= alpha), so no unramified class
+6.18     multiplicities of (A, B) at (0,0), (0,oo), (oo,0), (oo,oo): [[0, 2], [2, 0], [2, 0], [0, 2]], all even: ok
+6.18     odd points per curve [4, 4, 4, 4], double covers of genus [1, 1, 1, 1]; min #(D1 meet D2) = 4; p_a(Delta') = 5, p_a(Delta~') = 9: ok
+6.18     j-invariants of the four double covers E_j: [1728, 1728, 1728, 1728]
+6.18     anticanonical map (x, x y^2, y, x^2 y, x y): u0 u1 = u4^2 = u2 u3 and A B = u0^2 + u1^2 + u2^2 + u3^2: ok
+6.21      answer [1/16, 1/2, 129/256, 9/16]: a solution
+6.21     y = 1/2: x^4 + x^2 + y^2 = (x^2 + 1/2)^2, and w^2 = x^2 + 5/16 with w = x + 1/2 gives x = 1/16: ok
+6.21     y = lam x: genus-1 fibres z1^2 = x^2 + c, w1^2 = lam^4 x^2 + c; plane model Y^2 = lam^4 (m^2 - c)^2 + 4 c m^2: ok
+6.21     Jacobian: [0, -2*lam^6 - 2*lam^4 + 4*lam^2 + 4, 0, -4*lam^12 - 8*lam^10 - 4*lam^8, 8*lam^18 + 24*lam^16 + 8*lam^14 - 40*lam^12 - 48*lam^10 - 16*lam^8]
+6.21     isomorphic over Q(lam) to Y^2 = X (X + c) (X + c lam^4) (c4, c6 ratios 16, 64 = 2^4, 2^6)
+6.21     N = 3; places [p, v(c4), v(c6), v(disc)]: [[lam - 1, 0, 0, 2], [lam, 0, 0, 8], [lam + 1, 0, 0, 2], [lam^2 + 1, 2, 3, 8], ["oo", 0, 0, 8]]
+6.21     every v(disc) < 12, so minimal; sum of the Euler numbers 36 = 12 chi, chi = 3  ok
+6.21     his curve is a bisection: lam = 4k/(5 - k^2), x = 1/(2 lam), w = (2 + k lam)/(4 lam), on S: ok; k = 2 gives lam = 8, (m, Y) = [8, 144]
+6.21     lam = 8: his point is [559520, 28392000] on [0, -532220, 0, -283534950400, 150902971301888000] (j agrees), of infinite order (height 1.1691): ok
 
-== Part G: the rest of Book VI and Book VII, parametrizations and Diophantus' answers
-VI.1      equations ok, inverse ok
-VI.2      equations ok, inverse ok
-VI.3      equations ok, inverse ok
-VI.4      equations ok, inverse ok
-VI.5      equations ok, inverse ok
-VI.6      equations ok, inverse ok
-VI.7      equations ok, inverse ok
-VI.8      equations ok, inverse ok
-VI.9      equations ok, inverse ok
-VI.10     equations ok, inverse ok
-VI.12     equations ok, inverse ok
-VI.13     equations ok, inverse ok
-VI.14     equations ok, inverse ok
-VI.15     equations ok, inverse ok
-VI.16     equations ok, inverse ok
-VI.22     equations ok, inverse ok
-VI.23     equations ok, inverse ok
-VII.1     equations ok, inverse ok
-VII.2     equations ok, inverse ok
-VII.3     equations ok, inverse ok
-VII.4     equations ok, inverse ok
-VII.5     equations ok, inverse ok
-VII.6     equations ok, inverse ok
-VII.7     equations ok, inverse ok
-VII.8     equations ok, inverse ok
-VII.9     equations ok, inverse ok
-VII.10    equations ok, inverse ok
-VII.11    equations ok, inverse ok
-VII.12    equations ok, inverse ok
-VII.13    equations ok, inverse ok
-VII.14    equations ok, inverse ok
-VII.15    equations ok, inverse ok
-VII.16    equations ok, inverse ok
-VII.17    equations ok, inverse ok
-VII.18    equations ok, inverse ok
+== Part G: the rest of Book 6 and Book 7, parametrizations and Diophantus' answers
+6.1       equations ok, inverse ok
+6.2       equations ok, inverse ok
+6.3       equations ok, inverse ok
+6.4       equations ok, inverse ok
+6.5       equations ok, inverse ok
+6.6       equations ok, inverse ok
+6.7       equations ok, inverse ok
+6.8       equations ok, inverse ok
+6.9       equations ok, inverse ok
+6.10      equations ok, inverse ok
+6.12      equations ok, inverse ok
+6.13      equations ok, inverse ok
+6.14      equations ok, inverse ok
+6.15      equations ok, inverse ok
+6.16      equations ok, inverse ok
+6.22      equations ok, inverse ok
+6.23      equations ok, inverse ok
+7.1       equations ok, inverse ok
+7.2       equations ok, inverse ok
+7.3       equations ok, inverse ok
+7.4       equations ok, inverse ok
+7.5       equations ok, inverse ok
+7.6       equations ok, inverse ok
+7.7       equations ok, inverse ok
+7.8       equations ok, inverse ok
+7.9       equations ok, inverse ok
+7.10      equations ok, inverse ok
+7.11      equations ok, inverse ok
+7.12      equations ok, inverse ok
+7.13      equations ok, inverse ok
+7.14      equations ok, inverse ok
+7.15      equations ok, inverse ok
+7.16      equations ok, inverse ok
+7.17      equations ok, inverse ok
+7.18      equations ok, inverse ok
 -- Diophantus' answers (sides), and the parameters above that give them
-VI.1      answer [1/3, 1/6, 5/108]: on the variety, parameters [4]
-VI.2      answer [5/12, 5/24, 25/432]: on the variety, parameters [1/3]
-VI.3      answer [1/5, 1/10, 3/500]: on the variety, parameters [-4]
-VI.4      answer [625/251, 125/251, 246093750/15813251]: on the variety, parameters [126]
-VI.5      answer [3, 18]: on the variety, parameters [2]
-VI.6      answer [1/2, 1/8]: on the variety, parameters [1]
-VI.7      answer [2, 4]: on the variety, parameters [1]
-VI.8      answer [4, 2/9, 16/9, 20/9]: on the variety, parameters [2, 5/4]
-VI.9      answer [4, 8/15, 64/15, 56/15]: on the variety, parameters [2, 7/8]
-VI.10     answer [4, 1/10, 4/5, 2/5]: on the variety, parameters [2, 1/2]
-VI.12     answer [108/25, 12/5, 117/25, 3]: on the variety, parameters [1/5, 1/3]
-VI.13     answer [20/9, 5/3, 16/9, 1]: on the variety, parameters [1/3, -1/2]
-VI.13'    answer [5/4, 15/16, 1, 9/16]: on the variety, parameters []
-VI.14     answer [116/125, 4/5, 87/125, 21/25]: on the variety, parameters [-1/2, 32/125]
-VI.15     answer [5/2, 1/2, 7/2]: on the variety, parameters [5/2, -1/2]
-VI.16     answer [7/2, 5/2, 1/2]: on the variety, parameters [5/2, -2]
-VI.22     answer [4/3, 16/9, 20/9, 16/9]: on the variety, parameters [1/2, 4/3]
-VI.22'    answer [1/6, 2/9, 5/18, 1/9]: on the variety, parameters [1/2, 2/3]
-VI.23     answer [16/5, 12/5, 25/16, 5]: on the variety, parameters [1, 1/3]
-VII.1     answer [8, 4, 2, 512]: on the variety, parameters [2]
-VII.2     answer [1/2, 2, 4, 8]: on the variety, parameters [1/2, 2, 2]
-VII.3     answer [73, 146, 292, 73]: on the variety, parameters [1/4, 1/2, 4]
-VII.4     answer [49/9, 98/9, 98/27, 7/3]: on the variety, parameters [3/5, 6/5, 7/3]
-VII.5     answer [2, 7, 7, 448]: on the variety, parameters [7, 7, 14]
-VII.6     answer [5, 15/4, 25/4]: on the variety, parameters [1/2]
-VII.7     answer [15558480, 62233920, 7973721, 8820, 8379, 4851, 21]: on the variety, parameters [9/10, 19/10, 21]
-VII.7'    answer [20480/441, 5120/441, 2624/441, 160/21, 88/21, 152/21, 2]: on the variety, parameters [1/2, 11/2, 2]
-VII.8     answer [2, 1536, 40, 56]: on the variety, parameters [2, 3/2]
-VII.9     answer [2, 1536/49, 40/7, 8/7]: on the variety, parameters [2, 3]
-VII.10    answer [2, 1536/25, 56/5, 8/5]: on the variety, parameters [2, -2]
-VII.11    answer [225/16, 175/16, 25/4, 15/4]: on the variety, parameters [5/2]
-VII.12    answer [9, 16, 4, 3]: on the variety, parameters [1/3]
-VII.13    answer [11, 7199/841, 4575/841, 6, 168/29, 160/29]: on the variety, parameters [42/29, 40/29]
-VII.14    answer [2200/169, 9, 504/169, 45/13, 4, 61/13]: on the variety, parameters [13/20, -61/20]
-VII.15    answer [575/144, 275/36, 625/144, 325/36, 55/12, 25/6, 65/12, 35/6]: on the variety, parameters [11, 10, 14]
-VII.16    answer [1, 5/4, 25/16, 3/4, 15/16]: on the variety, parameters [1, 2]
-VII.17    answer [1, 12/5, 4/3, 16/5, 13/3]: on the variety, parameters [4/3, 7/4, 16/15]
-VII.18    answer [3, 5, 13, 65/3, 4, 12, 52/3]: on the variety, parameters [3, 1/3, 1/5]
-VII.11    remark: (a^2 + x) + (a^2 + y) = 3 a^2, and the conic z^2 + w^2 = 3 has no rational point (Hilbert symbol (-1,3)_3 = -1): ok
+6.1       answer [1/3, 1/6, 5/108]: on the variety, parameters [4]
+6.2       answer [5/12, 5/24, 25/432]: on the variety, parameters [1/3]
+6.3       answer [1/5, 1/10, 3/500]: on the variety, parameters [-4]
+6.4       answer [625/251, 125/251, 246093750/15813251]: on the variety, parameters [126]
+6.5       answer [3, 18]: on the variety, parameters [2]
+6.6       answer [1/2, 1/8]: on the variety, parameters [1]
+6.7       answer [2, 4]: on the variety, parameters [1]
+6.8       answer [4, 2/9, 16/9, 20/9]: on the variety, parameters [2, 5/4]
+6.9       answer [4, 8/15, 64/15, 56/15]: on the variety, parameters [2, 7/8]
+6.10      answer [4, 1/10, 4/5, 2/5]: on the variety, parameters [2, 1/2]
+6.12      answer [108/25, 12/5, 117/25, 3]: on the variety, parameters [1/5, 1/3]
+6.13      answer [20/9, 5/3, 16/9, 1]: on the variety, parameters [1/3, -1/2]
+6.13'     answer [5/4, 15/16, 1, 9/16]: on the variety, parameters []
+6.14      answer [116/125, 4/5, 87/125, 21/25]: on the variety, parameters [-1/2, 32/125]
+6.15      answer [5/2, 1/2, 7/2]: on the variety, parameters [5/2, -1/2]
+6.16      answer [7/2, 5/2, 1/2]: on the variety, parameters [5/2, -2]
+6.22      answer [4/3, 16/9, 20/9, 16/9]: on the variety, parameters [1/2, 4/3]
+6.22'     answer [1/6, 2/9, 5/18, 1/9]: on the variety, parameters [1/2, 2/3]
+6.23      answer [16/5, 12/5, 25/16, 5]: on the variety, parameters [1, 1/3]
+7.1       answer [8, 4, 2, 512]: on the variety, parameters [2]
+7.2       answer [1/2, 2, 4, 8]: on the variety, parameters [1/2, 2, 2]
+7.3       answer [73, 146, 292, 73]: on the variety, parameters [1/4, 1/2, 4]
+7.4       answer [49/9, 98/9, 98/27, 7/3]: on the variety, parameters [3/5, 6/5, 7/3]
+7.5       answer [2, 7, 7, 448]: on the variety, parameters [7, 7, 14]
+7.6       answer [5, 15/4, 25/4]: on the variety, parameters [1/2]
+7.7       answer [15558480, 62233920, 7973721, 8820, 8379, 4851, 21]: on the variety, parameters [9/10, 19/10, 21]
+7.7'      answer [20480/441, 5120/441, 2624/441, 160/21, 88/21, 152/21, 2]: on the variety, parameters [1/2, 11/2, 2]
+7.8       answer [2, 1536, 40, 56]: on the variety, parameters [2, 3/2]
+7.9       answer [2, 1536/49, 40/7, 8/7]: on the variety, parameters [2, 3]
+7.10      answer [2, 1536/25, 56/5, 8/5]: on the variety, parameters [2, -2]
+7.11      answer [225/16, 175/16, 25/4, 15/4]: on the variety, parameters [5/2]
+7.12      answer [9, 16, 4, 3]: on the variety, parameters [1/3]
+7.13      answer [11, 7199/841, 4575/841, 6, 168/29, 160/29]: on the variety, parameters [42/29, 40/29]
+7.14      answer [2200/169, 9, 504/169, 45/13, 4, 61/13]: on the variety, parameters [13/20, -61/20]
+7.15      answer [575/144, 275/36, 625/144, 325/36, 55/12, 25/6, 65/12, 35/6]: on the variety, parameters [11, 10, 14]
+7.16      answer [1, 5/4, 25/16, 3/4, 15/16]: on the variety, parameters [1, 2]
+7.17      answer [1, 12/5, 4/3, 16/5, 13/3]: on the variety, parameters [4/3, 7/4, 16/15]
+7.18      answer [3, 5, 13, 65/3, 4, 12, 52/3]: on the variety, parameters [3, 1/3, 1/5]
+7.11    remark: (a^2 + x) + (a^2 + y) = 3 a^2, and the conic z^2 + w^2 = 3 has no rational point (Hilbert symbol (-1,3)_3 = -1): ok
 
 Failures: 0

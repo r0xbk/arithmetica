@@ -54,7 +54,21 @@ equations, and the algebro-geometric type of the variety it defines.
   no K3, Calabi–Yau or general type; VI.17 is the only curve of genus ≥ 2 in either inventory),
   an abstract, and the README entry. Where the Arabic books have a Greek-type problem, the type
   rises with the number of conditions (V.13–16 vs G V.15–17; VI.18–20 vs G V.21–23).
-- Open: the decisions for the author below; the rationality of VI.18–20; Lean proofs (optional).
+- Due diligence on VI.18–20 (2026-12-29): the intermediate Jacobian decides it. Blowing up the
+  four even points of the discriminant gives a standard conic bundle over a weak dP4 with
+  discriminant Δ' ~ −2K (four rational curves, eight nodes, p_a = 5; the double covers are
+  elliptic curves with j = 1728). Its canonical model is the complete intersection
+  u0u1 = u4² = u2u3, Σu_i² = 0 in P⁴, so Δ' is not hyperelliptic, trigonal, quasi-trigonal or a
+  plane quintic, and by Shokurov's theorem the Prym (= J(X'), Beauville) is not a product of
+  Jacobians: VI.18–20 are not rational, even over C (Prop. 5.1 (d); gp Part F, Singular Part 5).
+  Stable rationality stays open (Br_nr = 0). "(draft)" dropped from the date line.
+- Numbering (2026-12-30, the author's choice): the Arabic books are written with Arabic numerals
+  (Books 4–7, problems 4.9, 6.18), the Greek books keep Roman numerals in Heath's numbering
+  (IV.24), and problem references are printed in bold. The note's statements are numbered
+  plainly (Lemma 1, Propositions 2, 3, Lemma 4, Proposition 5, Theorem 6, Propositions 7, 8),
+  and the lemma label in the tables is L1. The gp and Singular files and their output use the
+  same problem numbers. This plan keeps the old notation (IV.n, G IV.n) below.
+- Open: Lean proofs (optional).
 
 ## Question
 
@@ -130,7 +144,7 @@ are toric.
 | **VI.11** | c + c² = □, c = x³ | **elliptic curve** Y² = u³ + 1 |
 | VI.12–16 | x² ± x²/y² = □, ... | rational (some conditions collapse) |
 | **VI.17** | x² + x⁴ + x⁸ = □ | **curve of genus 2**, s² = x⁶ + x² + 1 |
-| **VI.18–20** | x²y²z² ± (x² + y² + z²) = □ | **4-nodal Fano threefold (double cover of (P¹)³); unirational; rationality open** |
+| **VI.18–20** | x²y²z² ± (x² + y² + z²) = □ | **4-nodal Fano threefold (double cover of (P¹)³); unirational; not rational (intermediate Jacobian)** |
 | **VI.21** | x⁴ + x² + y² = □, y⁴ + x² + y² = □′ | **elliptic surface, κ = 1; S(Q) dense** |
 | VI.22–23 | x² + y² = □ with x²y² = cube; a²/x² + a²/y² = □, ... | rational surfaces |
 | VII.1–5 | products and sums of powers = □ | toric or rational (lemma; C a graph) |
@@ -162,8 +176,8 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
    - These are the Arabic counterpart of the cubic threefolds G V.15–17 (three numbers there,
      two here).
 4. **VI.18–20**, w² = x²y²z² ± (x² + y² + z²) and the reversed sign. Done (see Status): a
-   double cover of (P¹)³ with four nodes, unirational over Q, no Brauer obstruction; rationality
-   open.
+   double cover of (P¹)³ with four nodes, unirational over Q, no Brauer obstruction; not
+   rational (Prym of a standard conic bundle model, Shokurov's theorem).
 5. **VI.21**, z² = x⁴ + x² + y², w² = y⁴ + x² + y². Done (see Status): an elliptic surface of
    Kodaira dimension 1 with Zariski-dense rational points.
 
@@ -203,7 +217,8 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
 
 - The note's title, and whether it cites the Greek inventory as its companion. The plan assumes a
   separate note.
-- The numbering convention for Greek problems in the new note (G IV.n or IV^G.n).
+- The numbering convention for Greek problems in the new note (G IV.n or IV^G.n). Decided: see
+  Status (Arabic numerals for the Arabic books, Roman for the Greek, in bold).
 - How far to go on VI.17 (prove completeness or leave it open) and on VI.18–20 (classification
-  only, or rationality too). Current state: VI.17 is settled by the literature; for VI.18–20 the
-  note leaves rationality open.
+  only, or rationality too). Current state: VI.17 is settled by the literature; VI.18–20 are
+  not rational (Prop. 5.1 (d)); stable rationality is left open.

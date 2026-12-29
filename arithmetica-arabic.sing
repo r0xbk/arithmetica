@@ -1,6 +1,7 @@
-// arithmetica-arabic.sing: singularities of the models of VI.18-21 and VII.17 (Arabic books of the
-// Arithmetica, numbering of Christianidis & Oaks). Companion of arithmetica-arabic.typ, §5 and
-// the Book VII table (VII.17).
+// arithmetica-arabic.sing: singularities of the models of 6.18-21 and 7.17, and the canonical
+// model of the discriminant curve of 6.18-20 (Arabic books of the Arithmetica, numbering of
+// Christianidis & Oaks). Companion of arithmetica-arabic.typ, §5 and
+// the Book 7 table (7.17).
 // Run from the repository root (Singular 4.x; tested with 4.4.1):
 //   Singular -q arithmetica-arabic.sing > results/arithmetica-arabic-sing.txt
 // Exact arithmetic over Q. A singular point is reported by its minimal associated prime;
@@ -25,14 +26,14 @@ proc atype(poly g)
 }
 
 // ---------------------------------------------------------------------------------------
-// Part 1. VI.18-20 as double covers of (P^1)^3: w^2 = f with
-//   f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2),  e = 1 (VI.18), e = -1 (VI.19; VI.20 is -f, the
+// Part 1. 6.18-20 as double covers of (P^1)^3: w^2 = f with
+//   f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2),  e = 1 (6.18), e = -1 (6.19; 6.20 is -f, the
 //   same branch surface). f has tridegree (2,2,2). In the chart (s1, s2, s3) the coordinate
 //   x is replaced by 1/x when s1 = 1 (and f multiplied by x^2), and so on. The double cover
 //   is singular exactly over the singular points of the branch surface f = 0, and an A1
 //   point of the surface gives a node of the threefold.
 // ---------------------------------------------------------------------------------------
-"=== Part 1: VI.18-20, the branch surface f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2) in (P^1)^3 ===";
+"=== Part 1: 6.18-20, the branch surface f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2) in (P^1)^3 ===";
 ring R1 = 0, (x, y, z), dp;
 int e, s1, s2, s3, k, total;
 poly f, g;
@@ -75,7 +76,7 @@ kill R1;
 // ---------------------------------------------------------------------------------------
 // Part 2. The quartic double solid model. With X = 1/x, Y = 1/y, Z = 1/z,
 //   x^2 y^2 z^2 + e (x^2 + y^2 + z^2) = (1 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2)) / (X Y Z)^2,
-// so VI.18-20 are birational to W^2 = T^4 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2) (VI.20 with a sign).
+// so 6.18-20 are birational to W^2 = T^4 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2) (6.20 with a sign).
 // Singular points of the quartic surface Q = 0 in P^3, chart by chart.
 // ---------------------------------------------------------------------------------------
 "";
@@ -106,7 +107,7 @@ for (e = 1; e >= -1; e = e - 2)
 kill R2;
 
 // ---------------------------------------------------------------------------------------
-// Part 3. VI.21: z^2 = x^4 + x^2 + y^2, w^2 = y^4 + x^2 + y^2. Its closure S in the weighted
+// Part 3. 6.21: z^2 = x^4 + x^2 + y^2, w^2 = y^4 + x^2 + y^2. Its closure S in the weighted
 // projective space P(1,1,1,2,2) (x, y, t of weight 1, z, w of weight 2) is the complete
 // intersection z^2 = x^4 + x^2 t^2 + y^2 t^2, w^2 = y^4 + x^2 t^2 + y^2 t^2 of two quartics.
 // S misses the singular line x = y = t = 0 of P(1,1,1,2,2), so the charts t = 1, x = 1,
@@ -118,7 +119,7 @@ kill R2;
 // S is birational to an elliptic surface with chi = 3 (arithmetica-arabic.gp, Part F).
 // ---------------------------------------------------------------------------------------
 "";
-"=== Part 3: VI.21, the surface S in P(1,1,1,2,2) ===";
+"=== Part 3: 6.21, the surface S in P(1,1,1,2,2) ===";
 ring R3 = 0, (x, y, t, z, w), dp;
 ideal I = z^2 - x^4 - x^2*t^2 - y^2*t^2, w^2 - y^4 - x^2*t^2 - y^2*t^2;
 ideal J;
@@ -170,12 +171,12 @@ for (k = 1; k <= size(C5); k++) { "     " + string(C5[k]) + ", degree " + string
 "   multiplicity of S there: " + string(mult(std(TC)));
 
 // ---------------------------------------------------------------------------------------
-// Part 4. VII.17: four squares w^2 : x^2 :: y^2 : z^2 with a square sum. The component w z = x y
+// Part 4. 7.17: four squares w^2 : x^2 :: y^2 : z^2 with a square sum. The component w z = x y
 // is the cone over the surface D: w z = x y, w^2 + x^2 + y^2 + z^2 = s^2 in P^4, an intersection
 // of two quadrics. Expected: four singular points, of type A1 (over Q(i)).
 // ---------------------------------------------------------------------------------------
 "";
-"=== Part 4: VII.17, the quartic del Pezzo surface D in P^4 ===";
+"=== Part 4: 7.17, the quartic del Pezzo surface D in P^4 ===";
 ring R4 = 0, (w, x, y, z, s), dp;
 ideal I4 = w*z - x*y, w^2 + x^2 + y^2 + z^2 - s^2;
 ideal J4 = std(I4 + minor(jacob(I4), 2));
@@ -197,4 +198,40 @@ for (v = 1; v <= 3; v++) { H4 = subst(H4, var(v), 0); }
   + ", gradient " + string(subst(subst(subst(jacob(h4), w, 0), z, 0), s, 0))
   + ", corank of the Hessian " + string(3 - rank(H4));
 if (rank(H4) == 3) { "   so an ordinary double point (type A1)"; } else { "   NOT an ordinary double point"; }
+
+// ---------------------------------------------------------------------------------------
+// Part 5. 6.18-20, the standard conic bundle model (note, Prop. 7 (d)). Over (x, y) the conic
+// bundle w^2 = A z^2 + B (A = x^2 y^2 + 1, B = x^2 + y^2) has discriminant A B = 0, four (1,1)-curves;
+// after blowing up the four points over the nodes of V it is a curve Delta' ~ -2K of arithmetic
+// genus 5 on a surface S' whose anticanonical map is (x, x y^2, y, x^2 y, x y) (arithmetica-arabic.gp,
+// Part F). Expected: the image of Delta', its canonical model, is the complete intersection C of
+// three quadrics below, a reduced curve of degree 8 and genus 5, four conics with eight nodes.
+// ---------------------------------------------------------------------------------------
+"";
+"=== Part 5: 6.18-20, the canonical model of the discriminant curve Delta' in P^4 ===";
+ring R5 = 0, (u0, u1, u2, u3, u4), dp;
+ideal C5c = u0*u1 - u4^2, u2*u3 - u4^2, u0^2 + u1^2 + u2^2 + u3^2;
+ideal C5s = std(C5c);
+"C: projective dimension " + string(dim(C5s) - 1) + ", degree " + string(mult(C5s))
+  + ", Hilbert polynomial " + string(hilbPoly(C5s)[2]) + " t - " + string(-hilbPoly(C5s)[1])
+  + " (so p_a = " + string(1 - hilbPoly(C5s)[1]) + "), radical: " + string(size(reduce(radical(C5c), C5s, 1)) == 0);
+ring R5i = (0, i), (u0, u1, u2, u3, u4), dp;
+minpoly = i^2 + 1;
+ideal C5 = imap(R5, C5c);
+list P5 = minAssGTZ(C5);
+"components over Q(i): " + string(size(P5));
+int q5;
+for (q5 = 1; q5 <= size(P5); q5++) { ideal P5q = std(P5[q5]);
+  "   " + string(P5[q5]) + ": dimension " + string(dim(P5q) - 1) + ", degree " + string(mult(P5q)); kill P5q; }
+ideal S5 = std(C5 + minor(jacob(C5), 3));
+"singular locus: dimension " + string(dim(S5) - 1) + ", degree " + string(mult(S5));
+// the images of the four curves G1: x y = i, G2: x y = -i, G3: x = i y, G4: x = -i y lie on C
+ring R5m = (0, i), (x, y, u0, u1, u2, u3, u4), dp;
+minpoly = i^2 + 1;
+ideal M5 = u0 - x, u1 - x*y^2, u2 - y, u3 - x^2*y, u4 - x*y;
+ideal C5m = imap(R5, C5c);
+list Gm5 = x*y - i, x*y + i, x - i*y, x + i*y;
+string on5 = "images of G1..G4 on C:";
+for (q5 = 1; q5 <= 4; q5++) { on5 = on5 + " " + string(size(reduce(C5m, std(M5 + ideal(Gm5[q5])))) == 0); }
+on5;
 quit;
