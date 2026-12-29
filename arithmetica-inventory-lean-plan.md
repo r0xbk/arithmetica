@@ -5,8 +5,8 @@ numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the
 
 **Status (December 2026).** Tier 1, items 1–8, is formalized in `lean/`. See `lean/README.md` for
 the map from article items to files and theorems. Item 9 needs a data file of Diophantus'
-solutions. Tiers 2 and 3 are not started. The *Formalization.* paragraphs in the article are not
-written yet.
+solutions. Tiers 2 and 3 are not started. The article has a *Formalization.* paragraph after each
+formalized item, and §11 gives the build command.
 
 ## What can be formalized
 

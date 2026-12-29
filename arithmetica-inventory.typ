@@ -175,6 +175,12 @@ better model where the closure is bad (§@sec-pitfall).
   [Pre], [treated in the preprint @preprint (classification as stated there).],
 )
 
+Where the explicit algebra of a proof is checked in Lean 4 with Mathlib (folder `lean/` of the
+repository), a _Formalization_ paragraph after the proof names the file and the theorems
+(§@sec-repro). The formal statements hold over every field, under hypotheses such as
+$2 != 0$ or the existence of $i$; classifications (K3, Calabi--Yau, $kappa$, singularity types)
+are not formalized.
+
 = Highlights <sec-high>
 
 == Del Pezzo surfaces
@@ -278,6 +284,14 @@ $(u, v, w) |-> -(u, v, w)$. Over $overline(QQ)$, moreover:
 _Proof._ Direct substitution. For instance, III.18 reads $x y - x z = u^2$, $x y - y z = v^2$,
 $x y - x z - y z = w^2$, and $z |-> -z$ turns it into III.17 with $u, v, w$ permuted. #h(1fr) $square$
 
+_Formalization._ `lean/Arithmetica/Twists.lean` checks each substitution as an equivalence of the
+two systems. The pairs over $QQ$ (`II20_iff_II21`, ..., `V16_iff_V17`) and the translations
+$X = x plus.minus 1$ (`III15_iff_III10`, `III16_iff_III10`) hold over every commutative ring. The
+others hold over every ring containing $i$ (`III1_iff_II35`, `VI5_iff_VI3`, `IV16_iff_IV17`),
+over every field containing $i$, resp. $i$ and $zeta_8$ (`V15_iff_V16`, `IV22_iff_IV23`), or over
+every field for a nonzero scaling factor (`III10_scale`, `V1_scale`, `V27_scale`, `VI3_scale`).
+III.12 $tilde.equiv$ V.27 is not formalized.
+
 So problems that differ only by "added to" and "subtracted from" usually define the same
 variety, up to isomorphism over $QQ$ or over $overline(QQ)$, and there are considerably fewer
 distinct varieties than problems. One exception is V.3/V.4: V.4 is V.3 with $a$ replaced by
@@ -338,6 +352,16 @@ $v_i = s V(theta_i)$. Then $x_i = s^2 phi(theta_i)\/2$, and the remaining condit
 $s = sum x_i$ gives $s = 2 \/ sum phi(theta_i)$. So $(theta_1, dots, theta_4)$ are rational
 coordinates. #h(1fr) $square$
 
+_Formalization._ The parametrizations and their inverses are checked in Lean: they are mutually
+inverse bijections between the parameters and the solutions off explicit polynomial loci, over
+every field of characteristic not 2 (III.1--4 over every field). Parts (a), (b), (d) and (e) are in
+`lean/Arithmetica/RationalThreefolds.lean` (`II34_ratParam`, `II35_ratParam`, `III1_ratParam`,
+`III2_ratParam`, `III3_ratParam`, `III4_ratParam`, `IV6_ratParam`, `IV38_ratParam`,
+`III19_ratParam`). Part (c) is in `lean/Arithmetica/ConicBundle.lean`: Euler's third number
+(`euler_third`) and the conic bundle for every value of the given number (`III10_ratParam`; for
+$a = 0$ the variety is reducible and the map covers one component), and III.15, III.16
+(`III15_ratParam`, `III16_ratParam`).
+
 The complete-intersection model of III.19 (eight quadrics in $PP^(12)$, a complete intersection
 by Cert. G) has $K = cal(O)(3)$, which shows how misleading that model is (§@sec-pitfall).
 
@@ -366,6 +390,14 @@ parametrized by $(m^2 + 1)\/(2m)$ or $2m\/(m^2 + 1)$, which are $2 g^+(m)$ times
 $overline(QQ)$ the factor $2$ is a square, and $x |-> i x$ takes $y^2 = g^+(x)$ to
 $y^2 = -i g(x)$, a twist of $y^2 = g(x)$. The Hodge numbers are those of the classical
 $(ZZ\/2)^2$-orbifold of $E^3$ (Vafa--Witten @vafa-witten). #h(1fr) $square$
+
+_Formalization._ `lean/Arithmetica/EllipticModels.lean`: over every field of characteristic not
+2, V.21 and V.24 are birational to $W^2 = 8 g(m_1) g(m_2) g(m_3)$, and V.22, V.23, V.25, V.26 to
+the same with $g^+$ (`V21_birat`, ..., `V26_birat`). The map $(m_i, y_i) |-> (m_i, y_1 y_2 y_3)$
+from $E^3$ lands on this double cover, and its fibres are the orbits of $G$ (`quot3_mem`,
+`quot3_fibre`). The substitutions between the curves are `ell_gm_two`, `ell_gp_two`,
+`ell_gm_sqrt2` and `ell_gp_i`. That the double cover is $E^3\/G$ as a variety, and the Hodge
+numbers, are not formalized.
 
 Over $QQ$ the factor 2 matters: $y^2 = 2(x^3 - x)$ is the curve $y^2 = x^3 - 4x$ of conductor
 64, which is not even isogenous to $y^2 = x^3 - x$ (conductor 32).
@@ -411,6 +443,13 @@ $(tau, tau, 1)$-type elements, of age $1$. By Reid--Tai @reid @tai the quotient 
 singularities, and the $H$-invariant pluricanonical forms are the even powers of
 $d z_1 and d z_2 and d z_3$. #h(1fr) $square$
 
+_Formalization._ `lean/Arithmetica/Kummer.lean`: over every field of characteristic not 2, V.7 is
+birational to $w_2^2 = g(theta_1) g(theta_2)$, $w_3^2 = g(theta_1) g(theta_3)$ (`V7_birat`), and
+Lemma II to V.7 to that variety times a line (`LemII_birat`). For (b), the reduction to the $q_i$
+and the unique solution of the linear system are `V8_q` and `V8_unique`. The map from $E^3$ and
+its fibres (the orbits of $plus.minus 1$) are `quotK_mem` and `quotK_fibre` in
+`EllipticModels.lean`. The singularities, $K$ and $kappa$ are not formalized.
+
 Diophantus solves V.8 by taking three triangles of equal area (Lemma II to V.7) and setting
 $P_i = lambda h_i^2$, $s = 4 lambda A$. Geometrically, that construction is the quotient map
 $E^3\/{plus.minus 1} --> E^3\/H$ of degree 4. The solutions it produces are exactly those for
@@ -438,6 +477,14 @@ displayed cubic. The partial derivatives in $u, v, w$ force $u = v = w = 0$. The
 $partial_s = -9 s^2 - t^2$ and $partial_t = -2 s t$ force $s = t = 0$. V.16 and V.17 are the
 same with signs changed. #h(1fr) $square$
 
+_Formalization._ `lean/Arithmetica/Smoothness.lean`: the three systems are isomorphic to the affine
+cubics (`V15_iso`, `V16_iso`, `V17_iso`); in characteristic not 2 or 3 the partial derivatives
+vanish only at $0$ (`V15_smooth`, `V16_smooth`, `V17_smooth`), so by Euler's formula
+(`euler_V15`) the projective cubics are smooth; and
+$(1 : -1 : 0 : 0 : 1)$ lies on all three. The same file checks that V.29, $w^2 = x^4 + y^4 + z^4$,
+is smooth in characteristic not 2 (`V29_smooth`). Unirationality and non-rationality are not
+formalized.
+
 Over $CC$ they are the only varieties in the inventory that are unirational but not rational.
 
 == An elliptic ruled surface <sec-ruled>
@@ -456,6 +503,13 @@ $mu = 1\/(t sqrt(-2))$, $nu = 0$, which is a smooth point, so it is isomorphic t
 $QQ(sqrt(-2))(t)$ (over $overline(QQ)(C)$ this also follows from Tsen's theorem @tsen). Hence the
 surface is birational to $C times PP^1$. The curve $C$ is a smooth plane cubic:
 $2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square$
+
+_Formalization._ `lean/Arithmetica/EllipticRuled.lean`: over every field of characteristic not 2
+with an element $r$, $r^2 = -2$, the surface is birational to $C times AA^1$ (`LemI_VI12_birat`).
+The explicit map uses the lines $nu = lambda(mu - mu_0)$ through the point $(mu_0, 0)$, $mu_0 = 1\/(t r)$,
+which give $mu = mu_0 (lambda^2 + c)\/(lambda^2 - c)$ with $c = 4 t^3 (t^2 - 1)$. The map
+$(t, sigma) |-> (-2t, 2 sigma)$ takes $C$ to $Y^2 = X^3 + 4X^2 - 4X$, of discriminant $2^(13)$, so
+$C$ is an elliptic curve in characteristic not 2 (`C_iso`, `C_disc`, `C_isElliptic`).
 
 == Fano threefolds of degree 8 (Cert. C, D) <sec-fano>
 
@@ -525,6 +579,12 @@ and eliminating $epsilon$ gives the node $u^2 - r^2 = v^2 - o^2$. So V.3 and V.4
 threefolds. _Evidence:_ the same holds for $a = 2$ (Cert. E), so presumably for all but finitely
 many $a$. Scaling does not remove the parameter. Whether the family in $c = 1\/a$ is isotrivial
 is not decided.
+
+_Formalization._ `lean/Arithmetica/Identities.lean`: the substitution (`V3_subst`), the symmetry
+$F(r, q) = F(q, r)$ (`F3_symm`) and $F(r, q) - F(o, q) = (r^2 - o^2)(q^2 - a)$ (`F3_sub`). So
+$u^2 - v^2 = (r^2 - o^2)(q^2 - a)$ holds exactly, and $q^2 - a = 1$ at the point
+$(0, plus.minus sqrt(a + 1), 0)$, where $u = v = 0$ (`V3_node_point`). This gives the node
+without the expansion in $epsilon$. The elimination of $epsilon$ itself is `V3_node_local`.
 
 #thm[Lemma 3.8 (IV.7).][IV.7, $x^3 + m^2 = d^2$ and $y^2 + m^2 = c^3$, is rational over
 $overline(QQ)$.]
@@ -781,6 +841,10 @@ $m = 0, 1, infinity$ (Comp. G5). As a check on the model: either fibration alone
 $kappa <= 1$ by easy addition, and together they give $kappa <= 0$, since the Iitaka map would be
 constant on the general fibres of both, and these meet.
 
+_Formalization._ The identities of the linearization and of the two fibrations are checked in
+`lean/Arithmetica/Identities.lean` (`IV20_lin`, `IV20_lin_inv`, `IV20_fibre`, `IV20_V3`,
+`IV20_Dm`, `IV20_x1sq`).
+
 *Computation 3.14 (V.5, V.6).* V.5 and V.6 are threefolds of general type.
 
 V.5 asks for $X = x^2$, $Y = y^2$, $Z = z^2$ with $X Y + X + Y$ and $X Y + Z$ squares (cyclically).
@@ -848,6 +912,9 @@ $P_n >= (162 - 27 - 2 - 15 - 104)\/48 dot n^3 + O(n^2) = (7\/24) n^3 + O(n^2)$ (
 are $h^0$, the three lines at infinity, the points O and $(-2, -2, -2)$, the 15 points B--G, and
 the 13 points at infinity. So V.6 is of general type.
 
+_Formalization._ The identities for $P, Q, R$ in the part on V.5 are `V5_PQR` in
+`lean/Arithmetica/Identities.lean`.
+
 *Computation 3.15 (the Fano threefolds of degree 8).* The complete intersections of three quadrics
 of II.32, II.33, III.12, III.13, V.27 and V.28 are rational over $overline(QQ)$. II.32 and II.33
 are even rational over $QQ$.
@@ -893,6 +960,14 @@ $A = (p + lambda q)^2\/4$, so that fibre is a pair of lines defined over $K$ (Co
 Contracting one of them turns the quartic del Pezzo surface into a quintic one, and del Pezzo
 surfaces of degree 5 are rational over every field (Enriques @enriques, Swinnerton-Dyer @swinnerton-dyer). So $S_lambda$
 is $K$-rational, and $X_(24)$ is rational. The construction uses $i$ and, for V.27, $sqrt(a)$.
+
+_Formalization._ II.32 and II.33 are rational over every field, by the map above and Cramer's rule
+(`II32_ratParam`, `II33_ratParam` in `lean/Arithmetica/Fano.lean`), and the planes $Pi_epsilon$ lie
+on $X$ (`II32_planes`). The diagonal form of III.12, the coordinates on $Lambda_lambda$, the planes
+of the cone and the degenerate fibre $A = (p + lambda q)^2\/4$ are in
+`lean/Arithmetica/Identities.lean` (`III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`,
+`X24_degenerate`). III.12 $tilde.equiv$ V.27 and the rationality of quintic del Pezzo surfaces are
+not formalized.
 
 _Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
 give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
@@ -964,6 +1039,12 @@ elliptic surface. The lines through its 3-torsion section $(0, t^2 + 1)$ make $S
 generic conic is ramified, with residue $-1$, at three places of total degree 4. The class $(-1, mu(mu + 2))$ of the
 base is unramified on $Sigma$ and not constant (computed in `arithmetica-rationality-threefolds.gp`), so
 $"Br"(Sigma) != "Br"(QQ)$. The Brauer group is a stable birational invariant @colliot-skorobogatov. #h(1fr) $square$
+
+_Formalization._ `lean/Arithmetica/IV7.lean`: the substitution is a birational map from
+$Sigma times AA^1$ to IV.7 over every field, with inverse $t = y\/m$, $s = m\/c$,
+$X = x c^2\/m^2$, $D = d c^3\/m^3$ (`IV7_birat`). On $D^2 = X^3 + b^2$ with $b != 0$, in
+characteristic not 2, the point $(0, b)$ is a 3-torsion point in Mathlib's group law
+(`three_torsion`); over $QQ(t)$, $b = t^2 + 1$. The Brauer group is not formalized.
 
 #pagebreak()
 = Book I <sec-b1>
@@ -1273,6 +1354,16 @@ written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
 `gp -q -s 4G arithmetica-inventory-cert.gp < /dev/null` (about 2 seconds; output in
 `results/arithmetica-inventory-cert.txt`). The check needs only differentiation and polynomial
 arithmetic.
+
+*Lean.* `cd lean && lake exe cache get && lake build` (Lean 4.36.0 with Mathlib 4.36.0; about a
+minute once Mathlib's cache is downloaded) checks the theorems named in the _Formalization_
+paragraphs, and `lake env lean Axioms.lean` shows that each of them uses only the standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. `lean/README.md` lists the theorems by item. The
+triangle parametrization of the Conventions is checked too (`tri_pyth`, `tri_area` in
+`Conic.lean`; `tri_perim`, `tri_swap` in `Identities.lean`). What is
+formalized is the explicit algebra: the maps, their inverses and the identities, over every field
+with the stated hypotheses. That the excluded loci are proper closed subsets is read off the
+formulas.
 
 *Singularity certificates (Cert. A--G, J).* `Singular -q arithmetica-inventory-types.sing` (a
 few seconds) writes `results/arithmetica-inventory-types-data.gp`, and
