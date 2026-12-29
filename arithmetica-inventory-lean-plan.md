@@ -1,8 +1,12 @@
 # Lean formalization of the inventory: suggestions
 
-Suggestions for formalizing claims of `arithmetica-inventory.typ` in Lean 4 with Mathlib. Nothing is
-formalized yet. Item numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the
-inventory.
+Suggestions for formalizing claims of `arithmetica-inventory.typ` in Lean 4 with Mathlib. Item
+numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the inventory.
+
+**Status (December 2026).** Tier 1, items 1–8, is formalized in `lean/`. See `lean/README.md` for
+the map from article items to files and theorems. Item 9 needs a data file of Diophantus'
+solutions. Tiers 2 and 3 are not started. The *Formalization.* paragraphs in the article are not
+written yet.
 
 ## What can be formalized
 
@@ -166,7 +170,8 @@ listed above, and cite these on paper:
 
 ## Suggested order
 
-1. Set up `lean/` and the `BirationalParam` structure; do item 3 (II.32) as the pattern.
+1. Set up `lean/` and the `BirationalParam` structure (done: `IsBirat`, `IsRatParam`); do item 3
+   (II.32) as the pattern.
 2. Items 1, 2, 4: the twists and parametrizations, which cover the most problems per hour.
 3. Items 5–8.
 4. Item 9, once the solutions are in a data file.

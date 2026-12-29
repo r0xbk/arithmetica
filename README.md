@@ -70,3 +70,12 @@ only polynomial arithmetic, differentiation, factorization and (for the local ty
 over number fields and finite fields.
 
 Tested with Typst 0.15.1, PARI/GP 2.18.1 and Singular 4.4.1 (the binary shipped in passagemath-singular).
+
+## Lean formalization
+
+`lean/` holds Lean 4 proofs (with Mathlib) of the explicit algebra behind the inventory: the twists
+of Lemma 3.1, the rational parametrizations of Lemma 3.2 and Computation 3.15 (II.32, II.33), the
+double-cover models of Lemmas 3.3 and 3.4, Lemma 3.6, the model of IV.7 with its 3-torsion point,
+the smoothness checks of Lemma 3.5 and V.29, and the identities in the Computations. Run
+`cd lean && lake exe cache get && lake build`. `lean/README.md` maps the article's items to
+theorems, and `arithmetica-inventory-lean-plan.md` lists what is left.
