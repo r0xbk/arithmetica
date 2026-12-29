@@ -1,7 +1,9 @@
+#set document(title: [An inventory of the varieties in Diophantus' Arithmetica])
 #set page(paper: "a4", margin: (x: 1.8cm, y: 2.0cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10.5pt)
 #set par(justify: true)
-#set heading(numbering: "1.")
+// `supplement: none` makes a reference to a section print as its bare number, written §@label
+#set heading(numbering: "1.", supplement: none)
 #set enum(numbering: "(a)")
 #show link: set text(fill: blue.darken(20%))
 
@@ -29,28 +31,49 @@
   #text(size: 10pt)[All problems of the six Greek books (Heath/Tannery numbering), their equations,
   and the algebro-geometric type of each system]
   #v(1mm)
-  #text(size: 9pt, style: "italic")[companion files: `arithmetica-inventory.sing` (with
-  `arithmetica-inventory.lib`) and `arithmetica-inventory.gp`; certificates written by
-  `arithmetica-inventory-cert.sing` and `arithmetica-inventory-types.sing` and checked by
-  `arithmetica-inventory-cert.gp` and `arithmetica-inventory-types.gp`; output in `results/` (§11)]
+  #text(size: 9pt)[December 2026]
+  #v(1mm)
+  #text(size: 9pt, style: "italic")[The companion programs (Singular and PARI/GP), the certificates
+  and all output are in the repository
+  #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`] (§@sec-repro).]
 ]
 
 #v(3mm)
+
+#block(inset: (x: 1.2em))[
+  #set text(size: 9.5pt)
+  *Abstract.* Each of the 200 problems, lemmas and corollaries of the six Greek books of
+  Diophantus' _Arithmetica_ is written as a system of polynomial equations, and the variety it
+  defines is classified. Most problems are elementary: points, lines, conics, quadrics. The
+  others include twelve quartic del Pezzo surfaces, twelve K3 surfaces, elliptic surfaces of
+  Kodaira dimension 1, a surface of general type, smooth cubic threefolds, Calabi--Yau threefolds
+  of four kinds, a Kummer threefold and a quotient of it, two threefolds of general type, many
+  rational Fano threefolds of degree 8, and a Calabi--Yau fourfold (the Diophantine quadruples of
+  IV.20). V.1 and III.17, whose models have the same singularities, turn out to be different
+  singular K3 surfaces. Rationality over $QQ$ is decided for the geometrically rational surfaces
+  fibred in conics and for several threefolds. Every claim is labelled by how it is established:
+  by hand, by an exact computation, or by a computation whose certificate is checked by an
+  independent program.
+]
+
+#v(2mm)
 
 This note goes through every problem of Books I--VI of the _Arithmetica_ (the six books that
 survive in Greek), including the lemmas and corollaries, in the numbering of Heath @heath, which
 follows Tannery @tannery. For each problem it writes the problem as a system of equations and says what
 the variety is: a point, a line, a conic, a curve of genus one, a del Pezzo, K3 or elliptic
 surface, a Fano or Calabi--Yau threefold, and so on. It continues the preprint _Diophantus
-revisited_ @preprint, which treated II.20, II.31, III.17, IV.18, IV.32 and V.29. Its
+revisited_ @preprint, which treated II.20, II.31, III.17, IV.18, IV.32 and V.29. That preprint's
 claims that III.17 and IV.18 are K3 surfaces, with singularities $2A_3 + 9A_1$ and $2D_4$, are
 confirmed here (Cert. A and Lemma 3.16).
 
-*Answer in brief.* Book I is linear apart from the following. I.27, I.28 and I.30 are genuine
-quadratic equations in one unknown. Diophantus writes the two numbers as $a/2 plus.minus d$,
-and his _diorismos_ is the condition that $d^2$ be a square. I.26 and I.31--38 are quadratic
-too, but have a trivial root. I.14 is the only positive-dimensional nonlinear problem in Book I
-(a conic). From Book II on, the following appear (§2):
+*Summary.* Book I is linear apart from the following. I.27, I.28 and I.30 are genuine
+quadratic equations in one unknown. Diophantus writes the two numbers as $a\/2 plus.minus d$
+(in I.30 as $d plus.minus a\/2$), where $d^2$ is an expression in the given numbers, and his
+_diorismos_ is the condition that this expression be a square. I.26, I.31--38 and the corollaries
+to I.34 and I.38 are quadratic too, but one of their roots is the trivial root $0$. I.14 is the
+only positive-dimensional nonlinear problem in Book I (a conic). From Book II on, the following
+appear (§@sec-high):
 
 - *Del Pezzo surfaces*: twelve problems of degree 4, namely II.20--25, II.30, IV.13, IV.32 and
   VI.3--5, and one of degree 2 (V.29).
@@ -59,15 +82,19 @@ too, but have a trivial root. I.14 is the only positive-dimensional nonlinear pr
   III.17 and V.1 have models with the same singularities $2A_3 + 9A_1$, but they are different
   singular K3 surfaces ($rho = 20$), with transcendental lattices
   $chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$ and $chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$
-  (Computation 3.12).
+  respectively (Computation 3.12).
 - *Other surfaces*: four elliptic surfaces of Kodaira dimension 1 (VI.18, VI.20, VI.21, VI.23),
   a surface of general type (VI.24, a sextic with $9A_5$), an elliptic ruled surface (Lemma I to
-  VI.12), and rational surfaces with a simple elliptic singularity (VI.12--15).
+  VI.12), and rational surfaces whose models have trivial canonical class but a singularity
+  that is not a rational double point (II.31; VI.12--15, with a simple elliptic singularity).
 - *Threefolds*:
-  - smooth cubic threefolds, which are not rational (V.15--17);
+  - smooth cubic threefolds, unirational but not rational (V.15--17);
   - threefolds of general type (V.5, V.6; Computation 3.14);
-  - many Fano threefolds of degree 8 (Book II end, Book III, V.27--28), all rational (Lemma 3.2,
-    Computation 3.15);
+  - complete intersections of three quadrics in $PP^6$ (II.32--35, III.1--4, III.10--13,
+    III.15--16, IV.19, V.27--28), all rational (Lemma 3.2, Computation 3.15); those with isolated
+    singularities are Fano threefolds of degree 8 with canonical singularities;
+  - IV.7, rational over $overline(QQ)$ but not even stably rational over $QQ$ (Lemma 3.8,
+    Proposition 3.18);
   - Calabi--Yau threefolds: $E^3 \/ (ZZ\/2)^2$ with $j(E) = 1728$ (V.21--26), a nodal
     $(ZZ\/2)^3$-cover of $(PP^1)^3$ (V.3, V.4), a $(ZZ\/2)^4$-cover of $PP^3$ (IV.16, IV.17), and
     a sextic in $PP(1,1,1,1,2)$ fibred in K3 surfaces (IV.22, IV.23);
@@ -79,10 +106,14 @@ too, but have a trivial root. I.14 is the only positive-dimensional nonlinear pr
 - *A fourfold*: IV.20, the Diophantine quadruples, is a Calabi--Yau fourfold, although its
   naive model has $K = cal(O)(1)$. It is fibred in the Calabi--Yau threefolds of V.3 over the first
   number, and in abelian threefolds over the product of the four numbers (Computation 3.13).
+- *Rationality over $QQ$* (§@sec-ratq): IV.32 (for Diophantus' value), VI.3--5, VI.12 and VI.13
+  are not rational over $QQ$, not even stably rational, while VI.14, VI.15, II.32, II.33 and the
+  threefolds and the fourfold of Lemma 3.2 are rational over $QQ$.
 
 There are also two pitfalls. First, the naive projective closure can give a badly wrong
-canonical class (III.19, V.7, V.8; §3.6). Second, problems that differ only by "added" versus
-"subtracted" are usually twists of each other (§3.1).
+canonical class (III.19, V.7, V.8; §@sec-pitfall). Second, problems that differ only by "added"
+versus "subtracted" usually define isomorphic varieties, over $QQ$ or at least over
+$overline(QQ)$ (§@sec-twist).
 
 #outline(depth: 2, indent: 1.5em)
 
@@ -92,9 +123,11 @@ canonical class (III.19, V.7, V.8; §3.6). Second, problems that differ only by 
 I.34 and I.38. Book II has 35 problems; Tannery and Heath consider II.1--7 possibly interpolated.
 Book III has 21 problems, of which III.20 repeats II.15 and III.21 repeats II.14. Book IV has 40
 problems, with lemmas to IV.34, IV.35 and IV.36. Book V has 30 problems, with Lemmas I and II to
-V.7. Book VI has 24 problems, with Lemmas I and II to VI.12 and a lemma to VI.15. These are the
-problem numbers of the preprint as well. The texts were read from the scan of Heath @heath on the
-Internet Archive.
+V.7 and a lemma to V.8. Book VI has 24 problems, with Lemmas I and II to VI.12 and a lemma to VI.15. These are the
+problem numbers of the preprint as well. The problems were read in Heath's translation @heath, and
+in Tannery's Greek and Latin @tannery where Heath's text is in doubt (V.8, §@sec-cy). The OCR
+texts of both editions, as distributed by the Internet Archive, are in the folder `sources/` of
+the repository.
 
 *Equations.* "$X$ is a square" becomes $X = u^2$ with a new unknown, and similarly for cubes.
 Given numbers are kept as parameters $a, b, c$ and given ratios as $m, n, k$; where the geometry
@@ -102,18 +135,18 @@ depends on them, Diophantus' own values are used in the machine checks. What is 
 other values is Evidence (see the labels), unless the parameter scales away over
 $overline(QQ)$ (Lemma 3.1) or is kept symbolic (IV.32, VI.6--11). Throughout:
 - $s = x + y + z$ is the sum of the unknowns;
-- a rational right triangle has perpendiculars $p, b$ and hypotenuse $h$, area $A = p b\/2$ and
-  perimeter $P = p + b + h$, parametrized birationally by $p = k(t^2 - 1)$, $b = 2 k t$,
-  $h = k(t^2 + 1)$. Then $A = k^2 t (t^2 - 1)$ and $P = 2 k t (t + 1)$, and swapping the
-  perpendiculars is $t |-> (t + 1)\/(t - 1)$, so a "one of the perpendiculars" problem gives
-  isomorphic varieties for both choices;
+- a rational right triangle has legs $p, b$ (Heath's "perpendicular" and "base") and hypotenuse
+  $h$, area $A = p b\/2$ and perimeter $P = p + b + h$. It is parametrized birationally by
+  $p = k(t^2 - 1)$, $b = 2 k t$, $h = k(t^2 + 1)$. Then $A = k^2 t (t^2 - 1)$ and
+  $P = 2 k t (t + 1)$. Swapping the legs is $(k, t) |-> (k (t - 1)^2\/2, (t + 1)\/(t - 1))$, so a
+  problem about "one of the perpendiculars" gives isomorphic varieties for both choices;
 - $sq$ stands for an unspecified square in the problem column.
 
 *Classification.* Varieties are classified geometrically, over $overline(QQ)$, up to birational
 equivalence unless singularities are listed. Remarks about $QQ$ are added where they matter (a
 _diorismos_, a twist, rationality over $QQ$). An equation system that is homogeneous, like III.14, is classified as a
 projective variety. Otherwise the projective closure is used, homogenized with $z$ or $t$, or a
-better model where the closure is bad (§3.6).
+better model where the closure is bad (§@sec-pitfall).
 
 *Status labels.*
 #table(columns: (auto, 1fr), stroke: none, inset: 2pt,
@@ -129,17 +162,17 @@ better model where the closure is bad (§3.6).
     `arithmetica-inventory-cert.gp`). "Cert. X" marks the singular locus and the singularity
     types of the models of Part X of `arithmetica-inventory.sing`: Singular writes certificates for
     the singular locus, and PARI/gp checks them and classifies every singular point by exact power
-    series (`arithmetica-inventory-types.sing`, `arithmetica-inventory-types.gp`; §11).],
-  [Ev.], [evidence, not a proof: a check for sample values of a parameter, or a count. It is
-    never used as a step in a proof.],
-  [L 3.n], [proved by hand in §3 (Lemma 3.n); "C 3.n" is a Computation in §3 with its argument.],
-  [P 3.17, P 3.18], [rationality over $QQ$, proved in `arithmetica-rationality.typ` and
-    `arithmetica-stable-rationality.typ` (surfaces, summarized in Proposition 3.17) and
-    `arithmetica-rationality-threefolds.typ` (IV.7, Proposition 3.18): by hand from Iskovskikh's criterion and the
-    Brauer group, with the residues computed exactly in the companion `.gp` files.],
+    series (`arithmetica-inventory-types.sing`, `arithmetica-inventory-types.gp`; §@sec-repro).],
+  [Evidence], [support that is not a proof: a check for sample values of a parameter, or a point
+    count. It is never used as a step in a proof.],
+  [L 3.n], [proved by hand in §@sec-hand (Lemma 3.n); "C 3.n" is a Computation in §@sec-hand,
+    with its argument.],
+  [P 3.17, P 3.18], [rationality over $QQ$, summarized in Propositions 3.17 (surfaces) and 3.18
+    (IV.7) and proved in three companion notes in the repository: `arithmetica-rationality.typ`,
+    `arithmetica-stable-rationality.typ` and `arithmetica-rationality-threefolds.typ`. The proofs
+    are by hand, from Iskovskikh's criterion and the Brauer group, with the residues computed
+    exactly in the companion `.gp` files.],
   [Pre], [treated in the preprint @preprint (classification as stated there).],
-  [Claim], [conditional: the hypothesis is stated in the row or in §3.],
-  [Conj.], [expected, not proved.],
 )
 
 = Highlights <sec-high>
@@ -152,22 +185,24 @@ singularities are rational double points (Cert. A), hence a del Pezzo surface of
 #table(columns: (auto, auto, 1fr), stroke: 0.4pt + luma(170), inset: 3pt,
   [*Problem*], [*Singularities*], [*Remark*],
   [II.20, II.21], [smooth], [II.20 in the preprint; II.21 $tilde.equiv$ II.20 over $QQ$],
-  [II.22, II.23], [$A_2$], [twists of each other],
-  [II.24, II.25], [$A_1$], [twists],
+  [II.22, II.23], [$A_2$], [II.23 $tilde.equiv$ II.22 over $QQ$],
+  [II.24, II.25], [$A_1$], [II.25 $tilde.equiv$ II.24 over $QQ$],
   [II.30], [$A_1$], [],
   [IV.13], [$2 A_1$], [],
-  [IV.32], [smooth], [preprint; smooth for every $a in.not {0, -1}$ (G3); rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square, so not for $a = 6$; otherwise not even stably rational (P 3.17)],
-  [VI.3, VI.4, VI.5], [$2A_1$], [one surface over $overline(QQ)$ (scale $z$); rational over $QQ$ iff $plus.minus a$ is a square, so not for Diophantus' $a$; otherwise not even stably rational (P 3.17)],
+  [IV.32], [smooth], [preprint; smooth for every $a in.not {0, -1}$ (G3); for $a in.not {0, plus.minus 1}$, rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square, so not for Diophantus' $a = 6$, and otherwise not even stably rational (P 3.17)],
+  [VI.3, VI.4, VI.5], [$2A_1$], [one surface over $overline(QQ)$ (scale $z$); rational over $QQ$ iff $a$ (VI.3, VI.5) or $-a$ (VI.4) is a square, so not for Diophantus' values, and otherwise not even stably rational (P 3.17)],
 )
 V.29, $w^2 = x^4 + y^4 + z^4$, is a smooth del Pezzo surface of degree 2 (preprint; Cert. B).
-II.31 is rational but not del Pezzo: it has a point of embedding dimension 4 (preprint;
-Cert. A).
 
 == K3 surfaces
 
 The models of III.14--V.2 below are complete intersections with $omega = cal(O)$ or double sextic
 planes, and their singularities are rational double points, so their minimal resolutions are K3
-surfaces (Lemma 3.16). VI.17, VI.19 and VI.22 are elliptic surfaces with $chi(cal(O)) = 2$.
+surfaces (Lemma 3.16). In IV.26--28 one of the two numbers is a root of a quadratic equation
+whose coefficients are polynomials in the sides $u, v$ of the two cubes, and the other number is
+then determined. The discriminant of that quadratic, a sextic in $u, v$, is the branch curve of the
+double plane (Part B). VI.17, VI.19 and VI.22 are elliptic surfaces with a section and
+$chi(cal(O)) = 2$.
 
 #table(columns: (auto, 1fr, auto, auto), stroke: 0.4pt + luma(170), inset: 3pt,
   [*Problem*], [*Model*], [*Singularities*], [*Status*],
@@ -188,27 +223,30 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
   section and $chi(cal(O)) = 3$ (Comp. G1).
 - *General type*: VI.24 is the sextic $u^6 + (v^3 - v)^2 = (w^3 + w)^2$ with exactly nine $A_5$
   points (Cert. A). Its minimal resolution is minimal of general type, with $K^2 = 24$ and
-  $p_g = 10$. Taking the same cube in $b$ and $h$ ($v = w$) forces $u^3 = 2v^2$, i.e. the
-  rational curve $v = w = 2r^3$, $u = 2r^2$ on the surface.
+  $p_g = 10$. Diophantus takes the same side for $b$ and $h$ ($v = w$), which forces
+  $u^3 = 2v^2$: his solutions lie on the rational curve $v = w = 2r^3$, $u = 2r^2$ of the surface.
 - *Elliptic ruled*: Lemma I to VI.12 is a conic bundle over the genus-one curve
   $sigma^2 = 2t(1 + 2t - t^2)$ (Lemma 3.6).
-- *Rational, but $K$-trivial models*: VI.12--15 are complete intersections of three quadrics in
-  $PP^5$ with a simple elliptic singularity $tilde(E)_7$ (C 3.9). Over $QQ$, VI.14 and VI.15 are rational and VI.12
-  and VI.13 are not, not even stably rational (P 3.17).
+- *Rational, with $K$-trivial models*: II.31 is a complete intersection of three quadrics in
+  $PP^5$, like the K3 surfaces above, but besides six $A_1$ points it has a point of embedding
+  dimension 4, which is not a rational double point, and it is rational (preprint; Cert. A).
+  VI.12--15 are complete intersections of three quadrics in $PP^5$ with a simple elliptic
+  singularity $tilde(E)_7$, and they are rational (C 3.9). Over $QQ$, VI.14 and VI.15 are rational
+  and VI.12 and VI.13 are not, not even stably rational (P 3.17).
 
 == Threefolds and fourfolds
 
 #table(columns: (10em, 1fr, auto), stroke: 0.4pt + luma(170), inset: 3pt,
   [*Problems*], [*Type*], [*Status*],
   [V.15, V.16, V.17], [smooth cubic threefolds: unirational over $QQ$, not rational (Clemens--Griffiths @clemens-griffiths)], [L 3.5],
-  [V.21--V.26], [Calabi--Yau, birational to $E^3\/(ZZ\/2)^2$, $E: y^2 = x^3 plus.minus x$], [L 3.3],
+  [V.21--V.26], [Calabi--Yau, birational to $E^3\/(ZZ\/2)^2$ with $j(E) = 1728$ (over $QQ$, $E: y^2 = 2(x^3 plus.minus x)$)], [L 3.3],
   [V.3, V.4], [Calabi--Yau with 24 nodes, $(ZZ\/2)^3$-cover of $(PP^1)^3$], [C 3.7],
-  [V.7, Lemma II to V.7], [Kummer threefold $E^3\/{plus.minus 1}$, $E: y^2 = x^3 - x$; $kappa = 0$, $2K = 0$], [L 3.4],
+  [V.7, Lemma II to V.7], [Kummer threefold $E^3\/{plus.minus 1}$, $E: y^2 = x^3 - x$; $kappa = 0$, $2K = 0$ (for Lemma II, triangles up to a common scaling)], [L 3.4],
   [V.8], [$E^3\/H$, $|H| = 8$, a $(ZZ\/2)^2$-quotient of $E^3\/{plus.minus 1}$; $kappa = 0$], [L 3.4],
-  [II.32, II.33], [Fano, $(2,2,2) subset PP^6$, $6$ points $c D_4$ (terminal); rational over $QQ$ (it contains planes)], [Cert. C, C 3.15],
+  [II.32, II.33], [Fano, $(2,2,2) subset PP^6$, $6$ isolated points of type $c A_2$ (terminal); rational over $QQ$ (it contains planes)], [Cert. C, C 3.15],
   [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational (a fibration in quartic del Pezzo surfaces)], [Cert. C, C 3.15],
-  [II.34, II.35, III.1], [rational; their $(2,2,2)$ models have 18 nodes and a cone over a quartic del Pezzo], [L 3.2, Cert. C, D],
-  [III.2--4, III.10, III.11, III.15, III.16, IV.19, IV.6, IV.38], [rational over $QQ$], [L 3.2],
+  [II.34, II.35, III.1], [rational over $QQ$; their $(2,2,2)$ models have 18 nodes and a point whose tangent cone is the cone over a quartic del Pezzo surface], [L 3.2, Cert. C, D],
+  [III.2--4, III.10, III.11, III.15, III.16, IV.6, IV.19, IV.38], [rational over $QQ$], [L 3.2],
   [IV.7], [rational over $overline(QQ)$ (isotrivial), but not stably rational over $QQ$], [L 3.8, P 3.18],
   [IV.16, IV.17], [Calabi--Yau, $(2,2,2,2) subset PP^7$, a $(ZZ\/2)^4$-cover of $PP^3$; canonical, singular along a curve], [C 3.11],
   [IV.22, IV.23], [Calabi--Yau, sextic in $PP(1,1,1,1,2)$; canonical, singular along curves; K3-fibred], [C 3.10],
@@ -228,27 +266,30 @@ IV.26/IV.27 (with $u, v |-> -u, -v$), VI.12/VI.13 and VI.14/VI.15. Also V.16/V.1
 $(u, v, w) |-> -(u, v, w)$. Over $overline(QQ)$, moreover:
 - III.1 $tilde.equiv$ II.35 ($u |-> i u$);
 - III.10 $tilde.equiv$ III.11 $tilde.equiv$ IV.19 $tilde.equiv$ III.15 $tilde.equiv$ III.16
-  (scale $t$; for III.15 and III.16 substitute $x |-> x minus.plus 1$ etc., which gives
-  $x y - 1 = sq$);
-- V.1 $tilde.equiv$ V.2, V.3 $tilde.equiv$ V.4 (with $a$ replaced by $-a$), V.27 $tilde.equiv$ V.28,
-  VI.3 $tilde.equiv$ VI.4 $tilde.equiv$ VI.5 (scale $t$ or $z$ by $sqrt(plus.minus a)$);
+  (scale $t$; for III.15 and III.16 first put $X = x + 1$, resp. $X = x - 1$, and similarly for
+  $y, z$, which turns the conditions into $X Y - 1 = sq$ etc.);
+- V.1 $tilde.equiv$ V.2, V.27 $tilde.equiv$ V.28, VI.3 $tilde.equiv$ VI.4 $tilde.equiv$ VI.5
+  (scale $t$ or $z$ by $sqrt(plus.minus a)$);
 - IV.16 $tilde.equiv$ IV.17 ($t |-> -t$, $r |-> i r$ in the model of Computation 3.11);
 - III.12 $tilde.equiv$ V.27 (a linear change of coordinates and rescaling, Computation 3.15);
-- IV.22 $tilde.equiv$ IV.23 ($t |-> zeta_8 t$);
+- IV.22 $tilde.equiv$ IV.23 ($t |-> zeta_8 t$ in the model of Computation 3.10);
 - V.15 $tilde.equiv$ V.16 ($t |-> i t$).]
 
 _Proof._ Direct substitution. For instance, III.18 reads $x y - x z = u^2$, $x y - y z = v^2$,
 $x y - x z - y z = w^2$, and $z |-> -z$ turns it into III.17 with $u, v, w$ permuted. #h(1fr) $square$
 
-So "added to" and "subtracted from" usually give twists of the same variety. The
-classification below therefore really has about half as many distinct varieties as problems.
+So problems that differ only by "added to" and "subtracted from" usually define the same
+variety, up to isomorphism over $QQ$ or over $overline(QQ)$, and there are considerably fewer
+distinct varieties than problems. One exception is V.3/V.4: V.4 is V.3 with $a$ replaced by
+$-a$, but the parameter does not scale away, and Diophantus' values ($a = 5$ and $a = 6$) give
+two members of one family (Computation 3.7).
 
 == Rational threefolds and fourfolds <sec-rational>
 
 #thm[Lemma 3.2.][The following are rational over the field indicated.
 + II.34, II.35 and III.1 over $QQ$.
 + III.2, III.3, III.4 over $QQ$.
-+ III.10, III.11, III.15, III.16 and IV.19 over $QQ$, for every value of the given number.
++ III.10, III.11, III.15, III.16 and IV.19 over $QQ$, for every nonzero value of the given number.
 + IV.6 and IV.38 over $QQ$.
 + III.19, a fourfold, over $QQ$.]
 
@@ -261,12 +302,13 @@ $s = (1 + lambda^2) x^2$, and let $(y, v)$, $(z, w)$ be the second intersections
 the lines through $(x, u)$ of slopes $mu$, $nu$: $y = x f(mu)$, $z = x f(nu)$ with
 $f(m) = (m^2 - 2 lambda m - 1)\/(1 + m^2)$. Then $s = x + y + z$ gives
 $x = (1 + f(mu) + f(nu))\/(1 + lambda^2)$, and the inverse is $lambda = u\/x$,
-$mu = (v - u)\/(y - x)$, $nu = (w - u)\/(z - x)$. (This is Diophantus' own construction, with II.9
-used for the second number as for the third.)
+$mu = (v - u)\/(y - x)$, $nu = (w - u)\/(z - x)$. (This is Diophantus' construction, except that he
+gets the second number from the first by exchanging the two squares, and uses II.9 only for the
+third. Using II.9 for the second number as well gives the parametrization above.)
 
 (b) III.2: $x = u^2 - s^2$, $y = v^2 - s^2$, $z = w^2 - s^2$, and $s = x + y + z$ is the quadric
-$u^2 + v^2 + w^2 = 3 s^2 + s$, which is rational, being a quadric with the point $0$. III.3
-and III.4 are the same with signs changed.
+$u^2 + v^2 + w^2 = 3 s^2 + s$, which is rational, being a quadric with the smooth rational point
+$0$. III.3 and III.4 are the same with signs changed.
 
 (c) For III.10, given $(x, y, u)$ on the rational surface $x y + a = u^2$, the conditions on $z$
 are $y z + a = v^2$, $x z + a = w^2$. Eliminating $z$ gives the conic $x (v^2 - a) = y(w^2 - a)$
@@ -274,7 +316,8 @@ over the function field of the surface, and then $z = (v^2 - a)\/y$. The conic h
 $(v, w) = (u + y, u + x)$, which comes from Euler's third number $z = x + y + 2u$ (Heath, p. 160,
 note; it is also Diophantus' regular third number in IV.19 and V.3). A conic bundle with a section
 over a rational surface is rational. III.11 is the case $-a$, and IV.19 the case $a = 1$. III.15 and
-III.16 are the case $a = -1$ after $x |-> x plus.minus 1$ etc. Geometrically, the regular triples
+III.16 are the case $a = -1$ in the coordinates $X = x + 1$, resp. $X = x - 1$, etc. (Lemma 3.1).
+Geometrically, the regular triples
 $x^2 + y^2 + z^2 - 2x y - 2y z - 2z x = 4a$ form a quadric surface in the threefold that is a section of
 the conic bundle, and the threefold is birational to the quadric of pairs times $PP^1$. This, the
 parametrization, and the reason a section exists (the conic over a pair has class $(a, x y)$, which the
@@ -296,33 +339,41 @@ $s = sum x_i$ gives $s = 2 \/ sum phi(theta_i)$. So $(theta_1, dots, theta_4)$ a
 coordinates. #h(1fr) $square$
 
 The complete-intersection model of III.19 (eight quadrics in $PP^(12)$, a complete intersection
-by Cert. G) has $K = cal(O)(3)$, which shows how misleading that model is (§3.6).
+by Cert. G) has $K = cal(O)(3)$, which shows how misleading that model is (§@sec-pitfall).
 
 == Calabi--Yau and Kummer threefolds from elliptic curves <sec-cy>
 
-Let $g(theta) = theta (theta^2 - 1)$, so that $E: y^2 = g(theta)$ has $j = 1728$.
+Let $g(theta) = theta (theta^2 - 1)$, so that $E: y^2 = g(theta)$ has $j = 1728$, and
+$g^+(theta) = theta (theta^2 + 1)$. For an elliptic curve $E$, let
+$G = {(epsilon_1, epsilon_2, epsilon_3) in {plus.minus 1}^3 : epsilon_1 epsilon_2 epsilon_3 = 1}$
+act on $E^3$ by $[epsilon_i]$ on the factors.
 
-#thm[Lemma 3.3 (V.21--V.26).][V.21 and V.24 are birational to $E^3\/G$, where $E: y^2 = x^3 - x$
-and $G = {(epsilon_1, epsilon_2, epsilon_3) in {plus.minus 1}^3 : epsilon_1 epsilon_2 epsilon_3 = 1}$
-acts by $[epsilon_i]$ on the factors. V.22, V.25 and V.23, V.26 are the same with $E: y^2 = x^3 + x$,
-which is isomorphic over $overline(QQ)$. In particular these are Calabi--Yau threefolds: $G$
-preserves the holomorphic 3-form, and $E^3\/G$ has a crepant resolution with $h^(1,1) = 51$,
-$h^(2,1) = 3$.]
+#thm[Lemma 3.3 (V.21--V.26).][Over $QQ$, V.21 and V.24 are birational to $E^3\/G$ with
+$E: y^2 = 2 g(x)$, and V.22, V.23, V.25 and V.26 are birational to $E^3\/G$ with
+$E: y^2 = 2 g^+(x)$. Over $overline(QQ)$ both curves are isomorphic to $y^2 = x^3 - x$. These are
+Calabi--Yau threefolds: $G$ preserves the holomorphic 3-form, and $E^3\/G$ has a crepant
+resolution with $h^(1,1) = 51$, $h^(2,1) = 3$.]
 
 _Proof._ V.21 asks for three squares $x^2, y^2, z^2$ with $x^2 y^2 z^2 + x^2 = sq$, i.e.
 $y^2 z^2 + 1 = sq$, and cyclically. With $X = y z$, $Y = z x$, $Z = x y$ the conditions are
 $X^2 + 1 = sq$, $Y^2 + 1 = sq$, $Z^2 + 1 = sq$ and $X Y Z = (x y z)^2 = sq$, and conversely
 $x^2 = Y Z\/X$ etc. Each conic $X^2 + 1 = sq$ is parametrized by $X = (m^2 - 1)\/(2m)$, which is
-$2 m (m^2 - 1) = 2 g(m)$ times a square. So the variety is birational to
-$W^2 = g(m_1) g(m_2) g(m_3)$ (the factor 8 is a square), whose function field is the fixed field
-of $G$ in $QQ(E^3)$. V.24 ($x^2 y^2 + 1 = sq$) gives the same equations directly. V.22, V.23,
-V.25 and V.26 have $X^2 - 1$ or $1 - X^2$, parametrized by $(m^2 + 1)\/(2m)$ or
-$2m\/(m^2 + 1)$, which leads to $2m(m^2 + 1)$. The Hodge numbers are those of the classical
-$(ZZ\/2)^2$-orbifold of $E^3$. #h(1fr) $square$
+$2 g(m)$ times a square. So the variety is birational to $W^2 = 8 g(m_1) g(m_2) g(m_3)$. Its
+function field is generated over $QQ(m_1, m_2, m_3)$ by $y_1 y_2 y_3$, where $y_i^2 = 2 g(m_i)$,
+so it is the fixed field of $G$ in $QQ(E^3)$ for $E: y^2 = 2 g(x)$. V.24 ($x^2 y^2 + 1 = sq$)
+gives the same equations directly. V.22, V.23, V.25 and V.26 have $X^2 - 1$ or $1 - X^2$,
+parametrized by $(m^2 + 1)\/(2m)$ or $2m\/(m^2 + 1)$, which are $2 g^+(m)$ times a square. Over
+$overline(QQ)$ the factor $2$ is a square, and $x |-> i x$ takes $y^2 = g^+(x)$ to
+$y^2 = -i g(x)$, a twist of $y^2 = g(x)$. The Hodge numbers are those of the classical
+$(ZZ\/2)^2$-orbifold of $E^3$ (Vafa--Witten @vafa-witten). #h(1fr) $square$
+
+Over $QQ$ the factor 2 matters: $y^2 = 2(x^3 - x)$ is the curve $y^2 = x^3 - 4x$ of conductor
+64, which is not even isogenous to $y^2 = x^3 - x$ (conductor 32).
 
 #thm[Lemma 3.4 (V.7, V.8).][
-+ V.7 and Lemma II to V.7 are both birational to the Kummer threefold $E^3\/{plus.minus 1}$ with
-  $E: y^2 = x^3 - x$. It has canonical (terminal) singularities, $2K = 0$, $K != 0$, $kappa = 0$.
++ V.7 is birational to the Kummer threefold $E^3\/{plus.minus 1}$ with $E: y^2 = x^3 - x$, and so
+  is Lemma II to V.7 once the three triangles are taken up to a common scaling. The Kummer
+  threefold has terminal singularities, $2K = 0$, $K != 0$ and $kappa = 0$.
 + V.8 (product of any two $plus.minus$ the sum of the three is a square) is birational to
   $E^3\/H$, where $E$ is the curve $alpha^2 = rho^2 - 1$, $beta^2 = rho^2 + 1$ (again $j = 1728$)
   and $H$ has order 8 and contains $-1$. Here too $kappa = 0$ and $2K = 0$, so V.8 is a
@@ -336,9 +387,11 @@ with $sum xi_i = 1$. Hence $g(theta_1) g(theta_2)$ and $g(theta_1) g(theta_3)$ a
 conversely these two conditions determine $xi_i$ (up to the common sign fixed by $sum xi_i = 1$)
 and $s$. The function field $QQ(theta_i, sqrt(g_1 g_2), sqrt(g_1 g_3))$ is the fixed field of
 the diagonal $plus.minus 1$ on $E^3$. Lemma II asks for three triangles of equal area. The areas
-are $k_i^2 g(t_i)$, so equality means that $g(t_1) g(t_2)$ and $g(t_1) g(t_3)$ are squares,
-modulo the common scaling: the same variety. The quotient singularities $frac(1,2)(1,1,1)$ are
-terminal, and $-1$ acts on $d z_1 and d z_2 and d z_3$ by $-1$.
+are $k_i^2 g(t_i)$, so equal areas mean that $g(t_1) g(t_2)$ and $g(t_1) g(t_3)$ are squares,
+and then the $k_i$ are determined up to a common factor. So the triples of triangles up to a
+common scaling form the same variety (with the scaling, it is that threefold times a line). The
+quotient singularities $frac(1,2)(1,1,1)$ are terminal, and $-1$ acts on
+$d z_1 and d z_2 and d z_3$ by $-1$.
 
 (b) Write $P_1 = x y$, $P_2 = y z$, $P_3 = z x$, $P_i + s = u_i^2$, $P_i - s = v_i^2$, and
 $rho_i = u_i \/ v_i$. Then $P_i \/ s = (rho_i^2 + 1)\/(rho_i^2 - 1) =: 1\/q_i$ and
@@ -360,8 +413,8 @@ $d z_1 and d z_2 and d z_3$. #h(1fr) $square$
 
 Diophantus solves V.8 by taking three triangles of equal area (Lemma II to V.7) and setting
 $P_i = lambda h_i^2$, $s = 4 lambda A$. Geometrically, that construction is the quotient map
-$E^3\/{plus.minus 1} --> E^3\/H$ of degree 4. Its rational points are exactly the solutions
-for which the ratios $P_i \/ P_j$ are squares.
+$E^3\/{plus.minus 1} --> E^3\/H$ of degree 4. The solutions it produces are exactly those for
+which the ratios $P_i \/ P_j$ are squares.
 
 *The sign in V.8.* The OCR of both Heath scans prints only "+" in the statement of V.8. The
 Greek text settles it: Tannery's edition @tannery (p. 330) has "ἐάν τε προσλάβῃ τὸν συγκείμενον ἐκ τῶν τριῶν, ἐάν τε λείψῃ" ("whether it takes
@@ -369,34 +422,56 @@ in addition the sum of the three, or loses it"), and his Latin (p. 331) reads "I
 numeros ita ut binorum quorumvis productus, sive plus sive minus summa trium, faciat
 quadratum". So V.8 asks for both signs, as V.7 does, and as the solution with
 $h_i^2 plus.minus 4 A$ requires. For the record: the "+"-only variant has a $(2,2,2)$-model in
-$PP^6$ that is a Fano threefold with 12 nodes and one canonical point (a cone over a quartic
-del Pezzo surface; Cert. C, D).
+$PP^6$ that is a Fano threefold with 12 nodes and one canonical singular point, whose tangent
+cone is the cone over a quartic del Pezzo surface (Cert. C, D; §@sec-fano).
 
 == Cubic threefolds <sec-cubic>
 
 #thm[Lemma 3.5 (V.15--V.17).][V.15 is the cubic threefold
 $u^3 + v^3 + w^3 = 3 s^3 + s t^2$ in $PP^4$, V.16 is $u^3 + v^3 + w^3 = 3s^3 - s t^2$ and V.17
-is $u^3 + v^3 + w^3 = s t^2 - 3 s^3$. All three are smooth, hence unirational over $QQ$ (they
-contain the point $(1 : -1 : 0 : 0 : 1)$) but not rational over $CC$ (Clemens--Griffiths @clemens-griffiths).]
+is $u^3 + v^3 + w^3 = s t^2 - 3 s^3$ (coordinates $(u : v : w : s : t)$). All three are smooth
+and contain the rational point $(1 : -1 : 0 : 0 : 1)$, so they are unirational over $QQ$ (Kollár
+@kollar-cubic). They are not rational over $CC$ (Clemens--Griffiths @clemens-griffiths).]
 
 _Proof._ V.15 asks for $s^3 + x = u^3$ etc., so $x = u^3 - s^3$ and $s = x + y + z$ is the
 displayed cubic. The partial derivatives in $u, v, w$ force $u = v = w = 0$. Then
 $partial_s = -9 s^2 - t^2$ and $partial_t = -2 s t$ force $s = t = 0$. V.16 and V.17 are the
 same with signs changed. #h(1fr) $square$
 
-These are the first varieties in the _Arithmetica_ that are unirational but not rational.
+Over $CC$ they are the only varieties in the inventory that are unirational but not rational.
+
+== An elliptic ruled surface <sec-ruled>
+
+#thm[Lemma 3.6 (Lemma I to VI.12).][The surface of Lemma I to VI.12 is birational over
+$QQ(sqrt(-2))$ to $C times PP^1$, where $C: sigma^2 = 2t(1 + 2t - t^2)$ is a curve of genus 1.
+So it is an elliptic ruled surface ($kappa = -infinity$, $q = 1$).]
+
+_Proof._ With the triangle parametrization, $b - p = k(1 + 2t - t^2)$, $b = 2 k t$ and
+$A + p = (t^2 - 1) k (k t + 1)$. If $b - p$ and $b$ are squares, so is their product
+$2 k^2 t (1 + 2t - t^2)$, which gives a point $(t, sigma)$ of $C$. Then $b = 2 k t = sq$ means
+$k = 2 t mu^2$, and the third condition becomes the conic
+$nu^2 = 2 t (t^2 - 1)(2 t^2 mu^2 + 1)$ over the function field of $C$. Conversely $(t, sigma)$
+and a point of the conic give back $k$ and the three squares. The conic has the point
+$mu = 1\/(t sqrt(-2))$, $nu = 0$, which is a smooth point, so it is isomorphic to $PP^1$ over
+$QQ(sqrt(-2))(t)$ (over $overline(QQ)(C)$ this also follows from Tsen's theorem @tsen). Hence the
+surface is birational to $C times PP^1$. The curve $C$ is a smooth plane cubic:
+$2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square$
 
 == Fano threefolds of degree 8 (Cert. C, D) <sec-fano>
 
 The $(2,2,2)$ complete intersections in $PP^6$ of II.32--35, III.1--4, III.10--13, III.15--16,
-IV.19, V.27 and V.28, and of the "+"-only variant of V.8, have the following singularities.
-- II.32, II.33: six points of type $v^2 + w^2 + y^2 z + z^3$ ($c D_4$, terminal; Cert. C: the
-  quadratic part has corank 2, and the residual cubic has three distinct factors).
+IV.19, V.27 and V.28, and of the "+"-only variant of V.8, have the following singularities
+(coordinates $(x : y : z : t : u : v : w)$).
+- II.32, II.33: six isolated singular points with local equation $v^2 + w^2 + y^2 z + z^3$
+  (Cert. C: the quadratic part has corank 2, and the residual cubic has three distinct
+  factors; the checker reports this as the function-germ type $D_4$). As $v^2 + w^2$ factors,
+  this is a compound Du Val point of type $c A_2$, and an isolated cDV point is terminal.
 - III.12, III.13, V.27, V.28: 24 nodes.
-- II.34, II.35, III.1: 18 nodes and the point $(0 : 0 : 0 : 1 : 0 : 0 : 0)$, of embedding
-  dimension 5. There the initial forms of suitable combinations of the equations are a linear
-  form and two quadrics, and their zero set $S$ in $PP^5$ is a smooth quartic del Pezzo surface
-  (Cert. D). Then these forms are a regular sequence, so they cut out the tangent cone, and
+- II.34, II.35, III.1: 18 nodes and the point $(0 : 0 : 0 : 1 : 0 : 0 : 0)$ (the trivial
+  solution $x = y = z = u = v = w = 0$), of embedding dimension 5. There the initial forms of
+  suitable combinations of the equations are a linear form and two quadrics, and their zero set
+  $S$ in $PP^5$ is a smooth quartic del Pezzo surface (Cert. D). Since $S$ has codimension 3,
+  these forms are a regular sequence, so they cut out the tangent cone, and
   the blow-up $tilde(X)$ of the point has exceptional divisor $E tilde.equiv S$. As $E$ is a smooth
   Cartier divisor, $tilde(X)$ is smooth along $E$. With $K_(tilde(X)) = pi^* K_X + a E$,
   adjunction gives $cal(O)_S (-1) = K_S = (a + 1) E|_E = cal(O)_S (-a - 1)$, so $a = 0$: the
@@ -408,19 +483,22 @@ IV.19, V.27 and V.28, and of the "+"-only variant of V.8, have the following sin
   $t = y = u = v = x z - w^2 = 0$ for III.10, III.11, III.15, III.16 and IV.19 (Cert. D). These are
   rational anyway (Lemma 3.2).
 
-Since the singularities in the first three cases are canonical, these are Gorenstein Fano
-threefolds ($K = cal(O)(-1)$), so rationally connected. All of them are rational: II.34, II.35,
-III.1 and the last group by Lemma 3.2, and II.32, II.33, III.12, III.13, V.27, V.28 by
-Computation 3.15.
+In the first four cases the singularities are canonical, so these are Fano threefolds with
+canonical Gorenstein singularities ($K = cal(O)(-1)$). All the varieties of this section are
+rational: II.34, II.35, III.1 and the last group by Lemma 3.2, and II.32, II.33, III.12, III.13,
+V.27, V.28 by Computation 3.15.
 
 == The pitfall of the naive model <sec-pitfall>
 
 For several problems the projective closure is far from a good model. In III.19 (eight
 quadrics in $PP^(12)$), V.7 and V.8 (six quadrics in $PP^9$), the closures are complete
-intersections (Cert. G), and adjunction gives $K = cal(O)(3)$, $cal(O)(2)$ and $cal(O)(2)$. The varieties are in fact rational, Kummer, and of Kodaira
-dimension 0. In V.3 and V.4 the closure in $PP^9$ is a complete intersection, singular along the Veronese
-surface $t = r = q = o = 0$, $(x, y, z, u, v, w) = (alpha^2, beta^2, gamma^2, alpha beta, beta gamma, -gamma alpha)$
-at infinity. So it is not normal, by Serre's criterion (Cert. G).
+intersections (Cert. G), and adjunction gives $K = cal(O)(3)$, $cal(O)(2)$ and $cal(O)(2)$
+respectively. In fact the first variety is rational, the second is a Kummer threefold, and the
+third has Kodaira dimension 0. In V.3 and V.4 the closure in $PP^9$ (coordinates
+$x, y, z, r, q, o, u, v, w, t$ as in Computation 3.7) is a complete intersection, singular along
+the Veronese surface $t = r = q = o = 0$,
+$(x, y, z, u, v, w) = (alpha^2, beta^2, gamma^2, alpha beta, beta gamma, -gamma alpha)$ at
+infinity. So it is not normal, by Serre's criterion (Cert. G).
 In IV.20 (six quadrics in $PP^(10)$) adjunction gives $K = cal(O)(1)$, but the variety is a
 Calabi--Yau fourfold (Computation 3.13).
 For this reason V.3--V.8, IV.20 and IV.22--23 are classified on cover models.
@@ -430,17 +508,20 @@ For this reason V.3--V.8, IV.20 and IV.22--23 are classified on cover models.
 *Computation 3.7 (V.3, V.4).* V.3 asks that $x + a$, $y + a$, $z + a$ and $x y + a$, $y z + a$,
 $z x + a$ be squares ($a = 5$). Put $x = r^2 - a$ etc. Then the variety is
 $u^2 = F(r, q)$, $v^2 = F(q, o)$, $w^2 = F(o, r)$ with $F(r, q) = (r^2 - a)(q^2 - a) + a$: a
-$(ZZ\/2)^3$-cover $Y$ of $(PP^1)^3$ branched along three divisors of tridegree $(2,2,0)$,
-$(0,2,2)$ and $(2,0,2)$. Each is the pull-back of a smooth $(2,2)$-curve (genus 1). Hence
+$(ZZ\/2)^3$-cover $Y$ of $(PP^1)^3$ (coordinates $r, q, o$) branched along three divisors $B_i$
+of tridegree $(2,2,0)$, $(0,2,2)$ and $(2,0,2)$. Each is the pull-back of a smooth $(2,2)$-curve
+(of genus 1) on a product of two of the factors. With $L_i = B_i\/2$ this gives
 $K_Y = pi^*(K + sum L_i) = pi^*(cal(O)(-2,-2,-2) + cal(O)(2,2,2)) = 0$, and
-$pi_* cal(O)_Y = xor.big_S cal(O)(-L_S)$ gives $h^1(cal(O)_Y) = h^2(cal(O)_Y) = 0$. In all
+$pi_* cal(O)_Y = xor.big_S cal(O)(-L_S)$, with $L_S = sum_(i in S) L_i$ for
+$S subset {1, 2, 3}$, gives $h^1(cal(O)_Y) = h^2(cal(O)_Y) = 0$ by Künneth. In all
 eight charts the singular locus is finite and every singular point is a node, and there are $24$
-nodes in all (Cert. E, for $a = 5$, and $a = 6$ for V.4). The certificate works stratum by stratum:
-each coordinate of $(PP^1)^3$ finite or at infinity. By the shape of the Jacobian matrix,
+nodes in all (Cert. E, for $a = 5$, and for V.4 with $a = 6$). The certificate works stratum by
+stratum: each coordinate of $(PP^1)^3$ finite or at infinity. By the shape of the Jacobian matrix,
 at least two of $u, v, w$ vanish at a singular point, and the three cases are certified
-separately. The nodes lie over the points
-where two branch divisors are tangent, e.g. $(0, plus.minus sqrt(a+1), 0)$, where locally
-$u^2 = r^2 - c epsilon$, $v^2 = o^2 - c epsilon$. So V.3 and V.4 are nodal Calabi--Yau
+separately. The nodes lie over the points where two branch divisors are tangent, e.g.
+$(r, q, o) = (0, plus.minus sqrt(a+1), 0)$. There, with $q = plus.minus sqrt(a + 1) + epsilon$
+and a constant $c != 0$, the cover is locally $u^2 = r^2 - c epsilon$, $v^2 = o^2 - c epsilon$,
+and eliminating $epsilon$ gives the node $u^2 - r^2 = v^2 - o^2$. So V.3 and V.4 are nodal Calabi--Yau
 threefolds. _Evidence:_ the same holds for $a = 2$ (Cert. E), so presumably for all but finitely
 many $a$. Scaling does not remove the parameter. Whether the family in $c = 1\/a$ is isotrivial
 is not decided.
@@ -467,26 +548,35 @@ surface; the signs above matter.) #h(1fr) $square$
 
 Over $QQ$, IV.7 is not even stably rational (Proposition 3.18).
 
-*Computation 3.9 (VI.12--15).* The singular points are $8 A_1$ and one point $(0 : 0 : 0 : 1 : 0 : 0)$
-for VI.12 and VI.13, and $A_2 + 4 A_1$ and the same point for VI.14 and VI.15 (Cert. A). At that
+*Computation 3.9 (VI.12--15).* In the coordinates $(p : b : h : z : u : v)$ the singular points
+are $8 A_1$ and the point $(0 : 0 : 0 : 1 : 0 : 0)$ (the degenerate triangle $p = b = h = 0$) for
+VI.12 and VI.13, and $A_2 + 4 A_1$ and the same point for VI.14 and VI.15 (Cert. A). At that
 point the quadratic part has corank 2 and the residual function has zero 3-jet and a 4-jet with
 four distinct linear factors. So the point is a simple elliptic singularity $tilde(E)_7$ (the
-4-jet determines it). On the minimal resolution $Y$ of the $K$-trivial complete intersection,
-$K_Y = -E$ with $E$ the elliptic exceptional curve. So $kappa(Y) = -infinity$, and since
-$q(Y) = 0$, $Y$ is rational.
+4-jet determines it). Let $X$ be the complete intersection, which has $omega_X = cal(O)_X$, and
+$pi : Y -> X$ its minimal resolution. Then $K_Y = -E$, with $E$ the elliptic exceptional curve, so
+$kappa(Y) = -infinity$. Also $q(Y) = 0$: in the Leray sequence
+$0 -> H^1(cal(O)_X) -> H^1(cal(O)_Y) -> H^0(R^1 pi_* cal(O)_Y) -> H^2(cal(O)_X) -> H^2(cal(O)_Y)$,
+the first and the last group vanish ($X$ is a complete intersection, and
+$h^2(cal(O)_Y) = h^0(K_Y) = h^0(cal(O)_Y (-E)) = 0$), and the two middle terms
+$H^0(R^1 pi_* cal(O)_Y)$ and $H^2(cal(O)_X)$ are both one-dimensional. So the map between them is
+onto, hence an isomorphism, and $H^1(cal(O)_Y) = 0$. By Castelnuovo's criterion
+(@beauville, Thm. V.1) $Y$ is rational.
 
 *Computation 3.10 (IV.22, IV.23).* IV.22 asks for $x y z + x = sq$ etc. Put $p = x y z$ and
 $x = a^2 - p$, $y = b^2 - p$, $z = c^2 - p$. Then the variety is
-$(a^2 - p)(b^2 - p)(c^2 - p) = p t^4$, a sextic in $PP(1,1,1,1,2)$ avoiding the singular point
-of the weighted space, with $K = cal(O)(0)$. Its singular locus consists exactly of the following
+$(a^2 - p)(b^2 - p)(c^2 - p) = p t^4$, a sextic in $PP(1,1,1,1,2)$ with coordinates
+$(a : b : c : t : p)$, $p$ of weight 2. It avoids the singular point $(0 : 0 : 0 : 0 : 1)$ of the
+weighted space, and $K = cal(O)(0)$. Its singular locus consists exactly of the following
 curves and their images under permuting $a, b, c$ (Cert. F):
-- at infinity, the conics $t = 0$, $a = plus.minus b$, $b^2 = p$, of transversal type $A_3$;
+- at infinity, the rational curves $t = 0$, $a = plus.minus b$, $b^2 = p$, of transversal type
+  $A_3$;
 - in the finite part, the curves $p = b = 0$, $a^2 c^2 + t^4 = 0$ (two conics over $QQ(i)$), of
   transversal type $A_1$.
 
-The transversal types are computed at the generic point of each curve, exactly over $QQ(s)$ resp.
-$QQ(i)(s)$, so they hold at all but finitely many points. For IV.23 the same holds with
-$a^2 c^2 - t^4$.
+The transversal types are computed exactly at the generic point of each curve, over its function
+field $QQ(s)$ or $QQ(i)(s)$, so they hold at all but finitely many points. For IV.23 the same
+holds with $a^2 c^2 - t^4$.
 
 The curves meet in special points, e.g. $(1 : plus.minus 1 : plus.minus 1 : 0 : 1)$, where the
 germ is $x y z = t^4$, and $(0 : 0 : 1 : 0 : 0)$, where six branches meet.
@@ -509,18 +599,19 @@ by the charts $a = 1$, $b = 1$, $c = 1$, $t = 1$, each an $AA^4$:
     $-9\/8, dots, -2$;
   - if $p = 1$: $X$ is smooth unless $a^2 = 1$ or $b^2 = 1$. If both hold (the four points
     $(plus.minus 1 : plus.minus 1 : 1 : 0 : 1)$), then $x = a^2 - p$, $y = b^2 - p$, $z = 1 - p$ are local
-    coordinates and the germ is $h_0 = x y z - w^4$. If only $a^2 = 1$, then $x = a^2 - p$ and
-    $z = 1 - p$ are local coordinates, $b^2 - p$ is a unit, and the germ is $k_0 = x z - w^4$ times a
-    line. Their certificates have $b(s)\/(s + 1)$ with roots $-5\/4, -3\/2, -7\/4$.
+    coordinates and the germ is $h_0 = x y z - w^4$ (up to units). If only $a^2 = 1$, then
+    $x = a^2 - p$ and $z = 1 - p$ are local coordinates, $b^2 - p$ is a unit, and the germ is
+    $k_0 = x z - w^4$ in the coordinates $x, z, w$, times a line in the fourth coordinate $b$.
+    Their certificates have $b(s)\/(s + 1)$ with roots $-5\/4, -3\/2, -7\/4$.
 
 So $tilde(alpha)_p >= 9\/8 > 1$ at every point of $X$, and the singularities are canonical. IV.23
 is isomorphic to IV.22 over $overline(QQ)$ (Lemma 3.1). (Comp. H1 also lists the global
 $b$-functions of the charts $c = 1$ of IV.22 and IV.23.) With
 $omega_X = cal(O)_X$ (adjunction, $6 = 1 + 1 + 1 + 1 + 2$) and $h^1(cal(O)_X) = h^2(cal(O)_X) = 0$
 (from $0 -> cal(O)(-6) -> cal(O) -> cal(O)_X -> 0$, as $cal(O)(6)$ is invertible), IV.22 and
-IV.23 are Calabi--Yau threefolds with canonical singularities. The fibres $p = $ const are K3
-surfaces: double covers of $PP^1 times PP^1$ branched along four lines and a $(2,2)$-curve
-tangent to them, with $4 A_3 + 4 A_1$.
+IV.23 are Calabi--Yau threefolds with canonical singularities. The fibres of $p\/t^2$, i.e. the
+surfaces $p = lambda t^2$, are K3 surfaces: double covers of $PP^1 times PP^1$ (coordinates
+$a, b$) branched along four lines and a $(2,2)$-curve tangent to them, with $4 A_3 + 4 A_1$.
 
 *Computation 3.11 (IV.16, IV.17).* IV.16 asks for $x + y + z = r^2$, $x^2 + y = u^2$,
 $y^2 + z = v^2$, $z^2 + x = w^2$. Homogenized with $t$, this is the complete intersection
@@ -590,7 +681,8 @@ for III.17 and an odd power of 2 for V.1. An isomorphism would induce an isometr
 Néron--Severi lattices, so the two surfaces are not isomorphic.
 
 _The lattices._ V.1 has a section $R$ of order 8, with $x(R) = 12 l^4 + 144 l^3 + 336 l^2 + 240 l + 48$.
-Comp. G4 checks that $y(R) in overline(QQ)[l]$ and that $4 R$ is 2-torsion. A group of order 16
+Comp. G4 checks that $y(R) in overline(QQ)[l]$, and that $4 R$ is a 2-torsion section other than
+the zero section (its $x$-coordinate is a polynomial in $l$), so $R$ has order 8. A group of order 16
 would give $|"disc" "NS"| = 2$, which no even positive definite binary lattice has. So
 $M W = ZZ\/8$, $|"disc" T| = 8$, and $T tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 4 chevron.r$,
 the only even binary lattice of determinant 8. For III.17, Comp. G4 gives a section $P$ of order 4,
@@ -626,7 +718,8 @@ models can be used directly.
 Cert. J shows that both models have the same singularities $2A_3 + 9A_1$ modulo 11 as in
 characteristic 0 (Cert. A). So their minimal resolutions are K3 surfaces with good reduction at 11
 (after a finite extension). Comp. G7 counts $\#"V.1"(FF_(11)) = 141 equiv 9$ and
-$\#"III.17"(FF_(11)) = 155 equiv 1 mod 11$: V.1 is ordinary at 11, III.17 is supersingular.
+$\#"III.17"(FF_(11)) = 155 equiv 1 mod 11$: V.1 is ordinary at 11, and III.17 is not (it is in
+fact supersingular there, see below).
 If the surfaces were birational over $overline(QQ)$, the birational map would be defined over a
 number field. By Matsusaka--Mumford @matsusaka-mumford, the reductions at a prime above 11 would then be birational,
 and their minimal resolutions isomorphic. This is impossible.
@@ -635,31 +728,19 @@ This fits Computation 3.12: $T("III.17")$ has CM by $QQ(i)$ and $T("V.1")$ by $Q
 III.17 is supersingular at $p equiv 3 mod 4$ and V.1 at $p equiv 5, 7 mod 8$. The prime 11 is of
 the first kind and not the second. At $p = 5$ the roles are reversed, and the argument works there
 too. Both models again have $2A_3 + 9A_1$ modulo 5 (Cert. J), and Comp. G7 counts
-$\#"V.1"(FF_5) = 41 equiv 1$ and $\#"III.17"(FF_5) = 45 equiv 0 mod 5$. So V.1 is supersingular at 5
-and III.17 is ordinary. Counting modulo $p^k$ instead gives nothing
+$\#"V.1"(FF_5) = 41 equiv 1$ and $\#"III.17"(FF_5) = 45 equiv 0 mod 5$. So III.17 is ordinary at 5
+and V.1 is not. Counting modulo $p^k$ instead gives nothing
 new: for a smooth model Hensel's lemma gives $\#X(ZZ\/p^k) = p^(2(k - 1)) \#X(FF_p)$. For singular
 models the counts depend on the model (Igusa @igusa), so they are not invariants.
-
-#thm[Lemma 3.6 (Lemma I to VI.12).][The surface of Lemma I to VI.12 is birational to
-$C times PP^1$, where $C: sigma^2 = 2t(1 + 2t - t^2)$ has genus 1. So it is an elliptic ruled
-surface ($kappa = -infinity$, $q = 1$).]
-
-_Proof._ With the triangle parametrization, $b - p = k(1 + 2t - t^2)$, $b = 2 k t$ and
-$A + p = (t^2 - 1) k (k t + 1)$. If $b - p$ and $b$ are squares, so is their product
-$2 k^2 t (1 + 2t - t^2)$, which gives a point $(t, sigma)$ of $C$. Then $b = 2 k t = sq$ means
-$k = 2 t mu^2$, and the third condition becomes the conic
-$nu^2 = 2 t (t^2 - 1)(2 t^2 mu^2 + 1)$ over the function field of $C$. Conversely $(t, sigma)$
-and a point of the conic give back $k$ and the three squares. By Tsen's theorem @tsen the conic has a
-point over $overline(QQ)(C)$, so the surface is birational to $C times PP^1$. The curve $C$ is a
-smooth plane cubic: $2t(1 + 2t - t^2)$ has three distinct roots. #h(1fr) $square$
 
 *Computation 3.13 (IV.20).* IV.20 asks for four numbers with $x_i x_j + 1 = sq$ for all six
 pairs (Diophantine quadruples). It is birational to a Calabi--Yau fourfold $W'$: $W'$ has
 canonical singularities, $K_(W') tilde 0$, and $h^q (cal(O)_(W')) = 0$ for $q = 1, 2, 3$. In particular
-$kappa = 0$. Its closure (six quadrics in $PP^(10)$) is a complete intersection with $K = cal(O)(1)$,
-singular along the Veronese surface $d = t = u_3 = u_5 = u_6 = 0$,
-$(a, b, c, u_1, u_2, u_4) = (alpha^2, beta^2, gamma^2, alpha beta, alpha gamma, -beta gamma)$
-(Cert. G), which is misleading here.
+$kappa = 0$. Its closure, defined by the six quadrics $x_i x_j + t^2 = u_(i j)^2$ in $PP^(10)$, is a
+complete intersection with $K = cal(O)(1)$. It is singular along the Veronese surface
+$x_4 = t = u_(1 4) = u_(2 4) = u_(3 4) = 0$,
+$(x_1, x_2, x_3, u_(1 2), u_(1 3), u_(2 3)) = (alpha^2, beta^2, gamma^2, alpha beta, alpha gamma, -beta gamma)$
+(Cert. G), so this model is misleading here.
 
 _The model._ Let $W'$ be the normalization of $Y = (PP^1)^4$ in
 $QQ(x_1, dots, x_4)(sqrt(f_(i j)))$, with $f_(i j) = x_i x_j + 1$. This is a $(ZZ\/2)^6$-cover,
@@ -694,10 +775,11 @@ Computation 3.7. Fixing instead the product $m = x_1 x_2 x_3 x_4$, the pairings
 $(x_1 x_2, x_3 x_4)$, $(x_1 x_3, x_2 x_4)$, $(x_1 x_4, x_2 x_3)$ give three points
 $(t_(1 2), t_(3 4)), dots$ on $D_m: (x^2 - 1)(y^2 - 1) = m$, and $x_1^2 = (x_1 x_2)(x_1 x_3)(x_1 x_4)\/m$.
 On $D_m$ the function $x^2 - 1$ has even divisor, so the general fibre is an étale double cover of
-$D_m^3$, an abelian threefold isogenous to $E_m^3$. Here $E_m$ is a rational elliptic surface
-with $I_4$, $I_1$, $I_1^*$ at $m = 0, 1, infinity$ (Comp. G5). Either fibration alone gives
-$kappa <= 1$ by easy addition. Together they give $kappa <= 0$: the Iitaka map would be constant
-on the general fibres of both, and these meet. The model $W'$ then shows $kappa = 0$.
+$D_m^3$, an abelian threefold isogenous to $E_m^3$. Here $E_m$ is the Jacobian of $D_m$; as $m$
+varies, the curves $E_m$ form a rational elliptic surface with fibres $I_4$, $I_1$, $I_1^*$ at
+$m = 0, 1, infinity$ (Comp. G5). As a check on the model: either fibration alone gives
+$kappa <= 1$ by easy addition, and together they give $kappa <= 0$, since the Iitaka map would be
+constant on the general fibres of both, and these meet.
 
 *Computation 3.14 (V.5, V.6).* V.5 and V.6 are threefolds of general type.
 
@@ -713,8 +795,9 @@ $R^2 + 1$, $P(P Q R + Q + R)$, $Q(P Q R + P + R)$ and $R(P Q R + P + Q)$. Projec
 base is $QQ(P, Q)(sqrt(P Q), sqrt(P^2 + 1), sqrt(Q^2 + 1))$, the function field of
 $(E times E)\/{plus.minus 1}$ with $E: t^2 = s^4 + 1$ ($s^2 = P$, $j = 1728$). Indeed
 $s |-> -s$ has four fixed points on $E$, so it is $[-1]$. The base is therefore a Kummer K3
-surface. Over $(P, Q)$ the fibre is the $(ZZ\/2)^5$-cover of $PP^1_R$ given by the square roots of
-$R$, $R^2 + 1$, $(P Q + 1) R + Q$, $(P Q + 1) R + P$ and $R(P Q R + P + Q)$. These are
+surface. Over a general point $(P, Q)$ the fibre is the $(ZZ\/2)^5$-cover of $PP^1_R$ given by the
+square roots of $R$, $R^2 + 1$, $(P Q + 1) R + Q$, $(P Q + 1) R + P$ and $R(P Q R + P + Q)$ (up
+to constant factors, which are squares over $overline(QQ)$). These are
 independent, and branched at the seven points $0, infinity, plus.minus i$,
 $r_1 = -Q\/(P Q + 1)$, $r_2 = -P\/(P Q + 1)$, $r_3 = -(P + Q)\/(P Q)$. So the fibre is connected
 of genus 25 (Comp. G6). The map $(P, Q) |-> (r_1, r_2)$ is generically finite (Jacobian
@@ -724,9 +807,10 @@ By Kollár's theorem $C^+_(n,m)$ for fibres of general type over a base with $ka
 @kollar87, $kappa("V.5") >= kappa(F) + max(kappa("K3"), "Var") = 1 + 2 = 3$.
 
 _V.6._ The analogous quotients of V.6 are rational or ruled, so here the singularities are
-analysed directly. On $Y = (PP^1)^3$ the branch divisor $B$ consists of the planes
-${X = -2}$ and ${X = infinity}$ (cyclic), the surfaces $G = {X Y + X + Y = 0}$ and $H = {X Y + Z = 0}$
-(cyclic), all smooth. $K_Y + B\/2 = cal(O)(3\/2, 3\/2, 3\/2)$. For $n$ even, a section $s$ of
+analysed directly. On $Y = (PP^1)^3$ the branch divisor $B$ consists of the coordinate surfaces
+${X = -2}$ and ${X = infinity}$ (called planes below), the surfaces $G = {X Y + X + Y = 0}$ and
+$H = {X Y + Z = 0}$, and their images under cyclic permutation, all smooth. Then
+$K_Y + B\/2 = cal(O)(3\/2, 3\/2, 3\/2)$. For $n$ even, a section $s$ of
 $cal(O)(3n\/2, 3n\/2, 3n\/2)$ pulls back to an $n$-canonical form on the cover, regular on a
 resolution if and only if $"ord"_E (s) >= n gamma_E$ for every divisor $E$ over $Y$. Here
 $gamma_E = max(0, -a_E - (1 - 1\/r_E))$, with $a_E = a(E, Y, B\/2)$ and $r_E$ the ramification
@@ -746,9 +830,11 @@ candidate points; Comp. I recomputes the same list with Singular. The result:
   - A, A$'$ (6 points; two or three of the surfaces through an axis become tangent) are
     canonical by hand: one blow-up of the axis, then of a point, makes the pair snc with all
     discrepancies $>= 0$.
-  - B, D, E, F, G (15 points): the tangent cone has lct $>= 3\/5$. Then for every divisor $E$
-    over $p$, $-a_E <= "ord"_E (B)\/2 + 1 - A_E <= 1 - A_E\/6 <= "ord"_E (m_p)\/2$, using
-    $A_E >= (3\/5) "ord"_E (B)$ (the lct bound) and $A_E >= 3 "ord"_E (m_p)$. So $"mult"_p (s) >= n\/2$ suffices.
+  - B, D, E, F, G (15 points): the tangent cone has lct $>= 3\/5$. Let $A_E = a(E, Y) + 1$ be
+    the log discrepancy of $E$ over the smooth threefold $Y$. Then for every divisor $E$ over $p$,
+    $-a_E = "ord"_E (B)\/2 + 1 - A_E <= 1 - A_E\/6 <= 1 - "ord"_E (m_p)\/2 <= "ord"_E (m_p)\/2$,
+    using $A_E >= (3\/5) "ord"_E (B)$ (the lct bound), $A_E >= 3 "ord"_E (m_p)$ and
+    $"ord"_E (m_p) >= 1$. So $gamma_E <= "ord"_E (m_p)\/2$, and $"mult"_p (s) >= n\/2$ suffices.
   - O and $(-2, -2, -2)$ carry the six-plane arrangement $x, y, z, x + y, y + z, z + x$. Blowing up
     the point and then the three axes through it (whose three transversal directions stay
     distinct near the point) gives an snc pair. Its only coefficient $> 1\/2$ is 1, on the first
@@ -758,9 +844,9 @@ candidate points; Comp. I recomputes the same list with Singular. The result:
 
 Vanishing to order $n\/2$ along a line costs at most $(3\/16) n^3 + O(n^2)$ conditions, and order
 $m$ at a point at most $m^3\/6 + O(m^2)$. Against $h^0 = (27\/8) n^3 + O(n^2)$ this leaves
-$P_n >= (162 - 27 - 2 - 15 - 104)\/48 dot n^3 + O(n^2) = (7\/24) n^3 + O(n^2)$ (Comp. G6). So V.6 is
-of general type.
-
+$P_n >= (162 - 27 - 2 - 15 - 104)\/48 dot n^3 + O(n^2) = (7\/24) n^3 + O(n^2)$ (Comp. G6). The terms
+are $h^0$, the three lines at infinity, the points O and $(-2, -2, -2)$, the 15 points B--G, and
+the 13 points at infinity. So V.6 is of general type.
 
 *Computation 3.15 (the Fano threefolds of degree 8).* The complete intersections of three quadrics
 of II.32, II.33, III.12, III.13, V.27 and V.28 are rational over $overline(QQ)$. II.32 and II.33
@@ -768,13 +854,14 @@ are even rational over $QQ$.
 
 _II.32, II.33._ $X: x^2 + y t = u^2$, $y^2 + z t = v^2$, $z^2 + x t = w^2$ contains the eight
 planes $Pi_epsilon = {t = 0, u = epsilon_1 x, v = epsilon_2 y, w = epsilon_3 z}$, each through three
-of the six $c D_4$ points. A complete intersection of three quadrics in $PP^6$ containing a plane
+of the six $c A_2$ points. A complete intersection of three quadrics in $PP^6$ containing a plane
 $Pi$ is rational: a $PP^3 supset Pi$ meets each quadric in $Pi$ and a residual plane, and the three
 residual planes meet in one point. For $Pi_(+++)$ this is explicit. Put
 $(t : a : b : c) = (t : u - x : v - y : w - z)$. Then $X$ becomes $y t - 2 a x = a^2$,
 $z t - 2 b y = b^2$, $x t - 2 c z = c^2$, linear in $(x, y, z)$ with determinant $t^3 - 8 a b c$
-(Comp. G8). So II.32 is birational to $PP^3$ over $QQ$, which parametrizes all its solutions.
-II.33 differs only in signs.
+(Comp. G8). So II.32 is birational to $PP^3$ over $QQ$: its solutions off the plane
+$Pi_(+++)$ and off the surface $t^3 = 8 a b c$ correspond one-to-one to the rational points of
+$PP^3$ off that surface. II.33 differs only in signs.
 
 _III.12, III.13, V.27, V.28 are one variety $X_(24)$ over $overline(QQ)$._ In the coordinates
 $A = x + y + z + t$, $B = x + y - z - t$, $C = x - y + z - t$, $D = x - y - z + t$ the quadrics of
@@ -789,13 +876,16 @@ quadrangle, a configuration that is unique up to projective equivalence. So III.
 $tilde.equiv$ V.27 over $overline(QQ)$. Dually, $X_(24)$ is a $(ZZ\/2)^6$-cover of $PP^3$ branched
 along seven planes with six quadruple points; the 24 nodes lie over these, four over each.
 
-_$X_(24)$ is rational._ Take V.27 with $a = 1$. The quadric $Q_1 - Q_2 = (x - z)(x + z) - (u - v)(u + v)$
-contains the $PP^4$'s $Lambda_lambda = {x - z = lambda(u - v), lambda(x + z) = u + v}$. So
+_$X_(24)$ is rational._ Take V.27 with $a = 1$: $Q_1 = x^2 + y^2 + t^2 - u^2$,
+$Q_2 = y^2 + z^2 + t^2 - v^2$, $Q_3 = z^2 + x^2 + t^2 - w^2$. The quadric
+$Q_1 - Q_2 = (x - z)(x + z) - (u - v)(u + v)$ contains the $PP^4$'s
+$Lambda_lambda = {x - z = lambda(u - v), lambda(x + z) = u + v}$. So
 $X_(24) arrow.dashed PP^1_lambda$, with fibres the quartic del Pezzo surfaces
 $S_lambda = Lambda_lambda inter Q_1 inter Q_3$. In coordinates $(p, q, y, t, w)$ on $Lambda_lambda$
 ($x = (p + lambda q)\/2$, $z = (p - lambda q)\/2$, $u = (lambda p + q)\/2$, $v = (lambda p - q)\/2$):
 $ Q_1 = c (p^2 - q^2) + y^2 + t^2, quad Q_3 = (p^2 + lambda^2 q^2)\/2 + t^2 - w^2, quad c = (1 - lambda^2)\/4. $
-The cone $Q_1$ has two families of planes, both defined over $K = CC(lambda)$, for instance
+On $Lambda_lambda$, $Q_1$ does not involve $w$, so it is a cone over a smooth quadric surface. It
+has two families of planes, both defined over $K = CC(lambda)$, for instance
 $y + i t = mu(p - q)$, $mu(y - i t) = -c(p + q)$. They cut $S_lambda$ in the conics $w^2 = A_mu (p, q)$,
 which gives a conic bundle $S_lambda -> PP^1_K$. Its four singular fibres lie over
 $mu = plus.minus (1 plus.minus lambda)\/2$. Over $mu = (1 + lambda)\/2$ one finds
@@ -807,45 +897,10 @@ is $K$-rational, and $X_(24)$ is rational. The construction uses $i$ and, for V.
 _Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
 give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
 (`arithmetica-inventory-count.c`). This fits a small resolution with Picard number 11 and
-$H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$. So there is no
-intermediate-Jacobian obstruction, as rationality requires. None of these threefolds appears among
+$H^3 = 0$: by the Euler characteristic, $b_3 = 28 - 2 dot 24 + 2 dot 10 = 0$, where 28 is $b_3$ of
+a smooth complete intersection of three quadrics in $PP^6$. So the intermediate Jacobian is
+trivial, as it must be for a rational threefold. None of these threefolds appears among
 Prokhorov's non-rational ones @prokhorov1 @prokhorov2, which have class groups of rank at most 3.
-
-== Rationality over $QQ$ of the geometrically rational surfaces and of IV.7 <sec-ratq>
-
-#thm[Proposition 3.17.][
-+ IV.32 with given number $a in.not {0, plus.minus 1}$ is rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a
-  square; so not for Diophantus' $a = 6$.
-+ VI.3 and VI.5 are rational over $QQ$ iff $a$ is a square, VI.4 iff $-a$ is; so none of them for Diophantus' values.
-+ VI.12 and VI.13 are not rational over $QQ$ (they are over $QQ(sqrt(-2))$).
-+ VI.14 and VI.15 are rational over $QQ$.
-+ Where (a)--(c) say "not rational over $QQ$", the surface is not even stably rational over $QQ$, nor retract
-  rational.]
-
-_Proof._ `arithmetica-rationality.typ`, Theorems 1--4. Each surface is fibred in conics, over the second part
-in IV.32 and over the shape of the triangle in Book VI. The residues of the generic conic over $QQ(t)$ give the number
-$delta$ of degenerate fibres that cannot be simplified over $QQ$: $delta = 4$ in the non-rational cases and
-$delta = 3$ for VI.14 and VI.15 (computed in `arithmetica-rationality.gp`). Iskovskikh's criterion
-@iskovskikh-minimal then gives non-rationality for $delta = 4$ and rationality for $delta <= 3$. For VI.14 and VI.15
-there is also a direct proof: the generic conic is isomorphic over $QQ(t)$ to the pencil of plane conics through
-$(plus.minus sqrt(2) : plus.minus i : 1)$.
-
-(e) is `arithmetica-stable-rationality.typ`, Theorem 1. Over a finite extension $k'$ of $QQ$, a non-trivial
-$"Br"(X_(k'))\/"Br"(k')$ rules out stable and retract rationality over $QQ$ @colliot-garda. For a conic bundle over a
-line it is computed from the residues and the reciprocity law. For VI.3--5, VI.12 and VI.13 the residue of the generic
-conic is the same class $c$ at all four ramified places, and $(t(t - 1), c)$ is unramified and not constant, already over
-$QQ$. For IV.32, $"Br"(X)\/"Br"(QQ)$ can vanish (it does for $a = 6$). But over $QQ(sqrt(a + 1))$ the residues at
-$t = 0$ and $t = -1$ coincide, and $(-1, t(t + 1))$ is unramified and not constant (computed in
-`arithmetica-stable-rationality.gp`). #h(1fr) $square$
-
-#thm[Proposition 3.18.][IV.7 is not stably rational over $QQ$; in particular it is not rational over $QQ$.]
-
-_Proof._ `arithmetica-rationality-threefolds.typ`, Theorem 2. Put $m = (t^2 + 1) s^3$, $c = (t^2 + 1) s^2$, $y = t m$,
-$x = s^2 X$, $d = s^3 D$: then IV.7 is birational to $Sigma times AA^1$ with $Sigma : D^2 = X^3 + (t^2 + 1)^2$, a rational
-elliptic surface. The lines through its 3-torsion section $(0, t^2 + 1)$ make $Sigma$ a conic bundle over a line, whose
-generic conic is ramified, with residue $-1$, at three places of total degree 4. The class $(-1, mu(mu + 2))$ of the
-base is unramified on $Sigma$ and not constant (computed in `arithmetica-rationality-threefolds.gp`), so
-$"Br"(Sigma) != "Br"(QQ)$. The Brauer group is a stable birational invariant @colliot-skorobogatov. #h(1fr) $square$
 
 == The K3 criterion <sec-k3crit>
 
@@ -873,6 +928,43 @@ $overline(k)$: it is unique, hence Galois-stable, and $k$ is perfect. #h(1fr) $s
 The lemma applies to III.14 (smooth), III.17, III.18 and IV.18 (complete intersections of three
 quadrics in $PP^5$ and of a cubic and a quadric in $PP^4$), V.1 and V.2 (quartics in $PP^3$) and
 IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
+
+== Rationality over $QQ$ of the geometrically rational surfaces and of IV.7 <sec-ratq>
+
+#thm[Proposition 3.17.][
++ IV.32 with given number $a in.not {0, plus.minus 1}$ is rational over $QQ$ iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a
+  square; so not for Diophantus' $a = 6$.
++ VI.3 and VI.5 are rational over $QQ$ iff $a$ is a square, VI.4 iff $-a$ is; so none of them for Diophantus' values.
++ VI.12 and VI.13 are not rational over $QQ$ (they are over $QQ(sqrt(-2))$).
++ VI.14 and VI.15 are rational over $QQ$.
++ Where (a)--(c) say "not rational over $QQ$", the surface is not even stably rational over $QQ$, nor retract
+  rational.]
+
+_Proof._ `arithmetica-rationality.typ`, Theorems 1--4. Each surface is fibred in conics: over the second of the
+three parts in IV.32, and over the shape of the triangle in Book VI. The residues of the generic conic over $QQ(t)$ give the number
+$delta$ of degenerate fibres that cannot be simplified over $QQ$: $delta = 4$ in the non-rational cases and
+$delta = 3$ for VI.14 and VI.15 (computed in `arithmetica-rationality.gp`). Iskovskikh's criterion
+@iskovskikh-minimal then gives non-rationality for $delta = 4$ and rationality for $delta <= 3$. For VI.14 and VI.15
+there is also a direct proof: the generic conic is isomorphic over $QQ(t)$ to the pencil of plane conics through
+$(plus.minus sqrt(2) : plus.minus i : 1)$.
+
+(e) is `arithmetica-stable-rationality.typ`, Theorem 1. Over a finite extension $k'$ of $QQ$, a non-trivial
+$"Br"(X_(k'))\/"Br"(k')$ rules out stable and retract rationality over $QQ$ @colliot-garda. For a conic bundle over a
+line it is computed from the residues and the reciprocity law. For VI.3--5, VI.12 and VI.13 the residue of the generic
+conic is the same class $c$ at all four ramified places, and $(t(t - 1), c)$ is unramified and not constant, already over
+$QQ$. For IV.32, $"Br"(X)\/"Br"(QQ)$ can vanish (it does for $a = 6$). But over $QQ(sqrt(a + 1))$ the residues at
+$t = 0$ and $t = -1$ coincide, and $(-1, t(t + 1))$ is unramified and not constant (computed in
+`arithmetica-stable-rationality.gp`). #h(1fr) $square$
+
+#thm[Proposition 3.18.][IV.7 is not stably rational over $QQ$; in particular it is not rational over $QQ$.]
+
+_Proof._ `arithmetica-rationality-threefolds.typ`, Theorem 2. Put $m = (t^2 + 1) s^3$, $c = (t^2 + 1) s^2$, $y = t m$,
+$x = s^2 X$, $d = s^3 D$: then IV.7 is birational to $Sigma times AA^1$ with $Sigma : D^2 = X^3 + (t^2 + 1)^2$, a rational
+elliptic surface. The lines through its 3-torsion section $(0, t^2 + 1)$ make $Sigma$ a conic bundle over a line, whose
+generic conic is ramified, with residue $-1$, at three places of total degree 4. The class $(-1, mu(mu + 2))$ of the
+base is unramified on $Sigma$ and not constant (computed in `arithmetica-rationality-threefolds.gp`), so
+$"Br"(Sigma) != "Br"(QQ)$. The Brauer group is a stable birational invariant @colliot-skorobogatov. #h(1fr) $square$
+
 #pagebreak()
 = Book I <sec-b1>
 
@@ -945,17 +1037,17 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [II.20], [$x^2 + y$, $y^2 + x$ squares], [$x^2 + y = u^2$, $y^2 + x = v^2$], [dP4, smooth], [Pre, Cert. A],
   [II.21], [$x^2 - y$, $y^2 - x$], [$x^2 - y = u^2$, $y^2 - x = v^2$], [dP4, smooth ($tilde.equiv$ II.20)], [Cert. A, L 3.1],
   [II.22], [$x^2 + s$, $y^2 + s$ ($s = x + y$)], [$x^2 + x + y = u^2$, $y^2 + x + y = v^2$], [dP4, $A_2$], [Cert. A],
-  [II.23], [$x^2 - s$, $y^2 - s$], [$x^2 - x - y = u^2$, $y^2 - x - y = v^2$], [dP4, $A_2$], [Cert. A],
+  [II.23], [$x^2 - s$, $y^2 - s$], [$x^2 - x - y = u^2$, $y^2 - x - y = v^2$], [dP4, $A_2$ ($tilde.equiv$ II.22 over $QQ$)], [Cert. A, L 3.1],
   [II.24], [$s^2 + x$, $s^2 + y$], [$(x+y)^2 + x = u^2$, $(x+y)^2 + y = v^2$], [dP4, $A_1$], [Cert. A],
-  [II.25], [$s^2 - x$, $s^2 - y$], [$(x+y)^2 - x = u^2$, $(x+y)^2 - y = v^2$], [dP4, $A_1$], [Cert. A],
+  [II.25], [$s^2 - x$, $s^2 - y$], [$(x+y)^2 - x = u^2$, $(x+y)^2 - y = v^2$], [dP4, $A_1$ ($tilde.equiv$ II.24 over $QQ$)], [Cert. A, L 3.1],
   [II.26], [$x y + x$, $x y + y$ squares, sides add to $a$], [$x y + x = u^2$, $x y + y = v^2$, $u + v = a$], [conic (in $x$ and $u - v$)], [el.],
   [II.27], [$x y - x$, $x y - y$, sides add to $a$], [$x y - x = u^2$, $x y - y = v^2$, $u + v = a$], [conic], [el.],
   [II.28], [two squares, product plus either a square], [$x^2 y^2 + x^2 = sq$, $x^2 y^2 + y^2 = sq$, i.e. $y^2 + 1 = sq$, $x^2 + 1 = sq$], [product of two conics: rational surface], [el.],
   [II.29], [product minus either], [$y^2 - 1 = sq$, $x^2 - 1 = sq$], [rational surface], [el.],
   [II.30], [$x y plus.minus s$ squares], [$x y + x + y = u^2$, $x y - x - y = v^2$], [dP4, $A_1$], [Cert. A],
   [II.31], [$s$ square, $x y plus.minus s$ squares], [$x + y = w^2$, $x y + x + y = u^2$, $x y - x - y = v^2$], [rational ($(2,2,2) subset PP^5$ with a point of embedding dim. 4)], [Pre, Cert. A],
-  [II.32], [$x^2 + y$, $y^2 + z$, $z^2 + x$], [$x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$], [Fano $(2,2,2) subset PP^6$, $6 c D_4$; *rational over $QQ$*], [Cert. C, C 3.15],
-  [II.33], [$x^2 - y$, $y^2 - z$, $z^2 - x$], [signs changed], [Fano, $6 c D_4$ ($tilde.equiv$ II.32); *rational over $QQ$*], [Cert. C, C 3.15],
+  [II.32], [$x^2 + y$, $y^2 + z$, $z^2 + x$], [$x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$], [Fano $(2,2,2) subset PP^6$, $6 c A_2$; *rational over $QQ$*], [Cert. C, C 3.15],
+  [II.33], [$x^2 - y$, $y^2 - z$, $z^2 - x$], [signs changed], [Fano, $6 c A_2$ ($tilde.equiv$ II.32); *rational over $QQ$*], [Cert. C, C 3.15],
   [II.34], [$x^2 + s$, $y^2 + s$, $z^2 + s$], [$x^2 + s = u^2$ etc.], [rational], [L 3.2],
   [II.35], [$x^2 - s$, $y^2 - s$, $z^2 - s$], [$x^2 - s = u^2$ etc.], [rational], [L 3.2],
 )
@@ -1020,7 +1112,7 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [IV.29], [four squares, $sum x_i^2 + sum x_i = a$], [$sum x_i^2 + sum x_i = a$], [quadric threefold: rational], [el.],
   [IV.30], [$sum x_i^2 - sum x_i = a$], [], [quadric threefold], [el.],
   [IV.31], [divide 1; $(x + a)(y + b)$ a square], [$x + y = 1$, $(x + a)(y + b) = u^2$], [conic], [el.],
-  [IV.32], [divide $a$; $x y plus.minus z$ squares], [$s = a$, $x y + z = u^2$, $x y - z = v^2$], [dP4, smooth ($a in.not {0, -1}$); over $QQ$ rational iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square, otherwise not stably rational], [Pre, Cert. A, G3, P 3.17],
+  [IV.32], [divide $a$; $x y plus.minus z$ squares], [$s = a$, $x y + z = u^2$, $x y - z = v^2$], [dP4, smooth ($a in.not {0, -1}$); for $a != 1$, over $QQ$ rational iff $a - 1$, $-(a + 1)$ or $a^2 - 1$ is a square, otherwise not stably rational], [Pre, Cert. A, G3, P 3.17],
   [IV.33], [two numbers, fractions in given ratios], [$x + f y = m(y - f y)$, $y + f x = n(x - f x)$], [two lines (homogeneous in $x, y$; quadratic condition on $f$)], [el.],
   [Lem. IV.34], [$x y + x + y = a$ indeterminately], [$(x + 1)(y + 1) = a + 1$], [conic], [el.],
   [IV.34], [$x y + x + y$ etc. given], [$(x+1)(y+1) = a + 1$ etc.], [points (rational iff $product (a_i + 1) = sq$)], [el.],
@@ -1044,8 +1136,9 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [V.5], [three squares; product of two plus their sum, or plus the third, a square], [$X = x^2$ etc.; $X Y + X + Y = sq$, $X Y + Z = sq$ (cyclic)], [*general type* (genus-25 curves over a Kummer K3)], [C 3.14],
   [V.6], [each minus 2 a square; $X Y - X - Y$, $X Y - Z$ squares], [$X = x^2 + 2$ etc.], [*general type*], [C 3.14],
   [Lem. I V.7], [$x y + x^2 + y^2$ a square], [$x^2 + x y + y^2 = w^2$], [projective conic], [el.],
-  [Lem. II V.7], [three triangles of equal area], [$k_1^2 g(t_1) = k_2^2 g(t_2) = k_3^2 g(t_3)$], [*Kummer threefold* $E^3\/{plus.minus 1}$], [L 3.4],
+  [Lem. II V.7], [three triangles of equal area], [$k_1^2 g(t_1) = k_2^2 g(t_2) = k_3^2 g(t_3)$], [*Kummer threefold* $E^3\/{plus.minus 1}$ (up to a common scaling)], [L 3.4],
   [V.7], [$x_i^2 plus.minus s$ squares], [$x_i^2 + s = u_i^2$, $x_i^2 - s = v_i^2$], [*Kummer threefold* $E^3\/{plus.minus 1}$], [L 3.4],
+  [Lem. V.8], [given three squares, three numbers whose pairwise products are those squares], [$y z = a^2$, $z x = b^2$, $x y = c^2$], [two points $plus.minus (b c\/a, c a\/b, a b\/c)$], [el.],
   [V.8], [$x_i x_j plus.minus s$ squares], [$P_i + s = u_i^2$, $P_i - s = v_i^2$], [$E^3\/H$, $kappa = 0$], [L 3.4],
   [V.9], [divide 1; each part plus $a$ a square], [$x + y = 1$, $x + a = u^2$, $y + a = v^2$], [conic $u^2 + v^2 = 2a + 1$ (needs $2a+1$ a sum of two squares)], [el.],
   [V.10], [different $a, b$], [$u^2 + v^2 = 1 + a + b$], [conic], [el.],
@@ -1089,8 +1182,8 @@ IV.26--28 (double sextic planes), with the singularities of Cert. A and B.
   [Lem. II VI.12], [$a + b = sq$ $=>$ infinitely many $a x^2 + b = sq$], [$a x^2 + b = y^2$], [conic with a point], [el.],
   [VI.12], [$A + p$, $A + b$ squares], [$p b + 2p = 2u^2$, $p b + 2b = 2v^2$], [rational ($8A_1 + tilde(E)_7$); not over $QQ$, not even stably], [C 3.9, P 3.17],
   [VI.13], [$A - p$, $A - b$], [], [rational ($tilde.equiv$ VI.12); not over $QQ$, not even stably], [C 3.9, P 3.17],
-  [Lem. VI.15], [from one $a x^2 - b = sq$, a larger one], [$a x^2 - b = y^2$], [conic], [el.],
   [VI.14], [$A - h$, $A - p$], [], [rational ($A_2 + 4A_1 + tilde(E)_7$), also over $QQ$], [C 3.9, P 3.17],
+  [Lem. VI.15], [from one $a x^2 - b = sq$, a larger one], [$a x^2 - b = y^2$], [conic], [el.],
   [VI.15], [$A + h$, $A + p$], [], [rational ($tilde.equiv$ VI.14), also over $QQ$], [C 3.9, P 3.17],
   [VI.16], [rational angle bisector], [], [conic], [el.],
   [VI.17], [$A + h$ square, $P$ cube], [$A + h = sq$, $P = c^3$], [*K3* (elliptic, $j = 0$)], [Comp. G1],
@@ -1113,9 +1206,12 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
 - Isomorphisms between different problems are studied only in Lemma 3.1 (twists), in
   Computation 3.12 (V.1 and III.17) and in Computation 3.15 (III.12 and V.27).
 - The arithmetic over $QQ$ (rational points, Brauer--Manin) is not treated, apart from the
-  twists and _diorismoi_ mentioned, and rationality and stable rationality over $QQ$: of the surfaces of
-  Proposition 3.17, of III.10, III.11, III.15, III.16 (Lemma 3.2) and of IV.7 (Proposition 3.18). Whether IV.7 is
-  unirational over $QQ$ is open.
+  twists and _diorismoi_ mentioned, and from rationality and stable rationality over $QQ$: for the
+  surfaces of Proposition 3.17, for the varieties of Lemma 3.2 (II.34, II.35, III.1--4, III.10,
+  III.11, III.15, III.16, III.19, IV.6, IV.19, IV.38), for II.32 and II.33 (Computation 3.15) and
+  for IV.7 (Proposition 3.18). Open over $QQ$: whether IV.7 is unirational, and whether III.12,
+  III.13, V.27 and V.28 are rational (the construction of Computation 3.15 uses $i$ and
+  $sqrt(a)$).
 - The singularity computations use Diophantus' values of the parameters. For other values
   there is only Evidence (one further value for V.3 gives the same result), except where the
   parameter scales away over $overline(QQ)$ (V.1, V.2 and VI.3--5, Lemma 3.1) or is kept
@@ -1123,23 +1219,33 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
 
 = Reproducing <sec-repro>
 
-`Singular -q arithmetica-inventory.sing` (from the repository root; about a minute) runs:
+All files named here are in the repository #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`],
+and all commands are run from its root. They were tested with Singular 4.4.1, PARI/GP 2.18.1 and
+Typst 0.15.1. The outputs are in the folder `results/`: `arithmetica-inventory-sing.txt` and
+`arithmetica-inventory-gp.txt` for the two main programs below, and the files named below for the
+others.
+
+`Singular -q arithmetica-inventory.sing` (about a minute) runs:
 - Part A, the surface singularities;
 - Part B, the double sextic planes;
 - Part C, the threefold complete intersections;
 - Part D, the tangent cones at the non-hypersurface points and the singular curves;
 - Part E, V.3 and V.4;
 - Part F, IV.22 and IV.23;
-- Part G, the naive models of IV.20 and V.3;
+- Part G, the naive models of IV.20 and V.3 (§@sec-pitfall);
 - Part H, the canonicity of IV.22, IV.23, IV.16 and IV.17 via Bernstein--Sato polynomials
-  (`dmodapp.lib`, about a minute);
+  (`dmodapp.lib`, about a minute): H1, the charts $t = 1$ and $c = 1$ of IV.22 and IV.23; H2, the
+  points of multiplicity $>= 3$ of the branch octic of IV.16; H3, its normal crossing points; H4,
+  the local log canonical thresholds at the remaining points;
 - Part I, the special points and curves of the branch divisor of V.6;
-- Part J, the singular points of V.1 and III.17 in characteristic 0 and 11.
+- Part J, the singular points of V.1 and III.17 in characteristic 0 and 11 (characteristic 5 is
+  in Cert. J).
 
 The library `arithmetica-inventory.lib` finds the singular points over $overline(QQ)$ in Galois
 orbits, eliminates smooth equations locally to get a hypersurface germ, and classifies it by
-Milnor number and `classify.lib`. A Milnor number above $N - 2$ is reported as undecided. VI.12--15
-are run with $N = 16$ for this reason. Then
+Milnor number and `classify.lib`. Each run has an order $N$ to which the local equations are
+expanded, and a Milnor number above $N - 2$ is reported as undecided. VI.12--15 are run with
+$N = 16$ for this reason. Then
 `gp -q -s 1G arithmetica-inventory.gp < /dev/null` (a few seconds) runs:
 - Part G1, $chi(cal(O))$ of the minimal Weierstrass models for VI.17--23;
 - Part G2, the genus checks;
@@ -1158,7 +1264,8 @@ parametrization of Lemma 3.2(c) and the Brauer class of Proposition 3.18; output
 `results/arithmetica-rationality-threefolds-gp.txt`. `gp -q -s 1G arithmetica-stable-rationality.gp < /dev/null`
 computes the Brauer groups for Proposition 3.17(e); output in `results/arithmetica-stable-rationality-gp.txt`.
 
-Finally `arithmetica-inventory-count.c` (C, about 10 seconds) counts the points of III.12 over
+Finally `arithmetica-inventory-count.c` (C, about 10 seconds; compile it with
+`cc -O2` and run it with the arguments `73 97 193 241`) counts the points of III.12 over
 $FF_p$; output in `results/arithmetica-inventory-count.txt`. The certificates (Cert.) are
 written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
 `results/arithmetica-inventory-cert-data.gp` (Bernstein--Sato) and
@@ -1203,7 +1310,7 @@ factors give $D_4$, which is 3-determined. Corank 2, a zero cubic and a quartic 
 factors give $tilde(E)_7$, which is 4-determined. If the Jacobian matrix has rank below $c - 1$, it
 reports the embedding dimension. In characteristic $p$ (Cert. J) the normal form $A_k$ needs
 $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of every model with its
-own transcription, so that an error in reading them into Singular would be noticed. Nine tampered
-certificates are all rejected.
+own transcription, so that an error in reading them into Singular would be noticed. As a negative
+test, nine deliberately corrupted certificates are all rejected.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
