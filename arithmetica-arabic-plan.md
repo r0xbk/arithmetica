@@ -27,7 +27,20 @@ equations, and the algebro-geometric type of the variety it defines.
   line; V.15: P0 on the rational line, so the section is that line plus a conic, a fibre of the
   conic bundle). The V.13 diorismos (m/3)³ < 4a is exactly positivity of x. Other given numbers
   can give rational surfaces (V.15 with m = a = 2: lines over Q(ω), ρ = 4).
-- Next: step 4 (VI.18–21, time-boxed).
+- Step 4 (VI.18–21) is done: §5 of the note, Part F of the gp file, and `arithmetica-arabic.sing`
+  (Singular) for the singular points. VI.18–20 are one threefold up to twists (isomorphic over
+  Q(ζ8)): a double cover of (P¹)³ branched in a (2,2,2) surface with exactly 4 nodes, so a nodal
+  degeneration of Fano family 3.1. Unirational over Q by Diophantus' own method (degree 2).
+  Conic bundle over (x, y) with Brauer class (A, B); the residue computation over F2 leaves no
+  unramified class, so Br_nr = Br(Q) (0 over C): no Artin–Mumford obstruction. Rationality is
+  left open. The quartic double solid model W² = T⁴ ± Σ X²Y² has three A3 points (not nodes),
+  so the results of Cheltsov–Przyjalkowski–Shramov do not apply. VI.21 is NOT of general type,
+  as the weighted complete intersection (K = O(1), p_g = 3, K² = 4) suggests: the trivial
+  solution is a non-canonical (cusp) singularity. y = λx gives an elliptic fibration with
+  Jacobian Y² = X(X + c)(X + cλ⁴), c = 1 + λ², χ = 3, fibres 2 I8 + 2 I2 + 2 I2*; so κ = 1,
+  p_g = 2, q = 0. Diophantus' conic (y = 1/2) is a bisection, and his point has infinite order
+  on the fibre λ = 8; with Mazur, S(Q) is Zariski dense.
+- Next: step 5 (Book VII and the rest of Book VI).
 
 ## Question
 
@@ -103,8 +116,8 @@ are toric.
 | **VI.11** | c + c² = □, c = x³ | **elliptic curve** Y² = u³ + 1 |
 | VI.12–16 | x² ± x²/y² = □, ... | rational (some conditions collapse) |
 | **VI.17** | x² + x⁴ + x⁸ = □ | **curve of genus 2**, s² = x⁶ + x² + 1 |
-| **VI.18–20** | x²y²z² ± (x² + y² + z²) = □ | **threefolds, type open** |
-| **VI.21** | x⁴ + x² + y² = □, y⁴ + x² + y² = □′ | **surface, type open** |
+| **VI.18–20** | x²y²z² ± (x² + y² + z²) = □ | **4-nodal Fano threefold (double cover of (P¹)³); unirational; rationality open** |
+| **VI.21** | x⁴ + x² + y² = □, y⁴ + x² + y² = □′ | **elliptic surface, κ = 1; S(Q) dense** |
 | VI.22–23 | x² + y² = □ with x²y² = cube; a²/x² + a²/y² = □, ... | rational surfaces |
 | VII.1–5 | products and sums of powers = □ | toric or rational (lemma; C a graph) |
 | VII.6 | x² + y² = □, x²y² = m(x² + y²) | conic; *diorismos* m = □ |
@@ -134,14 +147,11 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
      unirational. Diophantus parametrizes the tangent-plane section at a point at infinity.
    - These are the Arabic counterpart of the cubic threefolds G V.15–17 (three numbers there,
      two here).
-4. **VI.18–20**, w² = x²y²z² ± (x² + y² + z²) and the reversed sign. Its closure is a double cover
-   of P³ branched along a sextic that is singular along the lines x = t = 0 and the like (a
-   sextic double solid, so K = −H if the singularities are mild). It is also a conic bundle over
-   the (x, y)-plane, with Brauer class (x²y² + 1, x² + y²). That class is ramified over Q̄, so
-   rationality over Q̄ is a real question (an Artin–Mumford-type obstruction is conceivable).
-   Determine the singularities (Singular), the type, and rationality.
-5. **VI.21**, z² = x⁴ + x² + y², w² = y⁴ + x² + y². Over the y-line, the fibres are a genus-1 curve
-   fibred over a conic, of genus up to 3. Classify (κ, a K3 or elliptic structure?).
+4. **VI.18–20**, w² = x²y²z² ± (x² + y² + z²) and the reversed sign. Done (see Status): a
+   double cover of (P¹)³ with four nodes, unirational over Q, no Brauer obstruction; rationality
+   open.
+5. **VI.21**, z² = x⁴ + x² + y², w² = y⁴ + x² + y². Done (see Status): an elliptic surface of
+   Kodaira dimension 1 with Zariski-dense rational points.
 
 ## Deliverables
 
@@ -181,4 +191,5 @@ VI. In the Greek books there are K3 surfaces, Calabi–Yau threefolds, del Pezzo
   separate note.
 - The numbering convention for Greek problems in the new note (G IV.n or IV^G.n).
 - How far to go on VI.17 (prove completeness or leave it open) and on VI.18–20 (classification
-  only, or rationality too).
+  only, or rationality too). Current state: VI.17 is settled by the literature; for VI.18–20 the
+  note leaves rationality open.

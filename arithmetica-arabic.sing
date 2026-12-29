@@ -1,0 +1,170 @@
+// arithmetica-arabic.sing: singularities of the models of VI.18-21 (Arabic books of the
+// Arithmetica, numbering of Christianidis & Oaks). Companion of arithmetica-arabic.typ, §5.
+// Run from the repository root (Singular 4.x; tested with 4.4.1):
+//   Singular -q arithmetica-arabic.sing > results/arithmetica-arabic-sing.txt
+// Exact arithmetic over Q. A singular point is reported by its minimal associated prime;
+// tau = sum of the Tjurina numbers in the chart (tau = number of points iff all are A1).
+LIB "primdec.lib";
+LIB "sing.lib";
+option(redSB);
+
+// type of an isolated hypersurface singularity at the origin: Milnor number and corank of the
+// Hessian; corank <= 1 and Milnor number m means type A_m (in a ring with local ordering)
+proc atype(poly g)
+{
+  matrix H = jacob(jacob(g));
+  int n = nvars(basering);
+  int i;
+  for (i = 1; i <= n; i++) { H = subst(H, var(i), 0); }
+  int cr = n - rank(H);
+  int m = milnor(g);
+  string tp = "Milnor number " + string(m) + ", corank " + string(cr);
+  if (cr <= 1) { tp = tp + ": type A" + string(m); }
+  return(tp);
+}
+
+// ---------------------------------------------------------------------------------------
+// Part 1. VI.18-20 as double covers of (P^1)^3: w^2 = f with
+//   f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2),  e = 1 (VI.18), e = -1 (VI.19; VI.20 is -f, the
+//   same branch surface). f has tridegree (2,2,2). In the chart (s1, s2, s3) the coordinate
+//   x is replaced by 1/x when s1 = 1 (and f multiplied by x^2), and so on. The double cover
+//   is singular exactly over the singular points of the branch surface f = 0, and an A1
+//   point of the surface gives a node of the threefold.
+// ---------------------------------------------------------------------------------------
+"=== Part 1: VI.18-20, the branch surface f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2) in (P^1)^3 ===";
+ring R1 = 0, (x, y, z), dp;
+int e, s1, s2, s3, k, total;
+poly f, g;
+ideal J;
+list P;
+for (e = 1; e >= -1; e = e - 2)
+{
+  "-- e = " + string(e) + ":";
+  total = 0;
+  for (s1 = 0; s1 <= 1; s1++) { for (s2 = 0; s2 <= 1; s2++) { for (s3 = 0; s3 <= 1; s3++)
+  {
+    // f in the chart: x -> 1/x clears to x^2 * f(1/x, ..), by the substitution on monomials
+    g = x^2*y^2*z^2 + e*(x^2 + y^2 + z^2);
+    if (s1 == 1) { g = subst(g, x, 0)*x^2 + (g - subst(g, x, 0))/x^2; }
+    if (s2 == 1) { g = subst(g, y, 0)*y^2 + (g - subst(g, y, 0))/y^2; }
+    if (s3 == 1) { g = subst(g, z, 0)*z^2 + (g - subst(g, z, 0))/z^2; }
+    J = g, jacob(g);
+    J = std(J);
+    P = minAssGTZ(J);
+    "chart (" + string(s1) + "," + string(s2) + "," + string(s3) + "): f = " + string(g)
+      + "; dim of the singular locus " + string(dim(J)) + ", tau = " + string(vdim(J))
+      + ", points over Qbar " + string(vdim(std(radical(J)))) + ":";
+    for (k = 1; k <= size(P); k++) { "   " + string(P[k]); }
+    // the points found are at the chart origin; there they are counted once (their
+    // coordinates are 0 or infinity, so they lie in no other chart)
+    if (vdim(J) > 0) { total = total + vdim(std(radical(J))); }
+    if (vdim(J) > 0)
+    {
+      ring Lc = 0, (x, y, z), ds;
+      poly g = imap(R1, g);
+      "   at the origin: " + atype(g);
+      setring R1;
+      kill Lc;
+    }
+  }}}
+  "   singular points of the branch surface in all charts: " + string(total);
+}
+kill R1;
+
+// ---------------------------------------------------------------------------------------
+// Part 2. The quartic double solid model. With X = 1/x, Y = 1/y, Z = 1/z,
+//   x^2 y^2 z^2 + e (x^2 + y^2 + z^2) = (1 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2)) / (X Y Z)^2,
+// so VI.18-20 are birational to W^2 = T^4 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2) (VI.20 with a sign).
+// Singular points of the quartic surface Q = 0 in P^3, chart by chart.
+// ---------------------------------------------------------------------------------------
+"";
+"=== Part 2: the quartic surface Q = T^4 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2) in P^3 ===";
+ring R2 = 0, (X, Y, Z, T), dp;
+// (e and k are the integers of Part 1)
+poly Q, q;
+ideal J;
+list P;
+for (e = 1; e >= -1; e = e - 2)
+{
+  "-- e = " + string(e) + ":";
+  Q = T^4 + e*(X^2*Y^2 + Y^2*Z^2 + Z^2*X^2);
+  J = Q, jacob(Q);
+  J = std(J);
+  "   projective singular locus: dimension " + string(dim(J) - 1);
+  P = minAssGTZ(J);
+  for (k = 1; k <= size(P); k++) { "   " + string(P[k]); }
+  // local type at (1:0:0:0); the other two points are its images under permuting X, Y, Z
+  q = subst(Q, X, 1);
+  "   type at (1:0:0:0) in the chart X = 1:";
+  ring L2 = 0, (Y, Z, T), ds;
+  poly q = imap(R2, q);
+  "   " + atype(q);
+  setring R2;
+  kill L2;
+}
+kill R2;
+
+// ---------------------------------------------------------------------------------------
+// Part 3. VI.21: z^2 = x^4 + x^2 + y^2, w^2 = y^4 + x^2 + y^2. Its closure S in the weighted
+// projective space P(1,1,1,2,2) (x, y, t of weight 1, z, w of weight 2) is the complete
+// intersection z^2 = x^4 + x^2 t^2 + y^2 t^2, w^2 = y^4 + x^2 t^2 + y^2 t^2 of two quartics.
+// S misses the singular line x = y = t = 0 of P(1,1,1,2,2), so the charts t = 1, x = 1,
+// y = 1 cover it. Singular locus = the equations and the 2 x 2 minors of the Jacobian.
+// Expected: four A3 points, at (0:1:0:0:+-1) and (1:0:0:+-1:0), and the point (0:0:1:0:0)
+// (x = y = z = w = 0 in the chart t = 1), which is not a rational double point: its tangent
+// cone z^2 = x^2 + y^2 = w^2 is the cone over a cycle of two conics, so it is a minimally
+// elliptic (cusp) singularity of multiplicity 4. It lowers p_g from 3 to 2 and K^2 from 4 to 0:
+// S is birational to an elliptic surface with chi = 3 (arithmetica-arabic.gp, Part F).
+// ---------------------------------------------------------------------------------------
+"";
+"=== Part 3: VI.21, the surface S in P(1,1,1,2,2) ===";
+ring R3 = 0, (x, y, t, z, w), dp;
+ideal I = z^2 - x^4 - x^2*t^2 - y^2*t^2, w^2 - y^4 - x^2*t^2 - y^2*t^2;
+ideal J;
+list P;
+// (k is the integer of Part 1)
+// irreducibility: the affine part t = 1 is a single component of dimension 2
+J = std(subst(I, t, 1));
+list C = minAssGTZ(J);
+"affine part t = 1 (t is still a variable of the ring, so subtract 1): dimension "
+  + string(dim(J) - 1) + ", components " + string(size(C));
+// S misses x = y = t = 0
+J = std(I + ideal(x, y, t));
+"S meets x = y = t = 0 only at the vertex: dimension of the intersection (affine cone) "
+  + string(dim(J));
+string ch;
+list charts = list("t", "x", "y");
+for (k = 1; k <= 3; k++)
+{
+  ch = charts[k];
+  execute("J = subst(I, " + ch + ", 1);");
+  J = std(J + minor(jacob(J), 2));
+  P = minAssGTZ(J);
+  "chart " + ch + " = 1: dimension of the singular locus " + string(dim(J) - 1) + ", points:";
+  int j;
+  for (j = 1; j <= size(P); j++) { "   " + string(P[j]); }
+  kill j;
+}
+// local types. In the chart y = 1, at (x, t, z, w) = (0, 0, 0, +-1): the second equation is
+// smooth in w, so S is locally the hypersurface z^2 = x^4 + x^2 t^2 + t^2 in (x, t, z).
+"type at (0:1:0:0:+-1) (chart y = 1): ";
+ring L3 = 0, (x, t, z), ds;
+atype(z^2 - x^4 - x^2*t^2 - t^2);
+// in the chart x = 1, at (y, t, z, w) = (0, 0, +-1, 0): the first equation is smooth in z
+"type at (1:0:0:+-1:0) (chart x = 1): ";
+ring L4 = 0, (y, t, w), ds;
+atype(w^2 - y^4 - y^2*t^2 - t^2);
+// the point (0:0:1:0:0): tangent cone, its components, multiplicity
+"the point (0:0:1:0:0) (chart t = 1, the origin):";
+ring L5 = 0, (x, y, z, w), ds;
+ideal I5 = z^2 - x^4 - x^2 - y^2, w^2 - y^4 - x^2 - y^2;
+ideal TC = tangentcone(I5);
+"   tangent cone: " + string(TC);
+ring G5 = 0, (x, y, z, w), dp;
+ideal TC = imap(L5, TC);
+list C5 = minAssGTZ(TC);
+"   its components (cones over curves in P^3): " + string(size(C5));
+for (k = 1; k <= size(C5); k++) { "     " + string(C5[k]) + ", degree " + string(mult(std(C5[k]))); }
+"   the two conics meet in: " + string(minAssGTZ(C5[1] + C5[2]));
+"   multiplicity of S there: " + string(mult(std(TC)));
+quit;

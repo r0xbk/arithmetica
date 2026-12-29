@@ -10,6 +10,11 @@
 \\ Part E. The cubic surfaces V.13-16: normal form u^3 + v^3 = g(x, t), smoothness, Diophantus'
 \\         tangent-plane construction, the 27 lines over the splitting field, their Galois orbits
 \\         and the Picard rank rho over Q.
+\\ Part F. VI.18-21: Diophantus' answers and parametrizations; for VI.18-20 the isomorphisms
+\\         between the three, the quartic double solid model, and the residues of the Brauer
+\\         class of the conic bundle (no unramified class); for VI.21 the elliptic fibration
+\\         y = lam x (chi = 3, so S is properly elliptic) and Diophantus' curve as a bisection
+\\         of infinite order. Singularities: arithmetica-arabic.sing.
 
 nfail = 0;
 \\ F: equations (vector), X: unknowns, T: parameters, P: X as functions of T, I: T as functions of X
@@ -225,7 +230,8 @@ print("\n== Part C: the determinate problems (finite sets) and their diorismoi")
 pt(name, F, X, V, G) =
 {
   my(F0 = substvec(F, G[1], G[2]), ok = (substvec(F0, X, V) == 0 * F0));
-  printf("%-9s answer %s for %s = %s: %s\n", name, V, G[1], G[2], if(ok, "a solution", "NOT A SOLUTION"));
+  printf("%-9s answer %s%s: %s\n", name, V, if (#G[1], Strprintf(" for %s = %s", G[1], G[2]), ""),
+         if(ok, "a solution", "NOT A SOLUTION"));
   if (!ok, nfail++);
 }
 {
@@ -452,6 +458,118 @@ skewset(R) =
   nfail += R[6];
   printf("V.15      with (m, a) = (2, 2): K of degree %s, orbits %s, rho = %s, a Galois-stable set of two or more pairwise skew lines: %s\n",
          poldegree(R[1].pol), apply(O -> #O, R[4]), R[5], if (skewset(R), "yes", "none"));
+}
+
+print("\n== Part F: VI.18-21");
+{
+  my(f, e, A, B, r, k0, Pm, s0, zz, ok, P, Q, Ii, Kq, comps, odd, pts, M, ker, g, a, E, D, N, vv, tot);
+  \\ VI.18-20: three squares x^2, y^2, z^2 with x^2 y^2 z^2 +- (x^2 + y^2 + z^2) = w^2 (VI.18 +, VI.19 -,
+  \\ VI.20 the sum minus the product). As a conic over (x, y): w^2 = A z^2 + B.
+  P = [["VI.18", x^2*y^2*z^2 + (x^2 + y^2 + z^2), x^2*y^2 + 1, x^2 + y^2, [1, 3/4, 12/5]],
+       ["VI.19", x^2*y^2*z^2 - (x^2 + y^2 + z^2), x^2*y^2 - 1, -(x^2 + y^2), [1, 5/4, 7]],
+       ["VI.20", (x^2 + y^2 + z^2) - x^2*y^2*z^2, 1 - x^2*y^2, x^2 + y^2, [2, 2/5, 79/30]]];
+  \\ Diophantus makes A a square: A = s^2 on the rational curve x y = r(k), and then the conic has the
+  \\ point at infinity w = s z; the lines w = s z + mu give z. Parameters (k, x, mu): degree 2 onto V.
+  Pm = [[(k^2 - 1)/(2*k), (k^2 + 1)/(2*k)], [(k^2 + 1)/(2*k), (k^2 - 1)/(2*k)], [2*k/(1 + k^2), (1 - k^2)/(1 + k^2)]];
+  for (j = 1, 3,
+    my(nm = P[j][1], F = P[j][2], AA = P[j][3], BB = P[j][4], V = P[j][5], rr = Pm[j][1], ss = Pm[j][2], zp, wp, kk, mm);
+    ok = (substvec(AA, [x, y], [x, rr/x]) == ss^2) && (F == AA*z^2 + BB);
+    zp = (substvec(BB, [y], [rr/x]) - mu^2) / (2*ss*mu);
+    wp = ss*zp + mu;
+    ok = ok && (substvec(F, [y, z], [rr/x, zp]) == wp^2);
+    \\ Diophantus' answer: on V, and the parameters (k, mu) that give it (with his x)
+    pt(nm, [F - w^2], [x, y, z, w], concat(V, [rt(substvec(F, [x, y, z], V))]), [[], []]);
+    kk = [r0 | r0 <- nfroots(, numerator(rr - V[1]*V[2])), r0 > 0];
+    mm = vector(#kk, i, my(s1 = substvec(ss, [k], [kk[i]])); [kk[i], s1, rt(substvec(F, [x, y, z], V)) - s1*V[3]]);
+    printf("%-9s A = %s is a square on x y = %s; z, w from the lines w = s z + mu: %s; his answer: (k, s, mu) = %s\n",
+           nm, AA, rr, if (ok, "ok", "FAIL"), mm);
+    if (!ok, nfail++));
+  \\ the three are one threefold over Q(zeta_8): VI.20 is VI.19 with w -> i w, and x -> l x etc.
+  \\ with l^2 = -i (l = zeta_8^3) maps VI.18 to i times VI.19
+  f = Mod(t, polcyclo(8, t));
+  ok = (P[3][2] == -P[2][2]) &&
+       (substvec(P[1][2], [x, y, z], [f^3*x, f^3*y, f^3*z]) == f^2 * P[2][2]);
+  printf("VI.18-20  VI.20 = -(VI.19); x -> zeta^3 x etc. maps VI.18 to zeta^2 (VI.19), zeta = zeta_8: %s\n",
+         if (ok, "ok", "FAIL"));
+  if (!ok, nfail++);
+  \\ the reciprocals of the sides: a quartic double solid
+  ok = vector(3, j, simplify(substvec(P[j][2], [x, y, z], [1/x, 1/y, 1/z]) * x^2*y^2*z^2));
+  printf("VI.18-20  with x, y, z -> 1/x, 1/y, 1/z (times x^2 y^2 z^2): %s\n", ok);
+  if (ok != [1 + x^2*y^2 + y^2*z^2 + z^2*x^2, 1 - x^2*y^2 - y^2*z^2 - z^2*x^2, -1 + x^2*y^2 + y^2*z^2 + z^2*x^2], nfail++);
+  \\ Brauer class of the conic w^2 = A z^2 + B over Qbar(x, y), for VI.18: alpha = (x^2 y^2 + 1, x^2 + y^2).
+  \\ Over Q(i) it ramifies along the four (1,1)-curves G1: y = i/x, G2: y = -i/x, G3: x = i y, G4: x = -i y,
+  \\ with residues B|G1, B|G2, A|G3, A|G4. An unramified class on the threefold would come from a class with
+  \\ residue r_j or 1 on each G_j (J = set of j with r_j); at every point the residues' valuations must add up
+  \\ to an even number. Points where r_j has odd valuation:
+  Kq = nfinit(yK^2 + 1); Ii = Mod(yK, yK^2 + 1);
+  comps = [[t, Ii/t], [t, -Ii/t], [Ii*t, t], [-Ii*t, t]];
+  odd = vector(4, j, my(rj = if (j <= 2, substvec(x^2 + y^2, [x, y], comps[j]), substvec(x^2*y^2 + 1, [x, y], comps[j])),
+                        fa = concat(nffactor(Kq, numerator(rj))[, 1]~, nffactor(Kq, denominator(rj))[, 1]~), L = List());
+    foreach(fa, h, if (poldegree(h) == 1 && (valuation(numerator(rj), h) - valuation(denominator(rj), h)) % 2,
+                        listput(L, apply(c0 -> simplify(lift(Mod(c0, yK^2 + 1))), substvec(comps[j], [t], [-polcoef(h, 0)/polcoef(h, 1)])))));
+    if ((poldegree(denominator(rj)) - poldegree(numerator(rj))) % 2, error("odd at infinity"));
+    Set(Vec(L)));
+  pts = Set(concat(odd));
+  M = matrix(#pts, 4, i, j, Mod(setsearch(odd[j], pts[i]) > 0, 2));
+  ker = matker(M);
+  printf("VI.18     odd points of the residues r_1..r_4: %s points, each on two of the G_j; admissible J: %s\n",
+         #pts, if (#ker == 1 && lift(ker[, 1]) == [1, 1, 1, 1]~, "only {} and {1,2,3,4} (= alpha), so no unramified class", "OTHER"));
+  if (!(#ker == 1 && lift(ker[, 1]) == [1, 1, 1, 1]~), nfail++);
+  \\ VI.21: two squares x^2, y^2 with x^4 + x^2 + y^2 = z^2 and y^4 + x^2 + y^2 = w^2.
+  pt("VI.21", [x^4 + x^2 + y^2 - z^2, y^4 + x^2 + y^2 - w^2], [x, y, z, w], [1/16, 1/2, 129/256, 9/16], [[], []]);
+  \\ his curve: y = 1/2 makes x^4 + x^2 + 1/4 = (x^2 + 1/2)^2, and w^2 = x^2 + 5/16 is a conic
+  ok = (x^4 + x^2 + 1/4 == (x^2 + 1/2)^2) && (subst(x^2 + 1/4 + 1/16 - (x + 1/2)^2, x, 1/16) == 0);
+  printf("VI.21     y = 1/2: x^4 + x^2 + y^2 = (x^2 + 1/2)^2, and w^2 = x^2 + 5/16 with w = x + 1/2 gives x = 1/16: %s\n",
+         if (ok, "ok", "FAIL"));
+  if (!ok, nfail++);
+  \\ the elliptic fibration lam = y/x: y = lam x, z = x z1, w = x w1 gives z1^2 = x^2 + c, w1^2 = lam^4 x^2 + c
+  \\ with c = 1 + lam^2; with m = z1 - x this is the plane quartic Y^2 = lam^4 (m^2 - c)^2 + 4 c m^2, Y = 2 m w1,
+  \\ which has the rational points at infinity Y = +-lam^2 m^2
+  g = 1 + lam^2;
+  ok = (substvec(x^4 + x^2 + y^2, [y], [lam*x]) == x^2*(x^2 + g)) && (substvec(y^4 + x^2 + y^2, [y], [lam*x]) == x^2*(lam^4*x^2 + g));
+  ok = ok && (simplify(substvec(4*m^2*(lam^4*x^2 + g), [x], [(g/m - m)/2])) == lam^4*(m^2 - g)^2 + 4*g*m^2);
+  printf("VI.21     y = lam x: genus-1 fibres z1^2 = x^2 + c, w1^2 = lam^4 x^2 + c; plane model Y^2 = lam^4 (m^2 - c)^2 + 4 c m^2: %s\n",
+         if (ok, "ok", "FAIL"));
+  if (!ok, nfail++);
+  \\ its Jacobian (Artin-Tate-Villegas, ellfromeqn), isomorphic to the fibre since there is a rational point
+  a = ellfromeqn(subst(subst(Y^2 - (lam^4*(m^2 - g)^2 + 4*g*m^2), Y, y), m, x));
+  E = ellinit(a);
+  printf("VI.21     Jacobian: %s\n", a);
+  printf("VI.21     isomorphic over Q(lam) to Y^2 = X (X + c) (X + c lam^4) (c4, c6 ratios %s, %s = 2^4, 2^6)\n",
+         E.c4 / ellinit([0, g*(1 + lam^4), 0, g^2*lam^4, 0]).c4, E.c6 / ellinit([0, g*(1 + lam^4), 0, g^2*lam^4, 0]).c6);
+  \\ minimal Weierstrass fibration over P^1: a_i of degree <= i N; v(disc) < 12 at every place; chi = N
+  N = vecmax(vector(5, i, if (a[i] == 0, 0, ceil(poldegree(a[i], lam) / [1, 2, 3, 4, 6][i]))));
+  D = E.disc;
+  vv = [[h, valuation(E.c4, h), valuation(E.c6, h), valuation(D, h)] | h <- factor(D)[, 1]~];
+  vv = concat(vv, [["oo", 4*N - poldegree(E.c4, lam), 6*N - poldegree(E.c6, lam), 12*N - poldegree(D, lam)]]);
+  tot = vecsum([w0[4] * if (type(w0[1]) == "t_POL", poldegree(w0[1]), 1) | w0 <- vv]);
+  printf("VI.21     N = %s; places [p, v(c4), v(c6), v(disc)]: %s\n", N, vv);
+  ok = (vecmax([w0[4] | w0 <- vv]) < 12) && (tot == 12*N);
+  printf("VI.21     every v(disc) < 12, so minimal; sum of the Euler numbers %s = 12 chi, chi = %s  %s\n", tot, tot/12,
+         if (ok, "ok", "FAIL"));
+  if (!ok || N != 3, nfail++);
+  \\ Diophantus' curve y = 1/2, z = x^2 + 1/2, w^2 = x^2 + 5/16 meets the fibre lam in x = 1/(2 lam), and
+  \\ w is rational iff 4 + 5 lam^2 is a square: lam = 4 k/(5 - k^2), so it is a section over the k-line
+  my(lk = 4*k/(5 - k^2), xk, zk, wk, mk, Yk, q0, Cq, Ew, Pw);
+  xk = 1/(2*lk); zk = xk^2 + 1/2; wk = (2 + k*lk)/(4*lk);
+  ok = (wk^2 == xk^2 + 5/16) && (xk^4 + xk^2 + 1/4 == zk^2);
+  mk = zk/xk - xk; Yk = 2*mk*(wk/xk);
+  ok = ok && (simplify(Yk^2 - substvec(lam^4*(m^2 - g)^2 + 4*g*m^2, [lam, m], [lk, mk])) == 0);
+  printf("VI.21     his curve is a bisection: lam = 4k/(5 - k^2), x = 1/(2 lam), w = (2 + k lam)/(4 lam), on S: %s; k = 2 gives lam = %s, (m, Y) = %s\n",
+         if (ok, "ok", "FAIL"), subst(lk, k, 2), [subst(mk, k, 2), subst(Yk, k, 2)]);
+  if (!ok, nfail++);
+  \\ the quartic Y^2 = lam^4 m^4 + C m^2 + q0^2 (C = 2 c (2 - lam^4), q0 = c lam^2) has the points m = 0, Y = +-q0;
+  \\ Washington, Elliptic Curves, 2nd ed., section 2.5: X = 2 q0 (Y + q0)/m^2, Y' = (4 q0^2 (Y + q0) + 2 q0 C m^2)/m^3 maps it to
+  \\ Y'^2 = X^3 + C X^2 - 4 q0^2 lam^4 X - 4 C q0^2 lam^4 = (X + C) (X - 2 c lam^4) (X + 2 c lam^4)
+  q0 = g*lam^2; Cq = 2*g*(2 - lam^4);
+  ok = (Cq == polcoef(lam^4*(m^2 - g)^2 + 4*g*m^2, 2, m)) && (q0^2 == polcoef(lam^4*(m^2 - g)^2 + 4*g*m^2, 0, m));
+  Ew = ellinit(subst([0, Cq, 0, -4*q0^2*lam^4, -4*Cq*q0^2*lam^4], lam, 8));
+  Pw = [2*q0*(144 + q0)/8^2, (4*q0^2*(144 + q0) + 2*q0*Cq*8^2)/8^3];
+  Pw = subst(Pw, lam, 8);
+  ok = ok && ellisoncurve(Ew, Pw) && (ellorder(Ew, Pw) == 0) && (Ew.j == subst(E.j, lam, 8));
+  printf("VI.21     lam = 8: his point is %s on %s (j agrees), of infinite order (height %.4f): %s\n",
+         Pw, Ew[1..5], ellheight(Ew, Pw), if (ok, "ok", "FAIL"));
+  if (!ok, nfail++);
 }
 
 print("\nFailures: ", nfail);

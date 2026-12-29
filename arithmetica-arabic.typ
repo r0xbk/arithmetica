@@ -40,9 +40,9 @@
 
 #v(3mm)
 
-#note[*Draft.* Done: Books IV and V, and the curves VI.11 and VI.17. Still to come: the rest of
-Book VI (including VI.18--21), Book VII, the summary and the comparison with the Greek books
-(working plan: `arithmetica-arabic-plan.md`).]
+#note[*Draft.* Done: Books IV and V, and VI.11, VI.17 and VI.18--21. Still to come: the rest of
+Book VI, Book VII, the summary and the comparison with the Greek books (working plan:
+`arithmetica-arabic-plan.md`).]
 
 #v(2mm)
 
@@ -56,13 +56,16 @@ classified.
 The question behind the note is whether the Arabic books are of a simpler geometric type than the
 Greek ones. For Book IV and V.1--12 the answer is clear. Every problem defines a finite set, a
 rational curve or a rational surface, and every positive-dimensional one is rational over $QQ$. One
-lemma (§@sec-lemma) does almost all of the work. The exceptions found so far are two curves in
-Book VI that are not rational (§@sec-curves), and four cubic surfaces at the end of Book V
-(§@sec-cubics). In VI.11 Diophantus finds the only positive solution on an elliptic curve of rank 0.
-VI.17 is the genus-2 curve $y^2 = x^6 + x^2 + 1$, whose rational points Wetherell determined
-@wetherell @flynn-wetherell. The cubic surfaces V.13--16 are rational over $overline(QQ)$ but, for
-Diophantus' numbers, not over $QQ$. In them Diophantus uses the tangent-plane construction behind
-the unirationality of cubic surfaces.
+lemma (§@sec-lemma) does almost all of the work. The exceptions found so far are four cubic
+surfaces at the end of Book V (§@sec-cubics) and, in Book VI, two curves, three threefolds and a
+surface (§@sec-curves, §@sec-vi18). The cubic surfaces V.13--16 are rational over
+$overline(QQ)$ but, for Diophantus' numbers, not over $QQ$. In them Diophantus uses the
+tangent-plane construction behind the unirationality of cubic surfaces. In VI.11 he finds the only
+positive solution on an elliptic curve of rank 0. VI.17 is the genus-2 curve
+$y^2 = x^6 + x^2 + 1$, whose rational points Wetherell determined @wetherell @flynn-wetherell.
+VI.18--20 are one threefold up to twists, a Fano threefold with four nodes, unirational over $QQ$
+and without Brauer obstruction; whether it is rational is not decided here. VI.21 is an elliptic
+surface of Kodaira dimension 1 whose rational points are Zariski dense.
 
 = Conventions <sec-conv>
 
@@ -84,10 +87,12 @@ and his answer are recorded for every problem where the text gives them.
 
 *Classification.* Varieties are classified over $overline(QQ)$ up to birational equivalence, with
 rationality over $QQ$ added where it is decided. Labels: _el._ means immediate from the equations;
-_L 2.1_ means by the lemma of §@sec-lemma. _A_, _C_, _D_ and _E_ refer to Parts A, C, D and E of
-`arithmetica-arabic.gp` (§@sec-repro): Part A checks a parametrization and its inverse, Part C
-the points of a determinate problem, Part D the curves of §@sec-curves, and Part E the cubic
-surfaces of §@sec-cubics. _Evidence_ is support
+_L 2.1_ means by the lemma of §@sec-lemma. _A_, _C_, _D_, _E_ and _F_ refer to Parts A, C, D, E and
+F of `arithmetica-arabic.gp` (§@sec-repro): Part A checks a parametrization and its inverse, Part
+C the points of a determinate problem, Part D the curves of §@sec-curves, Part E the cubic
+surfaces of §@sec-cubics, and Part F the problems VI.18--21 of §@sec-vi18. _Sing_ refers to the
+Singular script `arithmetica-arabic.sing`, which finds the singular points in §@sec-vi18.
+_Evidence_ is support
 that is not a proof, such as a search for points of small height. A _diorismos_ is a condition that Diophantus
 states on the given numbers for a solution to exist.
 
@@ -323,6 +328,149 @@ gives a cube. Those are cubic threefolds, unirational but not rational even over
 Lemma 3.5). With two numbers the variety is a cubic surface, rational over $CC$ but, for
 Diophantus' numbers, not over $QQ$.
 
+= Three squares and two squares: VI.18--21 <sec-vi18>
+
+== The threefolds VI.18--20
+
+VI.18--20 ask for three squares $x^2$, $y^2$, $z^2$ such that their product plus their sum, their
+product minus their sum, or their sum minus their product is a square (@co, pp. 408--410):
+$ "VI.18:" quad w^2 &= x^2 y^2 z^2 + (x^2 + y^2 + z^2), \
+  "VI.19:" quad w^2 &= x^2 y^2 z^2 - (x^2 + y^2 + z^2), \
+  "VI.20:" quad w^2 &= (x^2 + y^2 + z^2) - x^2 y^2 z^2. $
+Diophantus' answers are $1, 9\/16, 144\/25$ with the square $4225\/400 = (65\/20)^2$ (VI.18),
+$1, 25\/16, 49$ with the remainder $25$ (VI.19), and $4, 4\/25, 6241\/900$ with the remainder
+$149769\/22500 = (387\/150)^2$ (VI.20). The three are one threefold up to twists. VI.20 is VI.19
+with $w$ replaced by $i w$, and with $zeta = e^(2 pi i\/8)$ the substitution
+$(x, y, z, w) |-> (zeta^3 x, zeta^3 y, zeta^3 z, zeta w)$ maps VI.18 to VI.19 (Comp. F).
+
+Let $V$ be any of the three. The right-hand side $f$ has degree 2 in each of $x$, $y$, $z$, so $V$
+is the double cover of $PP^1 times PP^1 times PP^1$ branched in a surface of degree $(2, 2, 2)$.
+Smooth double covers of this kind form family 3.1 of Mori and Mukai's classification of Fano
+threefolds, with $-K^3 = 12$ and $h^(1,2) = 8$. They are unirational, and Hassett and Tschinkel
+showed that very general ones are not stably rational (@hassett-tschinkel, §2 and §8). Our branch
+surface is not smooth.
+
+#thm[Proposition 5.1.][(a) The branch surface $f = 0$ of $V$ has exactly four singular points,
+all ordinary double points: $(x, y, z) = (0, 0, 0)$, $(0, infinity, infinity)$,
+$(infinity, 0, infinity)$ and $(infinity, infinity, 0)$. So $V$ is a Fano threefold with four
+nodes.
+
+(b) $V$ is unirational over $QQ$, by a parametrization of degree 2 that contains Diophantus'
+solution.
+
+(c) The unramified Brauer group of $V$ is $"Br"(QQ)$, and over $CC$ it is zero. So the
+Artin--Mumford obstruction to rationality vanishes.]
+
+_Proof._ (a) is a computation in the eight affine charts of $(PP^1)^3$ (Comp. Sing). In each of
+the four charts around the listed points, $f$ is $x^2 y^2 z^2 plus.minus (x^2 + y^2 + z^2)$ up to
+signs, with an $A_1$ point at the origin. In the other four, $f$ is
+$x^2 y^2 + y^2 z^2 + z^2 x^2 plus.minus 1$ up to signs, which is smooth.
+
+(b) Diophantus first chooses $x$ and $y$ so that the coefficient $A$ of $z^2$ is a square $s^2$.
+In VI.18, $A = x^2 y^2 + 1$ and $1 dot 9\/16 + 1 = (5\/4)^2$. In VI.19, $A = x^2 y^2 - 1$ and
+$25\/16 - 1 = (3\/4)^2$. In VI.20, $A = 1 - x^2 y^2$ and $1 - 16\/25 = (3\/5)^2$. Then
+$w^2 = s^2 z^2 + B$, with $B$ the rest, is a conic in $(z, w)$ with the rational points at
+infinity $w = plus.minus s z$, and the lines $w = s z + mu$ through one of them give
+$z = (B - mu^2)\/(2 s mu)$. He takes $mu = 1\/4$, $-1\/4$ and $1$, and gets $z = 12\/5$, $7$ and
+$79\/30$. For VI.18 the products $r = x y$ with $r^2 + 1$ a square are
+$r = (k^2 - 1)\/(2k)$, with $s = (k^2 + 1)\/(2k)$, so
+$ (k, x, mu) |-> (x, quad r\/x, quad z = (B - mu^2)\/(2 s mu), quad w = s z + mu) $
+is a rational map from $AA^3$ onto a dense subset of $V$. It has degree 2, since $k$ and $-1\/k$
+give the same $r$, and Diophantus' solution is $k = 2$, $mu = 1\/4$. VI.19 and VI.20 are the same
+with $r = (k^2 + 1)\/(2k)$ and $r = 2k\/(1 + k^2)$ (Comp. F).
+
+(c) Over $(x, y)$, $V$ is the conic bundle $w^2 = A z^2 + B$, with Brauer class
+$alpha = (A, B)$ over $QQ(x, y)$. For VI.18 its discriminant consists of four curves of degree
+$(1, 1)$, defined over $QQ(i)$: $Gamma_1, Gamma_2: x y = plus.minus i$, where $A = 0$, and
+$Gamma_3, Gamma_4: x = plus.minus i y$, where $B = 0$. The residue of $alpha$ is the class of $B$
+on $Gamma_1$ and $Gamma_2$ and of $A$ on $Gamma_3$ and $Gamma_4$. On each, this is $x^4 - 1$ or
+$y^4 - 1$ up to squares, so the double covers are elliptic curves and the residues are nonzero
+over $overline(QQ)$. An unramified class on $V$ comes from a class $beta$ on the base whose residue
+on each curve is either zero or that of $alpha$, say that of $alpha$ exactly on a set $J$ of the
+$Gamma_j$, and which is unramified elsewhere. At every point of the base, the residues at that
+point of the residues of $beta$ must add up to zero. For the residues of $alpha$ these are nonzero
+at eight points, $Gamma_1 inter Gamma_3 = {(i, 1), (-i, -1)}$ and so on, each on exactly two of
+the curves. Over $FF_2$ the conditions on $J$ leave only $J = emptyset$ and $J = {1, 2, 3, 4}$ (Comp. F). In the first
+case $beta$ is unramified on $PP^1 times PP^1$, in the second so is $beta - alpha$, so $beta$ is
+constant modulo $alpha$, and $alpha$ vanishes on $V$. The same holds for VI.19 and VI.20, which
+are isomorphic to VI.18 over $overline(QQ)$, with the conic bundles corresponding. This is the
+Artin--Mumford method @artin-mumford; see @colliot-skorobogatov for the general form.
+#h(1fr) $square$
+
+So the standard obstructions are absent, and _whether $V$ is rational, over $QQ$ or over $CC$, is
+not decided here._ The nearest known results are about quartic double solids. With
+$X = 1\/x$, $Y = 1\/y$, $Z = 1\/z$ and $W = w X Y Z$, VI.18 becomes
+$W^2 = 1 + X^2 Y^2 + Y^2 Z^2 + Z^2 X^2$ (Comp. F), a double cover of $PP^3$ branched in the quartic
+$T^4 + X^2 Y^2 + Y^2 Z^2 + Z^2 X^2 = 0$, which has three singular points, at the coordinate points
+$(1 : 0 : 0 : 0)$, $(0 : 1 : 0 : 0)$ and $(0 : 0 : 1 : 0)$ (Comp. Sing). This is the
+correspondence that Hassett and Tschinkel use between quartic double solids with three nodes and
+$(2, 2, 2)$ double covers (@hassett-tschinkel, §8). For nodal quartic double solids, Cheltsov,
+Przyjalkowski and Shramov show that at most six nodes give an irrational threefold and at least
+eleven a rational one, and they conjecture that all the $QQ$-factorial ones are irrational @cps.
+Here, however, the three singular points are of type $A_3$, not nodes, so these results do not
+apply.
+
+== The surface VI.21
+
+VI.21 asks for two squares $x^2$, $y^2$ such that their sum, added to the square of either of
+them, gives a square (@co, pp. 410--411):
+$ x^4 + x^2 + y^2 = z^2, quad y^4 + x^2 + y^2 = w^2. $
+Diophantus notes that a square plus its side plus $1\/4$ is a square:
+$X^2 + X + 1\/4 = (X + 1\/2)^2$. With $X = x^2$, the first condition holds for every $x$ if the
+other square is $y^2 = 1\/4$, and only $x^2 + 5\/16 = w^2$ remains, a conic.
+With $w = x + 1\/2$ he finds $x = 1\/16$: the squares $1\/256$ and $1\/4$, with $z = 129\/256$ and
+$w = 9\/16$.
+
+Let $S$ be the surface these equations define, $c = 1 + lambda^2$, and let $E_lambda$ be the elliptic curve
+$Y^2 = X (X + c) (X + c lambda^4)$ over $QQ(lambda)$.
+
+#thm[Proposition 5.2.][(a) The lines $y = lambda x$ make $S$ birational to the elliptic surface
+$E_lambda -> PP^1$. Its singular fibres are of type $I_8$ at $lambda = 0, infinity$, $I_2$ at
+$lambda = plus.minus 1$ and $I_2^*$ at $lambda = plus.minus i$, and $chi = 3$. So $S$ has Kodaira
+dimension 1, with $p_g = 2$ and $q = 0$: it is not rational, even over $CC$.
+
+(b) Diophantus' conic is a rational curve on $S$ that meets the general fibre in two points, and
+it gives points of infinite order on infinitely many fibres. So $S(QQ)$ is Zariski dense.]
+
+_Proof._ (a) Put $y = lambda x$, $z = x z_1$, $w = x w_1$. The equations become
+$z_1^2 = x^2 + c$ and $w_1^2 = lambda^4 x^2 + c$, two quadrics in $(x, z_1, w_1)$, whose
+intersection is a curve of genus 1. With $m = z_1 - x$ it is the quartic
+$Y^2 = lambda^4 (m^2 - c)^2 + 4 c m^2$, $Y = 2 m w_1$, which has the rational point $m = 0$,
+$Y = c lambda^2$. The usual change of variables @washington[§2.5] makes it the curve
+$E_lambda$ over $QQ(lambda)$ (Comp. F, which also checks the $j$-invariant). The discriminant of
+$E_lambda$ is $16 lambda^8 (lambda^2 - 1)^2 (lambda^2 + 1)^8$. Read as a Weierstrass fibration of
+degree 3 (coefficients $a_i$ of degree at most $3i$ in $lambda$), the model is minimal at every
+place, $lambda = infinity$ included, because the discriminant has valuation less than 12
+everywhere. This gives the fibre types (Tate's algorithm: $c_4$ is a unit at $lambda = 0, plus.minus 1,
+infinity$, and at $lambda = plus.minus i$ the valuations of $c_4, c_6, Delta$ are $2, 3, 8$). The
+Euler numbers add up to $8 + 8 + 2 + 2 + 8 + 8 = 36 = 12 chi$. For a relatively minimal elliptic
+surface over $PP^1$ with a section, $K = (chi - 2) F$ with $F$ a fibre @miranda. So $K = F$,
+which gives Kodaira dimension 1, $p_g = 2$ and $q = 0$.
+
+(b) On $S$, Diophantus' curve is $y = 1\/2$, $z = x^2 + 1\/2$, $w^2 = x^2 + 5\/16$. Over $lambda$
+it gives the points with $x = 1\/(2 lambda)$, which are rational when $4 + 5 lambda^2$ is a
+square, that is, for $lambda = 4k\/(5 - k^2)$. So over the $k$-line it is a section $sigma$ of the
+pulled-back elliptic surface. His solution is $k = 2$, $lambda = 8$, and his point has infinite
+order on that fibre (Comp. F). So $sigma$ has infinite order, and for each $n <= 12$ the section
+$n sigma$ meets the zero section in only finitely many points. By Mazur's theorem @mazur, the
+torsion points of an elliptic curve over $QQ$ have order at most 12. So for all but finitely many
+$k$, the fibre over $lambda(k)$ has a rational point of infinite order, hence infinitely many
+rational points, which are dense in it. Since these are infinitely many fibres, $S(QQ)$ is Zariski
+dense. #h(1fr) $square$
+
+The closure of $S$ in the weighted projective space $PP(1, 1, 1, 2, 2)$ is a complete intersection
+of two quartics, for which adjunction gives $K = cal(O)(1)$, $p_g = 3$ and $K^2 = 4$, as for a
+surface of general type. The difference comes from the singular points (Comp. Sing). Four of them
+are rational double points of type $A_3$, at $(x : y : t : z : w) = (0 : 1 : 0 : 0 : plus.minus 1)$
+and $(1 : 0 : 0 : plus.minus 1 : 0)$, and do not matter. The fifth is the trivial solution
+$x = y = z = w = 0$. Its tangent cone $z^2 = x^2 + y^2 = w^2$ is the cone over two conics meeting
+in two points, so it is not a rational double point, and resolving it lowers $p_g$ to 2 and $K^2$
+to 0.
+
+VI.21 is the first surface found so far in the Arabic books that is not rational over
+$overline(QQ)$. It is not of general type, though, and Diophantus solves it as he solves the
+rational problems: he finds a rational curve on it.
+
 = Book IV <sec-b4>
 
 In IV.10--44 the cube is $x^3$ and the square is $y^2$. In the Variety column, "rational" means
@@ -434,8 +582,20 @@ and all commands are run from its root. `gp -q -s 1G arithmetica-arabic.gp < /de
 - Part E, the cubic surfaces V.13--16: the elimination and the normal form $u^3 + v^3 = g(x, t)$,
   the discriminants of Lemma 4.1, Diophantus' answers and his tangent-plane lines, and the 27 lines
   for his numbers. The lines are computed exactly over $K$; each is checked to lie on $S$, and the
-  intersection matrix and the permutations of the lines by $"Gal"(K\/QQ)$ give the orbits and $rho$.
+  intersection matrix and the permutations of the lines by $"Gal"(K\/QQ)$ give the orbits and $rho$;
+- Part F, VI.18--21: Diophantus' answers and his parametrizations, checked symbolically; the
+  isomorphisms between VI.18, VI.19 and VI.20 and the quartic double solid; the residues of the
+  Brauer class of the conic bundle, the eight points where their residues are nonzero, and the
+  linear algebra over $FF_2$; for VI.21, the genus-1 fibration, the Jacobian $E_lambda$, its
+  minimal discriminant and $chi = 3$, Diophantus' curve as a bisection, and the infinite order of
+  his point on $E_8$.
 
 The output is in `results/arithmetica-arabic-gp.txt`, and its last line counts the failures (0).
+
+`Singular -q arithmetica-arabic.sing` (Singular 4.4.1, under a second) computes, with exact
+arithmetic, the singular points of the branch surface of VI.18--20 in all eight charts of
+$(PP^1)^3$, those of the quartic of the double-solid model, and those of the closure of VI.21 in
+$PP(1, 1, 1, 2, 2)$, with the type of each (Milnor number and corank, or the tangent cone). The
+output is in `results/arithmetica-arabic-sing.txt`.
 
 #bibliography("arithmetica-arabic.bib", title: "References", style: "springer-mathphys")

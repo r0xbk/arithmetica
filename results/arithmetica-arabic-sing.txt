@@ -1,0 +1,84 @@
+=== Part 1: VI.18-20, the branch surface f = x^2 y^2 z^2 + e (x^2 + y^2 + z^2) in (P^1)^3 ===
+-- e = 1:
+chart (0,0,0): f = x2y2z2+x2+y2+z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (0,0,1): f = x2y2+x2z2+y2z2+1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (0,1,0): f = x2y2+x2z2+y2z2+1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (0,1,1): f = x2y2z2+x2+y2+z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,0,0): f = x2y2+x2z2+y2z2+1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (1,0,1): f = x2y2z2+x2+y2+z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,1,0): f = x2y2z2+x2+y2+z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,1,1): f = x2y2+x2z2+y2z2+1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+   singular points of the branch surface in all charts: 4
+-- e = -1:
+chart (0,0,0): f = x2y2z2-x2-y2-z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (0,0,1): f = x2y2-x2z2-y2z2-1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (0,1,0): f = -x2y2+x2z2-y2z2-1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (0,1,1): f = -x2y2z2+x2-y2-z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,0,0): f = -x2y2-x2z2+y2z2-1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+chart (1,0,1): f = -x2y2z2-x2+y2-z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,1,0): f = -x2y2z2-x2-y2+z2; dim of the singular locus 0, tau = 1, points over Qbar 1:
+   z,y,x
+   at the origin: Milnor number 1, corank 0: type A1
+chart (1,1,1): f = -x2y2-x2z2-y2z2+1; dim of the singular locus -1, tau = 0, points over Qbar 0:
+   1
+   singular points of the branch surface in all charts: 4
+
+=== Part 2: the quartic surface Q = T^4 + e (X^2 Y^2 + Y^2 Z^2 + Z^2 X^2) in P^3 ===
+-- e = 1:
+   projective singular locus: dimension 0
+   T,Z,Y
+   T,Z,X
+   T,Y,X
+   type at (1:0:0:0) in the chart X = 1:
+   Milnor number 3, corank 1: type A3
+-- e = -1:
+   projective singular locus: dimension 0
+   T,Z,Y
+   T,Z,X
+   T,Y,X
+   type at (1:0:0:0) in the chart X = 1:
+   Milnor number 3, corank 1: type A3
+
+=== Part 3: VI.21, the surface S in P(1,1,1,2,2) ===
+affine part t = 1 (t is still a variable of the ring, so subtract 1): dimension 2, components 1
+S meets x = y = t = 0 only at the vertex: dimension of the intersection (affine cone) 0
+chart t = 1: dimension of the singular locus 0, points:
+   w,z,y,x
+chart x = 1: dimension of the singular locus 0, points:
+   w,z+1,t,y
+   w,z-1,t,y
+chart y = 1: dimension of the singular locus 0, points:
+   w+1,z,t,x
+   w-1,z,t,x
+type at (0:1:0:0:+-1) (chart y = 1): 
+Milnor number 3, corank 1: type A3
+type at (1:0:0:+-1:0) (chart x = 1): 
+Milnor number 3, corank 1: type A3
+the point (0:0:1:0:0) (chart t = 1, the origin):
+   tangent cone: x2+y2-w2,z2-w2
+   its components (cones over curves in P^3): 2
+     x2+y2-w2,z+w, degree 2
+     x2+y2-w2,z-w, degree 2
+   the two conics meet in: x2+y2,w,z+w
+   multiplicity of S there: 4

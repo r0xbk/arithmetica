@@ -167,4 +167,24 @@ V.16      P0 = [1, 1, 1, 0] in the normal form; lines through it: 0
 V.16      2 x^3 - u^3 + w^3 - 9 x^2 + 16 at x = 4, w = u: 0 (the cube 64 for every u)
 V.15      with (m, a) = (2, 2): K of degree 2, orbits [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], rho = 4, a Galois-stable set of two or more pairwise skew lines: yes
 
+== Part F: VI.18-21
+VI.18     answer [1, 3/4, 12/5, 13/4]: a solution
+VI.18     A = y^2*x^2 + 1 is a square on x y = (k^2 - 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[2, 5/4, 1/4]]
+VI.19     answer [1, 5/4, 7, 5]: a solution
+VI.19     A = y^2*x^2 - 1 is a square on x y = (k^2 + 1)/(2*k); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, -3/4, 41/4], [2, 3/4, -1/4]]
+VI.20     answer [2, 2/5, 79/30, 129/50]: a solution
+VI.20     A = -y^2*x^2 + 1 is a square on x y = 2*k/(k^2 + 1); z, w from the lines w = s z + mu: ok; his answer: (k, s, mu) = [[1/2, 3/5, 1], [2, -3/5, 104/25]]
+VI.18-20  VI.20 = -(VI.19); x -> zeta^3 x etc. maps VI.18 to zeta^2 (VI.19), zeta = zeta_8: ok
+VI.18-20  with x, y, z -> 1/x, 1/y, 1/z (times x^2 y^2 z^2): [(y^2 + z^2)*x^2 + (z^2*y^2 + 1), (-y^2 - z^2)*x^2 + (-z^2*y^2 + 1), (y^2 + z^2)*x^2 + (z^2*y^2 - 1)]
+VI.18     odd points of the residues r_1..r_4: 8 points, each on two of the G_j; admissible J: only {} and {1,2,3,4} (= alpha), so no unramified class
+VI.21     answer [1/16, 1/2, 129/256, 9/16]: a solution
+VI.21     y = 1/2: x^4 + x^2 + y^2 = (x^2 + 1/2)^2, and w^2 = x^2 + 5/16 with w = x + 1/2 gives x = 1/16: ok
+VI.21     y = lam x: genus-1 fibres z1^2 = x^2 + c, w1^2 = lam^4 x^2 + c; plane model Y^2 = lam^4 (m^2 - c)^2 + 4 c m^2: ok
+VI.21     Jacobian: [0, -2*lam^6 - 2*lam^4 + 4*lam^2 + 4, 0, -4*lam^12 - 8*lam^10 - 4*lam^8, 8*lam^18 + 24*lam^16 + 8*lam^14 - 40*lam^12 - 48*lam^10 - 16*lam^8]
+VI.21     isomorphic over Q(lam) to Y^2 = X (X + c) (X + c lam^4) (c4, c6 ratios 16, 64 = 2^4, 2^6)
+VI.21     N = 3; places [p, v(c4), v(c6), v(disc)]: [[lam - 1, 0, 0, 2], [lam, 0, 0, 8], [lam + 1, 0, 0, 2], [lam^2 + 1, 2, 3, 8], ["oo", 0, 0, 8]]
+VI.21     every v(disc) < 12, so minimal; sum of the Euler numbers 36 = 12 chi, chi = 3  ok
+VI.21     his curve is a bisection: lam = 4k/(5 - k^2), x = 1/(2 lam), w = (2 + k lam)/(4 lam), on S: ok; k = 2 gives lam = 8, (m, Y) = [8, 144]
+VI.21     lam = 8: his point is [559520, 28392000] on [0, -532220, 0, -283534950400, 150902971301888000] (j agrees), of infinite order (height 1.1691): ok
+
 Failures: 0
