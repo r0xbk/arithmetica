@@ -50,6 +50,7 @@ program checks. Evidence is support that is not a proof, and no proof uses it.
 | `arithmetica-inventory-types.sing` | writes certificates for the singular loci of the models (Singular) | `arithmetica-inventory-types-data.gp` |
 | `arithmetica-inventory-types.gp` | checks them and classifies every singular point by exact power series (PARI/GP only) | `arithmetica-inventory-types.txt` |
 | `arithmetica-inventory-count.c` | point counts of the 24-nodal Fano threefold (Evidence) | `arithmetica-inventory-count.txt` |
+| `arithmetica-inventory-solutions.py` (+ `.toml`) | the transcription check: Diophantus' own solutions, read in Heath's translation (the data file), satisfy the systems of the Book tables, exactly over ℚ (Python, standard library); with `--lean`, writes the same checks as Lean theorems | `arithmetica-inventory-solutions.txt`, `lean/Arithmetica/Solutions.lean` |
 | `arithmetica-arabic.gp` | the Arabic books: parametrizations and inverses, Diophantus' answers, 6.11 and 6.17, the 27 lines of 5.13–16, 6.18–21 (PARI/GP) | `arithmetica-arabic-gp.txt` |
 | `arithmetica-arabic.sing` | the Arabic books: singular points for 6.18–21 and 7.17, the canonical model of the discriminant curve of 6.18–20 (Singular) | `arithmetica-arabic-sing.txt` |
 | `arithmetica-rationality.gp` | residues of the conic fibrations of IV.32, VI.3–5, VI.12–15 (PARI/GP) | `arithmetica-rationality-gp.txt` |
@@ -69,6 +70,8 @@ gp -q -s 4G arithmetica-inventory-cert.gp < /dev/null > results/arithmetica-inve
 Singular -q arithmetica-inventory-types.sing                                            # a few seconds
 gp -q -s 4G arithmetica-inventory-types.gp < /dev/null > results/arithmetica-inventory-types.txt
 cc -O2 -o /tmp/aic arithmetica-inventory-count.c && /tmp/aic 73 97 193 241 > results/arithmetica-inventory-count.txt
+python3 arithmetica-inventory-solutions.py > results/arithmetica-inventory-solutions.txt
+python3 arithmetica-inventory-solutions.py --lean                                       # writes the Lean file
 typst compile arithmetica-arabic.typ
 gp -q -s 1G arithmetica-arabic.gp < /dev/null > results/arithmetica-arabic-gp.txt     # ~10 s
 Singular -q arithmetica-arabic.sing > results/arithmetica-arabic-sing.txt
@@ -86,8 +89,8 @@ The certificates in `results/` can be checked with PARI/GP alone, without Singul
 only polynomial arithmetic, differentiation, factorization and (for the local types) linear algebra
 over number fields and finite fields.
 
-Tested with Typst 0.15.1, PARI/GP 2.18.1, Singular 4.4.1 (the binary shipped in passagemath-singular) and
-SageMath 10.9.
+Tested with Typst 0.15.1, PARI/GP 2.18.1, Singular 4.4.1 (the binary shipped in passagemath-singular),
+SageMath 10.9 and Python 3.14.
 
 ## Lean formalization
 
@@ -97,7 +100,8 @@ double-cover models of Lemmas 3.3 and 3.4, Lemma 3.6, the model of IV.7 with its
 the smoothness checks of Lemma 3.5 and V.29, the identities in the Computations, the isomorphism
 III.12 ≅ V.27, and explicit rational parametrizations that replace the criteria of Castelnuovo and
 Iskovskikh (IV.7, IV.32, VI.3–5, VI.12–15) and the del Pezzo argument for X₂₄, the arithmetic of
-V.6, and the singularity certificates (Cert. A–G and J), checked by the Lean kernel. Run
+V.6, the singularity certificates (Cert. A–G and J), checked by the Lean kernel, and the
+transcription check: Diophantus' own solutions satisfy the systems of the Book tables. Run
 `cd lean && lake exe cache get && lake build`, and `lean/check-large-certs.sh` for the eight
 largest certificates (about 8 minutes, up to 21 GB of memory). `lean/README.md` maps the article's items to
 theorems, and `arithmetica-inventory-lean-plan.md` lists what is left.

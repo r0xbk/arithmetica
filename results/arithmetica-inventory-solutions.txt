@@ -1,0 +1,1304 @@
+I.1  [Heath p. 131]  ok
+    table:    $x + y = a$, $x - y = b$
+    system:   x + y = a; x - y = b
+    given:    a = 100, b = 40
+    solution: x = 70, y = 30
+I.2  [Heath p. 131]  ok
+    table:    $x + y = a$, $x = m y$
+    system:   x + y = a; x = m*y
+    given:    a = 60, m = 3
+    solution: x = 45, y = 15
+I.3  [Heath p. 132]  ok
+    table:    $x + y = a$, $x = m y + b$
+    system:   x + y = a; x = m*y + b
+    given:    a = 80, m = 3, b = 4
+    solution: x = 61, y = 19
+I.4  [Heath p. 132]  ok
+    table:    $x = m y$, $x - y = b$
+    system:   x = m*y; x - y = b
+    given:    m = 5, b = 20
+    solution: x = 25, y = 5
+I.5  [Heath p. 132]  ok
+    table:    $x + y = a$, $x\/m + y\/n = b$
+    system:   x + y = a; x/m + y/n = b
+    given:    a = 100, m = 3, n = 5, b = 30
+    solution: x = 75, y = 25
+    note:     Fractions 1/3 of the first and 1/5 of the second add to 30.
+I.6  [Heath p. 132]  ok
+    table:    $x + y = a$, $x\/m - y\/n = b$
+    system:   x + y = a; x/m - y/n = b
+    given:    a = 100, m = 4, n = 6, b = 20
+    solution: x = 88, y = 12
+    note:     1/4 of the first exceeds 1/6 of the second by 20.
+I.7  [Heath p. 133]  ok
+    table:    $x - a = m(x - b)$
+    system:   x - a = m*(x - b)
+    given:    a = 20, b = 100, m = 3
+    solution: x = 140
+I.8  [Heath p. 133]  ok
+    table:    $x + a = m(x + b)$
+    system:   x + a = m*(x + b)
+    given:    a = 100, b = 20, m = 3
+    solution: x = 20
+I.9  [Heath p. 133]  ok
+    table:    $a - x = m(b - x)$
+    system:   a - x = m*(b - x)
+    given:    a = 100, b = 20, m = 6
+    solution: x = 4
+I.10  [Heath p. 133]  ok
+    table:    $b + x = m(a - x)$
+    system:   b + x = m*(a - x)
+    given:    a = 100, b = 20, m = 4
+    solution: x = 76
+I.11  [Heath p. 133]  ok
+    table:    $x + a = m(x - b)$
+    system:   x + a = m*(x - b)
+    given:    a = 20, b = 100, m = 3
+    solution: x = 160
+I.12  [Heath p. 134]  ok
+    table:    $x_1 + y_1 = x_2 + y_2 = a$, $x_1 = m x_2$, $y_2 = n y_1$
+    system:   x1 + y1 = a; x2 + y2 = a; x1 = m*x2; y2 = n*y1
+    given:    a = 100, m = 2, n = 3
+    solution: x1 = 80, y1 = 20, x2 = 40, y2 = 60
+    note:     The divisions (80, 20) and (60, 40).
+I.13  [Heath p. 134]  ok
+    table:    $x_i + y_i = a$, $x_1 = m x_2$, $y_2 = n x_3$, $y_3 = k y_1$
+    system:   x1 + y1 = a; x2 + y2 = a; x3 + y3 = a; x1 = m*x2; y2 = n*x3; y3 = k*y1
+    given:    a = 100, m = 3, n = 2, k = 4
+    solution: x1 = 84, y1 = 16, x2 = 28, y2 = 72, x3 = 36, y3 = 64
+    note:     The divisions (84, 16), (72, 28), (64, 36).
+I.14  [Heath p. 134]  ok
+    table:    $x y = m(x + y)$
+    system:   x*y = m*(x + y)
+    given:    m = 3
+    solution: x = 4, y = 12
+    note:     One number (12) is assumed.
+I.15  [Heath p. 134]  ok
+    table:    $x + a = m(y - a)$, $y + b = n(x - b)$
+    system:   x + a = m*(y - a); y + b = n*(x - b)
+    given:    a = 30, b = 50, m = 2, n = 3
+    solution: x = 98, y = 94
+I.16  [Heath p. 135]  ok
+    table:    $x + y = a$, $y + z = b$, $z + x = c$
+    system:   x + y = a; y + z = b; z + x = c
+    given:    a = 20, b = 30, c = 40
+    solution: x = 15, y = 5, z = 25
+I.17  [Heath p. 135]  ok
+    table:    $s - x_i = a_i$ ($s = sum x_i$)
+    system:   s - x1 = a1; s - x2 = a2; s - x3 = a3; s - x4 = a4
+    given:    a1 = 22, a2 = 24, a3 = 27, a4 = 20
+    solution: x1 = 9, x2 = 7, x3 = 4, x4 = 11
+I.18  [Heath p. 135]  ok
+    table:    $x + y - z = a$, $y + z - x = b$, $z + x - y = c$
+    system:   x + y - z = a; y + z - x = b; z + x - y = c
+    given:    a = 20, b = 30, c = 40
+    solution: x = 30, y = 25, z = 35
+I.19  [Heath p. 136]  ok
+    table:    $s - 2 x_i = a_i$
+    system:   s - 2*x1 = a1; s - 2*x2 = a2; s - 2*x3 = a3; s - 2*x4 = a4
+    given:    a1 = 30, a2 = 40, a3 = 50, a4 = 20
+    solution: x1 = 20, x2 = 15, x3 = 10, x4 = 25
+    note:     Given excesses 20, 30, 40, 50 of the sums of three over the fourth.
+I.20  [Heath p. 137]  ok
+    table:    $s = a$, $x + y = m z$, $y + z = n x$
+    system:   s = a; x + y = m*z; y + z = n*x
+    given:    a = 100, m = 3, n = 4
+    solution: x = 20, y = 55, z = 25
+I.21  [Heath p. 137]  ok
+    table:    $x - y = z\/m$, $y - z = x\/n$, $z - y\/k = c$
+    system:   x - y = z/m; y - z = x/n; z - y/k = c
+    given:    m = 3, n = 3, k = 3, c = 10
+    solution: x = 45, y = 75/2, z = 45/2
+    note:     Diophantus takes the three fractions equal, 1/3.
+I.22  [Heath p. 138]  ok
+    table:    2 homogeneous linear equations in $x, y, z$
+    system:   x - x/m + z/k = y - y/n + x/m; y - y/n + x/m = z - z/k + y/n
+    given:    m = 3, n = 4, k = 5
+    solution: x = 6, y = 4, z = 5
+    note:     The first gives 1/3 of itself to the second, the second 1/4 to the third, the third
+              1/5 to the first.
+I.23  [Heath p. 139]  ok
+    table:    3 homogeneous linear in $x_1..x_4$
+    system:   x1 - x1/m + x4/l = x2 - x2/n + x1/m; x2 - x2/n + x1/m = x3 - x3/k + x2/n; x3 - x3/k + x2/n = x4 - x4/l + x3/k
+    given:    m = 3, n = 4, k = 5, l = 6
+    solution: x1 = 150, x2 = 92, x3 = 120, x4 = 114
+    note:     Fractions 1/3, 1/4, 1/5, 1/6. Diophantus finds 150/23, 4, 120/23, 114/23, and
+              multiplies by 23.
+I.24  [Heath p. 139]  ok
+    table:    $x + (y+z)\/m = y + (z+x)\/n = z + (x+y)\/k$
+    system:   x + (y + z)/m = y + (z + x)/n; y + (z + x)/n = z + (x + y)/k
+    given:    m = 3, n = 4, k = 5
+    solution: x = 13, y = 17, z = 19
+    note:     After multiplying by the common denominator.
+I.25  [Heath p. 140]  ok
+    table:    3 homogeneous linear
+    system:   x1 + (s - x1)/m = x2 + (s - x2)/n; x2 + (s - x2)/n = x3 + (s - x3)/k; x3 + (s - x3)/k = x4 + (s - x4)/l
+    given:    m = 3, n = 4, k = 5, l = 6
+    solution: x1 = 47, x2 = 77, x3 = 92, x4 = 101
+    note:     After multiplying by the common denominator.
+I.26  [Heath p. 140]  ok
+    table:    $a x = (b x)^2$
+    system:   a*x = (b*x)^2
+    given:    a = 200, b = 5
+    solution: x = 8
+I.27  [Heath p. 140]  ok
+    table:    $x + y = a$, $x y = b$; $x, y = a\/2 plus.minus d$, $d^2 = a^2\/4 - b$
+    system:   x + y = a; x*y = b; d^2 = a^2/4 - b; x = a/2 + d; y = a/2 - d
+    given:    a = 20, b = 96
+    solution: x = 12, y = 8
+    roots: d = 2
+I.28  [Heath p. 141]  ok
+    table:    $x + y = a$, $x^2 + y^2 = b$; $d^2 = (2b - a^2)\/4$
+    system:   x + y = a; x^2 + y^2 = b; d^2 = (2*b - a^2)/4; x = a/2 + d; y = a/2 - d
+    given:    a = 20, b = 208
+    solution: x = 12, y = 8
+    roots: d = 2
+I.29  [Heath p. 141]  ok
+    table:    $x + y = a$, $x^2 - y^2 = b$
+    system:   x + y = a; x^2 - y^2 = b
+    given:    a = 20, b = 80
+    solution: x = 12, y = 8
+I.30  [Heath p. 141]  ok
+    table:    $x - y = a$, $x y = b$; $d^2 = b + a^2\/4$
+    system:   x - y = a; x*y = b; d^2 = b + a^2/4; x = d + a/2; y = d - a/2
+    given:    a = 4, b = 96
+    solution: x = 12, y = 8
+    roots: d = 10
+I.31  [Heath p. 141]  ok
+    table:    $x = m y$, $x^2 + y^2 = n(x + y)$
+    system:   x = m*y; x^2 + y^2 = n*(x + y)
+    given:    m = 3, n = 5
+    solution: x = 6, y = 2
+I.32  [Heath p. 141]  ok
+    table:    $x = m y$, $x^2 + y^2 = n(x - y)$
+    system:   x = m*y; x^2 + y^2 = n*(x - y)
+    given:    m = 3, n = 10
+    solution: x = 6, y = 2
+I.33  [Heath p. 142]  ok
+    table:    $x = m y$, $x^2 - y^2 = n(x + y)$
+    system:   x = m*y; x^2 - y^2 = n*(x + y)
+    given:    m = 3, n = 6
+    solution: x = 9, y = 3
+I.34  [Heath p. 142]  ok
+    table:    $x = m y$, $x^2 - y^2 = n(x - y)$
+    system:   x = m*y; x^2 - y^2 = n*(x - y)
+    given:    m = 3, n = 12
+    solution: x = 9, y = 3
+Cor. I.34  [Heath p. 142]  ok
+    table:    $x = m y$, $x y = n(x plus.minus y)$ (two cases)
+    system:   x = m*y; x*y = n*(x + y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Stated without a solution ('similarly by the same method').
+I.35  [Heath p. 142]  ok
+    table:    $x = m y$, $y^2 = n x$
+    system:   x = m*y; y^2 = n*x
+    given:    m = 3, n = 6
+    solution: x = 54, y = 18
+I.36  [Heath p. 142]  ok
+    table:    $x = m y$, $y^2 = n y$
+    system:   x = m*y; y^2 = n*y
+    given:    m = 3, n = 6
+    solution: x = 18, y = 6
+I.37  [Heath p. 142]  ok
+    table:    $x = m y$, $y^2 = n(x + y)$
+    system:   x = m*y; y^2 = n*(x + y)
+    given:    m = 3, n = 2
+    solution: x = 24, y = 8
+I.38  [Heath p. 142]  ok
+    table:    $x = m y$, $y^2 = n(x - y)$
+    system:   x = m*y; y^2 = n*(x - y)
+    given:    m = 3, n = 6
+    solution: x = 36, y = 12
+Cor. I.38  [Heath p. 143]  ok
+    table:    $x = m y$, $x^2 = n y$, $n x$, $n(x plus.minus y)$
+    system:   x = m*y; x^2 = n*y
+    solution: 
+    (no numerical solution in Heath)
+    note:     Stated without a solution ('similarly can be found').
+I.39 (8x the middle term)  [Heath p. 143]  ok
+    table:    three cases (which term is the middle), e.g. $2a(b + x) = (a+b)x + b(a+x)$
+    system:   2*(a + b)*x = a*(b + x) + b*(a + x)
+    given:    a = 3, b = 5
+    solution: x = 15/4
+I.39 (3x + 15 the middle term)  [Heath p. 143]  ok
+    table:    three cases (which term is the middle), e.g. $2a(b + x) = (a+b)x + b(a+x)$
+    system:   2*a*(b + x) = (a + b)*x + b*(a + x)
+    given:    a = 3, b = 5
+    solution: x = 15/7
+I.39 (5x + 15 the middle term)  [Heath p. 143]  ok
+    table:    three cases (which term is the middle), e.g. $2a(b + x) = (a+b)x + b(a+x)$
+    system:   2*b*(a + x) = a*(b + x) + (a + b)*x
+    given:    a = 3, b = 5
+    solution: x = 15
+II.1  [Heath p. 143]  ok
+    table:    $x^2 + y^2 = m(x + y)$
+    system:   x^2 + y^2 = m*(x + y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Heath gives the enunciation only (II.1-5 repeat problems of Book I).
+II.2  [Heath p. 143]  ok
+    table:    $x^2 - y^2 = m(x - y)$
+    system:   x^2 - y^2 = m*(x - y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Heath gives the enunciation only.
+II.3  [Heath p. 144]  ok
+    table:    $x y = m(x + y)$; $x y = m(x - y)$ (two cases)
+    system:   x*y = m*(x + y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Heath gives the enunciation only.
+II.4  [Heath p. 144]  ok
+    table:    $x^2 + y^2 = m(x - y)$
+    system:   x^2 + y^2 = m*(x - y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Heath gives the enunciation only.
+II.5  [Heath p. 144]  ok
+    table:    $x^2 - y^2 = m(x + y)$
+    system:   x^2 - y^2 = m*(x + y)
+    solution: 
+    (no numerical solution in Heath)
+    note:     Heath gives the enunciation only.
+II.6  [Heath p. 144]  ok
+    table:    $x - y = a$, $x^2 - y^2 = a + b$
+    system:   x - y = a; x^2 - y^2 = a + b
+    given:    a = 2, b = 20
+    solution: x = 13/2, y = 9/2
+II.7  [Heath p. 144]  ok
+    table:    $x^2 - y^2 = m(x - y) + b$
+    system:   x^2 - y^2 = m*(x - y) + b
+    given:    m = 3, b = 10
+    solution: x = 5, y = 3
+    note:     The difference 2 is assumed.
+II.8  [Heath p. 145]  ok
+    table:    $x^2 + y^2 = a^2$
+    system:   x^2 + y^2 = a^2
+    link:     x^2 = X; y^2 = Y
+    given:    a = 4
+    solution: X = 256/25, Y = 144/25
+    roots: x = 16/5, y = 12/5
+    note:     The given square is 16; Diophantus states the two squares.
+II.9  [Heath p. 146]  ok
+    table:    $x^2 + y^2 = a^2 + b^2$
+    system:   x^2 + y^2 = a^2 + b^2
+    link:     x^2 = X; y^2 = Y
+    given:    a = 2, b = 3
+    solution: X = 324/25, Y = 1/25
+    roots: x = 18/5, y = 1/5
+    note:     The given number is 13 = 4 + 9.
+II.10  [Heath p. 146]  ok
+    table:    $x^2 - y^2 = a$
+    system:   x^2 - y^2 = a
+    link:     x^2 = X; y^2 = Y
+    given:    a = 60
+    solution: X = 529/4, Y = 289/4
+    roots: x = 23/2, y = 17/2
+    note:     The squares 132 1/4, 72 1/4.
+II.11  [Heath p. 147]  ok
+    table:    $x + a = u^2$, $x + b = v^2$
+    system:   x + a = u^2; x + b = v^2
+    given:    a = 2, b = 3
+    solution: x = 97/64
+    roots: u = 15/8, v = 17/8
+    note:     Both methods (the double-equation, and avoiding it) give 97/64.
+II.12  [Heath p. 147]  ok
+    table:    $a - x = u^2$, $b - x = v^2$
+    system:   a - x = u^2; b - x = v^2
+    given:    a = 9, b = 21
+    solution: x = 35/4
+    roots: u = 1/2, v = 7/2
+II.13  [Heath p. 148]  ok
+    table:    $x - a = u^2$, $x - b = v^2$
+    system:   x - a = u^2; x - b = v^2
+    given:    a = 6, b = 7
+    solution: x = 121/16
+    roots: u = 5/4, v = 3/4
+II.14  [Heath p. 149]  ok
+    table:    $x + y = a$, $z^2 + x = u^2$, $z^2 + y = v^2$
+    system:   x + y = a; z^2 + x = u^2; z^2 + y = v^2
+    link:     z^2 = Z
+    given:    a = 20
+    solution: x = 68/10, y = 132/10, Z = 49/100
+    roots: z = 7/10, u = 27/10, v = 37/10
+    note:     The parts 68/10, 132/10 and the square 49/100.
+II.15  [Heath p. 150]  ok
+    table:    $x + y = a$, $z^2 - x = u^2$, $z^2 - y = v^2$
+    system:   x + y = a; z^2 - x = u^2; z^2 - y = v^2
+    link:     z^2 = Z
+    given:    a = 20
+    solution: x = 76/6, y = 44/6, Z = 625/36
+    roots: z = 25/6, u = 13/6, v = 19/6
+II.16  [Heath p. 150]  ok
+    table:    $x = m y$, $x + a^2 = u^2$, $y + a^2 = v^2$
+    system:   x = m*y; x + a^2 = u^2; y + a^2 = v^2
+    given:    a = 3, m = 3
+    solution: x = 3240, y = 1080
+    roots: u = 57, v = 33
+    note:     The given square is 9.
+II.17  [Heath p. 150]  ok
+    table:    2 linear equations in $x, y, z$
+    system:   x - gx + gz = y - gy + gx; y - gy + gx = z - gz + gy
+    solution: x = 90/7, y = 108/7, z = 105/7
+    note:     The first gives 1/5 of itself + 6 to the second, the second 1/6 of itself + 7 to the
+              third, the third 1/7 of itself + 8 to the first; gx, gy, gz are the amounts given.
+II.18  [Heath p. 151]  fails, as expected
+    table:    3 linear equations
+    system:   x - gx + gz = y - gy + gx; y - gy + gx = z - gz + gy; s = a
+    given:    a = 80
+    solution: x = 170/19, y = 228/19, z = 217/19
+    FAILS: s = a   (615/19 = 80)
+    note:     The text has no solution of II.18: the numbers that follow solve II.17 again (the
+              first two assumed 5x and 12), so they satisfy the two equations of II.17 but do not
+              add up to 80.
+II.19  [Heath p. 151]  ok
+    table:    $x^2 - y^2 = m(y^2 - z^2)$
+    system:   x^2 - y^2 = m*(y^2 - z^2)
+    link:     x^2 = X; y^2 = Y; z^2 = Z
+    given:    m = 3
+    solution: X = 121/4, Y = 49/4, Z = 25/4
+    roots: x = 11/2, y = 7/2, z = 5/2
+    note:     The squares 30 1/4, 12 1/4, 6 1/4.
+II.20  [Heath p. 152]  ok
+    table:    $x^2 + y = u^2$, $y^2 + x = v^2$
+    system:   x^2 + y = u^2; y^2 + x = v^2
+    solution: x = 3/13, y = 19/13
+    roots: u = 16/13, v = 20/13
+II.21  [Heath p. 152]  ok
+    table:    $x^2 - y = u^2$, $y^2 - x = v^2$
+    system:   x^2 - y = u^2; y^2 - x = v^2
+    solution: x = 8/5, y = 11/5
+    roots: u = 3/5, v = 9/5
+II.22  [Heath p. 152]  ok
+    table:    $x^2 + x + y = u^2$, $y^2 + x + y = v^2$
+    system:   x^2 + x + y = u^2; y^2 + x + y = v^2
+    solution: x = 1/4, y = 5/4
+    roots: u = 5/4, v = 7/4
+    note:     Diophantus has 2/8, 10/8.
+II.23  [Heath p. 152]  ok
+    table:    $x^2 - x - y = u^2$, $y^2 - x - y = v^2$
+    system:   x^2 - x - y = u^2; y^2 - x - y = v^2
+    solution: x = 5/2, y = 7/2
+    roots: u = 1/2, v = 5/2
+II.24  [Heath p. 153]  ok
+    table:    $(x+y)^2 + x = u^2$, $(x+y)^2 + y = v^2$
+    system:   (x + y)^2 + x = u^2; (x + y)^2 + y = v^2
+    solution: x = 3/121, y = 8/121
+    roots: u = 2/11, v = 3/11
+II.25  [Heath p. 153]  ok
+    table:    $(x+y)^2 - x = u^2$, $(x+y)^2 - y = v^2$
+    system:   (x + y)^2 - x = u^2; (x + y)^2 - y = v^2
+    solution: x = 192/361, y = 112/361
+    roots: u = 8/19, v = 12/19
+II.26  [Heath p. 153]  ok
+    table:    $x y + x = u^2$, $x y + y = v^2$, $u + v = a$
+    system:   x*y + x = u^2; x*y + y = v^2; u + v = a
+    given:    a = 6
+    solution: x = 37/27, y = 121/27
+    roots: u = 74/27, v = 88/27
+II.27  [Heath p. 153]  ok
+    table:    $x y - x = u^2$, $x y - y = v^2$, $u + v = a$
+    system:   x*y - x = u^2; x*y - y = v^2; u + v = a
+    given:    a = 5
+    solution: x = 121/17, y = 26/17
+    roots: u = 33/17, v = 52/17
+    note:     Diophantus' numbers are 4x + 1 = 121/17 and x = 26/17.
+II.28  [Heath p. 154]  ok
+    table:    $x^2 y^2 + x^2 = sq$, $x^2 y^2 + y^2 = sq$, i.e. $y^2 + 1 = sq$, $x^2 + 1 = sq$
+    system:   x^2*y^2 + x^2 = u^2; x^2*y^2 + y^2 = v^2; y^2 + 1 = w^2; x^2 + 1 = r^2
+    link:     x^2 = X; y^2 = Y
+    solution: X = 9/16, Y = 49/576
+    roots: x = 3/4, y = 7/24, u = 25/32, v = 35/96, w = 25/24, r = 5/4
+    note:     The two square numbers x^2, y^2.
+II.29  [Heath p. 154]  ok
+    table:    $y^2 - 1 = sq$, $x^2 - 1 = sq$
+    system:   x^2*y^2 - x^2 = u^2; x^2*y^2 - y^2 = v^2; y^2 - 1 = w^2; x^2 - 1 = r^2
+    link:     x^2 = X; y^2 = Y
+    solution: X = 289/64, Y = 100/64
+    roots: x = 17/8, y = 5/4, u = 51/32, v = 75/32, w = 3/4, r = 15/8
+II.30  [Heath p. 154]  ok
+    table:    $x y + x + y = u^2$, $x y - x - y = v^2$
+    system:   x*y + x + y = u^2; x*y - x - y = v^2
+    solution: x = 7/6, y = 91/6
+    roots: u = 35/6, v = 7/6
+II.31  [Heath p. 155]  ok
+    table:    $x + y = w^2$, $x y + x + y = u^2$, $x y - x - y = v^2$
+    system:   x + y = w^2; x*y + x + y = u^2; x*y - x - y = v^2
+    solution: x = 6/4, y = 30/4
+    roots: w = 3, u = 9/2, v = 3/2
+II.32  [Heath p. 155]  ok
+    table:    $x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$
+    system:   x^2 + y = u^2; y^2 + z = v^2; z^2 + x = w^2
+    solution: x = 7/57, y = 71/57, z = 199/57
+    roots: u = 64/57, v = 128/57, w = 200/57
+II.33  [Heath p. 155]  ok
+    table:    signs changed
+    system:   x^2 - y = u^2; y^2 - z = v^2; z^2 - x = w^2
+    solution: x = 16/9, y = 23/9, z = 37/9
+    roots: u = 7/9, v = 14/9, w = 35/9
+II.34  [Heath p. 155]  ok
+    table:    $x^2 + s = u^2$ etc.
+    system:   x^2 + s = u^2; y^2 + s = v^2; z^2 + s = w^2
+    solution: x = 11/3, y = 4/3, z = 1/3
+    roots: u = 13/3, v = 8/3, w = 7/3
+    note:     Diophantus says x = 2/3 and 22/6, 8/6, 2/6.
+II.35  [Heath p. 156]  ok
+    table:    $x^2 - s = u^2$ etc.
+    system:   x^2 - s = u^2; y^2 - s = v^2; z^2 - s = w^2
+    solution: x = 91/12, y = 28/6, z = 49/12
+    roots: u = 77/12, v = 7/3, w = 7/12
+    note:     The numbers (45 1/2)/6, 28/6, (24 1/2)/6.
+III.1  [Heath p. 156]  ok
+    table:    $s - x^2 = u^2$ etc.
+    system:   s - x^2 = u^2; s - y^2 = v^2; s - z^2 = w^2
+    solution: x = 17/25, y = 34/25, z = 34/125
+    roots: u = 34/25, v = 17/25, w = 187/125
+    note:     Diophantus writes 85/125, 170/125, 34/125.
+III.2  [Heath p. 156]  ok
+    table:    $s^2 + x = u^2$ etc.
+    system:   s^2 + x = u^2; s^2 + y = v^2; s^2 + z = w^2
+    solution: x = 3/676, y = 8/676, z = 15/676
+    roots: u = 1/13, v = 3/26, w = 2/13
+III.3  [Heath p. 156]  ok
+    table:    $s^2 - x = u^2$ etc.
+    system:   s^2 - x = u^2; s^2 - y = v^2; s^2 - z = w^2
+    solution: x = 28/289, y = 48/289, z = 60/289
+    roots: u = 6/17, v = 4/17, w = 2/17
+III.4  [Heath p. 157]  ok
+    table:    $x - s^2 = u^2$ etc.
+    system:   x - s^2 = u^2; y - s^2 = v^2; z - s^2 = w^2
+    solution: x = 2/289, y = 5/289, z = 10/289
+    roots: u = 1/17, v = 2/17, w = 3/17
+III.5  [Heath p. 157]  ok
+    table:    $s = d^2$, $s - 2x = u^2$, $s - 2y = v^2$, $s - 2z = w^2$
+    system:   s = d^2; s - 2*x = u^2; s - 2*y = v^2; s - 2*z = w^2
+    solution: x = 17/2, y = 65/2, z = 40
+    roots: d = 9, u = 8, v = 4, w = 1
+    note:     The numbers 8 1/2, 32 1/2, 40.
+III.5 (otherwise)  [Heath p. 157]  ok
+    table:    $s = d^2$, $s - 2x = u^2$, $s - 2y = v^2$, $s - 2z = w^2$
+    system:   s = d^2; s - 2*x = u^2; s - 2*y = v^2; s - 2*z = w^2
+    solution: x = 20, y = 13/2, z = 45/2
+    roots: d = 7, u = 3, v = 6, w = 2
+    note:     The alternative solution: 20, 6 1/2, 22 1/2.
+III.6  [Heath p. 158]  ok
+    table:    $x + y = a^2$, $y + z = b^2$, $z + x = c^2$, $s = d^2$
+    system:   x + y = a^2; y + z = b^2; z + x = c^2; s = d^2
+    solution: x = 80, y = 320, z = 41
+    roots: a = 20, b = 19, c = 11, d = 21
+III.6 (alternative)  [Heath p. 158]  ok
+    table:    $x + y = a^2$, $y + z = b^2$, $z + x = c^2$, $s = d^2$
+    system:   x + y = a^2; y + z = b^2; z + x = c^2; s = d^2
+    solution: x = 840/36, y = 385/36, z = 456/36
+    roots: a = 35/6, b = 29/6, c = 6, d = 41/6
+    note:     The interpolated alternative solution, 140/6 = 840/36, 385/36, 456/36.
+III.7  [Heath p. 158]  ok
+    table:    $x + z = 2y$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$
+    system:   x + z = 2*y; x + y = a^2; y + z = b^2; z + x = c^2
+    solution: x = 241/2, y = 1681/2, z = 3121/2
+    roots: a = 31, b = 49, c = 41
+    note:     The numbers 120 1/2, 840 1/2, 1560 1/2; the sums of pairs are 961, 1681, 2401.
+III.8  [Heath p. 158]  ok
+    table:    $x + y + a = u_1^2$, ..., $s + a = u_4^2$
+    system:   x + y + a = u1^2; y + z + a = u2^2; z + x + a = u3^2; s + a = u4^2
+    given:    a = 3
+    solution: x = 33, y = 189, z = 64
+    roots: u1 = 15, u2 = 16, u3 = 10, u4 = 17
+III.9  [Heath p. 159]  ok
+    table:    $x + y - a = u_1^2$, ...
+    system:   x + y - a = u1^2; y + z - a = u2^2; z + x - a = u3^2; s - a = u4^2
+    given:    a = 3
+    solution: x = 23, y = 80, z = 44
+    roots: u1 = 10, u2 = 11, u3 = 8, u4 = 12
+III.10  [Heath p. 160]  ok
+    table:    $x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$
+    system:   x*y + a = u^2; y*z + a = v^2; z*x + a = w^2
+    given:    a = 12
+    solution: x = 2, y = 2, z = 1/8
+    roots: u = 4, v = 7/2, w = 7/2
+III.11  [Heath p. 160]  ok
+    table:    $x y - a = u^2$ etc.
+    system:   x*y - a = u^2; y*z - a = v^2; z*x - a = w^2
+    given:    a = 10
+    solution: x = 4961/308, y = 77/41, z = 2009/308
+    roots: u = 9/2, v = 3/2, w = 39/4
+    note:     The numbers (1240 1/4)/77, 77/41, (502 1/4)/77.
+III.12  [Heath p. 161]  ok
+    table:    $x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$
+    system:   x*y + z = u^2; y*z + x = v^2; z*x + y = w^2
+    solution: x = 1, y = 7, z = 9
+    roots: u = 4, v = 8, w = 4
+III.13  [Heath p. 161]  ok
+    table:    signs changed
+    system:   x*y - z = u^2; y*z - x = v^2; z*x - y = w^2
+    solution: x = 25/20, y = 105/20, z = 100/20
+    roots: u = 5/4, v = 5, w = 1
+III.14  [Heath p. 162]  ok
+    table:    $x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$
+    system:   x*y + z^2 = u^2; y*z + x^2 = v^2; z*x + y^2 = w^2
+    solution: x = 9, y = 328, z = 73
+    roots: u = 91, v = 155, w = 329
+    note:     Omitting the common denominator 73 (the system is homogeneous).
+III.15  [Heath p. 162]  ok
+    table:    $(x+1)(y+1) - 1 = u^2$ etc.
+    system:   (x + 1)*(y + 1) - 1 = u^2; (y + 1)*(z + 1) - 1 = v^2; (z + 1)*(x + 1) - 1 = w^2
+    solution: x = 4, y = 9, z = 28
+    roots: u = 7, v = 17, w = 12
+III.15 (otherwise)  [Heath p. 164]  ok
+    table:    $(x+1)(y+1) - 1 = u^2$ etc.
+    system:   (x + 1)*(y + 1) - 1 = u^2; (y + 1)*(z + 1) - 1 = v^2; (z + 1)*(x + 1) - 1 = w^2
+    solution: x = 3/10, y = 42/10, z = 7/10
+    roots: u = 12/5, v = 14/5, w = 11/10
+III.16  [Heath p. 165]  ok
+    table:    $(x-1)(y-1) - 1 = u^2$ etc.
+    system:   (x - 1)*(y - 1) - 1 = u^2; (y - 1)*(z - 1) - 1 = v^2; (z - 1)*(x - 1) - 1 = w^2
+    solution: x = 13/8, y = 28/8, z = 24/8
+    roots: u = 3/4, v = 2, w = 1/2
+III.17  [Heath p. 165]  ok
+    table:    $x y + x + y = u^2$, $x y + x = v^2$, $x y + y = w^2$
+    system:   x*y + x + y = u^2; x*y + x = v^2; x*y + y = w^2
+    solution: x = 65/224, y = 36/224
+    roots: u = 79/112, v = 65/112, w = 51/112
+III.18  [Heath p. 166]  ok
+    table:    signs changed
+    system:   x*y - x - y = u^2; x*y - x = v^2; x*y - y = w^2
+    solution: x = 9/4, y = 5
+    roots: u = 2, v = 3, w = 5/2
+    note:     The numbers 2 1/4, 5.
+III.19  [Heath p. 167]  ok
+    table:    $s^2 + x_i = u_i^2$, $s^2 - x_i = v_i^2$ ($i = 1..4$)
+    system:   s^2 + x1 = u1^2; s^2 - x1 = v1^2; s^2 + x2 = u2^2; s^2 - x2 = v2^2; s^2 + x3 = u3^2; s^2 - x3 = v3^2; s^2 + x4 = u4^2; s^2 - x4 = v4^2
+    solution: x1 = 17136600/163021824, x2 = 12675000/163021824, x3 = 15615600/163021824, x4 = 8517600/163021824
+    roots: u1 = 845/1824, v1 = 845/12768, u2 = 5525/12768, v2 = 325/1824, u3 = 5785/12768, v3 = 1495/12768, u4 = 5135/12768, v4 = 3055/12768
+III.20  [Heath p. 167]  ok
+    table:    repeats II.15
+    system:   x + y = a; z^2 - x = u^2; z^2 - y = v^2
+    link:     z^2 = Z
+    given:    a = 10
+    solution: x = 4, y = 6, Z = 25/4
+    roots: z = 5/2, u = 3/2, v = 1/2
+    note:     Repeats II.15: the parts (4, 6) and the square 6 1/4.
+III.21  [Heath p. 168]  ok
+    table:    repeats II.14
+    system:   x + y = a; z^2 + x = u^2; z^2 + y = v^2
+    link:     z^2 = Z
+    given:    a = 20
+    solution: x = 6, y = 14, Z = 25/4
+    roots: z = 5/2, u = 7/2, v = 9/2
+    note:     Repeats II.14: the parts (6, 14) and the square 6 1/4.
+IV.1  [Heath p. 168]  ok
+    table:    $x^3 + y^3 = a$, $x + y = b$
+    system:   x^3 + y^3 = a; x + y = b
+    given:    a = 370, b = 10
+    solution: x = 7, y = 3
+    note:     The cubes 343, 27 with sides 7, 3.
+IV.2  [Heath p. 168]  ok
+    table:    $x - y = a$, $x^3 - y^3 = b$
+    system:   x - y = a; x^3 - y^3 = b
+    given:    a = 6, b = 504
+    solution: x = 8, y = 2
+IV.3  [Heath p. 168]  ok
+    table:    $m u = c^3$, $m u^2 = c$
+    system:   m*u = c^3; m*u^2 = c
+    solution: m = 32, u = 1/4
+    roots: c = 2
+    note:     The number 32, the square 1/16 with side 1/4.
+IV.4  [Heath p. 169]  ok
+    table:    $u^2 + m = (u + m)^2$
+    system:   u^2 + m = (u + m)^2
+    solution: u = 1/3, m = 1/3
+    note:     The square 1/9 with side 1/3, and the number 1/3.
+IV.5  [Heath p. 169]  ok
+    table:    $u + m = (u^2 + m)^2$
+    system:   u + m = (u^2 + m)^2
+    solution: u = 3/5, m = 21/25
+    note:     The square 9/25 with side 3/5, and the number 21/25.
+IV.6  [Heath p. 169]  ok
+    table:    $x^3 + m^2 = c^3$, $y^2 + m^2 = d^2$
+    system:   x^3 + m^2 = c^3; y^2 + m^2 = d^2
+    link:     x^3 = X3; y^2 = Y; m^2 = M
+    solution: X3 = 4096/343, Y = 2304/49, M = 4096/49
+    roots: x = 16/7, y = 48/7, m = 64/7, c = 32/7, d = 80/7
+    note:     The cube 4096/343, the square 2304/49, the added square 4096/49.
+IV.7  [Heath p. 170]  ok
+    table:    $x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$
+    system:   x^3 + m^2 = d^2; y^2 + m^2 = c^3
+    link:     x^3 = X3; y^2 = Y; m^2 = M
+    solution: X3 = 125, Y = 25, M = 100
+    roots: x = 5, y = 5, m = 10, d = 15, c = 5
+    note:     The cube 125, the square 25, the added square 100.
+IV.7 (otherwise)  [Heath p. 170]  ok
+    table:    $x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$
+    system:   x^3 + m^2 = d^2; y^2 + m^2 = c^3
+    link:     x^3 = X3; y^2 = Y; m^2 = M
+    solution: X3 = 8000, Y = 1600, M = 6400
+    roots: x = 20, y = 40, m = 80, d = 120, c = 20
+IV.8  [Heath p. 171]  ok
+    table:    $x^3 + m = (x + m)^3$
+    system:   x^3 + m = (x + m)^3
+    solution: x = 7/13, m = 1/13
+    note:     The cube 343/2197 with side 7/13, the added number 1/13.
+IV.9  [Heath p. 172]  ok
+    table:    $x^3 + m = c$, $x + m = c^3$
+    system:   x^3 + m = c; x + m = c^3
+    solution: x = 5/7, m = 267/343
+    roots: c = 8/7
+    note:     The cube 125/343 with side 5/7, the added number 267/343.
+IV.10  [Heath p. 172]  ok
+    table:    $x^3 + y^3 = x + y$
+    system:   x^3 + y^3 = x + y
+    solution: x = 5/7, y = 8/7
+    note:     The cubes 125/343, 512/343.
+IV.11  [Heath p. 173]  ok
+    table:    $x^3 - y^3 = x - y$
+    system:   x^3 - y^3 = x - y
+    solution: x = 8/13, y = 7/13
+IV.12  [Heath p. 174]  ok
+    table:    $x^3 + y = y^3 + x$
+    system:   x^3 + y = y^3 + x
+    solution: x = 8/13, y = 7/13
+IV.13  [Heath p. 174]  ok
+    table:    $x + 1 = u^2$, $y + 1 = v^2$, $x + y + 1 = w^2$, $x - y + 1 = r^2$
+    system:   x + 1 = u^2; y + 1 = v^2; x + y + 1 = w^2; x - y + 1 = r^2
+    solution: x = 5624, y = 3024
+    roots: u = 75, v = 55, w = 93, r = 51
+IV.14  [Heath p. 175]  ok
+    table:    $x^2 + y^2 + z^2 = 2(x^2 - z^2)$
+    system:   x^2 + y^2 + z^2 = 2*(x^2 - z^2)
+    link:     x^2 = X; y^2 = Y; z^2 = Z
+    solution: X = 196, Y = 121, Z = 25
+    roots: x = 14, y = 11, z = 5
+    note:     The squares 196/25, 121/25, 1, or (multiplied by 25) 196, 121, 25.
+IV.15  [Heath p. 175]  ok
+    table:    $(x+y)z = a$, $(y+z)x = b$, $(z+x)y = c$
+    system:   (x + y)*z = a; (y + z)*x = b; (z + x)*y = c
+    given:    a = 35, b = 27, c = 32
+    solution: x = 3, y = 4, z = 5
+IV.16  [Heath p. 176]  ok
+    table:    $s = r^2$, $x^2 + y = u^2$, $y^2 + z = v^2$, $z^2 + x = w^2$
+    system:   s = r^2; x^2 + y = u^2; y^2 + z = v^2; z^2 + x = w^2
+    solution: x = 36621/2704, y = 157300/2704, z = 317304/2704
+    roots: r = 55/4, u = 3233/208, v = 3077/52, w = 6105/52
+IV.17  [Heath p. 177]  ok
+    table:    signs changed
+    system:   s = r^2; x^2 - y = u^2; y^2 - z = v^2; z^2 - x = w^2
+    solution: x = 170989/10816, y = 640692/10816, z = 1270568/10816
+    roots: r = 111/8, u = 11489/832, v = 12113/208, w = 6105/52
+IV.18  [Heath p. 177]  ok
+    table:    $x^3 + y = u^3$, $y^2 + x = v^2$
+    system:   x^3 + y = u^3; y^2 + x = v^2
+    solution: x = 1/16, y = 262143/4096
+    roots: u = 4, v = 262145/4096
+IV.19  [Heath p. 178]  ok
+    table:    $x y + 1 = u^2$, $y z + 1 = v^2$, $z x + 1 = w^2$
+    system:   x*y + 1 = u^2; y*z + 1 = v^2; z*x + 1 = w^2
+    solution: x = t + 2, y = t, z = 4*t + 4
+    at t = 1:
+    roots: u = 2, v = 3, w = 5
+    at t = 2:
+    roots: u = 3, v = 5, w = 7
+    at t = 1/3:
+    roots: u = 4/3, v = 5/3, w = 11/3
+    at t = 7/5:
+    roots: u = 12/5, v = 19/5, w = 29/5
+    note:     The indeterminate solution (x + 2, x, 4x + 4), checked at sample values of x (here t).
+IV.20  [Heath p. 181]  ok
+    table:    six equations $x_i x_j + 1 = u_(i j)^2$
+    system:   x1*x2 + 1 = u12^2; x1*x3 + 1 = u13^2; x1*x4 + 1 = u14^2; x2*x3 + 1 = u23^2; x2*x4 + 1 = u24^2; x3*x4 + 1 = u34^2
+    solution: x1 = 1/16, x2 = 33/16, x3 = 68/16, x4 = 105/16
+    roots: u12 = 17/16, u13 = 9/8, u14 = 19/16, u23 = 25/8, u24 = 61/16, u34 = 43/8
+IV.21  [Heath p. 183]  ok
+    table:    $x z = y^2$, $y - x = a^2$, $z - y = b^2$, $z - x = c^2$
+    system:   x*z = y^2; y - x = a^2; z - y = b^2; z - x = c^2
+    solution: x = 81/7, y = 144/7, z = 256/7
+    roots: a = 3, b = 4, c = 5
+IV.22  [Heath p. 183]  ok
+    table:    $x y z + x = u^2$ etc.
+    system:   x*y*z + x = u^2; x*y*z + y = v^2; x*y*z + z = w^2
+    solution: x = 1, y = 34/6, z = 5/12
+    roots: u = 11/6, v = 17/6, w = 5/3
+    note:     The numbers 1, 34/6, (2 1/2)/6.
+IV.23  [Heath p. 184]  ok
+    table:    $x y z - x = u^2$ etc.
+    system:   x*y*z - x = u^2; x*y*z - y = v^2; x*y*z - z = w^2
+    solution: x = 17/8, y = 1, z = 25/8
+    roots: u = 17/8, v = 19/8, w = 15/8
+IV.24  [Heath p. 185]  ok
+    table:    $x + y = a$, $x y = c^3 - c$
+    system:   x + y = a; x*y = c^3 - c
+    given:    a = 6
+    solution: x = 26/27, y = 136/27, c = 17/9
+    note:     The side c = 3x - 1 = 17/9 of Diophantus' cube is part of the solution.
+IV.25  [Heath p. 186]  ok
+    table:    $s = 4$, $x y z = 8 (x - z)^3$
+    system:   s = 4; x*y*z = 8*(x - z)^3; z < y; y < x
+    solution: x = 40/23, y = 27/23, z = 25/23
+    note:     Diophantus' parts are 25/23, 27/23, 40/23; the sum of their differences is twice
+              (greatest - least), so the table's x is the greatest part and z the least.
+IV.26  [Heath p. 186]  ok
+    table:    $x(y + 1) = u^3$, $y(x + 1) = v^3$
+    system:   x*(y + 1) = u^3; y*(x + 1) = v^3
+    solution: x = 112/13, y = 27/169
+    roots: u = 28/13, v = 15/13
+IV.27  [Heath p. 187]  ok
+    table:    $x(y - 1) = u^3$, $y(x - 1) = v^3$
+    system:   x*(y - 1) = u^3; y*(x - 1) = v^3
+    solution: x = 125/13, y = 196/169
+    roots: u = 15/13, v = 28/13
+IV.28  [Heath p. 188]  ok
+    table:    $x y + x + y = u^3$, $x y - x - y = v^3$
+    system:   x*y + x + y = u^3; x*y - x - y = v^3
+    solution: x = 1728/512, y = 728/512
+    roots: u = 17/8, v = 1/8
+IV.28 (otherwise)  [Heath p. 188]  ok
+    table:    $x y + x + y = u^3$, $x y - x - y = v^3$
+    system:   x*y + x + y = u^3; x*y - x - y = v^3
+    solution: x = 16/7, y = 144/49
+    roots: u = 16/7, v = 8/7
+IV.29  [Heath p. 189]  ok
+    table:    $sum x_i^2 + sum x_i = a$
+    system:   x1^2 + x2^2 + x3^2 + x4^2 + x1 + x2 + x3 + x4 = a
+    given:    a = 12
+    solution: x1 = 11/10, x2 = 7/10, x3 = 19/10, x4 = 13/10
+    note:     The squares 121/100, 49/100, 361/100, 169/100, with sides x_i.
+IV.30  [Heath p. 189]  ok
+    table:    $sum x_i^2 - sum x_i = a$
+    system:   x1^2 + x2^2 + x3^2 + x4^2 - (x1 + x2 + x3 + x4) = a
+    given:    a = 4
+    solution: x1 = 11/10, x2 = 13/10, x3 = 21/10, x4 = 17/10
+    note:     The squares 121/100, 169/100, 441/100, 289/100, with sides x_i.
+IV.31  [Heath p. 189]  ok
+    table:    $x + y = 1$, $(x + a)(y + b) = u^2$
+    system:   x + y = 1; (x + a)*(y + b) = u^2
+    given:    a = 3, b = 5
+    solution: x = 6/25, y = 19/25
+    roots: u = 108/25
+IV.31 (otherwise)  [Heath p. 190]  ok
+    table:    $x + y = 1$, $(x + a)(y + b) = u^2$
+    system:   x + y = 1; (x + a)*(y + b) = u^2
+    given:    a = 3, b = 5
+    solution: x = 21/41, y = 20/41
+    roots: u = 180/41
+IV.32  [Heath p. 190]  ok
+    table:    $s = a$, $x y + z = u^2$, $x y - z = v^2$
+    system:   s = a; x*y + z = u^2; x*y - z = v^2
+    given:    a = 6
+    solution: x = 5/3, y = 5/3, z = 8/3
+    roots: u = 7/3, v = 1/3
+IV.33  [Heath p. 192]  ok
+    table:    $x + f y = m(y - f y)$, $y + f x = n(x - f x)$
+    system:   x + f*y = m*(y - f*y); y + f*x = n*(x - f*x)
+    given:    m = 3, n = 5
+    solution: x = 24, y = 36, f = 7/12
+    note:     First 8/7, second 12/7, the fraction 7/12; multiplied by 21: (24, 36).
+Lem. IV.34  [Heath p. 192]  ok
+    table:    $(x + 1)(y + 1) = a + 1$
+    system:   (x + 1)*(y + 1) = a + 1
+    given:    a = 8
+    solution: x = 5/4, y = 3
+Lem. IV.34 (indeterminate)  [Heath p. 192]  ok
+    table:    $(x + 1)(y + 1) = a + 1$
+    system:   (x + 1)*(y + 1) = a + 1
+    given:    a = 8
+    solution: x = 9/t - 1, y = t - 1
+    at t = 2:
+    at t = 3:
+    at t = 5/2:
+    note:     The second x - 1 and the first 9/x - 1, checked at sample values of x (here t).
+IV.34  [Heath p. 193]  ok
+    table:    $(x+1)(y+1) = a + 1$ etc.
+    system:   (x + 1)*(y + 1) = a + 1; (y + 1)*(z + 1) = b + 1; (z + 1)*(x + 1) = c + 1
+    given:    a = 8, b = 15, c = 24
+    solution: x = 33/12, y = 7/5, z = 68/12
+    note:     Product plus sum of first and second 8, of second and third 15, of third and first 24.
+Lem. IV.35  [Heath p. 193]  ok
+    table:    $(x - 1)(y - 1) = a + 1$
+    system:   (x - 1)*(y - 1) = a + 1
+    given:    a = 8
+    solution: x = 11/2, y = 3
+Lem. IV.35 (indeterminate)  [Heath p. 193]  ok
+    table:    $(x - 1)(y - 1) = a + 1$
+    system:   (x - 1)*(y - 1) = a + 1
+    given:    a = 8
+    solution: x = 1 + 9/t, y = t + 1
+    at t = 1:
+    at t = 3:
+    at t = 7/2:
+    note:     The second x + 1 and the first 1 + 9/x, checked at sample values of x (here t).
+IV.35  [Heath p. 194]  ok
+    table:    $x y - x - y$ etc. given
+    system:   x*y - x - y = a; y*z - y - z = b; z*x - z - x = c
+    given:    a = 8, b = 15, c = 24
+    solution: x = 57/12, y = 17/5, z = 92/12
+Lem. IV.36  [Heath p. 194]  ok
+    table:    $x y = m(x + y)$
+    system:   x*y = m*(x + y)
+    given:    m = 3
+    solution: x = 15/2, y = 5
+Lem. IV.36 (indeterminate)  [Heath p. 194]  ok
+    table:    $x y = m(x + y)$
+    system:   x*y = m*(x + y)
+    given:    m = 3
+    solution: x = 3*t/(t - 3), y = t
+    at t = 4:
+    at t = 5:
+    at t = 13/2:
+    note:     The numbers 3x/(x - 3), x, checked at sample values of x (here t).
+IV.36  [Heath p. 194]  ok
+    table:    linear in $1\/x, 1\/y, 1\/z$
+    system:   x*y = m*(x + y); y*z = n*(y + z); z*x = k*(z + x)
+    given:    m = 3, n = 4, k = 5
+    solution: x = 360/51, y = 120/23, z = 480/28
+IV.37  [Heath p. 196]  ok
+    table:    $x y = m s$, $y z = n s$, $z x = k s$
+    system:   x*y = m*s; y*z = n*s; z*x = k*s
+    given:    m = 3, n = 4, k = 5
+    solution: x = 705/60, y = 282/30, z = 470/30
+    note:     Heath writes the first number as (352 1/2)/30.
+IV.38  [Heath p. 196]  ok
+    table:    $s x = n(n+1)\/2$, $s y = m^2$, $s z = k^3$
+    system:   s*x = n*(n + 1)/2; s*y = m^2; s*z = k^3
+    solution: x = 153/81, y = 6400/81, z = 8/81, n = 17
+    roots: m = 80, k = 2
+    note:     The sum is 81; 153 is the triangular number with n = 17, 6400 = 80^2, 8 = 2^3.
+IV.39  [Heath p. 198]  ok
+    table:    $x - y = m(y - z)$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$
+    system:   x - y = m*(y - z); x + y = a^2; y + z = b^2; z + x = c^2
+    given:    m = 3
+    solution: x = 7338/484, y = 1878/484, z = 58/484
+    roots: a = 48/11, b = 2, c = 43/11
+    note:     Also written 11007/726, 2817/726, 87/726 (the same numbers).
+IV.40  [Heath p. 199]  ok
+    table:    $x^2 - y^2 = m(y - z)$, $x + y = a^2$, $y + z = b^2$, $z + x = c^2$
+    system:   x^2 - y^2 = m*(y - z); x + y = a^2; y + z = b^2; z + x = c^2
+    given:    m = 3
+    solution: x = 3069000/331776, y = 2633544/331776, z = 138681/331776
+    roots: a = 199/48, b = 185/64, c = 199/64
+V.1  [Heath p. 200]  ok
+    table:    $x = u^2 + a$, $y = v^2 + a$, $z = w^2 + a$, $x z = y^2$
+    system:   x = u^2 + a; y = v^2 + a; z = w^2 + a; x*z = y^2
+    link:     u^2 = x - a; v^2 = y - a; w^2 = z - a
+    given:    a = 12
+    solution: x = 169/4, y = 4693/208, z = 130321/10816
+    roots: u = 11/2, v = 13/4, w = 23/104
+    note:     Heath: 42 1/4, (2346 1/2)/104, 130321/10816.
+V.2  [Heath p. 201]  ok
+    table:    $(u^2 - a)(w^2 - a) = (v^2 - a)^2$
+    system:   (u^2 - a)*(w^2 - a) = (v^2 - a)^2
+    link:     u^2 = X + a; v^2 = Y + a; w^2 = Z + a
+    given:    a = 20
+    solution: X = 361/4, Y = 779/304, Z = 1681/23104
+    roots: u = 21/2, v = 19/4, w = 681/152
+    note:     Heath: 90 1/4, (389 1/2)/152, 1681/23104.
+V.3  [Heath p. 202]  ok
+    table:    $x + a = r^2$, ..., $x y + a = u^2$, ...
+    system:   x + a = r^2; y + a = s^2; z + a = t^2; x*y + a = u^2; y*z + a = v^2; z*x + a = w^2
+    given:    a = 5
+    solution: x = 2861/676, y = 7645/676, z = 20336/676
+    roots: r = 79/26, s = 105/26, t = 77/13, u = 4915/676, v = 3140/169, w = 1944/169
+V.4  [Heath p. 202]  ok
+    table:    the same with $-a$ ($a = 6$)
+    system:   x - a = r^2; y - a = s^2; z - a = t^2; x*y - a = u^2; y*z - a = v^2; z*x - a = w^2
+    given:    a = 6
+    solution: x = 4993/784, y = 6729/784, z = 22660/784
+    roots: r = 17/28, s = 45/28, t = 67/14, u = 5469/784, v = 6099/392, w = 5231/392
+V.5  [Heath p. 203]  ok
+    table:    $X = x^2$ etc.; $X Y + X + Y = sq$, $X Y + Z = sq$ (cyclic)
+    system:   X = x^2; Y = y^2; Z = z^2; X*Y + X + Y = q1^2; Y*Z + Y + Z = q2^2; Z*X + Z + X = q3^2; X*Y + Z = r1^2; Y*Z + X = r2^2; Z*X + Y = r3^2
+    solution: X = 25/9, Y = 64/9, Z = 196/9
+    roots: x = 5/3, y = 8/3, z = 14/3, q1 = 49/9, q2 = 122/9, q3 = 83/9, r1 = 58/9, r2 = 113/9, r3 = 74/9
+V.6  [Heath p. 203]  ok
+    table:    $X = x^2 + 2$ etc.
+    system:   X = x^2 + 2; Y = y^2 + 2; Z = z^2 + 2; X*Y - X - Y = q1^2; Y*Z - Y - Z = q2^2; Z*X - Z - X = q3^2; X*Y - Z = r1^2; Y*Z - X = r2^2; Z*X - Y = r3^2
+    link:     x^2 = X - 2; y^2 = Y - 2; z^2 = Z - 2
+    solution: X = 59/25, Y = 114/25, Z = 246/25
+    roots: x = 3/5, y = 8/5, z = 14/5, q1 = 49/25, q2 = 138/25, q3 = 83/25, r1 = 24/25, r2 = 163/25, r3 = 108/25
+Lem. I V.7  [Heath p. 203]  ok
+    table:    $x^2 + x y + y^2 = w^2$
+    system:   x^2 + x*y + y^2 = w^2
+    solution: x = 3, y = 5
+    roots: w = 7
+    note:     Diophantus finds (3/5, 1), or (3, 5).
+Lem. II V.7  [Heath p. 204]  ok
+    table:    $k_1^2 g(t_1) = k_2^2 g(t_2) = k_3^2 g(t_3)$
+    system:   k1^2*t1*(t1^2 - 1) = k2^2*t2*(t2^2 - 1); k2^2*t2*(t2^2 - 1) = k3^2*t3*(t3^2 - 1)
+    link:     p1^2 + b1^2 = h1^2; p2^2 + b2^2 = h2^2; p3^2 + b3^2 = h3^2
+    solution: p1 = 40, b1 = 42, h1 = 58, p2 = 24, b2 = 70, h2 = 74, p3 = 15, b3 = 112, h3 = 113
+    note:     The triangles (40, 42, 58), (24, 70, 74), (15, 112, 113), each of area 840; k and t as
+              in the table's convention for Book VI, so that the area is k^2 g(t).
+V.7  [Heath p. 205]  ok
+    table:    $x_i^2 + s = u_i^2$, $x_i^2 - s = v_i^2$
+    system:   x1^2 + s = u1^2; x2^2 + s = u2^2; x3^2 + s = u3^2; x1^2 - s = v1^2; x2^2 - s = v2^2; x3^2 - s = v3^2
+    solution: x1 = 406/96, x2 = 518/96, x3 = 791/96
+    roots: u1 = 287/48, u2 = 329/48, u3 = 889/96, v1 = 7/48, v2 = 161/48, v3 = 679/96
+Lem. V.8  [Heath p. 206]  ok
+    table:    $y z = a^2$, $z x = b^2$, $x y = c^2$
+    system:   y*z = a^2; z*x = b^2; x*y = c^2
+    given:    a = 2, b = 3, c = 4
+    solution: x = 6, y = 8/3, z = 3/2
+    note:     Given the squares 4, 9, 16, Diophantus finds 1 1/2, 2 2/3, 6.
+V.8  [Heath p. 206]  ok
+    table:    $P_i + s = u_i^2$, $P_i - s = v_i^2$
+    system:   P1 + s = u1^2; P2 + s = u2^2; P3 + s = u3^2; P1 - s = v1^2; P2 - s = v2^2; P3 - s = v3^2
+    solution: x = 781543/255380, y = 781543/109520, z = 781543/67280
+    roots: u1 = 99255961/9699920, u2 = 36732521/4849960, u3 = 32043263/4849960, v1 = 75809671/9699920, v2 = 17975489/4849960, v3 = 781543/4849960
+    note:     The numbers in Heath's bracket, after Tannery's corrections of the text's figures.
+V.9  [Heath p. 207]  ok
+    table:    $x + y = 1$, $x + a = u^2$, $y + a = v^2$
+    system:   x + y = 1; x + a = u^2; y + a = v^2
+    given:    a = 6
+    solution: x = 4843/10201, y = 5358/10201
+    roots: u = 257/101, v = 258/101
+V.10  [Heath p. 208]  ok
+    table:    $u^2 + v^2 = 1 + a + b$
+    system:   u^2 + v^2 = 1 + a + b
+    link:     x + y = 1; u^2 = x + a; v^2 = y + b
+    given:    a = 2, b = 6
+    solution: x = 1438/2809, y = 1371/2809
+    roots: u = 84/53, v = 135/53
+V.11  [Heath p. 209]  ok
+    table:    $u^2 + v^2 + w^2 = 3a + 1$
+    system:   u^2 + v^2 + w^2 = 3*a + 1
+    link:     u^2 > a; v^2 > a; w^2 > a
+    given:    a = 3
+    solution: u = 3 - 35*116/3555, v = 31*116/3555 + 4/5, w = 37*116/3555 + 3/5
+    note:     Diophantus gives the sides 3 - 35x, 31x + 4/5, 37x + 3/5 with x = 116/3555 and stops;
+              the parts of unity are u^2 - 3 etc.
+V.12 (Wertheim (Heath's note))  [Heath p. 210]  ok
+    table:    $u^2 + v^2 + w^2 = 1 + a + b + c$
+    system:   u^2 + v^2 + w^2 = 1 + a + b + c
+    link:     x + y + z = 1; u^2 = x + a; v^2 = y + b; w^2 = z + c
+    given:    a = 2, b = 3, c = 4
+    solution: x = 140447/707281, y = 502557/707281, z = 64277/707281
+    roots: u = 43/29, v = 1620/841, w = 1701/841
+    note:     Diophantus only outlines the method; the numbers are Wertheim's, from Heath's note.
+V.13 (Wertheim (Heath's note))  [Heath p. 211]  ok
+    table:    $u^2 + v^2 + w^2 = 2a$
+    system:   u^2 + v^2 + w^2 = 2*a
+    link:     x + y + z = a; u^2 = y + z; v^2 = z + x; w^2 = x + y
+    given:    a = 10
+    solution: x = 6, y = 2010/841, z = 1354/841
+    roots: u = 2, v = 80/29, w = 84/29
+    note:     Diophantus only outlines the method; the numbers are Wertheim's, from Heath's note.
+V.14 (Diophantus and Wertheim (Heath's note))  [Heath p. 212]  ok
+    table:    $sum u_i^2 = 3a$
+    system:   u1^2 + u2^2 + u3^2 + u4^2 = 3*a
+    link:     x1 + x2 + x3 + x4 = a; u1^2 = x2 + x3 + x4; u2^2 = x1 + x3 + x4; u3^2 = x1 + x2 + x4; u4^2 = x1 + x2 + x3
+    given:    a = 10
+    solution: x1 = 1, x2 = 6, x3 = 185754/121801, x4 = 179649/121801
+    roots: u1 = 3, u2 = 2, u3 = 1016/349, u4 = 1019/349
+    note:     Diophantus gives the parts 1 and 6 and outlines the division of 17 for the other two;
+              those are Wertheim's, from Heath's note.
+V.15  [Heath p. 213]  ok
+    table:    $u^3 + v^3 + w^3 = 3s^3 + s$
+    system:   u^3 + v^3 + w^3 = 3*s^3 + s
+    link:     s = 15/54; s^3 + x1 = u^3; s^3 + x2 = v^3; s^3 + x3 = w^3
+    solution: x1 = 1538/3375*(15/54)^3, x2 = 18577/3375*(15/54)^3, x3 = 7*(15/54)^3
+    roots: u = 17/54, v = 14/27, w = 5/9
+    note:     Diophantus: the sum x = 15/54 and the numbers (1538/3375) x^3, (18577/3375) x^3, 7
+              x^3.
+V.16 (Vieta's cubes (Heath's note))  [Heath p. 214]  ok
+    table:    $u^3 + v^3 + w^3 = 3s^3 - s$
+    system:   u^3 + v^3 + w^3 = 3*s^3 - s
+    link:     s = 2/3; s^3 - x1 = u^3; s^3 - x2 = v^3; s^3 - x3 = w^3
+    solution: x1 = 91/216*8/27, x2 = 4998267/6028568*8/27, x3 = 20338417/20346417*8/27
+    roots: u = 5/9, v = 101/273, w = 40/819
+    note:     Diophantus finds the sum x = 2/3 but does not compute the three cubes making 3/4;
+              Heath's note completes them by Vieta's rule: (5/6)^3 + (101/182)^3 + (20/273)^3.
+V.17  [Heath p. 215]  ok
+    table:    $u^3 + v^3 + w^3 = s - 3 s^3$
+    system:   u^3 + v^3 + w^3 = s - 3*s^3
+    link:     s = 5/17; x1 - s^3 = u^3; x2 - s^3 = v^3; x3 - s^3 = w^3
+    solution: x1 = 341/125*(5/17)^3, x2 = 854/125*(5/17)^3, x3 = 250/125*(5/17)^3
+    roots: u = 6/17, v = 9/17, w = 5/17
+    note:     Diophantus: the sum x = 5/17 and the numbers (341/125) x^3, (854/125) x^3, (250/125)
+              x^3.
+V.18  [Heath p. 215]  ok
+    table:    $s = m^2$, $u^2 + v^2 + w^2 = m^2 + 3 m^6$
+    system:   s = m^2; u^2 + v^2 + w^2 = m^2 + 3*m^6
+    link:     s^3 + x1 = u^2; s^3 + x2 = v^2; s^3 + x3 = w^2
+    solution: x1 = 3/729, x2 = 15/729, x3 = 63/729
+    roots: u = 2/27, v = 4/27, w = 8/27, m = 1/3
+V.19  [Heath p. 215]  ok
+    table:    $s = m^2$, $u^2 + v^2 + w^2 = 3m^6 - m^2$
+    system:   s = m^2; u^2 + v^2 + w^2 = 3*m^6 - m^2
+    solution: 
+    (no numerical solution in Heath)
+    note:     The text has a lacuna after the enunciation; the surviving solution (given sum 2)
+              belongs to a lost problem, Heath's V.19c, whose sum is not a square.
+V.20 (Wertheim (Heath's note))  [Heath p. 217]  ok
+    table:    $u^2 + v^2 + w^2 = a - 3a^3$
+    system:   u^2 + v^2 + w^2 = a - 3*a^3
+    link:     x1 + x2 + x3 = a; x1 - a^3 = u^2; x2 - a^3 = v^2; x3 - a^3 = w^2
+    given:    a = 1/4
+    solution: x1 = 250/1600, x2 = 89/1600, x3 = 61/1600
+    roots: u = 3/8, v = 1/5, w = 3/20
+    note:     Diophantus: divide 13/64 into three squares, "which is easy"; the numbers are
+              Wertheim's.
+V.21  [Heath p. 219]  ok
+    table:    $X^2 + 1 = sq$ etc., $X Y Z = sq$
+    system:   X^2 + 1 = r1^2; Y^2 + 1 = r2^2; Z^2 + 1 = r3^2; X*Y*Z = q^2
+    link:     x^2 = A; y^2 = B; z^2 = C; X = y*z; Y = z*x; Z = x*y
+    solution: A = 16/9, B = 100/9, C = 4/25
+    roots: x = 4/3, y = 10/3, z = 2/5, X = 4/3, Y = 8/15, Z = 40/9, r1 = 5/3, r2 = 17/15, r3 = 41/9, q = 16/9
+    note:     The squares (in Heath's bracket) 16/9, 100/9, 4/25; X = yz etc. for the squares x^2,
+              y^2, z^2, as in the proof of Lemma 3.3.
+V.22  [Heath p. 220]  ok
+    table:    $X^2 - 1 = sq$ etc.
+    system:   X^2 - 1 = r1^2; Y^2 - 1 = r2^2; Z^2 - 1 = r3^2; X*Y*Z = q^2
+    link:     x^2 = A; y^2 = B; z^2 = C; X = y*z; Y = z*x; Z = x*y
+    solution: A = 16/25*(65/48)^2, B = 576/625*(65/48)^2, C = 14400/28561*(65/48)^2
+    roots: x = 13/12, y = 13/10, z = 25/26, X = 5/4, Y = 25/24, Z = 169/120, r1 = 3/4, r2 = 7/24, r3 = 119/120, q = 65/48
+    note:     Diophantus: the squares (16/25) x^2, (576/625) x^2, (14400/28561) x^2 with x = 65/48;
+              X = yz etc. as in V.21.
+V.23  [Heath p. 221]  ok
+    table:    $1 - X^2 = sq$ etc.
+    system:   1 - X^2 = r1^2; 1 - Y^2 = r2^2; 1 - Z^2 = r3^2; X*Y*Z = q^2
+    link:     x^2 = A; y^2 = B; z^2 = C; X = y*z; Y = z*x; Z = x*y
+    solution: A = 25/16*(48/65)^2, B = 625/576*(48/65)^2, C = 28561/14400*(48/65)^2
+    roots: x = 12/13, y = 10/13, z = 26/25, X = 4/5, Y = 24/25, Z = 120/169, r1 = 3/5, r2 = 7/25, r3 = 119/169, q = 48/65
+    note:     Diophantus: the squares (25/16) x^2, (625/576) x^2, (28561/14400) x^2 with x = 48/65;
+              X = yz etc. as in V.21.
+V.24 (the squares of V.21)  [Heath p. 221]  ok
+    table:    $x^2 y^2 + 1 = sq$ etc.
+    system:   x^2*y^2 + 1 = r1^2; y^2*z^2 + 1 = r2^2; z^2*x^2 + 1 = r3^2
+    link:     x^2 = A; y^2 = B; z^2 = C
+    solution: A = 16/9, B = 100/9, C = 4/25
+    roots: x = 4/3, y = 10/3, z = 2/5, r1 = 41/9, r2 = 5/3, r3 = 17/15
+    note:     Diophantus reduces the problem to V.21 and gives no numbers; V.21's squares solve it.
+V.25 (the squares of V.22)  [Heath p. 222]  ok
+    table:    product of two minus 1
+    system:   x^2*y^2 - 1 = r1^2; y^2*z^2 - 1 = r2^2; z^2*x^2 - 1 = r3^2
+    link:     x^2 = A; y^2 = B; z^2 = C
+    solution: A = 16/25*(65/48)^2, B = 576/625*(65/48)^2, C = 14400/28561*(65/48)^2
+    roots: x = 13/12, y = 13/10, z = 25/26, r1 = 119/120, r2 = 3/4, r3 = 7/24
+    note:     Diophantus reduces the problem to V.22 and gives no numbers; V.22's squares solve it.
+V.26 (the squares of V.23)  [Heath p. 222]  ok
+    table:    1 minus product of two
+    system:   1 - x^2*y^2 = r1^2; 1 - y^2*z^2 = r2^2; 1 - z^2*x^2 = r3^2
+    link:     x^2 = A; y^2 = B; z^2 = C
+    solution: A = 25/16*(48/65)^2, B = 625/576*(48/65)^2, C = 28561/14400*(48/65)^2
+    roots: x = 12/13, y = 10/13, z = 26/25, r1 = 119/169, r2 = 3/5, r3 = 7/25
+    note:     Diophantus reduces the problem to V.23 and gives no numbers; V.23's squares solve it.
+V.27  [Heath p. 223]  ok
+    table:    $x^2 + y^2 + a = u^2$ etc.
+    system:   x^2 + y^2 + a = u^2; y^2 + z^2 + a = v^2; z^2 + x^2 + a = w^2
+    given:    a = 15
+    solution: x = 3, y = (3/2)/(5/6) - 4*(5/6), z = 2/(5/6) - 3*(5/6)
+    roots: u = 77/15, v = 25/6, w = 49/10
+    note:     The squares 9, (1 1/2 / x - 4x)^2, (2/x - 3x)^2 with x = 5/6, that is 9, 529/225,
+              1/100 (as in Heath's note).
+V.28  [Heath p. 223]  ok
+    table:    sum of two minus $a$ ($a = 13$)
+    system:   x^2 + y^2 - a = u^2; y^2 + z^2 - a = v^2; z^2 + x^2 - a = w^2
+    given:    a = 13
+    solution: x = 5, y = 3/2*2 - 2/2, z = 2*2 - (3/2)/2
+    roots: u = 4, v = 5/4, w = 19/4
+    note:     The squares 25, (1 1/2 x - 2/x)^2, (2x - 1 1/2 / x)^2 with x = 2, that is 25, 4,
+              169/16.
+V.29  [Heath p. 224]  ok
+    table:    $w^2 = x^4 + y^4 + z^4$
+    system:   w^2 = x^4 + y^4 + z^4
+    solution: x = 12/5, y = 3, z = 4
+    roots: w = 481/25
+    note:     The squares 144/25, 9, 16.
+V.30  [Heath p. 225]  ok
+    table:    $x + y = n$, $8 x + 5 y = m^2$, $m^2 + 60 = n^2$, inequalities
+    system:   x + y = n; 8*x + 5*y = m^2; m^2 + 60 = n^2; x > 0; y > 0
+    solution: x = 59/12, y = 79/12
+    roots: n = 23/2, m = 17/2
+    note:     59/12 measures at 8 drachmas and 79/12 at 5; the total n = 11 1/2, the price m^2 = 72
+              1/4.
+VI.1  [Heath p. 226]  ok
+    table:    $2k = c_1^3$, $k(t - 1)^2 = c_2^3$
+    system:   2*k = c1^3; k*(t - 1)^2 = c2^3
+    link:     p^2 + b^2 = h^2
+    solution: p = 40, b = 96, h = 104
+    roots: c1 = 4, c2 = 2
+    note:     The triangle (40, 96, 104): h - p = 64, h - b = 8.
+VI.2  [Heath p. 226]  ok
+    table:    $2 k t^2 = c_1^3$, $k(t + 1)^2 = c_2^3$
+    system:   2*k*t^2 = c1^3; k*(t + 1)^2 = c2^3
+    link:     p^2 + b^2 = h^2
+    solution: p = 135/64, b = 11/2, h = 377/64
+    roots: c1 = 2, c2 = 9/4
+    note:     The triangle (135/64, 5 1/2, 377/64), or, multiplied by 64, (135, 352, 377).
+VI.3  [Heath p. 227]  ok
+    table:    $p^2 + b^2 = h^2$, $p b + 2a = 2u^2$
+    system:   p*b + 2*a = 2*u^2
+    link:     p^2 + b^2 = h^2; u^2 = A + a
+    given:    a = 5
+    solution: p = 331151/31800, b = 48/53, h = 332401/31800
+    roots: u = 826/265
+    note:     The triangle in Heath's bracket; Diophantus stops at 'we have the solution'.
+VI.4  [Heath p. 228]  ok
+    table:    $A - a$ ($a = 6$)
+    system:   p*b - 2*a = 2*u^2
+    link:     p^2 + b^2 = h^2; u^2 = A - a
+    given:    a = 6
+    solution: p = 4015/504, b = 16/7, h = 4177/504
+    roots: u = 37/21
+    note:     The triangle in Heath's bracket; Diophantus: 'the solution is obvious'.
+VI.5  [Heath p. 228]  ok
+    table:    $a - A$ ($a = 10$)
+    system:   2*a - p*b = 2*u^2
+    link:     p^2 + b^2 = h^2; u^2 = a - A
+    given:    a = 10
+    solution: p = 40959999/825600, b = 2/129, h = 40960001/825600
+    roots: u = 10667/3440
+    note:     The triangle in Heath's bracket; Diophantus: 'the rest is obvious'.
+VI.6  [Heath p. 229]  ok
+    table:    $k^2 t(t^2 - 1) + k(t^2 - 1) = a$
+    system:   k^2*t*(t^2 - 1) + k*(t^2 - 1) = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 7
+    solution: p = 7/4, b = 6, h = 25/4
+    note:     The triangle (6, 7/4, 25/4); p is the perpendicular 7/4 that is added.
+VI.7  [Heath p. 229]  ok
+    table:    $A - p = a$
+    system:   A - p = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 7
+    solution: p = 7/3, b = 8, h = 25/3
+    note:     The triangle (7x, 24x, 25x) with x = 1/3.
+VI.8  [Heath p. 230]  ok
+    table:    $A + p + b = a$
+    system:   A + p + b = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 6
+    solution: p = 45/18, b = 28/18, h = 53/18
+    note:     The triangle (45x, 28x, 53x) with x = 1/18 (Heath's bracket).
+VI.9  [Heath p. 230]  ok
+    table:    $A - p - b = a$
+    system:   A - p - b = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 6
+    solution: p = 28*6/35, b = 45*6/35, h = 53*6/35
+    note:     The triangle (28x, 45x, 53x) with x = 6/35.
+VI.10  [Heath p. 231]  ok
+    table:    $A + h + p = a$ (or $+ b$)
+    system:   A + h + p = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 4
+    solution: p = 28*4/105, b = 45*4/105, h = 53*4/105
+    note:     The triangle (28x, 45x, 53x) with x = 4/105; p is the perpendicular 28x that is added.
+VI.11  [Heath p. 231]  ok
+    table:    $A - h - p = a$
+    system:   A - h - p = a
+    link:     p^2 + b^2 = h^2
+    given:    a = 4
+    solution: p = 28/6, b = 45/6, h = 53/6
+    note:     The triangle (28x, 45x, 53x) with x = 1/6; p is the perpendicular 28x.
+Lem. I VI.12  [Heath p. 232]  ok
+    table:    $b - p = sq$, $b = sq$, $A + p = sq$
+    system:   b - p = q1^2; b = q2^2; A + p = q3^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 3, b = 4, h = 5
+    roots: q1 = 1, q2 = 2, q3 = 3
+    note:     The triangle formed from 1, 2: (3, 4, 5), with b the greater perpendicular.
+Lem. II VI.12  [Heath p. 233]  ok
+    table:    $a x^2 + b = y^2$
+    system:   a*x^2 + b = y^2
+    link:     a + b = q^2
+    given:    a = 3, b = 6
+    solution: x = 5
+    roots: q = 3, y = 9
+    note:     Given 3, 6 (sum 9, a square), the square 25: 3*25 + 6 = 81.
+VI.12  [Heath p. 235]  ok
+    table:    $p b + 2p = 2u^2$, $p b + 2b = 2v^2$
+    system:   p*b + 2*p = 2*u^2; p*b + 2*b = 2*v^2
+    link:     p^2 + b^2 = h^2; u^2 = A + p; v^2 = A + b
+    solution: p = 12/19, b = 16/19, h = 20/19
+    roots: u = 18/19, v = 20/19
+VI.13  [Heath p. 236]  ok
+    table:    $A - p$, $A - b$
+    system:   A - p = u^2; A - b = v^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 12/5, b = 16/5, h = 4
+    roots: u = 6/5, v = 4/5
+VI.14  [Heath p. 238]  ok
+    table:    $A - h$, $A - p$
+    system:   A - h = u^2; A - p = v^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 8/3, b = 5, h = 17/3
+    roots: u = 1, v = 2
+    note:     The triangle (8x, 15x, 17x) with x = 1/3; p is the perpendicular 8x.
+Lem. VI.15  [Heath p. 238]  ok
+    table:    $a x^2 - b = y^2$
+    system:   a*x^2 - b = y^2
+    link:     a*5^2 - b = r^2; x > 5
+    given:    a = 3, b = 11
+    solution: x = 67
+    roots: r = 8, y = 116
+    note:     Given 3, 11 and the side 5 (3*25 - 11 = 64), the larger side 67: 3*4489 - 11 = 116^2.
+VI.15  [Heath p. 239]  ok
+    table:    $A + h$, $A + p$
+    system:   A + h = u^2; A + p = v^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 8/77, b = 15/77, h = 17/77
+    roots: u = 37/77, v = 26/77
+    note:     The triangle (8x, 15x, 17x) with x = 1/77; p is the perpendicular 8x.
+VI.16  [Heath p. 241]  ok
+    table:    rational angle bisector
+    system:   p^2 + e^2 = d^2
+    link:     p^2 + b^2 = h^2; e = b*p/(p + h)
+    solution: p = 28, b = 96, h = 100, d = 35
+    roots: e = 21
+    note:     The triangle (28, 96, 100) with bisector d = 35 of the angle between p and h; e = 21
+              is the segment of b next to the right angle.
+VI.17  [Heath p. 242]  ok
+    table:    $A + h = sq$, $P = c^3$
+    system:   A + h = u^2; P = c^3
+    link:     p^2 + b^2 = h^2
+    solution: p = 2, b = 621/50, h = 629/50
+    roots: u = 5, c = 3
+    note:     Area x = 621/50, perpendiculars 2 and x, hypotenuse 25 - x.
+VI.18  [Heath p. 242]  ok
+    table:    $A + h$ cube, $P$ square
+    system:   A + h = c^3; P = u^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 2, b = 24121185/628864, h = 24153953/628864
+    roots: c = 17/4, u = 71/8
+    note:     The triangle in Heath's bracket.
+VI.19  [Heath p. 243]  ok
+    table:    $A + p$ square, $P$ cube
+    system:   A + p = u^2; P = c^3
+    link:     p^2 + b^2 = h^2
+    solution: p = 8/5, b = 15/5, h = 17/5
+    roots: u = 2, c = 2
+VI.20  [Heath p. 243]  ok
+    table:    $A + p$ cube, $P$ square
+    system:   A + p = c^3; P = u^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 16/9, b = 63/9, h = 65/9
+    roots: c = 2, u = 4
+VI.21  [Heath p. 244]  ok
+    table:    $P$ square, $P + A$ cube
+    system:   P = u^2; P + A = c^3
+    link:     p^2 + b^2 = h^2
+    solution: p = 1024/217, b = 215055/47089, h = 309233/47089
+    roots: u = 864/217, c = 648/217
+    note:     The triangle in Heath's bracket (x = 512/217).
+VI.22  [Heath p. 245]  ok
+    table:    $P$ cube, $P + A$ square
+    system:   P = c^3; P + A = u^2
+    link:     p^2 + b^2 = h^2
+    solution: p = 448/25, b = 176/9, h = 5968/225
+    roots: c = 4, u = 232/15
+    note:     The triangle in Heath's bracket (Diophantus finds the area m = 39424/225).
+VI.23  [Heath p. 246]  ok
+    table:    $h^2 = u^2 + u$, $h^2\/p = c^3 + c$
+    system:   h^2 = u^2 + u; h^2/p = c^3 + c
+    link:     p^2 + b^2 = h^2
+    solution: p = 3/4, b = 9/16, h = 15/16, u = 9/16, c = 3/4
+    note:     The triangle in Heath's bracket (x = 3/4); u = x^2 and c = x.
+VI.24  [Heath p. 246]  ok
+    table:    $u^6 + (v^3 - v)^2 = (w^3 + w)^2$
+    system:   u^6 + (v^3 - v)^2 = (w^3 + w)^2
+    link:     p^2 + b^2 = h^2; p = u^3; b = v^3 - v; h = w^3 + w
+    solution: p = 8, b = 6, h = 10, v = 2, w = 2
+    roots: u = 2
+    note:     The triangle (6, 8, 10): 8 = 2^3, 6 = 2^3 - 2, 10 = 2^3 + 2.
+
+211 records for 200 of the 200 table rows; 0 failed.

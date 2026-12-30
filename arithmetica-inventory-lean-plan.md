@@ -3,13 +3,12 @@
 Suggestions for formalizing claims of `arithmetica-inventory.typ` in Lean 4 with Mathlib. Item
 numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the inventory.
 
-**Status (December 2026).** Tier 1, items 1–8, and Tier 2, items 10–16 (the finite computations
-of Computation 3.12, III.12 ≅ V.27, the explicit parametrizations of IV.7, IV.32, VI.3–5,
-VI.12–15 and X₂₄, all singularity certificates of Cert. A–G and J, and the arithmetic of V.6),
-are formalized in `lean/`. See `lean/README.md` for the
-map from article items to files and theorems. Item 9 needs a data file of Diophantus' solutions;
-Tier 3 is out of reach. The article has a *Formalization.* paragraph after each formalized item,
-and §11 gives the build command.
+**Status (December 2026).** Tier 1, items 1–9 (with the transcription check of the Book tables),
+and Tier 2, items 10–16 (the finite computations of Computation 3.12, III.12 ≅ V.27, the explicit
+parametrizations of IV.7, IV.32, VI.3–5, VI.12–15 and X₂₄, all singularity certificates of
+Cert. A–G and J, and the arithmetic of V.6), are formalized in `lean/`. See `lean/README.md` for
+the map from article items to files and theorems. Tier 3 is out of reach. The article has a
+*Formalization.* paragraph after each formalized item, and §11 gives the build command.
 
 ## What can be formalized
 
@@ -102,7 +101,11 @@ These are polynomial identities and explicit inverses. Each is a few hours to a 
 9. **Transcription check.** Diophantus' own numerical solutions (Heath) satisfy the systems as
    transcribed in the Book tables, checked by `norm_num` or `decide` over Q. This needs a data file
    with the solutions, but it is mechanical, and it tests the tables themselves, which every other
-   claim depends on.
+   claim depends on. *Done*: the data file `arithmetica-inventory-solutions.toml` (211 records, read
+   in the page images of Heath's translation), checked by `arithmetica-inventory-solutions.py`,
+   which also writes `lean/Arithmetica/Solutions.lean` (212 theorems, by `norm_num`). Every row of
+   the tables has a record; every answer that Heath gives satisfies its row's system, except that
+   the text of II.18 repeats the numbers of II.17.
 
 ## Tier 2: finite computations and more work
 
@@ -184,7 +187,7 @@ listed above, and cite these on paper:
    (II.32) as the pattern.
 2. Items 1, 2, 4: the twists and parametrizations, which cover the most problems per hour.
 3. Items 5–8.
-4. Item 9, once the solutions are in a data file.
+4. Item 9, once the solutions are in a data file (done).
 5. Items 10 and 11 (point counts and lattices): self-contained and independent of the geometry.
 6. Item 12 (torsion sections), then items 13 and 14, which need new computations first.
 7. Item 15 only if a full check of the certificates is wanted.

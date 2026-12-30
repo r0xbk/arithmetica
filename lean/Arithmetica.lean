@@ -18,4 +18,5 @@ import Arithmetica.X24
 import Arithmetica.Parametrizations
 import Arithmetica.X24Rat
 import Arithmetica.V6
+import Arithmetica.Solutions
 import Arithmetica.Cert.Models

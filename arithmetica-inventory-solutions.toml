@@ -1,0 +1,1719 @@
+# Diophantus' own numerical solutions, for the transcription check of the Book tables of
+# arithmetica-inventory.typ (plan item 9). Checked by arithmetica-inventory-solutions.py.
+#
+# The numbers are read in Heath's translation (T. L. Heath, Diophantus of Alexandria, 2nd ed.,
+# 1910; public domain), from the page images of the Internet Archive scan
+# diophantusofalex00heatiala; `heath` is the page. Each record has
+#   id        the row of the Book table (Heath's numbering);
+#   case      for a problem with several cases, which one; also where the numbers are not
+#             Diophantus' own (Wertheim's or Vieta's, from Heath's notes, or those of the
+#             problem he reduces to);
+#   given     Diophantus' given numbers, under the names of the table's parameters (a, b, m, ...);
+#   solution  his answer, as he states it (where he stops at "the rest is obvious" and Heath
+#             completes the computation in brackets, Heath's numbers, as the note says);
+#   define    derived quantities, evaluated in order (s = x + y + z, the k, t of a triangle, ...);
+#   link      equations from his answer to the table's unknowns, where they differ (he states the
+#             squares, the table has their sides);
+#   system    the table's system, written out in full ("etc." and "signs changed" expanded);
+#             square and cube roots u, v, ... are solved for by the checker and must be rational;
+#   sample    for a solution in terms of a parameter (an "indeterminate" solution), values of the
+#             parameter at which it is checked;
+#   numbers   false where Heath gives no numbers (the enunciation only);
+#   expect    "fail" where Diophantus' numbers do not satisfy the system, with the reason in note;
+#   note      anything else.
+# Expressions use + - * / ^, parentheses and integer literals, with * written out. A table too
+# long for one line is written as a [problem.solution] (or [problem.define]) sub-table at the
+# end of its record.
+
+# ---------------------------------------------------------------- Book I
+
+[[problem]]
+id = "I.1"
+heath = 131
+given = { a = "100", b = "40" }
+solution = { x = "70", y = "30" }
+system = ["x + y = a", "x - y = b"]
+
+[[problem]]
+id = "I.2"
+heath = 131
+given = { a = "60", m = "3" }
+solution = { x = "45", y = "15" }
+system = ["x + y = a", "x = m*y"]
+
+[[problem]]
+id = "I.3"
+heath = 132
+given = { a = "80", m = "3", b = "4" }
+solution = { x = "61", y = "19" }
+system = ["x + y = a", "x = m*y + b"]
+
+[[problem]]
+id = "I.4"
+heath = 132
+given = { m = "5", b = "20" }
+solution = { x = "25", y = "5" }
+system = ["x = m*y", "x - y = b"]
+
+[[problem]]
+id = "I.5"
+heath = 132
+given = { a = "100", m = "3", n = "5", b = "30" }
+solution = { x = "75", y = "25" }
+system = ["x + y = a", "x/m + y/n = b"]
+note = "Fractions 1/3 of the first and 1/5 of the second add to 30."
+
+[[problem]]
+id = "I.6"
+heath = 132
+given = { a = "100", m = "4", n = "6", b = "20" }
+solution = { x = "88", y = "12" }
+system = ["x + y = a", "x/m - y/n = b"]
+note = "1/4 of the first exceeds 1/6 of the second by 20."
+
+[[problem]]
+id = "I.7"
+heath = 133
+given = { a = "20", b = "100", m = "3" }
+solution = { x = "140" }
+system = ["x - a = m*(x - b)"]
+
+[[problem]]
+id = "I.8"
+heath = 133
+given = { a = "100", b = "20", m = "3" }
+solution = { x = "20" }
+system = ["x + a = m*(x + b)"]
+
+[[problem]]
+id = "I.9"
+heath = 133
+given = { a = "100", b = "20", m = "6" }
+solution = { x = "4" }
+system = ["a - x = m*(b - x)"]
+
+[[problem]]
+id = "I.10"
+heath = 133
+given = { a = "100", b = "20", m = "4" }
+solution = { x = "76" }
+system = ["b + x = m*(a - x)"]
+
+[[problem]]
+id = "I.11"
+heath = 133
+given = { a = "20", b = "100", m = "3" }
+solution = { x = "160" }
+system = ["x + a = m*(x - b)"]
+
+[[problem]]
+id = "I.12"
+heath = 134
+given = { a = "100", m = "2", n = "3" }
+solution = { x1 = "80", y1 = "20", x2 = "40", y2 = "60" }
+system = ["x1 + y1 = a", "x2 + y2 = a", "x1 = m*x2", "y2 = n*y1"]
+note = "The divisions (80, 20) and (60, 40)."
+
+[[problem]]
+id = "I.13"
+heath = 134
+given = { a = "100", m = "3", n = "2", k = "4" }
+solution = { x1 = "84", y1 = "16", x2 = "28", y2 = "72", x3 = "36", y3 = "64" }
+system = ["x1 + y1 = a", "x2 + y2 = a", "x3 + y3 = a", "x1 = m*x2", "y2 = n*x3", "y3 = k*y1"]
+note = "The divisions (84, 16), (72, 28), (64, 36)."
+
+[[problem]]
+id = "I.14"
+heath = 134
+given = { m = "3" }
+solution = { x = "4", y = "12" }
+system = ["x*y = m*(x + y)"]
+note = "One number (12) is assumed."
+
+[[problem]]
+id = "I.15"
+heath = 134
+given = { a = "30", b = "50", m = "2", n = "3" }
+solution = { x = "98", y = "94" }
+system = ["x + a = m*(y - a)", "y + b = n*(x - b)"]
+
+[[problem]]
+id = "I.16"
+heath = 135
+given = { a = "20", b = "30", c = "40" }
+solution = { x = "15", y = "5", z = "25" }
+system = ["x + y = a", "y + z = b", "z + x = c"]
+
+[[problem]]
+id = "I.17"
+heath = 135
+given = { a1 = "22", a2 = "24", a3 = "27", a4 = "20" }
+solution = { x1 = "9", x2 = "7", x3 = "4", x4 = "11" }
+define = { s = "x1 + x2 + x3 + x4" }
+system = ["s - x1 = a1", "s - x2 = a2", "s - x3 = a3", "s - x4 = a4"]
+
+[[problem]]
+id = "I.18"
+heath = 135
+given = { a = "20", b = "30", c = "40" }
+solution = { x = "30", y = "25", z = "35" }
+system = ["x + y - z = a", "y + z - x = b", "z + x - y = c"]
+
+[[problem]]
+id = "I.19"
+heath = 136
+given = { a1 = "30", a2 = "40", a3 = "50", a4 = "20" }
+solution = { x1 = "20", x2 = "15", x3 = "10", x4 = "25" }
+define = { s = "x1 + x2 + x3 + x4" }
+system = ["s - 2*x1 = a1", "s - 2*x2 = a2", "s - 2*x3 = a3", "s - 2*x4 = a4"]
+note = "Given excesses 20, 30, 40, 50 of the sums of three over the fourth."
+
+[[problem]]
+id = "I.20"
+heath = 137
+given = { a = "100", m = "3", n = "4" }
+solution = { x = "20", y = "55", z = "25" }
+define = { s = "x + y + z" }
+system = ["s = a", "x + y = m*z", "y + z = n*x"]
+
+[[problem]]
+id = "I.21"
+heath = 137
+given = { m = "3", n = "3", k = "3", c = "10" }
+solution = { x = "45", y = "75/2", z = "45/2" }
+system = ["x - y = z/m", "y - z = x/n", "z - y/k = c"]
+note = "Diophantus takes the three fractions equal, 1/3."
+
+[[problem]]
+id = "I.22"
+heath = 138
+given = { m = "3", n = "4", k = "5" }
+solution = { x = "6", y = "4", z = "5" }
+system = ["x - x/m + z/k = y - y/n + x/m", "y - y/n + x/m = z - z/k + y/n"]
+note = """The first gives 1/3 of itself to the second, the second 1/4 to the third, the third 1/5 to
+the first."""
+
+[[problem]]
+id = "I.23"
+heath = 139
+given = { m = "3", n = "4", k = "5", l = "6" }
+solution = { x1 = "150", x2 = "92", x3 = "120", x4 = "114" }
+system = ["x1 - x1/m + x4/l = x2 - x2/n + x1/m", "x2 - x2/n + x1/m = x3 - x3/k + x2/n",
+          "x3 - x3/k + x2/n = x4 - x4/l + x3/k"]
+note = """Fractions 1/3, 1/4, 1/5, 1/6. Diophantus finds 150/23, 4, 120/23, 114/23, and multiplies
+by 23."""
+
+[[problem]]
+id = "I.24"
+heath = 139
+given = { m = "3", n = "4", k = "5" }
+solution = { x = "13", y = "17", z = "19" }
+system = ["x + (y + z)/m = y + (z + x)/n", "y + (z + x)/n = z + (x + y)/k"]
+note = "After multiplying by the common denominator."
+
+[[problem]]
+id = "I.25"
+heath = 140
+given = { m = "3", n = "4", k = "5", l = "6" }
+solution = { x1 = "47", x2 = "77", x3 = "92", x4 = "101" }
+define = { s = "x1 + x2 + x3 + x4" }
+system = ["x1 + (s - x1)/m = x2 + (s - x2)/n", "x2 + (s - x2)/n = x3 + (s - x3)/k",
+          "x3 + (s - x3)/k = x4 + (s - x4)/l"]
+note = "After multiplying by the common denominator."
+
+[[problem]]
+id = "I.26"
+heath = 140
+given = { a = "200", b = "5" }
+solution = { x = "8" }
+system = ["a*x = (b*x)^2"]
+
+[[problem]]
+id = "I.27"
+heath = 140
+given = { a = "20", b = "96" }
+solution = { x = "12", y = "8" }
+system = ["x + y = a", "x*y = b", "d^2 = a^2/4 - b", "x = a/2 + d", "y = a/2 - d"]
+
+[[problem]]
+id = "I.28"
+heath = 141
+given = { a = "20", b = "208" }
+solution = { x = "12", y = "8" }
+system = ["x + y = a", "x^2 + y^2 = b", "d^2 = (2*b - a^2)/4", "x = a/2 + d", "y = a/2 - d"]
+
+[[problem]]
+id = "I.29"
+heath = 141
+given = { a = "20", b = "80" }
+solution = { x = "12", y = "8" }
+system = ["x + y = a", "x^2 - y^2 = b"]
+
+[[problem]]
+id = "I.30"
+heath = 141
+given = { a = "4", b = "96" }
+solution = { x = "12", y = "8" }
+system = ["x - y = a", "x*y = b", "d^2 = b + a^2/4", "x = d + a/2", "y = d - a/2"]
+
+[[problem]]
+id = "I.31"
+heath = 141
+given = { m = "3", n = "5" }
+solution = { x = "6", y = "2" }
+system = ["x = m*y", "x^2 + y^2 = n*(x + y)"]
+
+[[problem]]
+id = "I.32"
+heath = 141
+given = { m = "3", n = "10" }
+solution = { x = "6", y = "2" }
+system = ["x = m*y", "x^2 + y^2 = n*(x - y)"]
+
+[[problem]]
+id = "I.33"
+heath = 142
+given = { m = "3", n = "6" }
+solution = { x = "9", y = "3" }
+system = ["x = m*y", "x^2 - y^2 = n*(x + y)"]
+
+[[problem]]
+id = "I.34"
+heath = 142
+given = { m = "3", n = "12" }
+solution = { x = "9", y = "3" }
+system = ["x = m*y", "x^2 - y^2 = n*(x - y)"]
+
+[[problem]]
+id = "Cor. I.34"
+heath = 142
+numbers = false
+system = ["x = m*y", "x*y = n*(x + y)"]
+note = "Stated without a solution ('similarly by the same method')."
+
+[[problem]]
+id = "I.35"
+heath = 142
+given = { m = "3", n = "6" }
+solution = { x = "54", y = "18" }
+system = ["x = m*y", "y^2 = n*x"]
+
+[[problem]]
+id = "I.36"
+heath = 142
+given = { m = "3", n = "6" }
+solution = { x = "18", y = "6" }
+system = ["x = m*y", "y^2 = n*y"]
+
+[[problem]]
+id = "I.37"
+heath = 142
+given = { m = "3", n = "2" }
+solution = { x = "24", y = "8" }
+system = ["x = m*y", "y^2 = n*(x + y)"]
+
+[[problem]]
+id = "I.38"
+heath = 142
+given = { m = "3", n = "6" }
+solution = { x = "36", y = "12" }
+system = ["x = m*y", "y^2 = n*(x - y)"]
+
+[[problem]]
+id = "Cor. I.38"
+heath = 143
+numbers = false
+system = ["x = m*y", "x^2 = n*y"]
+note = "Stated without a solution ('similarly can be found')."
+
+[[problem]]
+id = "I.39"
+case = "8x the middle term"
+heath = 143
+given = { a = "3", b = "5" }
+solution = { x = "15/4" }
+system = ["2*(a + b)*x = a*(b + x) + b*(a + x)"]
+
+[[problem]]
+id = "I.39"
+case = "3x + 15 the middle term"
+heath = 143
+given = { a = "3", b = "5" }
+solution = { x = "15/7" }
+system = ["2*a*(b + x) = (a + b)*x + b*(a + x)"]
+
+[[problem]]
+id = "I.39"
+case = "5x + 15 the middle term"
+heath = 143
+given = { a = "3", b = "5" }
+solution = { x = "15" }
+system = ["2*b*(a + x) = a*(b + x) + (a + b)*x"]
+
+# ---------------------------------------------------------------- Book II
+
+[[problem]]
+id = "II.1"
+heath = 143
+numbers = false
+system = ["x^2 + y^2 = m*(x + y)"]
+note = "Heath gives the enunciation only (II.1-5 repeat problems of Book I)."
+
+[[problem]]
+id = "II.2"
+heath = 143
+numbers = false
+system = ["x^2 - y^2 = m*(x - y)"]
+note = "Heath gives the enunciation only."
+
+[[problem]]
+id = "II.3"
+heath = 144
+numbers = false
+system = ["x*y = m*(x + y)"]
+note = "Heath gives the enunciation only."
+
+[[problem]]
+id = "II.4"
+heath = 144
+numbers = false
+system = ["x^2 + y^2 = m*(x - y)"]
+note = "Heath gives the enunciation only."
+
+[[problem]]
+id = "II.5"
+heath = 144
+numbers = false
+system = ["x^2 - y^2 = m*(x + y)"]
+note = "Heath gives the enunciation only."
+
+[[problem]]
+id = "II.6"
+heath = 144
+given = { a = "2", b = "20" }
+solution = { x = "13/2", y = "9/2" }
+system = ["x - y = a", "x^2 - y^2 = a + b"]
+
+[[problem]]
+id = "II.7"
+heath = 144
+given = { m = "3", b = "10" }
+solution = { x = "5", y = "3" }
+system = ["x^2 - y^2 = m*(x - y) + b"]
+note = "The difference 2 is assumed."
+
+[[problem]]
+id = "II.8"
+heath = 145
+given = { a = "4" }
+solution = { X = "256/25", Y = "144/25" }
+link = ["x^2 = X", "y^2 = Y"]
+system = ["x^2 + y^2 = a^2"]
+note = "The given square is 16; Diophantus states the two squares."
+
+[[problem]]
+id = "II.9"
+heath = 146
+given = { a = "2", b = "3" }
+solution = { X = "324/25", Y = "1/25" }
+link = ["x^2 = X", "y^2 = Y"]
+system = ["x^2 + y^2 = a^2 + b^2"]
+note = "The given number is 13 = 4 + 9."
+
+[[problem]]
+id = "II.10"
+heath = 146
+given = { a = "60" }
+solution = { X = "529/4", Y = "289/4" }
+link = ["x^2 = X", "y^2 = Y"]
+system = ["x^2 - y^2 = a"]
+note = "The squares 132 1/4, 72 1/4."
+
+[[problem]]
+id = "II.11"
+heath = 147
+given = { a = "2", b = "3" }
+solution = { x = "97/64" }
+system = ["x + a = u^2", "x + b = v^2"]
+note = "Both methods (the double-equation, and avoiding it) give 97/64."
+
+[[problem]]
+id = "II.12"
+heath = 147
+given = { a = "9", b = "21" }
+solution = { x = "35/4" }
+system = ["a - x = u^2", "b - x = v^2"]
+
+[[problem]]
+id = "II.13"
+heath = 148
+given = { a = "6", b = "7" }
+solution = { x = "121/16" }
+system = ["x - a = u^2", "x - b = v^2"]
+
+[[problem]]
+id = "II.14"
+heath = 149
+given = { a = "20" }
+solution = { x = "68/10", y = "132/10", Z = "49/100" }
+link = ["z^2 = Z"]
+system = ["x + y = a", "z^2 + x = u^2", "z^2 + y = v^2"]
+note = "The parts 68/10, 132/10 and the square 49/100."
+
+[[problem]]
+id = "II.15"
+heath = 150
+given = { a = "20" }
+solution = { x = "76/6", y = "44/6", Z = "625/36" }
+link = ["z^2 = Z"]
+system = ["x + y = a", "z^2 - x = u^2", "z^2 - y = v^2"]
+
+[[problem]]
+id = "II.16"
+heath = 150
+given = { a = "3", m = "3" }
+solution = { x = "3240", y = "1080" }
+system = ["x = m*y", "x + a^2 = u^2", "y + a^2 = v^2"]
+note = "The given square is 9."
+
+[[problem]]
+id = "II.17"
+heath = 150
+solution = { x = "90/7", y = "108/7", z = "105/7" }
+define = { gx = "x/5 + 6", gy = "y/6 + 7", gz = "z/7 + 8" }
+system = ["x - gx + gz = y - gy + gx", "y - gy + gx = z - gz + gy"]
+note = """The first gives 1/5 of itself + 6 to the second, the second 1/6 of itself + 7 to the
+third, the third 1/7 of itself + 8 to the first; gx, gy, gz are the amounts given."""
+
+[[problem]]
+id = "II.18"
+heath = 151
+given = { a = "80" }
+solution = { x = "170/19", y = "228/19", z = "217/19" }
+define = { gx = "x/5 + 6", gy = "y/6 + 7", gz = "z/7 + 8", s = "x + y + z" }
+system = ["x - gx + gz = y - gy + gx", "y - gy + gx = z - gz + gy", "s = a"]
+expect = "fail"
+note = """The text has no solution of II.18: the numbers that follow solve II.17 again (the first
+two assumed 5x and 12), so they satisfy the two equations of II.17 but do not add up to 80."""
+
+[[problem]]
+id = "II.19"
+heath = 151
+given = { m = "3" }
+solution = { X = "121/4", Y = "49/4", Z = "25/4" }
+link = ["x^2 = X", "y^2 = Y", "z^2 = Z"]
+system = ["x^2 - y^2 = m*(y^2 - z^2)"]
+note = "The squares 30 1/4, 12 1/4, 6 1/4."
+
+[[problem]]
+id = "II.20"
+heath = 152
+solution = { x = "3/13", y = "19/13" }
+system = ["x^2 + y = u^2", "y^2 + x = v^2"]
+
+[[problem]]
+id = "II.21"
+heath = 152
+solution = { x = "8/5", y = "11/5" }
+system = ["x^2 - y = u^2", "y^2 - x = v^2"]
+
+[[problem]]
+id = "II.22"
+heath = 152
+solution = { x = "1/4", y = "5/4" }
+system = ["x^2 + x + y = u^2", "y^2 + x + y = v^2"]
+note = "Diophantus has 2/8, 10/8."
+
+[[problem]]
+id = "II.23"
+heath = 152
+solution = { x = "5/2", y = "7/2" }
+system = ["x^2 - x - y = u^2", "y^2 - x - y = v^2"]
+
+[[problem]]
+id = "II.24"
+heath = 153
+solution = { x = "3/121", y = "8/121" }
+system = ["(x + y)^2 + x = u^2", "(x + y)^2 + y = v^2"]
+
+[[problem]]
+id = "II.25"
+heath = 153
+solution = { x = "192/361", y = "112/361" }
+system = ["(x + y)^2 - x = u^2", "(x + y)^2 - y = v^2"]
+
+[[problem]]
+id = "II.26"
+heath = 153
+given = { a = "6" }
+solution = { x = "37/27", y = "121/27" }
+system = ["x*y + x = u^2", "x*y + y = v^2", "u + v = a"]
+
+[[problem]]
+id = "II.27"
+heath = 153
+given = { a = "5" }
+solution = { x = "121/17", y = "26/17" }
+system = ["x*y - x = u^2", "x*y - y = v^2", "u + v = a"]
+note = "Diophantus' numbers are 4x + 1 = 121/17 and x = 26/17."
+
+[[problem]]
+id = "II.28"
+heath = 154
+solution = { X = "9/16", Y = "49/576" }
+link = ["x^2 = X", "y^2 = Y"]
+system = ["x^2*y^2 + x^2 = u^2", "x^2*y^2 + y^2 = v^2", "y^2 + 1 = w^2", "x^2 + 1 = r^2"]
+note = "The two square numbers x^2, y^2."
+
+[[problem]]
+id = "II.29"
+heath = 154
+solution = { X = "289/64", Y = "100/64" }
+link = ["x^2 = X", "y^2 = Y"]
+system = ["x^2*y^2 - x^2 = u^2", "x^2*y^2 - y^2 = v^2", "y^2 - 1 = w^2", "x^2 - 1 = r^2"]
+
+[[problem]]
+id = "II.30"
+heath = 154
+solution = { x = "7/6", y = "91/6" }
+system = ["x*y + x + y = u^2", "x*y - x - y = v^2"]
+
+[[problem]]
+id = "II.31"
+heath = 155
+solution = { x = "6/4", y = "30/4" }
+system = ["x + y = w^2", "x*y + x + y = u^2", "x*y - x - y = v^2"]
+
+[[problem]]
+id = "II.32"
+heath = 155
+solution = { x = "7/57", y = "71/57", z = "199/57" }
+system = ["x^2 + y = u^2", "y^2 + z = v^2", "z^2 + x = w^2"]
+
+[[problem]]
+id = "II.33"
+heath = 155
+solution = { x = "16/9", y = "23/9", z = "37/9" }
+system = ["x^2 - y = u^2", "y^2 - z = v^2", "z^2 - x = w^2"]
+
+[[problem]]
+id = "II.34"
+heath = 155
+solution = { x = "11/3", y = "4/3", z = "1/3" }
+define = { s = "x + y + z" }
+system = ["x^2 + s = u^2", "y^2 + s = v^2", "z^2 + s = w^2"]
+note = "Diophantus says x = 2/3 and 22/6, 8/6, 2/6."
+
+[[problem]]
+id = "II.35"
+heath = 156
+solution = { x = "91/12", y = "28/6", z = "49/12" }
+define = { s = "x + y + z" }
+system = ["x^2 - s = u^2", "y^2 - s = v^2", "z^2 - s = w^2"]
+note = "The numbers (45 1/2)/6, 28/6, (24 1/2)/6."
+
+# ---------------------------------------------------------------- Book III
+
+[[problem]]
+id = "III.1"
+heath = 156
+solution = { x = "17/25", y = "34/25", z = "34/125" }
+define = { s = "x + y + z" }
+system = ["s - x^2 = u^2", "s - y^2 = v^2", "s - z^2 = w^2"]
+note = "Diophantus writes 85/125, 170/125, 34/125."
+
+[[problem]]
+id = "III.2"
+heath = 156
+solution = { x = "3/676", y = "8/676", z = "15/676" }
+define = { s = "x + y + z" }
+system = ["s^2 + x = u^2", "s^2 + y = v^2", "s^2 + z = w^2"]
+
+[[problem]]
+id = "III.3"
+heath = 156
+solution = { x = "28/289", y = "48/289", z = "60/289" }
+define = { s = "x + y + z" }
+system = ["s^2 - x = u^2", "s^2 - y = v^2", "s^2 - z = w^2"]
+
+[[problem]]
+id = "III.4"
+heath = 157
+solution = { x = "2/289", y = "5/289", z = "10/289" }
+define = { s = "x + y + z" }
+system = ["x - s^2 = u^2", "y - s^2 = v^2", "z - s^2 = w^2"]
+
+[[problem]]
+id = "III.5"
+heath = 157
+solution = { x = "17/2", y = "65/2", z = "40" }
+define = { s = "x + y + z" }
+system = ["s = d^2", "s - 2*x = u^2", "s - 2*y = v^2", "s - 2*z = w^2"]
+note = "The numbers 8 1/2, 32 1/2, 40."
+
+[[problem]]
+id = "III.5"
+case = "otherwise"
+heath = 157
+solution = { x = "20", y = "13/2", z = "45/2" }
+define = { s = "x + y + z" }
+system = ["s = d^2", "s - 2*x = u^2", "s - 2*y = v^2", "s - 2*z = w^2"]
+note = "The alternative solution: 20, 6 1/2, 22 1/2."
+
+[[problem]]
+id = "III.6"
+heath = 158
+solution = { x = "80", y = "320", z = "41" }
+define = { s = "x + y + z" }
+system = ["x + y = a^2", "y + z = b^2", "z + x = c^2", "s = d^2"]
+
+[[problem]]
+id = "III.6"
+case = "alternative"
+heath = 158
+solution = { x = "840/36", y = "385/36", z = "456/36" }
+define = { s = "x + y + z" }
+system = ["x + y = a^2", "y + z = b^2", "z + x = c^2", "s = d^2"]
+note = "The interpolated alternative solution, 140/6 = 840/36, 385/36, 456/36."
+
+[[problem]]
+id = "III.7"
+heath = 158
+solution = { x = "241/2", y = "1681/2", z = "3121/2" }
+system = ["x + z = 2*y", "x + y = a^2", "y + z = b^2", "z + x = c^2"]
+note = "The numbers 120 1/2, 840 1/2, 1560 1/2; the sums of pairs are 961, 1681, 2401."
+
+[[problem]]
+id = "III.8"
+heath = 158
+given = { a = "3" }
+solution = { x = "33", y = "189", z = "64" }
+define = { s = "x + y + z" }
+system = ["x + y + a = u1^2", "y + z + a = u2^2", "z + x + a = u3^2", "s + a = u4^2"]
+
+[[problem]]
+id = "III.9"
+heath = 159
+given = { a = "3" }
+solution = { x = "23", y = "80", z = "44" }
+define = { s = "x + y + z" }
+system = ["x + y - a = u1^2", "y + z - a = u2^2", "z + x - a = u3^2", "s - a = u4^2"]
+
+[[problem]]
+id = "III.10"
+heath = 160
+given = { a = "12" }
+solution = { x = "2", y = "2", z = "1/8" }
+system = ["x*y + a = u^2", "y*z + a = v^2", "z*x + a = w^2"]
+
+[[problem]]
+id = "III.11"
+heath = 160
+given = { a = "10" }
+solution = { x = "4961/308", y = "77/41", z = "2009/308" }
+system = ["x*y - a = u^2", "y*z - a = v^2", "z*x - a = w^2"]
+note = "The numbers (1240 1/4)/77, 77/41, (502 1/4)/77."
+
+[[problem]]
+id = "III.12"
+heath = 161
+solution = { x = "1", y = "7", z = "9" }
+system = ["x*y + z = u^2", "y*z + x = v^2", "z*x + y = w^2"]
+
+[[problem]]
+id = "III.13"
+heath = 161
+solution = { x = "25/20", y = "105/20", z = "100/20" }
+system = ["x*y - z = u^2", "y*z - x = v^2", "z*x - y = w^2"]
+
+[[problem]]
+id = "III.14"
+heath = 162
+solution = { x = "9", y = "328", z = "73" }
+system = ["x*y + z^2 = u^2", "y*z + x^2 = v^2", "z*x + y^2 = w^2"]
+note = "Omitting the common denominator 73 (the system is homogeneous)."
+
+[[problem]]
+id = "III.15"
+heath = 162
+solution = { x = "4", y = "9", z = "28" }
+system = ["(x + 1)*(y + 1) - 1 = u^2", "(y + 1)*(z + 1) - 1 = v^2", "(z + 1)*(x + 1) - 1 = w^2"]
+
+[[problem]]
+id = "III.15"
+case = "otherwise"
+heath = 164
+solution = { x = "3/10", y = "42/10", z = "7/10" }
+system = ["(x + 1)*(y + 1) - 1 = u^2", "(y + 1)*(z + 1) - 1 = v^2", "(z + 1)*(x + 1) - 1 = w^2"]
+
+[[problem]]
+id = "III.16"
+heath = 165
+solution = { x = "13/8", y = "28/8", z = "24/8" }
+system = ["(x - 1)*(y - 1) - 1 = u^2", "(y - 1)*(z - 1) - 1 = v^2", "(z - 1)*(x - 1) - 1 = w^2"]
+
+[[problem]]
+id = "III.17"
+heath = 165
+solution = { x = "65/224", y = "36/224" }
+system = ["x*y + x + y = u^2", "x*y + x = v^2", "x*y + y = w^2"]
+
+[[problem]]
+id = "III.18"
+heath = 166
+solution = { x = "9/4", y = "5" }
+system = ["x*y - x - y = u^2", "x*y - x = v^2", "x*y - y = w^2"]
+note = "The numbers 2 1/4, 5."
+
+[[problem]]
+id = "III.19"
+heath = 167
+define = { s = "x1 + x2 + x3 + x4" }
+system = ["s^2 + x1 = u1^2", "s^2 - x1 = v1^2", "s^2 + x2 = u2^2", "s^2 - x2 = v2^2",
+          "s^2 + x3 = u3^2", "s^2 - x3 = v3^2", "s^2 + x4 = u4^2", "s^2 - x4 = v4^2"]
+[problem.solution]
+x1 = "17136600/163021824"
+x2 = "12675000/163021824"
+x3 = "15615600/163021824"
+x4 = "8517600/163021824"
+
+[[problem]]
+id = "III.20"
+heath = 167
+given = { a = "10" }
+solution = { x = "4", y = "6", Z = "25/4" }
+link = ["z^2 = Z"]
+system = ["x + y = a", "z^2 - x = u^2", "z^2 - y = v^2"]
+note = "Repeats II.15: the parts (4, 6) and the square 6 1/4."
+
+[[problem]]
+id = "III.21"
+heath = 168
+given = { a = "20" }
+solution = { x = "6", y = "14", Z = "25/4" }
+link = ["z^2 = Z"]
+system = ["x + y = a", "z^2 + x = u^2", "z^2 + y = v^2"]
+note = "Repeats II.14: the parts (6, 14) and the square 6 1/4."
+
+# ---------------------------------------------------------------- Book IV
+
+[[problem]]
+id = "IV.1"
+heath = 168
+given = { a = "370", b = "10" }
+solution = { x = "7", y = "3" }
+system = ["x^3 + y^3 = a", "x + y = b"]
+note = "The cubes 343, 27 with sides 7, 3."
+
+[[problem]]
+id = "IV.2"
+heath = 168
+given = { a = "6", b = "504" }
+solution = { x = "8", y = "2" }
+system = ["x - y = a", "x^3 - y^3 = b"]
+
+[[problem]]
+id = "IV.3"
+heath = 168
+solution = { m = "32", u = "1/4" }
+system = ["m*u = c^3", "m*u^2 = c"]
+note = "The number 32, the square 1/16 with side 1/4."
+
+[[problem]]
+id = "IV.4"
+heath = 169
+solution = { u = "1/3", m = "1/3" }
+system = ["u^2 + m = (u + m)^2"]
+note = "The square 1/9 with side 1/3, and the number 1/3."
+
+[[problem]]
+id = "IV.5"
+heath = 169
+solution = { u = "3/5", m = "21/25" }
+system = ["u + m = (u^2 + m)^2"]
+note = "The square 9/25 with side 3/5, and the number 21/25."
+
+[[problem]]
+id = "IV.6"
+heath = 169
+solution = { X3 = "4096/343", Y = "2304/49", M = "4096/49" }
+link = ["x^3 = X3", "y^2 = Y", "m^2 = M"]
+system = ["x^3 + m^2 = c^3", "y^2 + m^2 = d^2"]
+note = "The cube 4096/343, the square 2304/49, the added square 4096/49."
+
+[[problem]]
+id = "IV.7"
+heath = 170
+solution = { X3 = "125", Y = "25", M = "100" }
+link = ["x^3 = X3", "y^2 = Y", "m^2 = M"]
+system = ["x^3 + m^2 = d^2", "y^2 + m^2 = c^3"]
+note = "The cube 125, the square 25, the added square 100."
+
+[[problem]]
+id = "IV.7"
+case = "otherwise"
+heath = 170
+solution = { X3 = "8000", Y = "1600", M = "6400" }
+link = ["x^3 = X3", "y^2 = Y", "m^2 = M"]
+system = ["x^3 + m^2 = d^2", "y^2 + m^2 = c^3"]
+
+[[problem]]
+id = "IV.8"
+heath = 171
+solution = { x = "7/13", m = "1/13" }
+system = ["x^3 + m = (x + m)^3"]
+note = "The cube 343/2197 with side 7/13, the added number 1/13."
+
+[[problem]]
+id = "IV.9"
+heath = 172
+solution = { x = "5/7", m = "267/343" }
+system = ["x^3 + m = c", "x + m = c^3"]
+note = "The cube 125/343 with side 5/7, the added number 267/343."
+
+[[problem]]
+id = "IV.10"
+heath = 172
+solution = { x = "5/7", y = "8/7" }
+system = ["x^3 + y^3 = x + y"]
+note = "The cubes 125/343, 512/343."
+
+[[problem]]
+id = "IV.11"
+heath = 173
+solution = { x = "8/13", y = "7/13" }
+system = ["x^3 - y^3 = x - y"]
+
+[[problem]]
+id = "IV.12"
+heath = 174
+solution = { x = "8/13", y = "7/13" }
+system = ["x^3 + y = y^3 + x"]
+
+[[problem]]
+id = "IV.13"
+heath = 174
+solution = { x = "5624", y = "3024" }
+system = ["x + 1 = u^2", "y + 1 = v^2", "x + y + 1 = w^2", "x - y + 1 = r^2"]
+
+[[problem]]
+id = "IV.14"
+heath = 175
+solution = { X = "196", Y = "121", Z = "25" }
+link = ["x^2 = X", "y^2 = Y", "z^2 = Z"]
+system = ["x^2 + y^2 + z^2 = 2*(x^2 - z^2)"]
+note = "The squares 196/25, 121/25, 1, or (multiplied by 25) 196, 121, 25."
+
+[[problem]]
+id = "IV.15"
+heath = 175
+given = { a = "35", b = "27", c = "32" }
+solution = { x = "3", y = "4", z = "5" }
+system = ["(x + y)*z = a", "(y + z)*x = b", "(z + x)*y = c"]
+
+[[problem]]
+id = "IV.16"
+heath = 176
+solution = { x = "36621/2704", y = "157300/2704", z = "317304/2704" }
+define = { s = "x + y + z" }
+system = ["s = r^2", "x^2 + y = u^2", "y^2 + z = v^2", "z^2 + x = w^2"]
+
+[[problem]]
+id = "IV.17"
+heath = 177
+solution = { x = "170989/10816", y = "640692/10816", z = "1270568/10816" }
+define = { s = "x + y + z" }
+system = ["s = r^2", "x^2 - y = u^2", "y^2 - z = v^2", "z^2 - x = w^2"]
+
+[[problem]]
+id = "IV.18"
+heath = 177
+solution = { x = "1/16", y = "262143/4096" }
+system = ["x^3 + y = u^3", "y^2 + x = v^2"]
+
+[[problem]]
+id = "IV.19"
+heath = 178
+solution = { x = "t + 2", y = "t", z = "4*t + 4" }
+sample = { t = ["1", "2", "1/3", "7/5"] }
+system = ["x*y + 1 = u^2", "y*z + 1 = v^2", "z*x + 1 = w^2"]
+note = "The indeterminate solution (x + 2, x, 4x + 4), checked at sample values of x (here t)."
+
+[[problem]]
+id = "IV.20"
+heath = 181
+solution = { x1 = "1/16", x2 = "33/16", x3 = "68/16", x4 = "105/16" }
+system = ["x1*x2 + 1 = u12^2", "x1*x3 + 1 = u13^2", "x1*x4 + 1 = u14^2",
+          "x2*x3 + 1 = u23^2", "x2*x4 + 1 = u24^2", "x3*x4 + 1 = u34^2"]
+
+[[problem]]
+id = "IV.21"
+heath = 183
+solution = { x = "81/7", y = "144/7", z = "256/7" }
+system = ["x*z = y^2", "y - x = a^2", "z - y = b^2", "z - x = c^2"]
+
+[[problem]]
+id = "IV.22"
+heath = 183
+solution = { x = "1", y = "34/6", z = "5/12" }
+system = ["x*y*z + x = u^2", "x*y*z + y = v^2", "x*y*z + z = w^2"]
+note = "The numbers 1, 34/6, (2 1/2)/6."
+
+[[problem]]
+id = "IV.23"
+heath = 184
+solution = { x = "17/8", y = "1", z = "25/8" }
+system = ["x*y*z - x = u^2", "x*y*z - y = v^2", "x*y*z - z = w^2"]
+
+[[problem]]
+id = "IV.24"
+heath = 185
+given = { a = "6" }
+solution = { x = "26/27", y = "136/27", c = "17/9" }
+system = ["x + y = a", "x*y = c^3 - c"]
+note = "The side c = 3x - 1 = 17/9 of Diophantus' cube is part of the solution."
+
+[[problem]]
+id = "IV.25"
+heath = 186
+solution = { x = "40/23", y = "27/23", z = "25/23" }
+define = { s = "x + y + z" }
+system = ["s = 4", "x*y*z = 8*(x - z)^3", "z < y", "y < x"]
+note = """Diophantus' parts are 25/23, 27/23, 40/23; the sum of their differences is twice
+(greatest - least), so the table's x is the greatest part and z the least."""
+
+[[problem]]
+id = "IV.26"
+heath = 186
+solution = { x = "112/13", y = "27/169" }
+system = ["x*(y + 1) = u^3", "y*(x + 1) = v^3"]
+
+[[problem]]
+id = "IV.27"
+heath = 187
+solution = { x = "125/13", y = "196/169" }
+system = ["x*(y - 1) = u^3", "y*(x - 1) = v^3"]
+
+[[problem]]
+id = "IV.28"
+heath = 188
+solution = { x = "1728/512", y = "728/512" }
+system = ["x*y + x + y = u^3", "x*y - x - y = v^3"]
+
+[[problem]]
+id = "IV.28"
+case = "otherwise"
+heath = 188
+solution = { x = "16/7", y = "144/49" }
+system = ["x*y + x + y = u^3", "x*y - x - y = v^3"]
+
+[[problem]]
+id = "IV.29"
+heath = 189
+given = { a = "12" }
+solution = { x1 = "11/10", x2 = "7/10", x3 = "19/10", x4 = "13/10" }
+system = ["x1^2 + x2^2 + x3^2 + x4^2 + x1 + x2 + x3 + x4 = a"]
+note = "The squares 121/100, 49/100, 361/100, 169/100, with sides x_i."
+
+[[problem]]
+id = "IV.30"
+heath = 189
+given = { a = "4" }
+solution = { x1 = "11/10", x2 = "13/10", x3 = "21/10", x4 = "17/10" }
+system = ["x1^2 + x2^2 + x3^2 + x4^2 - (x1 + x2 + x3 + x4) = a"]
+note = "The squares 121/100, 169/100, 441/100, 289/100, with sides x_i."
+
+[[problem]]
+id = "IV.31"
+heath = 189
+given = { a = "3", b = "5" }
+solution = { x = "6/25", y = "19/25" }
+system = ["x + y = 1", "(x + a)*(y + b) = u^2"]
+
+[[problem]]
+id = "IV.31"
+case = "otherwise"
+heath = 190
+given = { a = "3", b = "5" }
+solution = { x = "21/41", y = "20/41" }
+system = ["x + y = 1", "(x + a)*(y + b) = u^2"]
+
+[[problem]]
+id = "IV.32"
+heath = 190
+given = { a = "6" }
+solution = { x = "5/3", y = "5/3", z = "8/3" }
+define = { s = "x + y + z" }
+system = ["s = a", "x*y + z = u^2", "x*y - z = v^2"]
+
+[[problem]]
+id = "IV.33"
+heath = 192
+given = { m = "3", n = "5" }
+solution = { x = "24", y = "36", f = "7/12" }
+system = ["x + f*y = m*(y - f*y)", "y + f*x = n*(x - f*x)"]
+note = "First 8/7, second 12/7, the fraction 7/12; multiplied by 21: (24, 36)."
+
+[[problem]]
+id = "Lem. IV.34"
+heath = 192
+given = { a = "8" }
+solution = { x = "5/4", y = "3" }
+system = ["(x + 1)*(y + 1) = a + 1"]
+
+[[problem]]
+id = "Lem. IV.34"
+case = "indeterminate"
+heath = 192
+given = { a = "8" }
+solution = { x = "9/t - 1", y = "t - 1" }
+sample = { t = ["2", "3", "5/2"] }
+system = ["(x + 1)*(y + 1) = a + 1"]
+note = "The second x - 1 and the first 9/x - 1, checked at sample values of x (here t)."
+
+[[problem]]
+id = "IV.34"
+heath = 193
+given = { a = "8", b = "15", c = "24" }
+solution = { x = "33/12", y = "7/5", z = "68/12" }
+system = ["(x + 1)*(y + 1) = a + 1", "(y + 1)*(z + 1) = b + 1", "(z + 1)*(x + 1) = c + 1"]
+note = "Product plus sum of first and second 8, of second and third 15, of third and first 24."
+
+[[problem]]
+id = "Lem. IV.35"
+heath = 193
+given = { a = "8" }
+solution = { x = "11/2", y = "3" }
+system = ["(x - 1)*(y - 1) = a + 1"]
+
+[[problem]]
+id = "Lem. IV.35"
+case = "indeterminate"
+heath = 193
+given = { a = "8" }
+solution = { x = "1 + 9/t", y = "t + 1" }
+sample = { t = ["1", "3", "7/2"] }
+system = ["(x - 1)*(y - 1) = a + 1"]
+note = "The second x + 1 and the first 1 + 9/x, checked at sample values of x (here t)."
+
+[[problem]]
+id = "IV.35"
+heath = 194
+given = { a = "8", b = "15", c = "24" }
+solution = { x = "57/12", y = "17/5", z = "92/12" }
+system = ["x*y - x - y = a", "y*z - y - z = b", "z*x - z - x = c"]
+
+[[problem]]
+id = "Lem. IV.36"
+heath = 194
+given = { m = "3" }
+solution = { x = "15/2", y = "5" }
+system = ["x*y = m*(x + y)"]
+
+[[problem]]
+id = "Lem. IV.36"
+case = "indeterminate"
+heath = 194
+given = { m = "3" }
+solution = { x = "3*t/(t - 3)", y = "t" }
+sample = { t = ["4", "5", "13/2"] }
+system = ["x*y = m*(x + y)"]
+note = "The numbers 3x/(x - 3), x, checked at sample values of x (here t)."
+
+[[problem]]
+id = "IV.36"
+heath = 194
+given = { m = "3", n = "4", k = "5" }
+solution = { x = "360/51", y = "120/23", z = "480/28" }
+system = ["x*y = m*(x + y)", "y*z = n*(y + z)", "z*x = k*(z + x)"]
+
+[[problem]]
+id = "IV.37"
+heath = 196
+given = { m = "3", n = "4", k = "5" }
+solution = { x = "705/60", y = "282/30", z = "470/30" }
+define = { s = "x + y + z" }
+system = ["x*y = m*s", "y*z = n*s", "z*x = k*s"]
+note = "Heath writes the first number as (352 1/2)/30."
+
+[[problem]]
+id = "IV.38"
+heath = 196
+solution = { x = "153/81", y = "6400/81", z = "8/81", n = "17" }
+define = { s = "x + y + z" }
+system = ["s*x = n*(n + 1)/2", "s*y = m^2", "s*z = k^3"]
+note = "The sum is 81; 153 is the triangular number with n = 17, 6400 = 80^2, 8 = 2^3."
+
+[[problem]]
+id = "IV.39"
+heath = 198
+given = { m = "3" }
+solution = { x = "7338/484", y = "1878/484", z = "58/484" }
+system = ["x - y = m*(y - z)", "x + y = a^2", "y + z = b^2", "z + x = c^2"]
+note = "Also written 11007/726, 2817/726, 87/726 (the same numbers)."
+
+[[problem]]
+id = "IV.40"
+heath = 199
+given = { m = "3" }
+solution = { x = "3069000/331776", y = "2633544/331776", z = "138681/331776" }
+system = ["x^2 - y^2 = m*(y - z)", "x + y = a^2", "y + z = b^2", "z + x = c^2"]
+
+# ---- Book V ----
+
+[[problem]]
+id = "V.1"
+heath = 200
+given = { a = "12" }
+solution = { x = "169/4", y = "4693/208", z = "130321/10816" }
+link = ["u^2 = x - a", "v^2 = y - a", "w^2 = z - a"]
+system = ["x = u^2 + a", "y = v^2 + a", "z = w^2 + a", "x*z = y^2"]
+note = "Heath: 42 1/4, (2346 1/2)/104, 130321/10816."
+
+[[problem]]
+id = "V.2"
+heath = 201
+given = { a = "20" }
+solution = { X = "361/4", Y = "779/304", Z = "1681/23104" }
+link = ["u^2 = X + a", "v^2 = Y + a", "w^2 = Z + a"]
+system = ["(u^2 - a)*(w^2 - a) = (v^2 - a)^2"]
+note = "Heath: 90 1/4, (389 1/2)/152, 1681/23104."
+
+[[problem]]
+id = "V.3"
+heath = 202
+given = { a = "5" }
+solution = { x = "2861/676", y = "7645/676", z = "20336/676" }
+system = ["x + a = r^2", "y + a = s^2", "z + a = t^2",
+          "x*y + a = u^2", "y*z + a = v^2", "z*x + a = w^2"]
+
+[[problem]]
+id = "V.4"
+heath = 202
+given = { a = "6" }
+solution = { x = "4993/784", y = "6729/784", z = "22660/784" }
+system = ["x - a = r^2", "y - a = s^2", "z - a = t^2",
+          "x*y - a = u^2", "y*z - a = v^2", "z*x - a = w^2"]
+
+[[problem]]
+id = "V.5"
+heath = 203
+solution = { X = "25/9", Y = "64/9", Z = "196/9" }
+system = ["X = x^2", "Y = y^2", "Z = z^2",
+          "X*Y + X + Y = q1^2", "Y*Z + Y + Z = q2^2", "Z*X + Z + X = q3^2",
+          "X*Y + Z = r1^2", "Y*Z + X = r2^2", "Z*X + Y = r3^2"]
+
+[[problem]]
+id = "V.6"
+heath = 203
+solution = { X = "59/25", Y = "114/25", Z = "246/25" }
+link = ["x^2 = X - 2", "y^2 = Y - 2", "z^2 = Z - 2"]
+system = ["X = x^2 + 2", "Y = y^2 + 2", "Z = z^2 + 2",
+          "X*Y - X - Y = q1^2", "Y*Z - Y - Z = q2^2", "Z*X - Z - X = q3^2",
+          "X*Y - Z = r1^2", "Y*Z - X = r2^2", "Z*X - Y = r3^2"]
+
+[[problem]]
+id = "Lem. I V.7"
+heath = 203
+solution = { x = "3", y = "5" }
+system = ["x^2 + x*y + y^2 = w^2"]
+note = "Diophantus finds (3/5, 1), or (3, 5)."
+
+[[problem]]
+id = "Lem. II V.7"
+heath = 204
+link = ["p1^2 + b1^2 = h1^2", "p2^2 + b2^2 = h2^2", "p3^2 + b3^2 = h3^2"]
+system = ["k1^2*t1*(t1^2 - 1) = k2^2*t2*(t2^2 - 1)", "k2^2*t2*(t2^2 - 1) = k3^2*t3*(t3^2 - 1)"]
+note = """The triangles (40, 42, 58), (24, 70, 74), (15, 112, 113), each of area 840; k and t as in
+the table's convention for Book VI, so that the area is k^2 g(t)."""
+[problem.solution]
+p1 = "40"
+b1 = "42"
+h1 = "58"
+p2 = "24"
+b2 = "70"
+h2 = "74"
+p3 = "15"
+b3 = "112"
+h3 = "113"
+[problem.define]
+t1 = "(h1 + p1)/b1"
+k1 = "b1/(2*t1)"
+t2 = "(h2 + p2)/b2"
+k2 = "b2/(2*t2)"
+t3 = "(h3 + p3)/b3"
+k3 = "b3/(2*t3)"
+
+[[problem]]
+id = "V.7"
+heath = 205
+solution = { x1 = "406/96", x2 = "518/96", x3 = "791/96" }
+define = { s = "x1 + x2 + x3" }
+system = ["x1^2 + s = u1^2", "x2^2 + s = u2^2", "x3^2 + s = u3^2",
+          "x1^2 - s = v1^2", "x2^2 - s = v2^2", "x3^2 - s = v3^2"]
+
+[[problem]]
+id = "Lem. V.8"
+heath = 206
+given = { a = "2", b = "3", c = "4" }
+solution = { x = "6", y = "8/3", z = "3/2" }
+system = ["y*z = a^2", "z*x = b^2", "x*y = c^2"]
+note = "Given the squares 4, 9, 16, Diophantus finds 1 1/2, 2 2/3, 6."
+
+[[problem]]
+id = "V.8"
+heath = 206
+solution = { x = "781543/255380", y = "781543/109520", z = "781543/67280" }
+define = { s = "x + y + z", P1 = "y*z", P2 = "z*x", P3 = "x*y" }
+system = ["P1 + s = u1^2", "P2 + s = u2^2", "P3 + s = u3^2",
+          "P1 - s = v1^2", "P2 - s = v2^2", "P3 - s = v3^2"]
+note = "The numbers in Heath's bracket, after Tannery's corrections of the text's figures."
+
+[[problem]]
+id = "V.9"
+heath = 207
+given = { a = "6" }
+solution = { x = "4843/10201", y = "5358/10201" }
+system = ["x + y = 1", "x + a = u^2", "y + a = v^2"]
+
+[[problem]]
+id = "V.10"
+heath = 208
+given = { a = "2", b = "6" }
+solution = { x = "1438/2809", y = "1371/2809" }
+link = ["x + y = 1", "u^2 = x + a", "v^2 = y + b"]
+system = ["u^2 + v^2 = 1 + a + b"]
+
+[[problem]]
+id = "V.11"
+heath = 209
+given = { a = "3" }
+solution = { u = "3 - 35*116/3555", v = "31*116/3555 + 4/5", w = "37*116/3555 + 3/5" }
+link = ["u^2 > a", "v^2 > a", "w^2 > a"]
+system = ["u^2 + v^2 + w^2 = 3*a + 1"]
+note = """Diophantus gives the sides 3 - 35x, 31x + 4/5, 37x + 3/5 with x = 116/3555 and stops; the
+parts of unity are u^2 - 3 etc."""
+
+[[problem]]
+id = "V.12"
+case = "Wertheim (Heath's note)"
+heath = 210
+given = { a = "2", b = "3", c = "4" }
+solution = { x = "140447/707281", y = "502557/707281", z = "64277/707281" }
+link = ["x + y + z = 1", "u^2 = x + a", "v^2 = y + b", "w^2 = z + c"]
+system = ["u^2 + v^2 + w^2 = 1 + a + b + c"]
+note = "Diophantus only outlines the method; the numbers are Wertheim's, from Heath's note."
+
+[[problem]]
+id = "V.13"
+case = "Wertheim (Heath's note)"
+heath = 211
+given = { a = "10" }
+solution = { x = "6", y = "2010/841", z = "1354/841" }
+link = ["x + y + z = a", "u^2 = y + z", "v^2 = z + x", "w^2 = x + y"]
+system = ["u^2 + v^2 + w^2 = 2*a"]
+note = "Diophantus only outlines the method; the numbers are Wertheim's, from Heath's note."
+
+[[problem]]
+id = "V.14"
+case = "Diophantus and Wertheim (Heath's note)"
+heath = 212
+given = { a = "10" }
+solution = { x1 = "1", x2 = "6", x3 = "185754/121801", x4 = "179649/121801" }
+link = ["x1 + x2 + x3 + x4 = a", "u1^2 = x2 + x3 + x4", "u2^2 = x1 + x3 + x4",
+        "u3^2 = x1 + x2 + x4", "u4^2 = x1 + x2 + x3"]
+system = ["u1^2 + u2^2 + u3^2 + u4^2 = 3*a"]
+note = """Diophantus gives the parts 1 and 6 and outlines the division of 17 for the other two;
+those are Wertheim's, from Heath's note."""
+
+[[problem]]
+id = "V.15"
+heath = 213
+solution = { x1 = "1538/3375*(15/54)^3", x2 = "18577/3375*(15/54)^3", x3 = "7*(15/54)^3" }
+define = { s = "x1 + x2 + x3" }
+link = ["s = 15/54", "s^3 + x1 = u^3", "s^3 + x2 = v^3", "s^3 + x3 = w^3"]
+system = ["u^3 + v^3 + w^3 = 3*s^3 + s"]
+note = "Diophantus: the sum x = 15/54 and the numbers (1538/3375) x^3, (18577/3375) x^3, 7 x^3."
+
+[[problem]]
+id = "V.16"
+case = "Vieta's cubes (Heath's note)"
+heath = 214
+solution = { x1 = "91/216*8/27", x2 = "4998267/6028568*8/27", x3 = "20338417/20346417*8/27" }
+define = { s = "x1 + x2 + x3" }
+link = ["s = 2/3", "s^3 - x1 = u^3", "s^3 - x2 = v^3", "s^3 - x3 = w^3"]
+system = ["u^3 + v^3 + w^3 = 3*s^3 - s"]
+note = """Diophantus finds the sum x = 2/3 but does not compute the three cubes making 3/4; Heath's
+note completes them by Vieta's rule: (5/6)^3 + (101/182)^3 + (20/273)^3."""
+
+[[problem]]
+id = "V.17"
+heath = 215
+solution = { x1 = "341/125*(5/17)^3", x2 = "854/125*(5/17)^3", x3 = "250/125*(5/17)^3" }
+define = { s = "x1 + x2 + x3" }
+link = ["s = 5/17", "x1 - s^3 = u^3", "x2 - s^3 = v^3", "x3 - s^3 = w^3"]
+system = ["u^3 + v^3 + w^3 = s - 3*s^3"]
+note = "Diophantus: the sum x = 5/17 and the numbers (341/125) x^3, (854/125) x^3, (250/125) x^3."
+
+[[problem]]
+id = "V.18"
+heath = 215
+solution = { x1 = "3/729", x2 = "15/729", x3 = "63/729" }
+define = { s = "x1 + x2 + x3" }
+link = ["s^3 + x1 = u^2", "s^3 + x2 = v^2", "s^3 + x3 = w^2"]
+system = ["s = m^2", "u^2 + v^2 + w^2 = m^2 + 3*m^6"]
+
+[[problem]]
+id = "V.19"
+heath = 215
+numbers = false
+system = ["s = m^2", "u^2 + v^2 + w^2 = 3*m^6 - m^2"]
+note = """The text has a lacuna after the enunciation; the surviving solution (given sum 2) belongs
+to a lost problem, Heath's V.19c, whose sum is not a square."""
+
+[[problem]]
+id = "V.20"
+case = "Wertheim (Heath's note)"
+heath = 217
+given = { a = "1/4" }
+solution = { x1 = "250/1600", x2 = "89/1600", x3 = "61/1600" }
+link = ["x1 + x2 + x3 = a", "x1 - a^3 = u^2", "x2 - a^3 = v^2", "x3 - a^3 = w^2"]
+system = ["u^2 + v^2 + w^2 = a - 3*a^3"]
+note = "Diophantus: divide 13/64 into three squares, \"which is easy\"; the numbers are Wertheim's."
+
+[[problem]]
+id = "V.21"
+heath = 219
+solution = { A = "16/9", B = "100/9", C = "4/25" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C", "X = y*z", "Y = z*x", "Z = x*y"]
+system = ["X^2 + 1 = r1^2", "Y^2 + 1 = r2^2", "Z^2 + 1 = r3^2", "X*Y*Z = q^2"]
+note = """The squares (in Heath's bracket) 16/9, 100/9, 4/25; X = yz etc. for the squares x^2, y^2,
+z^2, as in the proof of Lemma 3.3."""
+
+[[problem]]
+id = "V.22"
+heath = 220
+solution = { A = "16/25*(65/48)^2", B = "576/625*(65/48)^2", C = "14400/28561*(65/48)^2" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C", "X = y*z", "Y = z*x", "Z = x*y"]
+system = ["X^2 - 1 = r1^2", "Y^2 - 1 = r2^2", "Z^2 - 1 = r3^2", "X*Y*Z = q^2"]
+note = """Diophantus: the squares (16/25) x^2, (576/625) x^2, (14400/28561) x^2 with x = 65/48;
+X = yz etc. as in V.21."""
+
+[[problem]]
+id = "V.23"
+heath = 221
+solution = { A = "25/16*(48/65)^2", B = "625/576*(48/65)^2", C = "28561/14400*(48/65)^2" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C", "X = y*z", "Y = z*x", "Z = x*y"]
+system = ["1 - X^2 = r1^2", "1 - Y^2 = r2^2", "1 - Z^2 = r3^2", "X*Y*Z = q^2"]
+note = """Diophantus: the squares (25/16) x^2, (625/576) x^2, (28561/14400) x^2 with x = 48/65;
+X = yz etc. as in V.21."""
+
+[[problem]]
+id = "V.24"
+case = "the squares of V.21"
+heath = 221
+solution = { A = "16/9", B = "100/9", C = "4/25" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C"]
+system = ["x^2*y^2 + 1 = r1^2", "y^2*z^2 + 1 = r2^2", "z^2*x^2 + 1 = r3^2"]
+note = "Diophantus reduces the problem to V.21 and gives no numbers; V.21's squares solve it."
+
+[[problem]]
+id = "V.25"
+case = "the squares of V.22"
+heath = 222
+solution = { A = "16/25*(65/48)^2", B = "576/625*(65/48)^2", C = "14400/28561*(65/48)^2" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C"]
+system = ["x^2*y^2 - 1 = r1^2", "y^2*z^2 - 1 = r2^2", "z^2*x^2 - 1 = r3^2"]
+note = "Diophantus reduces the problem to V.22 and gives no numbers; V.22's squares solve it."
+
+[[problem]]
+id = "V.26"
+case = "the squares of V.23"
+heath = 222
+solution = { A = "25/16*(48/65)^2", B = "625/576*(48/65)^2", C = "28561/14400*(48/65)^2" }
+link = ["x^2 = A", "y^2 = B", "z^2 = C"]
+system = ["1 - x^2*y^2 = r1^2", "1 - y^2*z^2 = r2^2", "1 - z^2*x^2 = r3^2"]
+note = "Diophantus reduces the problem to V.23 and gives no numbers; V.23's squares solve it."
+
+[[problem]]
+id = "V.27"
+heath = 223
+given = { a = "15" }
+solution = { x = "3", y = "(3/2)/(5/6) - 4*(5/6)", z = "2/(5/6) - 3*(5/6)" }
+system = ["x^2 + y^2 + a = u^2", "y^2 + z^2 + a = v^2", "z^2 + x^2 + a = w^2"]
+note = """The squares 9, (1 1/2 / x - 4x)^2, (2/x - 3x)^2 with x = 5/6, that is 9, 529/225, 1/100
+(as in Heath's note)."""
+
+[[problem]]
+id = "V.28"
+heath = 223
+given = { a = "13" }
+solution = { x = "5", y = "3/2*2 - 2/2", z = "2*2 - (3/2)/2" }
+system = ["x^2 + y^2 - a = u^2", "y^2 + z^2 - a = v^2", "z^2 + x^2 - a = w^2"]
+note = "The squares 25, (1 1/2 x - 2/x)^2, (2x - 1 1/2 / x)^2 with x = 2, that is 25, 4, 169/16."
+
+[[problem]]
+id = "V.29"
+heath = 224
+solution = { x = "12/5", y = "3", z = "4" }
+system = ["w^2 = x^4 + y^4 + z^4"]
+note = "The squares 144/25, 9, 16."
+
+[[problem]]
+id = "V.30"
+heath = 225
+solution = { x = "59/12", y = "79/12" }
+system = ["x + y = n", "8*x + 5*y = m^2", "m^2 + 60 = n^2", "x > 0", "y > 0"]
+note = """59/12 measures at 8 drachmas and 79/12 at 5; the total n = 11 1/2, the price
+m^2 = 72 1/4."""
+
+# ---- Book VI ----
+
+[[problem]]
+id = "VI.1"
+heath = 226
+solution = { p = "40", b = "96", h = "104" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["2*k = c1^3", "k*(t - 1)^2 = c2^3"]
+note = "The triangle (40, 96, 104): h - p = 64, h - b = 8."
+
+[[problem]]
+id = "VI.2"
+heath = 226
+solution = { p = "135/64", b = "11/2", h = "377/64" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["2*k*t^2 = c1^3", "k*(t + 1)^2 = c2^3"]
+note = "The triangle (135/64, 5 1/2, 377/64), or, multiplied by 64, (135, 352, 377)."
+
+[[problem]]
+id = "VI.3"
+heath = 227
+given = { a = "5" }
+solution = { p = "331151/31800", b = "48/53", h = "332401/31800" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "u^2 = A + a"]
+system = ["p*b + 2*a = 2*u^2"]
+note = "The triangle in Heath's bracket; Diophantus stops at 'we have the solution'."
+
+[[problem]]
+id = "VI.4"
+heath = 228
+given = { a = "6" }
+solution = { p = "4015/504", b = "16/7", h = "4177/504" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "u^2 = A - a"]
+system = ["p*b - 2*a = 2*u^2"]
+note = "The triangle in Heath's bracket; Diophantus: 'the solution is obvious'."
+
+[[problem]]
+id = "VI.5"
+heath = 228
+given = { a = "10" }
+solution = { p = "40959999/825600", b = "2/129", h = "40960001/825600" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "u^2 = a - A"]
+system = ["2*a - p*b = 2*u^2"]
+note = "The triangle in Heath's bracket; Diophantus: 'the rest is obvious'."
+
+[[problem]]
+id = "VI.6"
+heath = 229
+given = { a = "7" }
+solution = { p = "7/4", b = "6", h = "25/4" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["k^2*t*(t^2 - 1) + k*(t^2 - 1) = a"]
+note = "The triangle (6, 7/4, 25/4); p is the perpendicular 7/4 that is added."
+
+[[problem]]
+id = "VI.7"
+heath = 229
+given = { a = "7" }
+solution = { p = "7/3", b = "8", h = "25/3" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A - p = a"]
+note = "The triangle (7x, 24x, 25x) with x = 1/3."
+
+[[problem]]
+id = "VI.8"
+heath = 230
+given = { a = "6" }
+solution = { p = "45/18", b = "28/18", h = "53/18" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + p + b = a"]
+note = "The triangle (45x, 28x, 53x) with x = 1/18 (Heath's bracket)."
+
+[[problem]]
+id = "VI.9"
+heath = 230
+given = { a = "6" }
+solution = { p = "28*6/35", b = "45*6/35", h = "53*6/35" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A - p - b = a"]
+note = "The triangle (28x, 45x, 53x) with x = 6/35."
+
+[[problem]]
+id = "VI.10"
+heath = 231
+given = { a = "4" }
+solution = { p = "28*4/105", b = "45*4/105", h = "53*4/105" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + h + p = a"]
+note = "The triangle (28x, 45x, 53x) with x = 4/105; p is the perpendicular 28x that is added."
+
+[[problem]]
+id = "VI.11"
+heath = 231
+given = { a = "4" }
+solution = { p = "28/6", b = "45/6", h = "53/6" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A - h - p = a"]
+note = "The triangle (28x, 45x, 53x) with x = 1/6; p is the perpendicular 28x."
+
+[[problem]]
+id = "Lem. I VI.12"
+heath = 232
+solution = { p = "3", b = "4", h = "5" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["b - p = q1^2", "b = q2^2", "A + p = q3^2"]
+note = "The triangle formed from 1, 2: (3, 4, 5), with b the greater perpendicular."
+
+[[problem]]
+id = "Lem. II VI.12"
+heath = 233
+given = { a = "3", b = "6" }
+solution = { x = "5" }
+link = ["a + b = q^2"]
+system = ["a*x^2 + b = y^2"]
+note = "Given 3, 6 (sum 9, a square), the square 25: 3*25 + 6 = 81."
+
+[[problem]]
+id = "VI.12"
+heath = 235
+solution = { p = "12/19", b = "16/19", h = "20/19" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "u^2 = A + p", "v^2 = A + b"]
+system = ["p*b + 2*p = 2*u^2", "p*b + 2*b = 2*v^2"]
+
+[[problem]]
+id = "VI.13"
+heath = 236
+solution = { p = "12/5", b = "16/5", h = "4" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A - p = u^2", "A - b = v^2"]
+
+[[problem]]
+id = "VI.14"
+heath = 238
+solution = { p = "8/3", b = "5", h = "17/3" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A - h = u^2", "A - p = v^2"]
+note = "The triangle (8x, 15x, 17x) with x = 1/3; p is the perpendicular 8x."
+
+[[problem]]
+id = "Lem. VI.15"
+heath = 238
+given = { a = "3", b = "11" }
+solution = { x = "67" }
+link = ["a*5^2 - b = r^2", "x > 5"]
+system = ["a*x^2 - b = y^2"]
+note = "Given 3, 11 and the side 5 (3*25 - 11 = 64), the larger side 67: 3*4489 - 11 = 116^2."
+
+[[problem]]
+id = "VI.15"
+heath = 239
+solution = { p = "8/77", b = "15/77", h = "17/77" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + h = u^2", "A + p = v^2"]
+note = "The triangle (8x, 15x, 17x) with x = 1/77; p is the perpendicular 8x."
+
+[[problem]]
+id = "VI.16"
+heath = 241
+solution = { p = "28", b = "96", h = "100", d = "35" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "e = b*p/(p + h)"]
+system = ["p^2 + e^2 = d^2"]
+note = """The triangle (28, 96, 100) with bisector d = 35 of the angle between p and h; e = 21 is
+the segment of b next to the right angle."""
+
+[[problem]]
+id = "VI.17"
+heath = 242
+solution = { p = "2", b = "621/50", h = "629/50" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + h = u^2", "P = c^3"]
+note = "Area x = 621/50, perpendiculars 2 and x, hypotenuse 25 - x."
+
+[[problem]]
+id = "VI.18"
+heath = 242
+solution = { p = "2", b = "24121185/628864", h = "24153953/628864" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + h = c^3", "P = u^2"]
+note = "The triangle in Heath's bracket."
+
+[[problem]]
+id = "VI.19"
+heath = 243
+solution = { p = "8/5", b = "15/5", h = "17/5" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + p = u^2", "P = c^3"]
+
+[[problem]]
+id = "VI.20"
+heath = 243
+solution = { p = "16/9", b = "63/9", h = "65/9" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["A + p = c^3", "P = u^2"]
+
+[[problem]]
+id = "VI.21"
+heath = 244
+solution = { p = "1024/217", b = "215055/47089", h = "309233/47089" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["P = u^2", "P + A = c^3"]
+note = "The triangle in Heath's bracket (x = 512/217)."
+
+[[problem]]
+id = "VI.22"
+heath = 245
+solution = { p = "448/25", b = "176/9", h = "5968/225" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["P = c^3", "P + A = u^2"]
+note = "The triangle in Heath's bracket (Diophantus finds the area m = 39424/225)."
+
+[[problem]]
+id = "VI.23"
+heath = 246
+solution = { p = "3/4", b = "9/16", h = "15/16", u = "9/16", c = "3/4" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2"]
+system = ["h^2 = u^2 + u", "h^2/p = c^3 + c"]
+note = "The triangle in Heath's bracket (x = 3/4); u = x^2 and c = x."
+
+[[problem]]
+id = "VI.24"
+heath = 246
+solution = { p = "8", b = "6", h = "10", v = "2", w = "2" }
+define = { t = "(h + p)/b", k = "b/(2*t)", A = "p*b/2", P = "p + b + h" }
+link = ["p^2 + b^2 = h^2", "p = u^3", "b = v^3 - v", "h = w^3 + w"]
+system = ["u^6 + (v^3 - v)^2 = (w^3 + w)^2"]
+note = "The triangle (6, 8, 10): 8 = 2^3, 6 = 2^3 - 2, 10 = 2^3 + 2."

@@ -142,6 +142,19 @@ $overline(QQ)$ (Lemma 3.1) or is kept symbolic (IV.32, VI.6--11). Throughout:
   problem about "one of the perpendiculars" gives isomorphic varieties for both choices;
 - $sq$ stands for an unspecified square in the problem column.
 
+*Transcription check.* Every row of the Book tables is checked against Diophantus' own numbers.
+The data file `arithmetica-inventory-solutions.toml` records, for each problem, the given numbers
+and Diophantus' answer as Heath's translation states them, and `arithmetica-inventory-solutions.py`
+checks exactly over $QQ$ that they satisfy the system of the problem's row, with rational square
+and cube roots (§@sec-repro). They do wherever Heath gives numbers. II.1--5 and the corollaries
+to I.34 and I.38 have none, the text of V.19 has a lacuna, and the text of II.18 repeats the
+numbers of II.17. Where Diophantus only outlines the computation (V.12--14, V.16, V.20), the
+numbers of Heath's notes are used. V.24--26 are checked with the squares of V.21--23, to which
+Diophantus reduces them.
+
+_Formalization._ `lean/Arithmetica/Solutions.lean`, written by the same program from the data
+file: one theorem per answer (`I_1`, ..., `VI_24`), proved by `norm_num` over $QQ$.
+
 *Classification.* Varieties are classified geometrically, over $overline(QQ)$, up to birational
 equivalence unless singularities are listed. Remarks about $QQ$ are added where they matter (a
 _diorismos_, a twist, rationality over $QQ$). An equation system that is homogeneous, like III.14, is classified as a
@@ -1410,8 +1423,8 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
 = Reproducing <sec-repro>
 
 All files named here are in the repository #link("https://github.com/r0xbk/arithmetica")[`github.com/r0xbk/arithmetica`],
-and all commands are run from its root. They were tested with Singular 4.4.1, PARI/GP 2.18.1 and
-Typst 0.15.1. The outputs are in the folder `results/`: `arithmetica-inventory-sing.txt` and
+and all commands are run from its root. They were tested with Singular 4.4.1, PARI/GP 2.18.1,
+Python 3.14 and Typst 0.15.1. The outputs are in the folder `results/`: `arithmetica-inventory-sing.txt` and
 `arithmetica-inventory-gp.txt` for the two main programs below, and the files named below for the
 others.
 
@@ -1462,7 +1475,10 @@ written by `Singular -q arithmetica-inventory-cert.sing` (about 30 seconds) to
 `results/arithmetica-inventory-cert-v6.gp` (elimination, V.6), and checked by
 `gp -q -s 4G arithmetica-inventory-cert.gp < /dev/null` (about 2 seconds; output in
 `results/arithmetica-inventory-cert.txt`). The check needs only differentiation and polynomial
-arithmetic.
+arithmetic. The transcription check of the Conventions is
+`python3 arithmetica-inventory-solutions.py` (Python's standard library only, a second; output in
+`results/arithmetica-inventory-solutions.txt`, which prints each system next to the table cell);
+with the option `--lean` it writes `lean/Arithmetica/Solutions.lean`.
 
 *Lean.* `cd lean && lake exe cache get && lake build` (Lean 4.36.0 with Mathlib 4.36.0; about a
 minute once Mathlib's cache is downloaded) checks the theorems named in the _Formalization_
