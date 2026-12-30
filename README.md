@@ -56,6 +56,7 @@ program checks. Evidence is support that is not a proof, and no proof uses it.
 | `arithmetica-rationality-threefolds.gp` | the parametrization of III.10 and the Brauer class for IV.7 (PARI/GP) | `arithmetica-rationality-threefolds-gp.txt` |
 | `arithmetica-stable-rationality.gp` | Brauer groups of the conic bundles with δ = 4 (PARI/GP) | `arithmetica-stable-rationality-gp.txt` |
 | `arithmetica-parametrizations.sage` | how the explicit parametrizations in `lean/` were found (sections, the projectivities M(t), the projection of X₂₄ from a line), and a check of the data the Lean files use (SageMath) | `arithmetica-parametrizations-sage.txt` |
+| `arithmetica-lean-certs.sage` | rewrites the singularity certificates of Cert. A–C, the cones of Cert. D and V.15–17 as identities over ℤ for the Lean kernel, after checking them (SageMath) | `lean/Arithmetica/Cert/Models/*.lean` |
 
 Run everything from the repository root:
 
@@ -78,6 +79,7 @@ gp -q -s 1G arithmetica-rationality-threefolds.gp < /dev/null > results/arithmet
 typst compile arithmetica-stable-rationality.typ
 gp -q -s 1G arithmetica-stable-rationality.gp < /dev/null > results/arithmetica-stable-rationality-gp.txt
 sage arithmetica-parametrizations.sage > results/arithmetica-parametrizations-sage.txt          # ~5 min
+sage arithmetica-lean-certs.sage                                                        # ~1 min
 ```
 
 The certificates in `results/` can be checked with PARI/GP alone, without Singular. The checks need
@@ -94,6 +96,8 @@ of Lemma 3.1, the rational parametrizations of Lemma 3.2 and Computation 3.15 (I
 double-cover models of Lemmas 3.3 and 3.4, Lemma 3.6, the model of IV.7 with its 3-torsion point,
 the smoothness checks of Lemma 3.5 and V.29, the identities in the Computations, the isomorphism
 III.12 ≅ V.27, and explicit rational parametrizations that replace the criteria of Castelnuovo and
-Iskovskikh (IV.7, IV.32, VI.3–5, VI.12–15) and the del Pezzo argument for X₂₄. Run
-`cd lean && lake exe cache get && lake build`. `lean/README.md` maps the article's items to
+Iskovskikh (IV.7, IV.32, VI.3–5, VI.12–15) and the del Pezzo argument for X₂₄, the arithmetic of
+V.6, and the singular loci of 46 models from the certificates, checked by the Lean kernel. Run
+`cd lean && lake exe cache get && lake build`, and `lean/check-large-certs.sh` for the eight
+largest certificates (about 8 minutes, up to 21 GB of memory). `lean/README.md` maps the article's items to
 theorems, and `arithmetica-inventory-lean-plan.md` lists what is left.

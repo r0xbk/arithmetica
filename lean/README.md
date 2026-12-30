@@ -3,9 +3,10 @@
 Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventory.typ`, from
 `arithmetica-inventory-lean-plan.md`: Tier 1, items 1 to 8 (item 9 needs a data file of
 Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12),
-item 13 (III.12 ≅ V.27 by an explicit linear map) and item 14 (explicit rational
+item 13 (III.12 ≅ V.27 by an explicit linear map), item 14 (explicit rational
 parametrizations instead of the criteria of Castelnuovo and Iskovskikh, and of the rationality of
-quintic del Pezzo surfaces for X₂₄).
+quintic del Pezzo surfaces for X₂₄), item 15 (the singular loci of 46 models, from kernel-checked
+certificates) and item 16 (the arithmetic of V.6).
 Lean v4.36.0, Mathlib v4.36.0.
 
 ```sh
@@ -13,11 +14,15 @@ cd lean
 lake exe cache get          # prebuilt Mathlib, once
 lake build                  # the library, about a minute after the cache
 lake env lean Axioms.lean   # the axioms of every theorem
+./check-large-certs.sh      # the eight large certificate models: ~8 min, up to 21 GB each
 ```
 
-`Axioms.lean` prints `#print axioms` for every theorem of the library (270 in all). Each depends at
-most on `propext`, `Classical.choice` and `Quot.sound`. Nothing uses `sorry` or `native_decide`.
-The point counts are evaluated by the kernel (`decide +kernel`), which adds no axiom.
+`Axioms.lean` prints `#print axioms` for every theorem of the library outside the generated
+certificate files, and for the main theorem (`smooth` or `sing_iff`) of each of the 38
+certificate models of the default build: 361 in all. `AxiomsLarge.lean` does the same for the
+eight large models. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. Nothing
+uses `sorry` or `native_decide`. The point counts and the certificates are evaluated by the kernel
+(`decide +kernel`), which adds no axiom.
 
 ## What "birational" means here
 
@@ -51,6 +56,8 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Lemma 3.8, Computation 3.9, Proposition 3.17: explicit rational parametrizations (plan item 14) | `Parametrizations.lean` | the general constructions `SectionData.ratParam` (a conic bundle with a section) and `PencilData.ratParam` (a conic bundle identified with a pencil of conics); (a) `IV32_ratParam₁`, `IV32_ratParam₂`, `IV32_ratParam₃`, `IV32_sq_param`; (b) `VI3_ratParam_sq`, `VI5_ratParam_sq`; (c) `VI12_ratParam`, `VI13_ratParam` (over fields with `√-2`); (d) `VI14_ratParam`, `VI15_ratParam`; Lemma 3.8 `IV7_ratParam` (over fields with `i`) |
 | Computation 3.15, X₂₄ is rational (plan item 14) | `X24Rat.lean` | `V27_ratParam` (over fields with `i` and `√a`), `III12_ratParam`, `III13_ratParam` (over fields with `i`): the projection `proj` to `(λ, m, n)` and the third point `pt` of the plane through the line `ℓ_λ`; the general `chart_ratParam`, and the core `pt_mem`, `proj_pt`, `pt_proj`, `lin_quads` |
 | Lemma 3.1 and Computation 3.15, III.12 ≅ V.27 (plan item 13) | `X24.lean` | `III12_iso_V27` (the explicit linear map `isoX24`, its inverse, and the projective closures `III12cone`, `V27cone`), `isoX24_quadrics`, `isoX24_add`, `isoX24_smul`, `III12_iff_cone`, `V27_iff_cone`; the seven associated points `collinear_III12`, `collinear_V27` |
+| Computation 3.14, V.6 (plan item 16) | `V6.lean` | given the discrepancies and lct's: `chain`, `gamma_le_of_lct`, `ord_ge_of_mult`, `gamma_lines`, `gamma_le_of_lc`; the monomial counts `card_sections`, `card_line`, `card_point`; the count `count_exact` (`P_{2j} ≥ (7/3)j³ - (27/2)j² - (41/6)j + 1`), `count_pos`, `count_ge_cube`, `count_lead` (`7/24`) |
+| Cert. A–C, the cones of Cert. D, V.15–17: the singular loci (plan item 15) | `Cert/Basic.lean`, `Cert/Model.lean`, `Cert/Strata.lean`, `Cert/Models/*.lean` | `eq_of_idCheck` (kernel-checked identities), `Model.isSing_iff` (`Sing` via `Matrix.det`), `StratumCert.isSing_iff`, `Model.isSing_iff_of_certs`, `Model.not_isSing_of_certs`; for each model `Arithmetica.Cert.<model>.smooth` or `.sing_iff` |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
 
 The data of `Parametrizations.lean` and `X24Rat.lean` (sections, projectivities, the third point
@@ -71,6 +78,37 @@ Some results go beyond the wording of the article:
 - `V1_R_order`, `III17_P_order`: the `y`-coordinates, which the article only shows to lie in
   `ℚ̄[l]` and `ℚ̄[m]`, are `y(R) = 864 l (l + 1)³ (l + 2)` and `y(P) = 54 i m² (m² - 1)²`.
 
+## Singularity certificates
+
+`arithmetica-lean-certs.sage` (repository root) turns the certificates of
+`results/arithmetica-inventory-types-data.gp` into `Cert/Models/<model>.lean`. It covers every model
+of characteristic 0 whose strata are empty or carry finitely many points: Cert. A–C, the four
+tangent cones of Cert. D, and V.15–17, 46 models, for the parameter values of the certificates. A model is a list `F` of polynomial
+expressions (`Lean.Grind.CommRing.Expr`) in `x₀, …, x_{n-1}`. Its singular points are the common
+zeros of `F` and of the `c × c` minors of the Jacobian matrix, which Lean computes itself
+(`Model.IsSing`; `Model.isSing_iff` restates it with `Matrix.det`). On each stratum
+`x₀ = ⋯ = x_{k-1} = 0`, `x_k = 1` the certificate is
+- an eliminant identity `D ∏ qₒ(L)^{eₒ} = Σ cⱼ Tⱼ` (`Tⱼ`: the generators on the stratum), so at a
+  singular point some `qₒ` vanishes at `a = L(x)`; an empty stratum is the case without `q`'s;
+- for each orbit, coordinate identities `D (d xᵢ - Pᵢ(a))^e = Σ cⱼ Tⱼ + c (L - a) + q(a) R`, which
+  force `d x = P(α)`, and membership identities `g(P(a)) = R_g(a) q(a)` for all generators `g`,
+  which make the points `P(α)` singular.
+
+`Cert/Basic.lean` checks an identity by normalizing `lhs - rhs` with the polynomial normal form of
+Lean's core (`Expr.toPoly`, proved correct there), rewritten with recursors so that the kernel
+evaluates it fast (`toPolyK`, `denote_toPolyK`). A homogeneity check lets
+`Model.isSing_iff_of_certs` join the strata: over every field of characteristic 0, the singular
+points of `V(F) ⊆ ℙ^{n-1}` are the nonzero multiples of the points `P(α)`, `q(α) = 0`. Each model
+file ends with `smooth` or `sing_iff`. The docstring of `sing_iff` lists the points. The generator
+checks every identity in exact arithmetic before it writes it.
+
+The 38 smaller models take a few seconds each and are part of `lake build`. The eight large ones
+(II.34, II.35, III.1, III.12, III.13, V.8, V.27, V.28; 0.8–2.5 MB of Lean each) take 25–100 s
+and 9–21 GB each in the kernel. Lake would check them in parallel, so they are imported only by
+`Cert/ModelsLarge.lean`, and `check-large-certs.sh` builds them one at a time. Not formalized:
+the local types (the ADE classification), and that the points of an orbit are distinct and
+number `deg q`.
+
 ## Finite computations
 
 `PointCounts.lean` states the counts of Comp. G7 as numbers of points of projective varieties in
@@ -85,7 +123,8 @@ by the first isomorphism theorem from a map whose kernel is checked over all 256
 Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
 - that the double covers are the quotients `E³/G`, `E³/{±1}` as varieties (the fibres of the
   quotient maps are formalized);
-- canonical classes, Kodaira dimension, Hodge numbers, singularity types;
+- canonical classes, Kodaira dimension, Hodge numbers, singularity types (the singular loci are
+  formalized, the types are not), the discrepancies and lct's of Computation 3.14;
 - unirationality, non-rationality (the "only if" directions of Proposition 3.17, Proposition 3.18)
   and Brauer groups;
 - Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which

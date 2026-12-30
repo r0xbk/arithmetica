@@ -180,7 +180,9 @@ repository), a _Formalization_ paragraph after the proof names the file and the 
 (§@sec-repro). The formal statements hold over every field, under hypotheses such as
 $2 != 0$ or the existence of $i$. The exceptions are the finite computations behind
 Computation 3.12: point counts over $FF_5$ and $FF_(11)$, and binary lattices over $ZZ$.
-Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized.
+Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized. The singular
+loci of the models of Cert. A--C, and the tangent cones of Cert. D, are formalized, by
+kernel-checked certificates (§@sec-repro).
 
 = Highlights <sec-high>
 
@@ -952,7 +954,16 @@ are $h^0$, the three lines at infinity, the points O and $(-2, -2, -2)$, the 15 
 the 13 points at infinity. So V.6 is of general type.
 
 _Formalization._ The identities for $P, Q, R$ in the part on V.5 are `V5_PQR` in
-`lean/Arithmetica/Identities.lean`.
+`lean/Arithmetica/Identities.lean`. For V.6, `lean/Arithmetica/V6.lean` checks the arithmetic,
+with the discrepancies and log canonical thresholds as hypotheses. It covers the inequality chain at
+B--G and the bound $gamma_E <= "ord"_E (m_p)\/2$ (`chain`, `gamma_le_of_lct`), $gamma = 1\/2$ along
+the lines at infinity (`gamma_lines`), and the counts of monomials behind the bounds: $(d + 1)^3$
+sections of $cal(O)(d, d, d)$, $(d + 1) k (k + 1)\/2$ conditions for order $k$ along a coordinate
+line and $m (m + 1)(m + 2)\/6$ for order $m$ at a point (`card_sections`, `card_line`,
+`card_point`). With $n = 2 j$ the terms above give exactly
+$P_n >= (7\/3) j^3 - (27\/2) j^2 - (41\/6) j + 1$ (`count_exact`), which is positive for $n >= 14$
+(`count_pos`). Its leading coefficient is $(162 - 27 - 2 - 15 - 104)\/48 = 7\/24$ in terms of
+$n^3$ (`count_lead`).
 
 *Computation 3.15 (the Fano threefolds of degree 8).* The complete intersections of three quadrics
 of II.32, II.33, III.12, III.13, V.27 and V.28 are rational: II.32 and II.33 over $QQ$, III.12
@@ -1490,5 +1501,27 @@ reports the embedding dimension. In characteristic $p$ (Cert. J) the normal form
 $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of every model with its
 own transcription, so that an error in reading them into Singular would be noticed. As a negative
 test, nine deliberately corrupted certificates are all rejected.
+
+_Formalization._ The certificates of the first two kinds are also checked in Lean. This covers
+46 models: those of Cert. A--C, the four tangent cones of Cert. D, and V.15--V.17, for the same
+parameter values. Lean computes the
+polynomials $S$ itself: it differentiates $F$ and writes out the minors. Each certificate becomes
+a set of identities over $ZZ$ in these polynomials. On a stratum with points, $L(x)$ is a root
+$alpha$ of some $q$ by the eliminant identity. Identities
+$D (d x_i - P_i (a))^e = sum c_j S_j + c (L - a) + q(a) R_i$ with integers $D, d != 0$ then force
+$d x = P(alpha)$, and
+identities $g(P(a)) = R_g (a) q(a)$ for every generator $g$ show that these points are
+singular. `arithmetica-lean-certs.sage` (SageMath) writes the identities, with the quotients by
+$q(a)$ made explicit, and checks them in exact arithmetic. The Lean kernel then checks every one
+again by evaluation (`decide +kernel`), using a normal form for polynomials from Lean's core
+library whose correctness is proved there. `Model.isSing_iff_of_certs` in
+`lean/Arithmetica/Cert/Strata.lean` turns the checked certificates into a description of the
+singular locus over every field of characteristic 0. For each model, `smooth` says that there is
+no singular point, and `sing_iff` says that the singular points are exactly the nonzero multiples
+of the points $P(alpha)$, $q(alpha) = 0$. The degrees of the $q$ add up to the numbers of singular
+points stated in the article (24 for III.12, 11 for III.17). `lake build` checks the 38 smaller models in about a minute. The
+eight largest, II.34, II.35, III.1, III.12, III.13, V.8, V.27 and V.28, need up to 100 seconds and
+21 GB each, so `lean/check-large-certs.sh` checks them one at a time (about 8 minutes). The local
+types are not formalized.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")
