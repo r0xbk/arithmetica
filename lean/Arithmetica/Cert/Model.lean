@@ -247,26 +247,43 @@ noncomputable def pd (i : ℕ) (e : Expr) : Expr :=
 
 /-! ### Minors -/
 
-/-- The determinant of the `c × c` matrix `f a b` for `c ≤ 3`, written out. -/
+/-- The determinant of the `3 × 3` matrix `f a b`, written out. -/
+noncomputable def det3 (f : ℕ → ℕ → Expr) : Expr :=
+  .add (.sub (.mul (f 0 0) (.sub (.mul (f 1 1) (f 2 2)) (.mul (f 1 2) (f 2 1))))
+      (.mul (f 0 1) (.sub (.mul (f 1 0) (f 2 2)) (.mul (f 1 2) (f 2 0)))))
+    (.mul (f 0 2) (.sub (.mul (f 1 0) (f 2 1)) (.mul (f 1 1) (f 2 0))))
+
+/-- The `3 × 3` minor of a `4 × 4` matrix without the row `0` and the column `j`. -/
+noncomputable def minor3 (f : ℕ → ℕ → Expr) (j : ℕ) : Expr :=
+  det3 fun a b => f (a + 1) (if b < j then b else b + 1)
+
+/-- The determinant of the `c × c` matrix `f a b` for `c ≤ 4`, written out (for `c = 4` by
+expansion along the row `0`). -/
 noncomputable def detE (c : ℕ) (f : ℕ → ℕ → Expr) : Expr :=
   match c with
   | 1 => f 0 0
   | 2 => .sub (.mul (f 0 0) (f 1 1)) (.mul (f 0 1) (f 1 0))
-  | 3 =>
-    .add (.sub (.mul (f 0 0) (.sub (.mul (f 1 1) (f 2 2)) (.mul (f 1 2) (f 2 1))))
-        (.mul (f 0 1) (.sub (.mul (f 1 0) (f 2 2)) (.mul (f 1 2) (f 2 0)))))
-      (.mul (f 0 2) (.sub (.mul (f 1 0) (f 2 1)) (.mul (f 1 1) (f 2 0))))
+  | 3 => det3 f
+  | 4 =>
+    .add (.sub (.mul (f 0 0) (minor3 f 0)) (.mul (f 0 1) (minor3 f 1)))
+      (.sub (.mul (f 0 2) (minor3 f 2)) (.mul (f 0 3) (minor3 f 3)))
   | _ => .num 1
 
-/-- `detE` is the determinant (`c ≤ 3`). -/
-theorem denote_detE [CommRing α] (ctx : Context α) (c : ℕ) (hc : 1 ≤ c ∧ c ≤ 3)
+/-- `detE` is the determinant (`c ≤ 4`). -/
+theorem denote_detE [CommRing α] (ctx : Context α) (c : ℕ) (hc : 1 ≤ c ∧ c ≤ 4)
     (f : ℕ → ℕ → Expr) :
     (detE c f).denote ctx = (Matrix.of fun a b : Fin c => (f a b).denote ctx).det := by
   obtain ⟨h1, h3⟩ := hc
   interval_cases c
   · simp [detE]
   · simp [detE, Matrix.det_fin_two]
-  · simp [detE, Matrix.det_fin_three]; ring
+  · simp [detE, det3, Matrix.det_fin_three]; ring
+  · rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
+    simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Matrix.of_apply]
+    simp +decide only [Fin.succAbove, Fin.succ, Fin.castSucc, Fin.castAdd, Fin.castLE]
+    norm_num
+    simp [detE, minor3, det3]
+    ring
 
 /-! ### Models -/
 
@@ -276,6 +293,9 @@ structure Model where
   n : ℕ
   /-- The equations. -/
   F : List Expr
+  /-- The characteristic that the certificates are for: `0`, or a prime `p` (Cert. J), in which
+  case the identities are checked modulo `p`. -/
+  p : ℕ := 0
 
 namespace Model
 
@@ -299,7 +319,7 @@ def IsSing [CommRing α] (M : Model) (ctx : Context α) : Prop :=
 
 /-- `IsSing`, written with `Matrix.det`: the equations vanish, and so do the determinants of the
 `c × c` submatrices of the Jacobian matrix. -/
-theorem isSing_iff [CommRing α] (M : Model) (hc : 1 ≤ M.c ∧ M.c ≤ 3) (ctx : Context α) :
+theorem isSing_iff [CommRing α] (M : Model) (hc : 1 ≤ M.c ∧ M.c ≤ 4) (ctx : Context α) :
     M.IsSing ctx ↔ (∀ f ∈ M.F, f.denote ctx = 0) ∧
       ∀ cols ∈ (List.range M.n).sublistsLen M.c,
         (Matrix.of fun a b : Fin M.c => (M.jac a (cols.getD b 0)).denote ctx).det = 0 := by

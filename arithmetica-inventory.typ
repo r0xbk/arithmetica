@@ -180,9 +180,9 @@ repository), a _Formalization_ paragraph after the proof names the file and the 
 (§@sec-repro). The formal statements hold over every field, under hypotheses such as
 $2 != 0$ or the existence of $i$. The exceptions are the finite computations behind
 Computation 3.12: point counts over $FF_5$ and $FF_(11)$, and binary lattices over $ZZ$.
-Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized. The singular
-loci of the models of Cert. A--C, and the tangent cones of Cert. D, are formalized, by
-kernel-checked certificates (§@sec-repro).
+Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized. The
+singularity certificates (Cert. A--G and J) are formalized, checked by the Lean kernel
+(§@sec-repro), except the Veronese surfaces in the singular loci of the naive models (Cert. G).
 
 = Highlights <sec-high>
 
@@ -587,7 +587,10 @@ _Formalization._ `lean/Arithmetica/Identities.lean`: the substitution (`V3_subst
 $F(r, q) = F(q, r)$ (`F3_symm`) and $F(r, q) - F(o, q) = (r^2 - o^2)(q^2 - a)$ (`F3_sub`). So
 $u^2 - v^2 = (r^2 - o^2)(q^2 - a)$ holds exactly, and $q^2 - a = 1$ at the point
 $(0, plus.minus sqrt(a + 1), 0)$, where $u = v = 0$ (`V3_node_point`). This gives the node
-without the expansion in $epsilon$. The elimination of $epsilon$ itself is `V3_node_local`.
+without the expansion in $epsilon$. The elimination of $epsilon$ itself is `V3_node_local`. The
+singular points of the eight charts (Cert. E) are formalized as well, for $a = 5$ and $a = 2$, and
+for V.4 with $a = 6$. `sing_iff` in `lean/Arithmetica/Cert/Models/V3_a5_chart_000.lean` and in the
+other chart files gives them as grids, 24 points in all (§@sec-repro).
 
 #thm[Lemma 3.8 (IV.7).][IV.7, $x^3 + m^2 = d^2$ and $y^2 + m^2 = c^3$, is rational over
 $overline(QQ)$.]
@@ -832,7 +835,10 @@ models the counts depend on the model (Igusa @igusa), so they are not invariants
 _Formalization._ `lean/Arithmetica/PointCounts.lean` checks the four counts by computation in the
 Lean kernel (`V1_card_11`, `III17_card_11`, `V1_card_5`, `III17_card_5`). They are stated as
 numbers of points in Mathlib's projective space, and the models are the closures of the systems
-(`V1_iff`, `III17_iff`). Ekedahl's theorem and Matsusaka--Mumford are not formalized.
+(`V1_iff`, `III17_iff`). The singular points modulo 11 and 5 (Cert. J) are formalized too, over
+every field of characteristic 11, resp. 5 (`sing_iff` in
+`lean/Arithmetica/Cert/Models/V1_a12_mod_11.lean` and the three other files; §@sec-repro).
+Ekedahl's theorem and Matsusaka--Mumford are not formalized.
 
 *Computation 3.13 (IV.20).* IV.20 asks for four numbers with $x_i x_j + 1 = sq$ for all six
 pairs (Diophantine quadruples). It is birational to a Calabi--Yau fourfold $W'$: $W'$ has
@@ -1502,26 +1508,41 @@ $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of e
 own transcription, so that an error in reading them into Singular would be noticed. As a negative
 test, nine deliberately corrupted certificates are all rejected.
 
-_Formalization._ The certificates of the first two kinds are also checked in Lean. This covers
-46 models: those of Cert. A--C, the four tangent cones of Cert. D, and V.15--V.17, for the same
-parameter values. Lean computes the
-polynomials $S$ itself: it differentiates $F$ and writes out the minors. Each certificate becomes
-a set of identities over $ZZ$ in these polynomials. On a stratum with points, $L(x)$ is a root
-$alpha$ of some $q$ by the eliminant identity. Identities
-$D (d x_i - P_i (a))^e = sum c_j S_j + c (L - a) + q(a) R_i$ with integers $D, d != 0$ then force
-$d x = P(alpha)$, and
-identities $g(P(a)) = R_g (a) q(a)$ for every generator $g$ show that these points are
-singular. `arithmetica-lean-certs.sage` (SageMath) writes the identities, with the quotients by
-$q(a)$ made explicit, and checks them in exact arithmetic. The Lean kernel then checks every one
-again by evaluation (`decide +kernel`), using a normal form for polynomials from Lean's core
-library whose correctness is proved there. `Model.isSing_iff_of_certs` in
+_Formalization._ The certificates are also checked in Lean, for the same parameter values, all
+except the Veronese surfaces. Lean computes the polynomials $S$ itself: it differentiates $F$ and
+writes out the minors. Each certificate becomes a set of identities over $ZZ$ in these polynomials.
+On a stratum with points, $L(x)$ is a root $alpha$ of some $q$ by the eliminant identity.
+Identities $D (d x_i - P_i (a))^e = sum c_j S_j + c (L - a) + q(a) R_i$ with integers $D, d != 0$
+then force $d x = P(alpha)$, and identities $g(P(a)) = R_g (a) q(a)$ for every generator $g$ show
+that these points are singular. `arithmetica-lean-certs.sage` (SageMath) writes the identities,
+with the quotients by $q(a)$ made explicit, and checks them in exact arithmetic. The Lean kernel
+then checks every one again by evaluation (`decide +kernel`), using a normal form for polynomials
+from Lean's core library whose correctness is proved there. `Model.isSing_iff_of_certs` in
 `lean/Arithmetica/Cert/Strata.lean` turns the checked certificates into a description of the
-singular locus over every field of characteristic 0. For each model, `smooth` says that there is
-no singular point, and `sing_iff` says that the singular points are exactly the nonzero multiples
-of the points $P(alpha)$, $q(alpha) = 0$. The degrees of the $q$ add up to the numbers of singular
-points stated in the article (24 for III.12, 11 for III.17). `lake build` checks the 38 smaller models in about a minute. The
-eight largest, II.34, II.35, III.1, III.12, III.13, V.8, V.27 and V.28, need up to 100 seconds and
-21 GB each, so `lean/check-large-certs.sh` checks them one at a time (about 8 minutes). The local
-types are not formalized.
+singular locus over every field of characteristic 0. This covers 46 models: those of Cert. A--C,
+the four tangent cones of Cert. D, and V.15--V.17. For each model, `smooth` says that there is no
+singular point, and `sing_iff` says that the singular points are exactly the nonzero multiples of
+the points $P(alpha)$, $q(alpha) = 0$. The degrees of the $q$ add up to the numbers of singular
+points stated in the article (24 for III.12, 11 for III.17). In characteristic $p$ (Cert. J) the
+identities are checked modulo $p$, and $D$ and $d$ must be prime to $p$. The theorems then hold
+over every field of characteristic 11, resp. 5, and give the eleven singular points of V.1 and of
+III.17 modulo 11 and modulo 5. For III.17 modulo 5 the generator replaces the two grids by
+certificates of the second kind. The other certificates consist of identities
+$D g^e = sum c_j S_j$, which make $g$ vanish on $V(S)$, and of one lemma: if every product of one
+element from each of several lists vanishes at a point, then all elements of one of the lists
+vanish there. In `lean/Arithmetica/Cert/Loci.lean` this gives:
+- $"Sing" = union.big V(P_i)$ for the threefolds singular along curves;
+- the union of the $V(H_j + C_(j l))$ for IV.22 and IV.23, on the affine cone;
+- for IV.16 and IV.17, a line in the singular locus and a linear space of codimension 2 that it
+  misses;
+- for the naive models, the linear spaces $V(x_i : i in Z)$ that they miss;
+- for the eight charts of V.3 and V.4, the singular points as grids $m_i (x_i) = 0$. On the
+  pieces of a chart the $m_i^e$ lie in $(S)$, and every generator of $S$ lies in
+  $(m_1(x_1), dots, m_n(x_n))$. The grids have 24 points for each model.
+
+The dimension bounds themselves are drawn from these statements on paper. `lake build` checks
+84 of these files in about two minutes. The eight largest, II.34, II.35, III.1, III.12, III.13,
+V.8, V.27 and V.28, need up to 100 seconds and 21 GB each, so `lean/check-large-certs.sh` checks
+them one at a time (about 8 minutes). The local types are not formalized.
 
 #bibliography("arithmetica-inventory.bib", title: "References", style: "springer-mathphys")

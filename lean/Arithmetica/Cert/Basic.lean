@@ -10,7 +10,8 @@ an `Expr` is a polynomial expression, `Expr.denote` its value in a commutative r
 the kernel except for multiplication; `toPolyK` here uses recursors throughout (`mulK`, `powK`),
 which makes it several times faster in the kernel. `eq_of_toPolyK` turns a successful evaluation
 `(toPolyK (lhs - rhs)).beq' 0 = true`, decided by the kernel, into `lhs = rhs` in every commutative
-ring.
+ring. `eq_of_idCheckP` does the same for identities modulo `p` (Cert. J): if all coefficients of
+the normal form are divisible by `p`, then `lhs = rhs` in every commutative ring with `p = 0`.
 -/
 
 open Lean.Grind.CommRing
@@ -130,6 +131,39 @@ theorem eq_of_idCheck {lhs rhs : Expr} (h : idCheck lhs rhs = true) (ctx : Conte
   have h2 : (lhs.sub rhs).denote ctx = lhs.denote ctx - rhs.denote ctx := rfl
   rw [h2] at h1
   simp only [Poly.denote, Int.cast_zero] at h1
+  exact sub_eq_zero.1 h1.symm
+
+/-! ### Identities modulo `p` -/
+
+/-- All coefficients of a normal form are divisible by `p` (for `p = 0`: all of them are `0`). -/
+noncomputable def allDvd (p : ℤ) (P : Poly) : Bool :=
+  Poly.rec (motive := fun _ => Bool) (fun k => k % p == 0) (fun k _ _ ih => k % p == 0 && ih) P
+
+/-- A normal form whose coefficients are all divisible by `p` vanishes where `p = 0`. -/
+theorem denote_of_allDvd {p : ℤ} (hp : (p : α) = 0) (ctx : Context α) :
+    ∀ P : Poly, allDvd p P = true → P.denote ctx = 0
+  | .num k, h => by
+    change (k % p == 0) = true at h
+    obtain ⟨j, rfl⟩ := Int.dvd_iff_emod_eq_zero.2 (beq_iff_eq.1 h)
+    simp [Poly.denote, hp]
+  | .add k m P, h => by
+    change (k % p == 0 && allDvd p P) = true at h
+    rw [Bool.and_eq_true, beq_iff_eq] at h
+    obtain ⟨j, rfl⟩ := Int.dvd_iff_emod_eq_zero.2 h.1
+    simp [Poly.denote, denote_of_allDvd hp ctx P h.2, zsmul_eq_mul, hp]
+
+/-- The certificate of an identity modulo `p`: all coefficients of the normal form of
+`lhs - rhs` are divisible by `p`. For `p = 0` this is `idCheck`. -/
+noncomputable def idCheckP (p : ℤ) (lhs rhs : Expr) : Bool := allDvd p (toPolyK (lhs.sub rhs))
+
+/-- An identity checked modulo `p` holds in every commutative ring in which `p = 0`, in
+particular in every ring of characteristic `p`, and for `p = 0` in every commutative ring. -/
+theorem eq_of_idCheckP {p : ℤ} {lhs rhs : Expr} (h : idCheckP p lhs rhs = true)
+    (hp : (p : α) = 0) (ctx : Context α) : lhs.denote ctx = rhs.denote ctx := by
+  have h1 := denote_toPolyK ctx (lhs.sub rhs)
+  rw [denote_of_allDvd hp ctx _ h] at h1
+  have h2 : (lhs.sub rhs).denote ctx = lhs.denote ctx - rhs.denote ctx := rfl
+  rw [h2] at h1
   exact sub_eq_zero.1 h1.symm
 
 end Arithmetica.Cert

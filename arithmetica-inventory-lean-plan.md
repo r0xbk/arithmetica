@@ -5,13 +5,11 @@ numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the
 
 **Status (December 2026).** Tier 1, items 1–8, and Tier 2, items 10–16 (the finite computations
 of Computation 3.12, III.12 ≅ V.27, the explicit parametrizations of IV.7, IV.32, VI.3–5,
-VI.12–15 and X₂₄, the singular loci of the 46 models of Cert. A–C, the cones of Cert. D and
-V.15–17, and the
-arithmetic of V.6), are formalized in `lean/`. See `lean/README.md` for the
-map from article items to files and theorems. Item 9 needs a data file of Diophantus' solutions.
-Of the certificates, the grids of Cert. E, the curves and dimension bounds of Cert. D, F and G,
-and the characteristic-p models of Cert. J remain; Tier 3 is out of reach. The article has a *Formalization.*
-paragraph after each formalized item, and §11 gives the build command.
+VI.12–15 and X₂₄, all singularity certificates of Cert. A–G and J except the Veronese surfaces
+of Cert. G, and the arithmetic of V.6), are formalized in `lean/`. See `lean/README.md` for the
+map from article items to files and theorems. Item 9 needs a data file of Diophantus' solutions;
+Tier 3 is out of reach. The article has a *Formalization.* paragraph after each formalized item,
+and §11 gives the build command.
 
 ## What can be formalized
 
@@ -150,10 +148,12 @@ These are polynomial identities and explicit inverses. Each is a few hours to a 
     (the data files are several megabytes) need a verified checker by reflection: polynomial
     arithmetic proved correct once, then run in the kernel. That turns "no singular points on this
     stratum" and "the singular points are exactly these" into theorems. Reading off the types (ADE
-    normal forms, determinacy) is Tier 3. *Done* for the strata with finitely many points (46
-    models): `lean/Arithmetica/Cert/`, written by `arithmetica-lean-certs.sage`. Open: the grids
-    (Cert. E), the curve and dimension certificates, and characteristic p (an identity
-    `lhs - rhs = p · E` would do).
+    normal forms, determinacy) is Tier 3. *Done*: `lean/Arithmetica/Cert/`, written by
+    `arithmetica-lean-certs.sage`. The strata with finitely many points (46 models, and the four
+    models of Cert. J, checked modulo p), the curves of Cert. D, the unions of IV.22 and IV.23,
+    the dimension certificates of IV.16 and IV.17, the linear spaces missed by the naive models,
+    and the grids of the charts of V.3 and V.4 (Cert. E). Not done: the Veronese surfaces in the
+    singular loci of the naive models (checked in PARI/gp only).
 16. **Arithmetic of V.6 (Computation 3.14).** Given the bounds as hypotheses, the inequality chain
     for the points B–G and the count (162 − 27 − 2 − 15 − 104)/48 = 7/24 are `linarith` and `norm_num`.
     Of little value alone; the bounds themselves (dimension counts of vanishing conditions) are

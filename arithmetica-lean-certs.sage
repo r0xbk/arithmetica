@@ -3,8 +3,9 @@
 #
 #   sage arithmetica-lean-certs.sage [--list] [--max-bytes N] [MODEL ...]
 #
-# With no models: every model of characteristic 0 whose strata are of the kinds "empty" and
-# "points" (the "proj" and "dc" modes). --max-bytes skips models whose data exceed N bytes.
+# With no models: every model in P^n (the "proj" and "dc" modes) whose strata are of the kinds
+# "empty", "points" and "grid", in characteristic 0 and in characteristic p (Cert. J). --max-bytes
+# skips models whose data exceed N bytes.
 #
 # For each stratum x_0 = .. = x_{k-1} = 0, x_k = 1 the data give generators (the substituted
 # generators of the singular locus, and x_0, .., x_k), cofactors, and for the strata with points a
@@ -12,7 +13,11 @@
 # script rewrites them as exact identities over Z in the generators that Lean computes itself
 # (F and the c x c minors of the Jacobian matrix, in the order of List.sublistsLen, with the
 # stratum substituted), with explicit quotients by q(a): see lean/Arithmetica/Cert/Strata.lean.
-# Every identity is verified here in exact arithmetic before it is written.
+# Every identity is verified here in exact arithmetic before it is written. In characteristic p
+# everything is computed over GF(p) and written with integer coefficients in (-p/2, p/2]; the
+# identities then hold modulo p, which is what Lean checks. For a "grid" stratum (the data give a
+# polynomial in each coordinate that vanishes there) the certificate of the kind "points" is
+# computed here (points_cert).
 import sys, os, time, itertools
 
 ROOT = os.path.dirname(os.path.abspath(sys.argv[0]))
@@ -30,18 +35,45 @@ def leanname(name):
     return s
 
 # ------------------------------------------------------------------ printing Lean expressions
+def zz(c):
+    """An integer: c itself, or for an element of GF(p) its lift to (-p/2, p/2]."""
+    try:
+        if c.parent().characteristic() > 0: return ZZ(c.lift_centered())
+    except AttributeError:
+        pass
+    return ZZ(c)
+
+def zpoly(f):
+    """A polynomial over GF(p) as one over ZZ with centered coefficients (else f itself)."""
+    R = f.parent()
+    if R.base_ring().characteristic() == 0: return f
+    return R.change_ring(ZZ)({e: zz(c) for e, c in f.dict().items()})
+
+CHUNK = 60   # digits: an integer longer than 80 digits is written as a * 10^60 + b, in chunks
+
+def zlit(c):
+    """An integer as a Lean term with lines of at most 100 characters: a numeral, or for more than
+    80 digits Horner's form in base 10^60 (evaluated by the kernel)."""
+    c = ZZ(c)
+    if c.abs().ndigits() <= 80: return str(c)
+    ds = str(c.abs()); B = "1" + "0" * CHUNK
+    r = len(ds) % CHUNK or CHUNK
+    e = ds[:r]
+    for i in range(r, len(ds), CHUNK): e = "(%s * %s + %s)" % (e, B, ds[i:i + CHUNK].lstrip('0') or '0')
+    return e if c > 0 else "(-%s)" % e
+
 def term(cf, ex, idx):
     fs = []
     for i, k in zip(idx, ex):
         if k == 1: fs.append("(.var %d)" % i)
         elif k > 1: fs.append("(.pow (.var %d) %d)" % (i, k))
-    cf = ZZ(cf)
-    if not fs: return "(.num %s)" % cf if cf >= 0 else "(.num (%s))" % cf
+    cf = zz(cf)
+    if not fs: return "(.num %s)" % zlit(cf) if cf >= 0 else "(.num (%s))" % zlit(cf)
     t = fs[0]
     for f in fs[1:]: t = "(.mul %s %s)" % (t, f)
     if cf == 1: return t
     if cf == -1: return "(.neg %s)" % t
-    return "(.mul %s %s)" % ("(.num %s)" % cf if cf >= 0 else "(.num (%s))" % cf, t)
+    return "(.mul %s %s)" % ("(.num %s)" % zlit(cf) if cf >= 0 else "(.num (%s))" % zlit(cf), t)
 
 def bal(ts):
     if not ts: return "(.num 0)"
@@ -56,9 +88,9 @@ def mexpr(p, idx):
 
 def uexpr(f):
     """A univariate polynomial with integer coefficients in Horner form, in the variable 0."""
-    cs = [ZZ(c) for c in f.list()]
+    cs = [zz(c) for c in f.list()]
     if not cs: return "(.num 0)"
-    def num(c): return "(.num %s)" % c if c >= 0 else "(.num (%s))" % c
+    def num(c): return "(.num %s)" % zlit(c) if c >= 0 else "(.num (%s))" % zlit(c)
     e = num(cs[-1])
     for c in reversed(cs[:-1]):
         e = "(.mul (.var 0) %s)" % e
@@ -84,13 +116,18 @@ def wrap(s, ind="  ", width=100, cont=None):
             out.append(line.rstrip()); line = cont
         line += tok + ' '
     out.append(line.rstrip())
+    if max(len(l) for l in out) > width and not getattr(wrap, 'inner', False):
+        # a code span longer than a line: break it at its spaces too
+        wrap.inner = True
+        try: return wrap(s.replace('`', '\x00'), ind, width, cont).replace('\x00', '`')
+        finally: wrap.inner = False
     return "\n".join(out)
 
 def intscale(polys):
     """The least positive integer D with D * p integral for all p."""
     D = 1
     for p in polys:
-        if p != 0:
+        if p != 0 and p.parent().base_ring().characteristic() == 0:
             for c in p.coefficients(): D = lcm(D, QQ(c).denominator())
     return D
 
@@ -99,29 +136,92 @@ def gen_model(R):
     name = str(R[0]); vnames = [str(v) for v in R[1]]; n = len(vnames)
     assert 'a' not in vnames
     c = int(R[3]); mode = str(R[4])
-    P = PolynomialRing(QQ, vnames + ['a'], order='degrevlex')
+    pch = int(R[6]); B = QQ if pch == 0 else GF(pch)   # the characteristic, and the prime field
+    P = PolynomialRing(B, vnames + ['a'], order='degrevlex')
     X = P.gens()[:n]; A = P.gens()[n]
-    U = PolynomialRing(QQ, 'a'); ua = U.gen()
+    U = PolynomialRing(B, 'a'); ua = U.gen()
     def sp(s): return P(str(s))
-    def tou(f):  # a polynomial in a only, as an element of Q[a]
+    def tou(f):  # a polynomial in a only, as an element of B[a]
         f = P(f); assert all(all(e[i] == 0 for i in range(n)) for e in f.exponents()), f
-        return U({e[n]: QQ(cf) for e, cf in f.dict().items()})
+        return U({e[n]: B(cf) for e, cf in f.dict().items()})
     def fromu(f):
-        return sum(QQ(cf) * A^i for i, cf in enumerate(U(f).list()))
-    # the model: F scaled to integer coefficients
-    F = [sp(f) for f in R[2]]
-    F = [f * intscale([f]) for f in F]
+        return sum(B(cf) * A^i for i, cf in enumerate(U(f).list()))
+    # the model: F scaled to integer coefficients (FZ, written to Lean), and F over B
+    PQ = PolynomialRing(QQ, vnames)
+    FZ = [PQ(str(f)) for f in R[2]]
+    FZ = [f * intscale([f]) for f in FZ]
+    F = [P(str(f)) for f in FZ]
     J = matrix(P, [[f.derivative(x) for x in X] for f in F])
     cols = list(reversed(list(itertools.combinations(range(n), c))))
     gens = F + [J.matrix_from_columns(list(cl)).det() for cl in cols]
     N = len(gens)
     idxX = list(range(n)); idxXA = list(range(n + 1))
+
+    def points_cert(k, T):
+        """A certificate of the kind "points" for the stratum k, computed here: the stratum has
+        finitely many singular points, all defined over B (the grid strata of Cert. J)."""
+        assert pch > 0
+        Q = PolynomialRing(B, vnames[k + 1:], order='degrevlex'); QX = Q.gens()
+        def toP(p): return P(str(p))
+        nz = [j for j, t in enumerate(T) if t != 0]
+        I = Q.ideal([Q(str(T[j])) for j in nz])
+        rad = I.radical()
+        assert rad.dimension() == 0, (name, k, 'not finite')
+        vals = [[pt[x] for x in QX] for pt in rad.variety()]
+        assert len(vals) == rad.vector_space_dimension(), (name, k, 'points not over B')
+        # a linear form that separates the points
+        cand = sorted(itertools.product(range(-2, 3), repeat=len(QX)),
+                      key=lambda v: (sum(abs(t) for t in v), v))
+        for cv in cand:
+            LQ = sum(B(t) * x for t, x in zip(cv, QX))
+            als = [LQ(*v) for v in vals]
+            if len(set(als)) == len(als): break
+        else:
+            raise ValueError((name, k, 'no separating linear form'))
+        LP = toP(LQ)
+        # the eliminant identity prod (L - alpha)^e = sum c_j T_j, with e as small as possible
+        e = 1
+        while prod((LQ - al)^e for al in als) not in I: e += 1
+        mL = prod((LQ - al)^e for al in als)
+        cof = mL.lift(I)
+        C = [P(0)] * N
+        for j, cf in zip(nz, cof): C[j] = toP(cf)
+        assert sum(ci * ti for ci, ti in zip(C, T)) == prod((LP - al)^e for al in als), (name, k)
+        st = dict(k=k, L=mexpr(LP, idxX), D=1, cofs=C, orbits=[])
+        Jp = T + [LP - A]
+        for v, al in zip(vals, als):
+            q = ua - al
+            Pp = [U(0)] * k + [U(1)] + [U(t) for t in v]
+            JQ = Q.ideal(list(I.gens()) + [LQ - al])
+            coords = []
+            for i, x in enumerate(QX):
+                ei = 1
+                while (x - v[i])^ei not in JQ: ei += 1
+                cf = ((x - v[i])^ei).lift(JQ)
+                Cm = [P(0)] * (N + 1)
+                for j, t in zip(nz, cf[:-1]): Cm[j] = toP(t)
+                Cm[N] = toP(cf[-1]); Rq = toP(cf[-1])   # c (L - al) = c (L - a) + q(a) c
+                lhs = (X[k + 1 + i] - B(v[i]))^ei
+                assert lhs == sum(cm * t for cm, t in zip(Cm, Jp)) + fromu(q) * Rq, (name, k, i)
+                coords.append(dict(e=ei, D=1, cofs=Cm, R=Rq))
+            memR = []
+            for g in gens:
+                assert g(*([fromu(Pp[i]) for i in range(n)] + [A])) == 0, (name, k, 'membership')
+                memR.append(U(0))
+            st['orbits'].append(dict(q=q, qs=str(zpoly(q)), e=e, dd=1,
+                                     pf=[Pp[i] for i in range(k + 1, n)], coords=coords,
+                                     memR=memR, deg=1, pt=[str(zpoly(f)) for f in Pp]))
+        return st
+
     strata_lean = []
     for S in R[5]:
         k = int(S[0]) - 1; kind = str(S[2])
-        assert kind in ('empty', 'points'), kind
+        assert kind in ('empty', 'points', 'grid'), kind
         sub = {X[i]: 0 for i in range(k)}; sub[X[k]] = 1
         T = [g.subs(sub) for g in gens]
+        if kind == 'grid':
+            strata_lean.append(points_cert(k, T))
+            continue
         zero = {X[i]: 0 for i in range(k + 1)}
         def Z(p): return P(p).subs(zero)
         dgens = [sp(g) for g in S[1]]
@@ -153,13 +253,17 @@ def gen_model(R):
         fac = dict((f.monic(), e) for f, e in mu.factor())
         for o in S[4]:
             q = tou(sp(ev(o[0])))
-            qi = q * intscale([fromu(q)]); qi = qi / gcd(qi.coefficients()); qi = qi * sign(qi.leading_coefficient())
+            if pch:
+                qi = q.monic()
+            else:
+                qi = q * intscale([fromu(q)]); qi = qi / gcd(qi.coefficients())
+                qi = qi * sign(qi.leading_coefficient())
             assert q.monic() in fac, (name, k, q)
             orbits.append(dict(q=qi, e=fac[q.monic()], o=o))
         assert len(orbits) == len(fac)
         prodq = prod(fromu(od['q']).subs({A: L})^od['e'] for od in orbits)
         lam = prod(od['q']^od['e'] for od in orbits) / mu
-        lam = QQ(lam)  # the product of the q's is lam * m
+        lam = B(lam)  # the product of the q's is lam * m
         C = [lam * ci for ci in tocofs(mc)]
         assert sum(ci * ti for ci, ti in zip(C, T)) == prodq, (name, k, 'eliminant')
         D = intscale(C)
@@ -168,17 +272,19 @@ def gen_model(R):
         for od in orbits:
             o = od['o']; q = od['q']; qa = fromu(q)
             if q.degree() == 1:
-                Kf = QQ; root = -q[0] / q[1]
-                def toK(p): return PolynomialRing(QQ, vnames)(P(p).subs({A: root}))
-                def liftK(lmb): return P(QQ(lmb))
+                Kf = B; root = -q[0] / q[1]
+                def toK(p): return PolynomialRing(B, vnames)(P(p).subs({A: root}))
+                def liftK(lmb): return P(B(lmb))
             else:
-                Kf = NumberField(q, 'al'); al = Kf.gen()
+                if pch: Kf = GF(pch^q.degree(), 'al', modulus=q.monic())
+                else: Kf = NumberField(q, 'al')
+                al = Kf.gen()
                 RK = PolynomialRing(Kf, vnames)
                 def toK(p, RK=RK, al=al):
                     p = P(p)
                     return sum(cf * al^ex[n] * prod(RK.gen(i)^ex[i] for i in range(n))
                                for ex, cf in p.dict().items())
-                def liftK(lmb): return fromu(U(lmb.polynomial()))
+                def liftK(lmb): return fromu(U(list(lmb.polynomial())))
             pts = [U(0)] * n
             for i in range(k + 1, n):
                 pts[i] = tou(sp(ev(o[1][i])))
@@ -218,14 +324,14 @@ def gen_model(R):
                 vu = tou(val)
                 Rg, rem = vu.quo_rem(q)
                 assert rem == 0, (name, k, 'membership')
-                assert all(cf in ZZ for cf in Rg.list()), (name, k, 'membership not integral')
+                assert pch or all(cf in ZZ for cf in Rg.list()), (name, k, 'membership not integral')
                 memR.append(Rg)
-            st['orbits'].append(dict(q=q, e=od['e'], dd=dd, pf=[Pp[i] for i in range(k + 1, n)],
-                                     coords=coords, memR=memR, deg=q.degree(),
-                                     pt=[str(f) for f in Pp]))
+            st['orbits'].append(dict(q=q, qs=str(zpoly(q)), e=od['e'], dd=dd,
+                                     pf=[Pp[i] for i in range(k + 1, n)], coords=coords,
+                                     memR=memR, deg=q.degree(), pt=[str(zpoly(f)) for f in Pp]))
         strata_lean.append(st)
-    return dict(name=name, lname=leanname(name), vnames=vnames, n=n, c=c, F=F, mode=mode,
-                strata=strata_lean, idxX=idxX, idxXA=idxXA, P=P)
+    return dict(name=name, lname=leanname(name), vnames=vnames, n=n, c=c, F=FZ, mode=mode,
+                strata=strata_lean, idxX=idxX, idxXA=idxXA, P=P, p=pch)
 
 # ------------------------------------------------------------------ writing the Lean file
 # what a model is, where the name alone does not say it (see arithmetica-inventory.typ)
@@ -236,6 +342,9 @@ REMARKS = {
                   '`(0 : 0 : 0 : 1 : 0 : 0 : 0)` of the `(2,2,2)` model of II.34, whose cone is the '
                   'tangent cone there (Cert. D).',
 }
+for _m, _p in (('V.1 a=12', 11), ('III.17', 11), ('V.1 a=12', 5), ('III.17', 5)):
+    REMARKS['%s mod %d' % (_m, _p)] = ('This is the model of %s reduced modulo %d (Cert. J); the article uses '
+                                       'it in Computation 3.12.' % (_m.replace(' a=12', ' (`a = 12`)'), _p))
 for _m in ('II.35', 'III.1', 'V.8'):
     REMARKS[_m + ' cone'] = REMARKS['II.34 cone'].replace('II.34', _m + (' ("+"-only variant)' if _m == 'V.8' else ''))
 
@@ -246,6 +355,9 @@ HBD = "set_option maxHeartbeats 0 in\n-- a large definition: no heartbeat limit 
 def write_model(Mo, path):
     n = Mo['n']; ln = Mo['lname']; P = Mo['P']
     vn = Mo['vnames']
+    chs = "characteristic %d" % Mo['p']
+    # the hypothesis on the field, and the characteristic passed to the general theorems
+    chyp = "[CharP K %d]" % Mo['p'] if Mo['p'] else "[CharZero K]"
     L = []
     w = L.append
     w("import Arithmetica.Cert.Strata\n")
@@ -259,9 +371,12 @@ def write_model(Mo, path):
         w(wrap("(The branch curve of the double cover: the double cover is singular exactly over the "
                "singular points of this curve.)", ""))
     w("")
+    smooth = all(not st['orbits'] for st in Mo['strata'])
     w(wrap("Generated by `arithmetica-lean-certs.sage` from `results/arithmetica-inventory-types-data.gp`; "
-           "the kernel checks every identity (`decide +kernel`), and `sing_iff` lists the singular "
-           "points over every field of characteristic 0.", ""))
+           "the kernel checks every identity (`decide +kernel`)%s, and %s over every field of %s." % (
+               " modulo %d" % Mo['p'] if Mo['p'] else "",
+               "`smooth` says that there are no singular points" if smooth else
+               "`sing_iff` lists the singular points", chs), ""))
     w("-/\n")
     w("open Lean.Grind.CommRing\n")
     w("set_option maxRecDepth 100000\n")
@@ -270,6 +385,7 @@ def write_model(Mo, path):
     w("noncomputable def M : Model where")
     w("  n := %d" % n)
     w(wrap("F := %s" % lst([mexpr(f, Mo['idxX']) for f in Mo['F']]), "  "))
+    if Mo['p']: w("  p := %d" % Mo['p'])
     w("")
     w(HB)
     w("/-- The generators of the singular locus of %s are homogeneous, in `x₀, …, x_%d`. -/" % (Mo['name'], n - 1))
@@ -286,13 +402,13 @@ def write_model(Mo, path):
         for j, od in enumerate(st['orbits']):
             on = "%s_o%d" % (s, j); onames.append(on)
             w(HBD)
-            w(wrap("/-- Orbit %d on the stratum %d of %s: `q = %s`. -/" % (j, k, Mo['name'], od['q']), ""))
+            w(wrap("/-- Orbit %d on the stratum %d of %s: `q = %s`. -/" % (j, k, Mo['name'], od['qs']), ""))
             w("noncomputable def %s : Orbit where" % on)
             w(wrap("q := %s" % uexpr(od['q']), "  "))
             w("  e := %d" % od['e'])
-            w("  dd := %d" % od['dd'])
+            w("  dd := %s" % zlit(od['dd']))
             w(wrap("pf := %s" % lst([uexpr(f) for f in od['pf']]), "  "))
-            w(wrap("coords := %s" % lst(["⟨%d, %d, %s, %s⟩" % (cc['e'], cc['D'],
+            w(wrap("coords := %s" % lst(["⟨%d, %s, %s, %s⟩" % (cc['e'], zlit(cc['D']),
                 lst([mexpr(cf, Mo['idxXA']) for cf in cc['cofs']]), mexpr(cc['R'], Mo['idxXA']))
                 for cc in od['coords']]), "  "))
             w(wrap("memR := %s" % lst([uexpr(r) for r in od['memR']]), "  "))
@@ -301,7 +417,7 @@ def write_model(Mo, path):
         w("noncomputable def %s : StratumCert where" % s)
         w("  k := %d" % k)
         w(wrap("L := %s" % st['L'], "  "))
-        w("  D := %d" % st['D'])
+        w("  D := %s" % zlit(st['D']))
         w("  cofs := %s_cofs" % s)
         w("  orbits := %s" % lst(onames))
         w("")
@@ -342,11 +458,11 @@ def write_model(Mo, path):
     w("")
     npts = sum(od['deg'] for st in Mo['strata'] for od in st['orbits'])
     if npts == 0:
-        w("/-- **%s is smooth** over every field of characteristic 0 (`V(F) ⊆ ℙ^%d`): no nonzero" % (Mo['name'], n - 1))
+        w("/-- **%s is smooth** over every field of %s (`V(F) ⊆ ℙ^%d`): no nonzero" % (Mo['name'], chs, n - 1))
         w("point is singular. -/")
-        w("theorem smooth {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+        w("theorem smooth {K : Type*} [Field K] %s {l : List K} (hl : l.length = %d)" % (chyp, n))
         w("    (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) : ¬ M.IsSing (ctxOf l) :=")
-        w("  Model.not_isSing_of_certs M_ok certs certs_cover")
+        w("  Model.not_isSing_of_certs %d rfl M_ok certs certs_cover" % Mo['p'])
         w("    (fun C hC => ⟨(certs_ok C hC).1, by")
         w("      simp only [certs, List.mem_cons, List.not_mem_nil, or_false] at hC")
         w("      rcases hC with %s <;> rfl⟩) hl h0" % " | ".join(["rfl"] * len(names)))
@@ -354,23 +470,439 @@ def write_model(Mo, path):
         lines = []
         for st in Mo['strata']:
             for j, od in enumerate(st['orbits']):
-                ln_ = "- `(%s)` with `%s = 0` (`S%d_o%d`)" % (" : ".join(od['pt']), od['q'], st['k'], j)
-                if len(ln_) > 300: ln_ = "- `q = %s` (`S%d_o%d`)" % (od['q'], st['k'], j)
+                ln_ = "- `(%s)` with `%s = 0` (`S%d_o%d`)" % (" : ".join(od['pt']), od['qs'], st['k'], j)
+                if len(ln_) > 300: ln_ = "- `q = %s` (`S%d_o%d`)" % (od['qs'], st['k'], j)
                 if len(ln_) > 300: ln_ = "- an orbit of degree %d (`S%d_o%d`)" % (od['deg'], st['k'], j)
                 lines.append(ln_)
-        w(wrap("/-- **The singular points of %s** over every field of characteristic 0: the nonzero "
+        w(wrap("/-- **The singular points of %s** over every field of %s: the nonzero "
                "multiples of the points `P(a)` below, at the roots `a` of `q` (the degrees of the `q` "
-               "add up to %d):" % (Mo['name'], npts), ""))
+               "add up to %d):" % (Mo['name'], chs, npts), ""))
         for ln_ in lines: w(wrap(ln_, "", cont="  "))
         w("-/")
-        w("theorem sing_iff {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+        w("theorem sing_iff {K : Type*} [Field K] %s {l : List K} (hl : l.length = %d)" % (chyp, n))
         w("    (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) :")
         w("    M.IsSing (ctxOf l) ↔ ∃ C ∈ certs, ∃ o ∈ C.orbits, ∃ α c : K, c ≠ 0 ∧ ev1 o.q α = 0 ∧")
         w("      ∀ i (hi : i < %d), l[i] = c * ev1 (C.ptE o i) α :=" % n)
-        w("  Model.isSing_iff_of_certs M_ok certs certs_cover certs_ok hl h0")
+        w("  Model.isSing_iff_of_certs %d rfl M_ok certs certs_cover certs_ok hl h0" % Mo['p'])
     w("\nend Arithmetica.Cert.%s" % ln)
     with open(path, 'w') as f:
         f.write("\n".join(L) + "\n")
+
+# ------------------------------------------------------------------ the other kinds of certificates
+# Cert. D (curvecerts: singular along curves), IV.22/IV.23 (unioncerts), IV.16/IV.17 (dimcerts),
+# the naive models of Part G (misscerts) and the charts of V.3, V.4 (Cert. E): written as the
+# structures of lean/Arithmetica/Cert/Loci.lean. Each identity D g^e = sum c_j T_j (a PowCert) is
+# verified here before it is written; the data's generators are mapped to the Lean generators T_j
+# (F and the minors, in Lean's order, possibly substituted) up to a constant factor.
+
+def model_gens(F, X, c):
+    """F and the c x c minors of the Jacobian matrix, in the order of List.sublistsLen."""
+    J = matrix(F[0].parent(), [[f.derivative(x) for x in X] for f in F])
+    cols = list(reversed(list(itertools.combinations(range(len(X)), c))))
+    return F + [J.matrix_from_columns(list(cl)).det() for cl in cols]
+
+def gmatch(g, Ts):
+    """(j, f) with g = f * Ts[j], or None."""
+    for j, t in enumerate(Ts):
+        if t != 0 and g * t.lc() == t * g.lc(): return (j, g.lc() / t.lc())
+    return None
+
+def gmap(dgens, Ts, drop=(), where=''):
+    """Map the data's generators to the Lean generators Ts: (index, factor), or None for zeros
+    and for the generators in drop (the coordinates x_0, .., x_k of a stratum)."""
+    out = []
+    for g in dgens:
+        if g == 0 or g in drop: out.append(None); continue
+        mm = gmatch(g, Ts); assert mm is not None, (where, g); out.append(mm)
+    return out
+
+def mkpow(lhs, e, dcofs, dm, Ts, Z=None, where=''):
+    """The PowCert D lhs^e = sum C_j Ts_j, from the data's cofactors of the generators mapped by dm
+    (Z: the substitution x_0 = .. = x_k = 0 in the cofactors of a stratum)."""
+    C = [Ts[0].parent()(0)] * len(Ts)
+    for cf, mm in zip(dcofs, dm):
+        if mm is not None: C[mm[0]] += (Z(cf) if Z else cf) * mm[1]
+    assert lhs^e == sum(c * t for c, t in zip(C, Ts)), where
+    D = intscale(C)
+    return dict(e=e, D=D, cofs=[D * c for c in C])
+
+def mkmem(Ts, srec, scofs, Ps, where=''):
+    """For each T in Ts: the PowCert D T = sum c_l P_l (e = 1), from the data's
+    srec[j] = sum scofs[j][l] P_l."""
+    out = []
+    for T in Ts:
+        if T == 0: out.append(dict(e=1, D=1, cofs=[])); continue
+        mm = gmatch(T, srec); assert mm is not None, (where, T)
+        j, f = mm                     # T = f srec[j]
+        C = [f * c for c in scofs[j]]
+        assert T == sum(c * p for c, p in zip(C, Ps)), where
+        D = intscale(C)
+        out.append(dict(e=1, D=D, cofs=[D * c for c in C]))
+    return out
+
+def intlist(ps):
+    """The polynomials scaled to integer coefficients, and the factors."""
+    sc = [intscale([p]) for p in ps]
+    return [s * p for s, p in zip(sc, ps)], sc
+
+def wpow(pc, idx):
+    return "⟨%d, %s, %s⟩" % (pc['e'], zlit(pc['D']), lst([mexpr(c, idx) for c in pc['cofs']]))
+
+def wexprs(ps, idx):
+    return lst([mexpr(p, idx) for p in ps])
+
+def pstr(ps):
+    return ", ".join(str(p) for p in ps)
+
+def ring_of(R):
+    vnames = [str(v) for v in R[1]]
+    P = PolynomialRing(QQ, vnames, order='degrevlex')
+    return vnames, P, P.gens(), (lambda s: P(str(s)))
+
+def stratum(P, X, k):
+    sub = {X[i]: 0 for i in range(k)}; sub[X[k]] = 1
+    zero = {X[i]: 0 for i in range(k + 1)}
+    return sub, (lambda p: P(p).subs(zero))
+
+def gen_curves(R):
+    name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X); c = int(R[3])
+    F, _ = intlist([sp(f) for f in R[2]])
+    gens = model_gens(F, X, c)
+    srec = [sp(g) for g in R[4]]
+    comps = []
+    for Cd in R[5]:
+        Pi, sc = intlist([sp(p) for p in Cd[0]])
+        scofs = [[sp(x) / s for x, s in zip(row, sc)] for row in Cd[1]]
+        comps.append(dict(P=Pi, sc=sc, mem=mkmem(gens, srec, scofs, Pi, (name, 'comp'))))
+    G, gs = intlist([sp(g) for g in R[6]])
+    strata = []
+    for S in R[7]:
+        k = int(S[0]) - 1; sub, Z = stratum(P, X, k)
+        T = [g.subs(sub) for g in gens]
+        dm = gmap([sp(g) for g in S[1]], T, [X[i] for i in range(k + 1)], (name, k))
+        strata.append([mkpow(g.subs(sub), int(S[2][j][0]), [gs[j]^int(S[2][j][0]) * sp(x) for x in S[2][j][1]],
+                             dm, T, Z, (name, k, j)) for j, g in enumerate(G)])
+    assert [int(S[0]) - 1 for S in R[7]] == list(range(n))
+    pdat = {tuple(int(t) - 1 for t in Tp[0]): [sp(x) for x in Tp[1]] for Tp in R[8]}
+    prods = []
+    for tup in itertools.product(*[range(len(cm['P'])) for cm in comps]):
+        lhs = prod(comps[i]['P'][t] for i, t in enumerate(tup))
+        fac = prod(comps[i]['sc'][t] for i, t in enumerate(tup))
+        prods.append(mkpow(lhs, 1, [fac * x / s for x, s in zip(pdat[tup], gs)],
+                           [(l, 1) for l in range(len(G))], G, None, (name, 'prod', tup)))
+    return dict(kind='curves', name=name, vnames=vnames, n=n, F=F, comps=comps, G=G, strata=strata,
+                prods=prods)
+
+def gen_union(R):
+    name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X); c = int(R[3])
+    F, _ = intlist([sp(f) for f in R[2]])
+    gens = model_gens(F, X, c)
+    srec = [sp(g) for g in R[4]]
+    pieces = []
+    for pc in R[5]:
+        H, hs = intlist([sp(h) for h in pc[0]])
+        cms = []
+        for Cd in pc[1]:
+            Cl, cs = intlist([sp(x) for x in Cd[0]])
+            sc = hs + cs
+            scofs = [[sp(x) / s for x, s in zip(row, sc)] for row in Cd[1]]
+            cms.append(dict(C=Cl, sc=cs, mem=mkmem(gens, srec, scofs, H + Cl, (name, 'comp'))))
+        pieces.append(dict(H=H, hs=hs, comps=cms))
+    lev = R[6]
+    assert len(lev) == 1 + len(pieces)
+    def level(Ls, scs, Ts, L):
+        dm = gmap([sp(g) for g in L[0]], Ts, (), (name, 'level'))
+        pdat = {tuple(int(t) - 1 for t in E[0]): (int(E[1]), [sp(x) for x in E[2]]) for E in L[1]}
+        out = []
+        for tup in itertools.product(*[range(len(Li)) for Li in Ls]):
+            e, cofs = pdat[tup]
+            lhs = prod(Ls[i][t] for i, t in enumerate(tup))
+            fac = prod(scs[i][t] for i, t in enumerate(tup))
+            out.append(mkpow(lhs, e, [fac^e * x for x in cofs], dm, Ts, None, (name, 'level', tup)))
+        return out
+    lev0 = level([p['H'] for p in pieces], [p['hs'] for p in pieces], gens, lev[0])
+    levs = [level([cm['C'] for cm in p['comps']], [cm['sc'] for cm in p['comps']], gens + p['H'], lev[1 + j])
+            for j, p in enumerate(pieces)]
+    return dict(kind='union', name=name, vnames=vnames, n=n, F=F, pieces=pieces, lev0=lev0, levs=levs)
+
+def gen_dim(R):
+    name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X); c = int(R[3])
+    F, _ = intlist([sp(f) for f in R[2]])
+    gens = model_gens(F, X, c)
+    srec = [sp(g) for g in R[4]]
+    ls, _ = intlist([sp(l) for l in R[5]])
+    strata = []
+    for S in R[6]:
+        k = int(S[0]) - 1; sub, Z = stratum(P, X, k)
+        Ts = [g.subs(sub) for g in gens] + [l.subs(sub) for l in ls]
+        dm = gmap([sp(g) for g in S[1]], Ts, [X[i] for i in range(k + 1)], (name, k))
+        strata.append(mkpow(P(1), 1, [sp(x) for x in S[2]], dm, Ts, Z, (name, k)))
+    assert [int(S[0]) - 1 for S in R[6]] == list(range(n))
+    Pl, sc = intlist([sp(p) for p in R[7][0]])
+    scofs = [[sp(x) / s for x, s in zip(row, sc)] for row in R[7][1]]
+    return dict(kind='dim', name=name, vnames=vnames, n=n, F=F, ls=ls, strata=strata, P=Pl,
+                pmem=mkmem(gens, srec, scofs, Pl, (name, 'line')))
+
+def gen_miss(R):
+    name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X)
+    Fd = [sp(f) for f in R[2]]; F, _ = intlist(Fd)
+    Z = [X.index(sp(z)) for z in R[3]]
+    Ts = F + [X[z] for z in Z]
+    dm = gmap(Fd + [X[z] for z in Z], Ts, (), name)
+    others = [i for i in range(n) if i not in Z]
+    assert [int(E[0]) - 1 for E in R[4]] == others
+    certs = [mkpow(X[i], int(E[1]), [sp(x) for x in E[2]], dm, Ts, None, (name, i))
+             for i, E in zip(others, R[4])]
+    return dict(kind='miss', name=name, vnames=vnames, n=n, F=F, Z=Z, certs=certs)
+
+def gen_chart(R):
+    name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X); c = int(R[3])
+    assert int(R[6]) == 0
+    F, _ = intlist([sp(f) for f in R[2]])
+    gens = model_gens(F, X, c)
+    mode = R[4]
+    Z = [int(i) - 1 for i in mode[0]]
+    pieces = [[int(i) - 1 for i in pc] for pc in mode[1]]
+    assert len(pieces) == len(R[5]) == 3
+    cov = mode[2]
+    T0 = gens + [X[z] for z in Z]
+    dm = gmap([sp(g) for g in cov[0]], T0, (), (name, 'cover'))
+    pdat = {tuple(int(t) - 1 for t in E[0]): (int(E[1]), [sp(x) for x in E[2]]) for E in cov[1]}
+    cover = []
+    for tup in itertools.product(*[range(len(pc)) for pc in pieces]):
+        e, cofs = pdat[tup]
+        cover.append(mkpow(prod(X[pieces[i][t]] for i, t in enumerate(tup)), e, cofs, dm, T0, None,
+                           (name, 'cover', tup)))
+    certs = []
+    for pc, S in zip(pieces, R[5]):
+        PG = gens + [X[i] for i in Z + pc]
+        dmp = gmap([sp(g) for g in S[1]], PG, (), (name, 'piece', pc))
+        kind = str(S[2])
+        if kind == 'empty':
+            certs.append(dict(kind='empty', C=mkpow(P(1), 1, [sp(x) for x in S[3]], dmp, PG, None,
+                                                    (name, 'empty', pc))))
+            continue
+        assert kind == 'grid', kind
+        md = [sp(ev(E[0])) for E in S[3]]
+        ms, msc = intlist(md)
+        for i, m in enumerate(ms):
+            assert not m.is_constant() and set(m.variables()) <= {X[i]}, (name, i, m)
+        pows = [mkpow(m, int(E[1]), [s^int(E[1]) * sp(x) for x in E[2]], dmp, PG, None, (name, 'grid', i))
+                for i, (m, s, E) in enumerate(zip(ms, msc, S[3]))]
+        I = P.ideal(ms)
+        mem = []
+        for T in PG:
+            assert T in I, (name, pc, 'a grid point is not singular', T)
+            hs = T.lift(I)
+            assert T == sum(h * m for h, m in zip(hs, ms))
+            D = intscale(hs); mem.append(dict(e=1, D=D, cofs=[D * h for h in hs]))
+        certs.append(dict(kind='grid', ms=ms, pows=pows, mem=mem))
+    return dict(kind='chart', name=name, vnames=vnames, n=n, F=F, Z=Z, pieces=pieces, cover=cover,
+                certs=certs)
+
+# the article's descriptions of the models of these kinds
+LREMARKS = {
+    'IV.16': 'The threefold of IV.16 in `ℙ^7` (four quadrics; `s` is the square root of the sum).',
+    'IV.17': 'The threefold of IV.17 in `ℙ^7` (four quadrics).',
+    'IV.22': 'The threefold of IV.22 in `ℙ(1,1,1,1,2)` (coordinates `a, b, c, t` of weight 1, `p` of '
+             'weight 2); the statements are about the affine cone.',
+    'IV.23': 'The threefold of IV.23 in `ℙ(1,1,1,1,2)` (coordinates `a, b, c, t` of weight 1, `p` of '
+             'weight 2); the statements are about the affine cone.',
+}
+
+def lheader(Mo, w, what, extra=None):
+    n = Mo['n']; vn = Mo['vnames']
+    w("import Arithmetica.Cert.Loci\n")
+    w("/-!")
+    w("# %s (generated)\n" % what)
+    eqs = ", ".join("`%s = 0`" % str(f) for f in Mo['F'])
+    w(wrap("The model %s with coordinates `(%s)` = `(x₀, …, x_%d)`." % (eqs, ", ".join(vn), n - 1), ""))
+    if Mo['name'] in LREMARKS: w(wrap(LREMARKS[Mo['name']], ""))
+    if extra: w(wrap(extra, ""))
+    w("")
+    w(wrap("Generated by `arithmetica-lean-certs.sage` from `results/arithmetica-inventory-types-data.gp`; "
+           "the kernel checks every identity (`decide +kernel`).", ""))
+    w("-/\n")
+    w("open Lean.Grind.CommRing\n")
+    w("set_option maxRecDepth 100000\n")
+    w("namespace Arithmetica.Cert.%s\n" % leanname(Mo['name']))
+
+def lmodel(Mo, w):
+    w("/-- The model %s. -/" % Mo['name'])
+    w("noncomputable def M : Model where")
+    w("  n := %d" % Mo['n'])
+    w(wrap("F := %s" % wexprs(Mo['F'], list(range(Mo['n']))), "  "))
+    w("")
+
+def write_loci(Mo, path):
+    n = Mo['n']; idx = list(range(n)); L = []; w = L.append; kind = Mo['kind']; nm = Mo['name']
+    if kind == 'curves':
+        lheader(Mo, w, "The singular locus of %s, a union of curves" % nm,
+                "Cert. D: the singular locus is the union of the curves %s." %
+                ", ".join("`V(%s)`" % pstr(cm['P']) for cm in Mo['comps']))
+        lmodel(Mo, w)
+        w("/-- The ideals `Pᵢ` of the curves in the singular locus of %s. -/" % nm)
+        w("noncomputable def comps : List (List Expr) :=")
+        w(wrap(lst([wexprs(cm['P'], idx) for cm in Mo['comps']]), "  "))
+        w("")
+        w(HBD)
+        w("/-- The certificate for the singular locus of %s. -/" % nm)
+        w("noncomputable def C : CurveCert where")
+        w("  comps := comps")
+        w(wrap("compCofs := %s" % lst([lst([wpow(p, idx) for p in cm['mem']]) for cm in Mo['comps']]), "  "))
+        w(wrap("G := %s" % wexprs(Mo['G'], idx), "  "))
+        w(wrap("strata := %s" % lst([lst([wpow(p, idx) for p in row]) for row in Mo['strata']]), "  "))
+        w(wrap("prods := %s" % lst([wpow(p, idx) for p in Mo['prods']]), "  "))
+        w("")
+        w(HB)
+        w("/-- The certificate for %s checks. -/" % nm)
+        w("theorem C_ok : C.ok M = true := by decide +kernel\n")
+        w(wrap("/-- **The singular locus of %s** over every field of characteristic 0 is the union of "
+               "the curves %s: a nonzero point is singular iff all generators of one of the ideals "
+               "`comps` vanish there. -/" % (nm, ", ".join("`V(%s)`" % pstr(cm['P']) for cm in Mo['comps'])), ""))
+        w("theorem sing_iff {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+        w("    (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) :")
+        w("    M.IsSing (ctxOf l) ↔ ∃ P ∈ comps, ∀ g ∈ P, g.denote (ctxOf l) = 0 :=")
+        w("  CurveCert.isSing_iff C_ok hl h0")
+        main = ['sing_iff']
+    elif kind == 'union':
+        desc = "; ".join("`V(%s, %s)`" % (pstr(p['H']), pstr(cm['C'])) for p in Mo['pieces'] for cm in p['comps'])
+        lheader(Mo, w, "The singular locus of %s, a union of components" % nm,
+                "The singular locus (on the affine cone) is the union of %s." % desc)
+        lmodel(Mo, w)
+        w("/-- The pieces `(Hⱼ, [Cⱼₗ])` of the singular locus of %s. -/" % nm)
+        w("noncomputable def pieces : List (List Expr × List (List Expr)) :=")
+        w(wrap(lst(["(%s, %s)" % (wexprs(p['H'], idx), lst([wexprs(cm['C'], idx) for cm in p['comps']]))
+                    for p in Mo['pieces']]), "  "))
+        w("")
+        w(HBD)
+        w("/-- The certificate for the singular locus of %s. -/" % nm)
+        w("noncomputable def C : UnionCert where")
+        w("  pieces := pieces")
+        w(wrap("compCofs := %s" % lst([lst([lst([wpow(q, idx) for q in cm['mem']]) for cm in p['comps']])
+                                      for p in Mo['pieces']]), "  "))
+        w(wrap("lev0 := %s" % lst([wpow(q, idx) for q in Mo['lev0']]), "  "))
+        w(wrap("levs := %s" % lst([lst([wpow(q, idx) for q in lv]) for lv in Mo['levs']]), "  "))
+        w("")
+        w(HB)
+        w("/-- The certificate for %s checks. -/" % nm)
+        w("theorem C_ok : C.ok M = true := by decide +kernel\n")
+        w(wrap("/-- **The singular locus of %s** over every field of characteristic 0, on the affine "
+               "cone, is the union of %s. -/" % (nm, desc), ""))
+        w("theorem sing_iff {K : Type*} [Field K] [CharZero K] (l : List K) :")
+        w("    M.IsSing (ctxOf l) ↔")
+        w("      ∃ P ∈ pieces, ∃ Cm ∈ P.2, ∀ g ∈ P.1 ++ Cm, g.denote (ctxOf l) = 0 :=")
+        w("  UnionCert.isSing_iff C_ok _")
+        main = ['sing_iff']
+    elif kind == 'dim':
+        lheader(Mo, w, "The singular locus of %s has dimension 1" % nm,
+                "The singular locus contains the line `V(%s)` and misses the linear space `V(%s)` of "
+                "codimension 2, so it has dimension 1." % (pstr(Mo['P']), pstr(Mo['ls'])))
+        lmodel(Mo, w)
+        w(HBD)
+        w("/-- The certificate for the singular locus of %s. -/" % nm)
+        w("noncomputable def C : DimCert where")
+        w(wrap("ls := %s" % wexprs(Mo['ls'], idx), "  "))
+        w(wrap("strata := %s" % lst([wpow(q, idx) for q in Mo['strata']]), "  "))
+        w(wrap("P := %s" % wexprs(Mo['P'], idx), "  "))
+        w(wrap("pCofs := %s" % lst([wpow(q, idx) for q in Mo['pmem']]), "  "))
+        w("")
+        w(HB)
+        w("/-- The certificate for %s checks. -/" % nm)
+        w("theorem C_ok : C.ok M = true := by decide +kernel\n")
+        w(wrap("/-- **The line `V(%s)` lies in the singular locus of %s** (characteristic 0). -/" %
+               (pstr(Mo['P']), nm), ""))
+        w("theorem line_sing {K : Type*} [Field K] [CharZero K] (l : List K)")
+        w("    (hP : ∀ p ∈ C.P, p.denote (ctxOf l) = 0) : M.IsSing (ctxOf l) :=")
+        w("  DimCert.isSing_of C_ok _ hP\n")
+        w(wrap("/-- **No singular point of %s lies on `V(%s)`** (characteristic 0), so the singular "
+               "locus has dimension at most 1. -/" % (nm, pstr(Mo['ls'])), ""))
+        w("theorem not_sing {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+        w("    (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) (hls : ∀ e ∈ C.ls, e.denote (ctxOf l) = 0) :")
+        w("    ¬ M.IsSing (ctxOf l) :=")
+        w("  DimCert.not_isSing C_ok hl h0 hls")
+        main = ['line_sing', 'not_sing']
+    elif kind == 'miss':
+        zs = ", ".join(Mo['vnames'][z] for z in Mo['Z'])
+        lheader(Mo, w, "The naive model of %s misses a linear space" % nm.replace(' naive', ''),
+                "Part G: `V(F)` meets the linear space `%s = 0` only in `0`, so `dim X ≤ %d` for the "
+                "projective variety `X`." % (zs.replace(', ', ' = '), len(Mo['Z']) - 1))
+        w(HBD)
+        w("/-- The certificate for the naive model of %s. -/" % nm.replace(' naive', ''))
+        w("noncomputable def C : MissCert where")
+        w("  n := %d" % n)
+        w(wrap("F := %s" % wexprs(Mo['F'], idx), "  "))
+        w("  Z := %s" % lst([str(z) for z in Mo['Z']]))
+        w(wrap("certs := %s" % lst([wpow(q, idx) for q in Mo['certs']]), "  "))
+        w("")
+        w(HB)
+        w("/-- The certificate checks. -/")
+        w("theorem C_ok : C.ok = true := by decide +kernel\n")
+        w(wrap("/-- **The naive model of %s misses the linear space `%s = 0`** (characteristic 0): a "
+               "common zero of `F` with these coordinates `0` is `0`. -/" % (nm.replace(' naive', ''),
+                                                                         zs.replace(', ', ' = ')), ""))
+        w("theorem misses {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+        w("    (hF : ∀ f ∈ C.F, f.denote (ctxOf l) = 0) (hZ : ∀ z ∈ C.Z, ∀ hz : z < l.length, l[z] = 0) :")
+        w("    ∀ i (hi : i < l.length), l[i] = 0 :=")
+        w("  MissCert.eq_zero_list C_ok hl hF hZ")
+        main = ['misses']
+    elif kind == 'chart':
+        zs = " = ".join(Mo['vnames'][z] for z in Mo['Z'])
+        gdesc = []
+        for pc, ct in zip(Mo['pieces'], Mo['certs']):
+            if ct['kind'] == 'grid':
+                gdesc.append("`%s`" % ", ".join("%s = 0" % m for m in ct['ms']))
+        lheader(Mo, w, "The singular points of %s" % nm,
+                "Cert. E: a chart of the `(ℤ/2)³`-cover of `(ℙ¹)³` (Computation 3.7)%s. The singular "
+                "points lie on the pieces %s." % (
+                    ", on the stratum `%s = 0` (these coordinates at infinity)" % zs if Mo['Z'] else
+                    ", where all three coordinates of `(ℙ¹)³` are finite",
+                    ", ".join("`%s = 0`" % " = ".join(Mo['vnames'][i] for i in pc) for pc in Mo['pieces'])))
+        lmodel(Mo, w)
+        w(HBD)
+        w("/-- The certificate for %s. -/" % nm)
+        w("noncomputable def C : ChartCert where")
+        w("  Z := %s" % lst([str(z) for z in Mo['Z']]))
+        w("  pieces := %s" % lst([lst([str(i) for i in pc]) for pc in Mo['pieces']]))
+        w(wrap("cover := %s" % lst([wpow(q, idx) for q in Mo['cover']]), "  "))
+        cs = []
+        for ct in Mo['certs']:
+            if ct['kind'] == 'empty': cs.append("PieceCert.empty %s" % wpow(ct['C'], idx))
+            else: cs.append("PieceCert.grid ⟨%s, %s, %s⟩" % (wexprs(ct['ms'], idx),
+                            lst([wpow(q, idx) for q in ct['pows']]), lst([wpow(q, idx) for q in ct['mem']])))
+        w(wrap("certs := %s" % lst(cs), "  "))
+        w("")
+        w(HB)
+        w("/-- The certificate for %s checks. -/" % nm)
+        w("theorem C_ok : C.ok M = true := by decide +kernel\n")
+        if gdesc:
+            w(wrap("/-- **The singular points of %s**%s, over every field of characteristic 0: the "
+                   "points of the grids `C.grids`, that is %s. -/" % (
+                       nm, " with `%s = 0`" % zs if Mo['Z'] else "", " and ".join(gdesc)), ""))
+            w("theorem sing_iff {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+            w("    (hZ : ∀ z ∈ C.Z, ∀ hz : z < l.length, l[z] = 0) :")
+            w("    M.IsSing (ctxOf l) ↔ ∃ G ∈ C.grids, ∀ m ∈ G, m.denote (ctxOf l) = 0 :=")
+            w("  ChartCert.isSing_iff_list C_ok hl hZ")
+            main = ['sing_iff']
+        else:
+            w(wrap("/-- **%s has no singular point**%s, over every field of characteristic 0. -/" % (
+                nm, " with `%s = 0`" % zs if Mo['Z'] else ""), ""))
+            w("theorem smooth {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length = %d)" % n)
+            w("    (hZ : ∀ z ∈ C.Z, ∀ hz : z < l.length, l[z] = 0) : ¬ M.IsSing (ctxOf l) := by")
+            w("  rw [ChartCert.isSing_iff_list C_ok hl hZ]")
+            w("  rintro ⟨G, hG, -⟩")
+            w("  simp [C, ChartCert.grids, PieceCert.ms] at hG")
+            main = ['smooth']
+    w("\nend Arithmetica.Cert.%s" % leanname(nm))
+    with open(path, 'w') as f:
+        f.write("\n".join(L) + "\n")
+    return main
+
+def is_chart(R):
+    return str(R[4].type()) == 't_VEC'
+
+LOCI = [('curvecerts', gen_curves), ('unioncerts', gen_union), ('dimcerts', gen_dim),
+        ('misscerts', gen_miss)]
 
 # ------------------------------------------------------------------ main
 args = sys.argv[1:]
@@ -385,8 +917,8 @@ done = []
 for R in TC:
     name = str(R[0])
     if names and name not in names: continue
-    if int(R[6]) != 0 or str(R[4]) not in ('proj', 'dc'): continue
-    if any(str(S[2]) not in ('empty', 'points') for S in R[5]): continue
+    if str(R[4]) not in ('proj', 'dc'): continue
+    if any(str(S[2]) not in ('empty', 'points', 'grid') for S in R[5]): continue
     size = len(str(R))
     if maxb is not None and size > maxb: continue
     if listonly: print("%-14s %8d" % (name, size)); continue
@@ -396,7 +928,24 @@ for R in TC:
     write_model(Mo, path)
     print("%-14s -> %s  (%d bytes, %.1fs)" % (name, os.path.relpath(path, ROOT), os.path.getsize(path), time.time() - t0), flush=True)
     done.append((name, Mo['lname'], os.path.getsize(path),
-                 'smooth' if all(not st['orbits'] for st in Mo['strata']) else 'sing_iff'))
+                 ['smooth' if all(not st['orbits'] for st in Mo['strata']) else 'sing_iff']))
+
+# the other kinds: the charts of V.3 and V.4 (typecerts with a chart mode), and the other lists
+others = [(R, gen_chart) for R in TC if is_chart(R)]
+for lname_, gen in LOCI:
+    others += [(R, gen) for R in pari('Vec')(pari(lname_))]
+for R, gen in others:
+    name = str(R[0])
+    if names and name not in names: continue
+    size = len(str(R))
+    if maxb is not None and size > maxb: continue
+    if listonly: print("%-14s %8d" % (name, size)); continue
+    t0 = time.time()
+    Mo = gen(R)
+    path = os.path.join(OUT, leanname(name) + '.lean')
+    main = write_loci(Mo, path)
+    print("%-14s -> %s  (%d bytes, %.1fs)" % (name, os.path.relpath(path, ROOT), os.path.getsize(path), time.time() - t0), flush=True)
+    done.append((name, leanname(name), os.path.getsize(path), main))
 
 # With no models named: the aggregators. Files over LARGE bytes need up to 21 GB and 100 s each in
 # the kernel; they are not part of the default build (Lake would check them in parallel).
@@ -415,5 +964,6 @@ if not names and maxb is None and not listonly:
     with open(os.path.join(ROOT, 'lean', 'AxiomsLarge.lean'), 'w') as f:
         f.write("import Arithmetica.Cert.ModelsLarge\n\n/-! Axioms of the large certificate models; run by "
                 "`check-large-certs.sh`. -/\n\n")
-        for d in large: f.write("#print axioms Arithmetica.Cert.%s.%s\n" % (d[1], d[3]))
+        for d in large:
+            for th in d[3]: f.write("#print axioms Arithmetica.Cert.%s.%s\n" % (d[1], th))
     print("aggregators: %d default, %d large" % (len(small), len(large)))

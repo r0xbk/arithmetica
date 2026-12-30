@@ -5,8 +5,8 @@ Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventor
 Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12),
 item 13 (III.12 ≅ V.27 by an explicit linear map), item 14 (explicit rational
 parametrizations instead of the criteria of Castelnuovo and Iskovskikh, and of the rationality of
-quintic del Pezzo surfaces for X₂₄), item 15 (the singular loci of 46 models, from kernel-checked
-certificates) and item 16 (the arithmetic of V.6).
+quintic del Pezzo surfaces for X₂₄), item 15 (the singularity certificates of Cert. A–G and J,
+checked in the kernel) and item 16 (the arithmetic of V.6).
 Lean v4.36.0, Mathlib v4.36.0.
 
 ```sh
@@ -18,8 +18,8 @@ lake env lean Axioms.lean   # the axioms of every theorem
 ```
 
 `Axioms.lean` prints `#print axioms` for every theorem of the library outside the generated
-certificate files, and for the main theorem (`smooth` or `sing_iff`) of each of the 38
-certificate models of the default build: 361 in all. `AxiomsLarge.lean` does the same for the
+certificate files, and for the main theorems (`smooth`, `sing_iff`, `line_sing`, `not_sing`,
+`misses`) of the 84 certificate files of the default build: 431 in all. `AxiomsLarge.lean` does the same for the
 eight large models. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. Nothing
 uses `sorry` or `native_decide`. The point counts and the certificates are evaluated by the kernel
 (`decide +kernel`), which adds no axiom.
@@ -57,7 +57,8 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Computation 3.15, X₂₄ is rational (plan item 14) | `X24Rat.lean` | `V27_ratParam` (over fields with `i` and `√a`), `III12_ratParam`, `III13_ratParam` (over fields with `i`): the projection `proj` to `(λ, m, n)` and the third point `pt` of the plane through the line `ℓ_λ`; the general `chart_ratParam`, and the core `pt_mem`, `proj_pt`, `pt_proj`, `lin_quads` |
 | Lemma 3.1 and Computation 3.15, III.12 ≅ V.27 (plan item 13) | `X24.lean` | `III12_iso_V27` (the explicit linear map `isoX24`, its inverse, and the projective closures `III12cone`, `V27cone`), `isoX24_quadrics`, `isoX24_add`, `isoX24_smul`, `III12_iff_cone`, `V27_iff_cone`; the seven associated points `collinear_III12`, `collinear_V27` |
 | Computation 3.14, V.6 (plan item 16) | `V6.lean` | given the discrepancies and lct's: `chain`, `gamma_le_of_lct`, `ord_ge_of_mult`, `gamma_lines`, `gamma_le_of_lc`; the monomial counts `card_sections`, `card_line`, `card_point`; the count `count_exact` (`P_{2j} ≥ (7/3)j³ - (27/2)j² - (41/6)j + 1`), `count_pos`, `count_ge_cube`, `count_lead` (`7/24`) |
-| Cert. A–C, the cones of Cert. D, V.15–17: the singular loci (plan item 15) | `Cert/Basic.lean`, `Cert/Model.lean`, `Cert/Strata.lean`, `Cert/Models/*.lean` | `eq_of_idCheck` (kernel-checked identities), `Model.isSing_iff` (`Sing` via `Matrix.det`), `StratumCert.isSing_iff`, `Model.isSing_iff_of_certs`, `Model.not_isSing_of_certs`; for each model `Arithmetica.Cert.<model>.smooth` or `.sing_iff` |
+| Cert. A–C, the cones of Cert. D, V.15–17, Cert. J: finite singular loci (plan item 15) | `Cert/Basic.lean`, `Cert/Model.lean`, `Cert/Strata.lean`, `Cert/Models/*.lean` | `eq_of_idCheck`, `eq_of_idCheckP` (kernel-checked identities, modulo `p` for Cert. J), `Model.isSing_iff` (`Sing` via `Matrix.det`), `StratumCert.isSing_iff`, `Model.isSing_iff_of_certs`, `Model.not_isSing_of_certs`; for each model `Arithmetica.Cert.<model>.smooth` or `.sing_iff` |
+| Cert. D (curves), E (V.3, V.4), the dimension and union certificates, Part G: other loci (plan item 15) | `Cert/Ideal.lean`, `Cert/Loci.lean`, `Cert/Models/*.lean` | `PowCert.eq_zero`, `exists_forall_eq_zero_of_choices`, `CurveCert.isSing_iff`, `UnionCert.isSing_iff`, `DimCert.isSing_of`, `DimCert.not_isSing`, `MissCert.eq_zero_list`, `ChartCert.isSing_iff_list`; for each model `.sing_iff`, `.smooth`, `.line_sing` and `.not_sing`, or `.misses` |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
 
 The data of `Parametrizations.lean` and `X24Rat.lean` (sections, projectivities, the third point
@@ -81,33 +82,55 @@ Some results go beyond the wording of the article:
 ## Singularity certificates
 
 `arithmetica-lean-certs.sage` (repository root) turns the certificates of
-`results/arithmetica-inventory-types-data.gp` into `Cert/Models/<model>.lean`. It covers every model
-of characteristic 0 whose strata are empty or carry finitely many points: Cert. A–C, the four
-tangent cones of Cert. D, and V.15–17, 46 models, for the parameter values of the certificates. A model is a list `F` of polynomial
-expressions (`Lean.Grind.CommRing.Expr`) in `x₀, …, x_{n-1}`. Its singular points are the common
-zeros of `F` and of the `c × c` minors of the Jacobian matrix, which Lean computes itself
-(`Model.IsSing`; `Model.isSing_iff` restates it with `Matrix.det`). On each stratum
-`x₀ = ⋯ = x_{k-1} = 0`, `x_k = 1` the certificate is
+`results/arithmetica-inventory-types-data.gp` into `Cert/Models/<model>.lean`: 92 files, for the
+parameter values of the certificates. A model is a list `F` of polynomial expressions
+(`Lean.Grind.CommRing.Expr`) in `x₀, …, x_{n-1}`. Its singular points are the common zeros of `F`
+and of the `c × c` minors of the Jacobian matrix (`c ≤ 4`), which Lean computes itself
+(`Model.IsSing`; `Model.isSing_iff` restates it with `Matrix.det`). `Cert/Basic.lean` checks an
+identity by normalizing `lhs - rhs` with the polynomial normal form of Lean's core
+(`Expr.toPoly`, proved correct there), rewritten with recursors so that the kernel evaluates it
+fast (`toPolyK`, `denote_toPolyK`). The generator checks every identity in exact arithmetic before
+it writes it.
+
+*Finitely many singular points* (`Cert/Strata.lean`): Cert. A–C, the four tangent cones of
+Cert. D, V.15–17, and the reductions of V.1 and III.17 modulo 11 and 5 (Cert. J), 50 models. On
+each stratum `x₀ = ⋯ = x_{k-1} = 0`, `x_k = 1` the certificate is
 - an eliminant identity `D ∏ qₒ(L)^{eₒ} = Σ cⱼ Tⱼ` (`Tⱼ`: the generators on the stratum), so at a
   singular point some `qₒ` vanishes at `a = L(x)`; an empty stratum is the case without `q`'s;
 - for each orbit, coordinate identities `D (d xᵢ - Pᵢ(a))^e = Σ cⱼ Tⱼ + c (L - a) + q(a) R`, which
   force `d x = P(α)`, and membership identities `g(P(a)) = R_g(a) q(a)` for all generators `g`,
   which make the points `P(α)` singular.
 
-`Cert/Basic.lean` checks an identity by normalizing `lhs - rhs` with the polynomial normal form of
-Lean's core (`Expr.toPoly`, proved correct there), rewritten with recursors so that the kernel
-evaluates it fast (`toPolyK`, `denote_toPolyK`). A homogeneity check lets
-`Model.isSing_iff_of_certs` join the strata: over every field of characteristic 0, the singular
-points of `V(F) ⊆ ℙ^{n-1}` are the nonzero multiples of the points `P(α)`, `q(α) = 0`. Each model
-file ends with `smooth` or `sing_iff`. The docstring of `sing_iff` lists the points. The generator
-checks every identity in exact arithmetic before it writes it.
+A homogeneity check lets `Model.isSing_iff_of_certs` join the strata: over every field of
+characteristic `p` (`0`, or `11` and `5` for Cert. J), the singular points of `V(F) ⊆ ℙ^{n-1}`
+are the nonzero multiples of the points `P(α)`, `q(α) = 0`. In characteristic `p` the identities
+are checked modulo `p` (`idCheckP`: all coefficients of `lhs - rhs` divisible by `p`), and the
+constants `D`, `d` must not be divisible by `p`. For III.17 modulo 5 the data describe two strata
+by grids; the generator computes certificates of the kind above for them. Each model file ends
+with `smooth` or `sing_iff`, whose docstring lists the points.
 
-The 38 smaller models take a few seconds each and are part of `lake build`. The eight large ones
+*Other loci* (`Cert/Ideal.lean`, `Cert/Loci.lean`). These certificates are made of identities
+`D g^e = Σ cⱼ Tⱼ` (`PowCert`), which make `g` vanish where the `Tⱼ` do, and of one lemma
+(`exists_forall_eq_zero_of_choices`): if every product of one element from each of several lists
+vanishes, then all elements of one list vanish.
+- Cert. D, the threefolds singular along curves (III.2–4, III.10, III.11, III.15, III.16, IV.19):
+  `sing_iff`, `Sing = ⋃ V(Pᵢ)` (`CurveCert`).
+- IV.22, IV.23 in `ℙ(1,1,1,1,2)`: `sing_iff`, `Sing = ⋃ V(Hⱼ + Cⱼₗ)` on the affine cone
+  (`UnionCert`).
+- IV.16, IV.17: `line_sing`, the singular locus contains a line, and `not_sing`, it misses a
+  linear space of codimension 2 (`DimCert`); so it has dimension 1.
+- Part G, the naive models of IV.20, V.3, V.4, V.7, V.8 and III.19: `misses`, `V(F)` meets a
+  coordinate subspace `V(x_z : z ∈ Z)` only in `0` (`MissCert`); so `dim X ≤ |Z| - 1`.
+- Cert. E, the eight charts of V.3 (`a = 5` and `a = 2`) and of V.4 (`a = 6`): `sing_iff`, the
+  singular points of the chart with its coordinates at infinity set to `0` are the points of
+  explicit grids `mᵢ(xᵢ) = 0`, or `smooth` (`ChartCert`). The grids have 24 points for each model.
+
+The 84 smaller files take a few seconds each and are part of `lake build`. The eight large ones
 (II.34, II.35, III.1, III.12, III.13, V.8, V.27, V.28; 0.8–2.5 MB of Lean each) take 25–100 s
 and 9–21 GB each in the kernel. Lake would check them in parallel, so they are imported only by
 `Cert/ModelsLarge.lean`, and `check-large-certs.sh` builds them one at a time. Not formalized:
-the local types (the ADE classification), and that the points of an orbit are distinct and
-number `deg q`.
+the local types (the ADE classification), and that the points of an orbit or a grid are distinct
+and number `deg q`.
 
 ## Finite computations
 
@@ -125,6 +148,9 @@ Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
   quotient maps are formalized);
 - canonical classes, Kodaira dimension, Hodge numbers, singularity types (the singular loci are
   formalized, the types are not), the discrepancies and lct's of Computation 3.14;
+- dimension itself: the certificates give its explicit content (a line in the singular locus, a
+  linear space of codimension 2 or a coordinate subspace that is missed), and the Veronese
+  surfaces in the singular loci of the naive models are checked in PARI/gp only;
 - unirationality, non-rationality (the "only if" directions of Proposition 3.17, Proposition 3.18)
   and Brauer groups;
 - Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which

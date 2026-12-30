@@ -214,6 +214,6 @@ theorem sing_iff {K : Type*} [Field K] [CharZero K] {l : List K} (hl : l.length 
     (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) :
     M.IsSing (ctxOf l) ↔ ∃ C ∈ certs, ∃ o ∈ C.orbits, ∃ α c : K, c ≠ 0 ∧ ev1 o.q α = 0 ∧
       ∀ i (hi : i < 5), l[i] = c * ev1 (C.ptE o i) α :=
-  Model.isSing_iff_of_certs M_ok certs certs_cover certs_ok hl h0
+  Model.isSing_iff_of_certs 0 rfl M_ok certs certs_cover certs_ok hl h0
 
 end Arithmetica.Cert.II25

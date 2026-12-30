@@ -15,9 +15,11 @@ A `StratumCert` for the stratum `x₀ = ⋯ = x_{k-1} = 0`, `x_k = 1` of a model
   for every generator `g`, which show that `P(α)` is singular for every root `α` of `q`.
 
 An empty stratum is the case without orbits: then the eliminant identity reads `D = Σ cⱼ Tⱼ`.
-All identities are checked by the kernel (`idCheck`). `StratumCert.isSing_iff` describes the
-singular points of a stratum, and `Model.isSing_iff` all singular points of `V(F) ⊆ ℙ^{n-1}`, over
-any field of characteristic 0: they are the points `c · P(α)` with `q(α) = 0`.
+All identities are checked by the kernel (`idCheckP`), modulo the characteristic `M.p` of the
+model (`0` except for Cert. J). The constants `D`, `D_i`, `dd` must not be divisible by `M.p`.
+`StratumCert.isSing_iff` describes the singular points of a stratum, and
+`Model.isSing_iff_of_certs` all singular points of `V(F) ⊆ ℙ^{n-1}`, over every field of
+characteristic `M.p`: they are the points `c · P(α)` with `q(α) = 0`.
 -/
 
 open Lean.Grind.CommRing
@@ -95,6 +97,17 @@ theorem denote_subst_const [CommRing K] (L p : Expr) (ctx : Context K) :
     (subst (fun _ => L) p).denote ctx = ev1 p (L.denote ctx) :=
   denote_subst _ (fun _ => rfl) p
 
+/-! ### Characteristic -/
+
+/-- In characteristic `p`, an integer that `p` does not divide is nonzero. -/
+theorem intCast_ne_zero_of_emod [AddGroupWithOne K] {p : ℕ} [CharP K p] {D : ℤ}
+    (h : D % (p : ℤ) ≠ 0) : (D : K) ≠ 0 := by
+  rwa [Ne, CharP.intCast_eq_zero_iff K p, Int.dvd_iff_emod_eq_zero]
+
+/-- In characteristic `p`, `p = 0`. -/
+theorem intCast_char_eq_zero [AddGroupWithOne K] (p : ℕ) [CharP K p] : ((p : ℤ) : K) = 0 := by
+  rw [Int.cast_natCast]; exact CharP.cast_eq_zero K p
+
 /-! ### Certificates -/
 
 /-- The certificate that pins down the free coordinate `x_i` of an orbit:
@@ -161,39 +174,41 @@ noncomputable def ptE (o : Orbit) (i : ℕ) : Expr :=
 
 /-- The eliminant identity. -/
 noncomputable def elimOk : Bool :=
-  (C.D != 0) && varsLt M.n C.L &&
-    idCheck (.mul (.num C.D) (prodE (C.orbits.map fun o => .pow (subst (fun _ => C.L) o.q) o.e)))
+  (C.D % (M.p : ℤ) != 0) && varsLt M.n C.L &&
+    idCheckP M.p
+      (.mul (.num C.D) (prodE (C.orbits.map fun o => .pow (subst (fun _ => C.L) o.q) o.e)))
       (sumProd C.cofs (C.sgens M))
 
 /-- The coordinate identity for `x_i`. -/
 noncomputable def coordOk (o : Orbit) (i : ℕ) (cc : CoordCert) : Bool :=
-  (cc.D != 0) &&
-    idCheck (.mul (.num cc.D) (.pow (.sub (.mul (.num o.dd) (.var i)) (lift M.n (C.ptE o i))) cc.e))
+  (cc.D % (M.p : ℤ) != 0) &&
+    idCheckP M.p
+      (.mul (.num cc.D) (.pow (.sub (.mul (.num o.dd) (.var i)) (lift M.n (C.ptE o i))) cc.e))
       (.add (sumProd cc.cofs (C.sgens M ++ [.sub C.L (.var M.n)])) (.mul (lift M.n o.q) cc.R))
 
 /-- The membership identities. -/
 noncomputable def memOk (o : Orbit) : Bool :=
-  allPairs (fun g R => idCheck (subst (C.ptE o) g) (.mul R o.q)) M.gens o.memR
+  allPairs (fun g R => idCheckP M.p (subst (C.ptE o) g) (.mul R o.q)) M.gens o.memR
 
 /-- All identities of an orbit. -/
 noncomputable def orbitOk (o : Orbit) : Bool :=
-  (o.dd != 0) &&
+  (o.dd % (M.p : ℤ) != 0) &&
     ((List.range (M.n - C.k - 1)).all fun t =>
       C.coordOk M o (C.k + 1 + t) (o.coords.getD t CoordCert.none)) &&
     C.memOk M o
 
 variable {M C}
 
-/-- The points `P(α)` with `q(α) = 0` are singular. -/
-theorem isSing_pt [CommRing K] {o : Orbit} (hm : C.memOk M o = true) (hM : M.ok = true) {α : K}
-    (hq : ev1 o.q α = 0) :
+/-- The points `P(α)` with `q(α) = 0` are singular, in every ring in which `M.p = 0`. -/
+theorem isSing_pt [CommRing K] {o : Orbit} (hm : C.memOk M o = true) (hM : M.ok = true)
+    (hp : ((M.p : ℤ) : K) = 0) {α : K} (hq : ev1 o.q α = 0) :
     M.IsSing (ctxOf ((List.range M.n).map fun i => ev1 (C.ptE o i) α)) := by
   intro g hg
   obtain ⟨R, hR⟩ := exists_of_allPairs hm g hg
   have hv : varsLt M.n g = true := by
     have := List.all_eq_true.1 hM g hg
     rw [Bool.and_eq_true] at this; exact this.1
-  have h1 := eq_of_idCheck hR (.leaf α)
+  have h1 := eq_of_idCheckP hR hp (.leaf α)
   rw [denote_subst_lt (n := M.n) _ (ctx' := ctxOf ((List.range M.n).map fun i => ev1 (C.ptE o i) α))
     (fun v hv => by rw [var_denote_ctxOf _ _ (by simpa using hv)]; simp; rfl) g hv] at h1
   rw [h1, denote_mul]
@@ -209,13 +224,14 @@ theorem _root_.Arithmetica.Cert.Model.isSing_map_iff [CommRing K] [IsDomain K] {
   rw [Bool.and_eq_true] at this
   exact denote_scale_eq_zero this.2 hc l
 
-/-- The singular points on the stratum `k`, over a field of characteristic 0: the points with
+/-- The singular points on the stratum `k`, over a field of characteristic `M.p`: the points with
 `dd · x = P(α)` for an orbit and a root `α` of its `q`. -/
-theorem isSing_iff [Field K] [CharZero K] (hM : M.ok = true) (hE : C.elimOk M = true)
+theorem isSing_iff [Field K] [CharP K M.p] (hM : M.ok = true) (hE : C.elimOk M = true)
     (hO : ∀ o ∈ C.orbits, C.orbitOk M o = true) {l : List K} (hl : l.length = M.n)
     (hs : OnStratum C.k (ctxOf l)) :
     M.IsSing (ctxOf l) ↔ ∃ o ∈ C.orbits, ∃ α : K, ev1 o.q α = 0 ∧
       ∀ i (hi : i < M.n), (o.dd : K) * l[i] = ev1 (C.ptE o i) α := by
+  have hp := intCast_char_eq_zero (K := K) M.p
   have hvars : ∀ g ∈ M.gens, varsLt M.n g = true := fun g hg => by
     have := List.all_eq_true.1 hM g hg
     rw [Bool.and_eq_true] at this; exact this.1
@@ -231,9 +247,9 @@ theorem isSing_iff [Field K] [CharZero K] (hM : M.ok = true) (hE : C.elimOk M = 
       obtain ⟨g, hg, rfl⟩ := List.mem_map.1 hT
       rw [denote_subst _ (denote_stratumSub hk), denote_congr hag g (hvars g hg)]
       exact hS g hg
-    have h1 := eq_of_idCheck hid (ctxOf l)
+    have h1 := eq_of_idCheckP hid hp (ctxOf l)
     rw [denote_sumProd _ _ _ (hT _ hs fun _ _ => rfl), denote_mul, denote_num] at h1
-    have h2 := (mul_eq_zero.1 h1).resolve_left (by exact_mod_cast hD)
+    have h2 := (mul_eq_zero.1 h1).resolve_left (intCast_ne_zero_of_emod hD)
     obtain ⟨_, hmem, h3⟩ := exists_of_prodE _ _ h2
     obtain ⟨o, ho, rfl⟩ := List.mem_map.1 hmem
     rw [denote_pow, denote_subst_const] at h3
@@ -269,19 +285,19 @@ theorem isSing_iff [Field K] [CharZero K] (hM : M.ok = true) (hE : C.elimOk M = 
         · exact hT ctx2 hs2 hag T hT'
         · rw [List.mem_singleton.1 hT', denote_sub, denote_var, hn, denote_congr hag C.L hL,
             ← hα, sub_self]
-      have h4 := eq_of_idCheck hid' ctx2
+      have h4 := eq_of_idCheckP hid' hp ctx2
       rw [denote_add, denote_sumProd _ _ _ hall] at h4
       simp only [zero_add, denote_mul, denote_num, denote_pow, denote_sub, denote_var,
         denote_lift, hn, hq, zero_mul] at h4
-      have h5 := (mul_eq_zero.1 h4).resolve_left (by exact_mod_cast hD')
+      have h5 := (mul_eq_zero.1 h4).resolve_left (intCast_ne_zero_of_emod hD')
       rw [hag i (by omega)] at h5
       exact sub_eq_zero.1 (pow_eq_zero_iff'.1 h5).1
   · rintro ⟨o, ho, α, hq, hP⟩
     have hoOk := hO o ho
     simp only [orbitOk, Bool.and_eq_true, bne_iff_ne, ne_eq] at hoOk
     obtain ⟨⟨hdd, -⟩, hm⟩ := hoOk
-    have hdd' : (o.dd : K) ≠ 0 := by exact_mod_cast hdd
-    have hS := isSing_pt hm hM hq
+    have hdd' : (o.dd : K) ≠ 0 := intCast_ne_zero_of_emod hdd
+    have hS := isSing_pt hm hM hp hq
     rw [← Model.isSing_map_iff hM (inv_ne_zero hdd')] at hS
     convert hS using 2
     apply List.ext_getElem (by simp [hl])
@@ -294,13 +310,13 @@ end StratumCert
 
 namespace Model
 
-/-- The points of an orbit, and their nonzero multiples, are singular. -/
-theorem isSing_of_orbit [Field K] {M : Model} (hM : M.ok = true) {C : StratumCert} {o : Orbit}
-    (ho : C.orbitOk M o = true) {l : List K} (hl : l.length = M.n) {α c : K} (hc : c ≠ 0)
-    (hq : ev1 o.q α = 0) (hP : ∀ i (hi : i < M.n), l[i] = c * ev1 (C.ptE o i) α) :
+/-- The points of an orbit, and their nonzero multiples, are singular (characteristic `M.p`). -/
+theorem isSing_of_orbit [Field K] {M : Model} [CharP K M.p] (hM : M.ok = true) {C : StratumCert}
+    {o : Orbit} (ho : C.orbitOk M o = true) {l : List K} (hl : l.length = M.n) {α c : K}
+    (hc : c ≠ 0) (hq : ev1 o.q α = 0) (hP : ∀ i (hi : i < M.n), l[i] = c * ev1 (C.ptE o i) α) :
     M.IsSing (ctxOf l) := by
   simp only [StratumCert.orbitOk, Bool.and_eq_true] at ho
-  have hS := StratumCert.isSing_pt ho.2 hM hq
+  have hS := StratumCert.isSing_pt ho.2 hM (intCast_char_eq_zero M.p) hq
   rw [← isSing_map_iff hM hc] at hS
   convert hS using 2
   apply List.ext_getElem (by simp [hl])
@@ -308,15 +324,17 @@ theorem isSing_of_orbit [Field K] {M : Model} (hM : M.ok = true) {C : StratumCer
   simp only [List.getElem_map, List.getElem_range]
   exact hP i (by omega)
 
-/-- **The singular points of `V(F) ⊆ ℙ^{n-1}`** over a field of characteristic 0, given checked
-certificates for all strata: the nonzero multiples `c · P(α)` of the points of the orbits, with
-`q(α) = 0`. -/
-theorem isSing_iff_of_certs [Field K] [CharZero K] {M : Model} (hM : M.ok = true)
+/-- **The singular points of `V(F) ⊆ ℙ^{n-1}`** over a field of characteristic `p = M.p`, given
+checked certificates for all strata: the nonzero multiples `c · P(α)` of the points of the orbits,
+with `q(α) = 0`. -/
+theorem isSing_iff_of_certs [Field K] (p : ℕ) [CharP K p] {M : Model} (hp : M.p = p)
+    (hM : M.ok = true)
     (Cs : List StratumCert) (hk : ∀ k < M.n, ∃ C ∈ Cs, C.k = k)
     (hC : ∀ C ∈ Cs, C.elimOk M = true ∧ ∀ o ∈ C.orbits, C.orbitOk M o = true)
     {l : List K} (hl : l.length = M.n) (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) :
     M.IsSing (ctxOf l) ↔ ∃ C ∈ Cs, ∃ o ∈ C.orbits, ∃ α c : K, c ≠ 0 ∧ ev1 o.q α = 0 ∧
       ∀ i (hi : i < M.n), l[i] = c * ev1 (C.ptE o i) α := by
+  have : CharP K M.p := hp ▸ ‹CharP K p›
   constructor
   · intro hS
     classical
@@ -341,7 +359,7 @@ theorem isSing_iff_of_certs [Field K] [CharZero K] {M : Model} (hM : M.ok = true
     have hdd : (o.dd : K) ≠ 0 := by
       have := (hC C hCs).2 o ho
       simp only [StratumCert.orbitOk, Bool.and_eq_true, bne_iff_ne, ne_eq] at this
-      exact_mod_cast this.1.1
+      exact intCast_ne_zero_of_emod this.1.1
     refine ⟨C, hCs, o, ho, α, lk * (o.dd : K)⁻¹, mul_ne_zero hk0 (inv_ne_zero hdd), hq,
       fun i hi => ?_⟩
     rw [← hP i hi]
@@ -350,13 +368,15 @@ theorem isSing_iff_of_certs [Field K] [CharZero K] {M : Model} (hM : M.ok = true
   · rintro ⟨C, hCs, o, ho, α, c, hc, hq, hP⟩
     exact isSing_of_orbit hM ((hC C hCs).2 o ho) hl hc hq hP
 
-/-- A model whose strata all have certificates without orbits is smooth. -/
-theorem not_isSing_of_certs [Field K] [CharZero K] {M : Model} (hM : M.ok = true)
+/-- A model whose strata all have certificates without orbits is smooth (characteristic
+`p = M.p`). -/
+theorem not_isSing_of_certs [Field K] (p : ℕ) [CharP K p] {M : Model} (hp : M.p = p)
+    (hM : M.ok = true)
     (Cs : List StratumCert) (hk : ∀ k < M.n, ∃ C ∈ Cs, C.k = k)
     (hC : ∀ C ∈ Cs, C.elimOk M = true ∧ C.orbits = [])
     {l : List K} (hl : l.length = M.n) (h0 : ∃ i, ∃ hi : i < l.length, l[i] ≠ 0) :
     ¬ M.IsSing (ctxOf l) := by
-  rw [isSing_iff_of_certs hM Cs hk (fun C hCs => ⟨(hC C hCs).1, by simp [(hC C hCs).2]⟩) hl h0]
+  rw [isSing_iff_of_certs p hp hM Cs hk (fun C hCs => ⟨(hC C hCs).1, by simp [(hC C hCs).2]⟩) hl h0]
   rintro ⟨C, hCs, o, ho, -⟩
   simp [(hC C hCs).2] at ho
 
