@@ -16,3 +16,4 @@ import Arithmetica.Lattices
 import Arithmetica.Torsion
 import Arithmetica.X24
 import Arithmetica.Parametrizations
+import Arithmetica.X24Rat

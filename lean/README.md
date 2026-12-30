@@ -3,8 +3,9 @@
 Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventory.typ`, from
 `arithmetica-inventory-lean-plan.md`: Tier 1, items 1 to 8 (item 9 needs a data file of
 Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12),
-item 13 (III.12 ≅ V.27 by an explicit linear map) and item 14 except X₂₄ (explicit rational
-parametrizations instead of the criteria of Castelnuovo and Iskovskikh).
+item 13 (III.12 ≅ V.27 by an explicit linear map) and item 14 (explicit rational
+parametrizations instead of the criteria of Castelnuovo and Iskovskikh, and of the rationality of
+quintic del Pezzo surfaces for X₂₄).
 Lean v4.36.0, Mathlib v4.36.0.
 
 ```sh
@@ -14,7 +15,7 @@ lake build                  # the library, about a minute after the cache
 lake env lean Axioms.lean   # the axioms of every theorem
 ```
 
-`Axioms.lean` prints `#print axioms` for every theorem of the library (249 in all). Each depends at
+`Axioms.lean` prints `#print axioms` for every theorem of the library (270 in all). Each depends at
 most on `propext`, `Classical.choice` and `Quot.sound`. Nothing uses `sorry` or `native_decide`.
 The point counts are evaluated by the kernel (`decide +kernel`), which adds no axiom.
 
@@ -48,8 +49,13 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Computation 3.12, lattices (plan item 11) | `Lattices.lean` | `det_ne_one`, `det_ne_two`, `exists_reduced`, `det_eight`, `det_sixteen`, `not_isom_sixteen`, `disc_groups_ne`; `discQ_h`, `hPerp_quot`, `order_eight`; `height_cases`, `height_second_case`, `no_order_eight`; `mw_V1`, `mw_III17_le` |
 | Computation 3.12, torsion sections (plan item 12) | `Torsion.lean` | `V1_R_order`, `III17_P_order`, `III17_two_division`, `not_sq_ratfunc`; at the generic point `V1Hyp.ratFunc`, `III17Hyp.ratFunc` |
 | Lemma 3.8, Computation 3.9, Proposition 3.17: explicit rational parametrizations (plan item 14) | `Parametrizations.lean` | the general constructions `SectionData.ratParam` (a conic bundle with a section) and `PencilData.ratParam` (a conic bundle identified with a pencil of conics); (a) `IV32_ratParam₁`, `IV32_ratParam₂`, `IV32_ratParam₃`, `IV32_sq_param`; (b) `VI3_ratParam_sq`, `VI5_ratParam_sq`; (c) `VI12_ratParam`, `VI13_ratParam` (over fields with `√-2`); (d) `VI14_ratParam`, `VI15_ratParam`; Lemma 3.8 `IV7_ratParam` (over fields with `i`) |
+| Computation 3.15, X₂₄ is rational (plan item 14) | `X24Rat.lean` | `V27_ratParam` (over fields with `i` and `√a`), `III12_ratParam`, `III13_ratParam` (over fields with `i`): the projection `proj` to `(λ, m, n)` and the third point `pt` of the plane through the line `ℓ_λ`; the general `chart_ratParam`, and the core `pt_mem`, `proj_pt`, `pt_proj`, `lin_quads` |
 | Lemma 3.1 and Computation 3.15, III.12 ≅ V.27 (plan item 13) | `X24.lean` | `III12_iso_V27` (the explicit linear map `isoX24`, its inverse, and the projective closures `III12cone`, `V27cone`), `isoX24_quadrics`, `isoX24_add`, `isoX24_smul`, `III12_iff_cone`, `V27_iff_cone`; the seven associated points `collinear_III12`, `collinear_V27` |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
+
+The data of `Parametrizations.lean` and `X24Rat.lean` (sections, projectivities, the third point
+of X₂₄ on a plane) were found by computer algebra; `arithmetica-parametrizations.sage` in the
+repository root shows how, and checks them. Lean checks them independently.
 
 Some results go beyond the wording of the article:
 - `F3_sub`: near the nodes of V.3, `u² - v² = (r² - o²)(q² - a)` holds exactly, not only to first
@@ -59,6 +65,9 @@ Some results go beyond the wording of the article:
 - `IV7_ratParam`: IV.7 is rational over `ℚ(i)`, not only over `ℚ̄` (Lemma 3.8 adds this).
 - `VI14_ratParam`: the isomorphism of conics behind `arithmetica-rationality.typ`, Theorem 4, which
   that note did not compute.
+- `III12_ratParam`, `V27_ratParam`: X₂₄ is rational over `ℚ(i)` (III.12, III.13) and `ℚ(i, √a)`
+  (V.27), by projection from a line in each quartic del Pezzo fibre, with no quintic del Pezzo
+  surface (Computation 3.15 adds this).
 - `V1_R_order`, `III17_P_order`: the `y`-coordinates, which the article only shows to lie in
   `ℚ̄[l]` and `ℚ̄[m]`, are `y(R) = 864 l (l + 1)³ (l + 2)` and `y(P) = 54 i m² (m² - 1)²`.
 
@@ -79,6 +88,5 @@ Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
 - canonical classes, Kodaira dimension, Hodge numbers, singularity types;
 - unirationality, non-rationality (the "only if" directions of Proposition 3.17, Proposition 3.18)
   and Brauer groups;
-- the rationality of X₂₄ (Computation 3.15), which uses quintic del Pezzo surfaces;
 - Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which
   connect the finite computations of Computation 3.12 to the surfaces.

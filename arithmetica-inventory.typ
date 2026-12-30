@@ -251,7 +251,7 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
   [V.7, Lemma II to V.7], [Kummer threefold $E^3\/{plus.minus 1}$, $E: y^2 = x^3 - x$; $kappa = 0$, $2K = 0$ (for Lemma II, triangles up to a common scaling)], [L 3.4],
   [V.8], [$E^3\/H$, $|H| = 8$, a $(ZZ\/2)^2$-quotient of $E^3\/{plus.minus 1}$; $kappa = 0$], [L 3.4],
   [II.32, II.33], [Fano, $(2,2,2) subset PP^6$, $6$ isolated points of type $c A_2$ (terminal); rational over $QQ$ (it contains planes)], [Cert. C, C 3.15],
-  [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational (a fibration in quartic del Pezzo surfaces)], [Cert. C, C 3.15],
+  [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational over $QQ(i)$, resp. $QQ(i, sqrt(a))$ (projection from a line in a fibration in quartic del Pezzo surfaces)], [Cert. C, C 3.15],
   [II.34, II.35, III.1], [rational over $QQ$; their $(2,2,2)$ models have 18 nodes and a point whose tangent cone is the cone over a quartic del Pezzo surface], [L 3.2, Cert. C, D],
   [III.2--4, III.10, III.11, III.15, III.16, IV.6, IV.19, IV.38], [rational over $QQ$], [L 3.2],
   [IV.7], [rational over $QQ(i)$ (isotrivial), but not stably rational over $QQ$], [L 3.8, P 3.18],
@@ -955,8 +955,8 @@ _Formalization._ The identities for $P, Q, R$ in the part on V.5 are `V5_PQR` in
 `lean/Arithmetica/Identities.lean`.
 
 *Computation 3.15 (the Fano threefolds of degree 8).* The complete intersections of three quadrics
-of II.32, II.33, III.12, III.13, V.27 and V.28 are rational over $overline(QQ)$. II.32 and II.33
-are even rational over $QQ$.
+of II.32, II.33, III.12, III.13, V.27 and V.28 are rational: II.32 and II.33 over $QQ$, III.12
+and III.13 over $QQ(i)$, and V.27 and V.28 over $QQ(i, sqrt(a))$.
 
 _II.32, II.33._ $X: x^2 + y t = u^2$, $y^2 + z t = v^2$, $z^2 + x t = w^2$ contains the eight
 planes $Pi_epsilon = {t = 0, u = epsilon_1 x, v = epsilon_2 y, w = epsilon_3 z}$, each through three
@@ -1004,6 +1004,19 @@ Contracting one of them turns the quartic del Pezzo surface into a quintic one, 
 surfaces of degree 5 are rational over every field (Enriques @enriques, Swinnerton-Dyer @swinnerton-dyer). So $S_lambda$
 is $K$-rational, and $X_(24)$ is rational. The construction uses $i$ and, for V.27, $sqrt(a)$.
 
+The quintic del Pezzo surface can be avoided. The two lines of the split fibre are
+$w = plus.minus (p + lambda q)\/2 = plus.minus x$, and the one with $w = x$ is
+$ell_lambda = Lambda_lambda inter Gamma$, with $Gamma = {z = i t, w = x, v = y}$. Projection
+from a line of a quartic del Pezzo surface is birational onto $PP^2$, because the residual
+system $-K - ell$ has self-intersection $4 - 2 - 1 = 1$. So $X_(24)$ is birational to
+$PP^1 times PP^2$ by
+$ (x : y : z : t : u : v : w) |-> ((x - z : u - v), (z - i t : w - x : v - y)). $
+The inverse sends $(lambda, (alpha : beta : gamma))$ to the third point of $X_(24)$ on the plane
+spanned by $ell_lambda$ and the direction $(alpha : beta : gamma)$. Its coordinates are
+polynomials of degree 2 in $lambda$ and 3 in $(alpha, beta, gamma)$
+(`arithmetica-parametrizations.sage`). So III.12 and III.13 are rational over $QQ(i)$, and V.27
+and V.28 over $QQ(i, sqrt(a))$.
+
 _Formalization._ II.32 and II.33 are rational over every field, by the map above and Cramer's rule
 (`II32_ratParam`, `II33_ratParam` in `lean/Arithmetica/Fano.lean`), and the planes $Pi_epsilon$ lie
 on $X$ (`II32_planes`). The diagonal form of III.12, the coordinates on $Lambda_lambda$, the planes
@@ -1012,8 +1025,14 @@ of the cone and the degenerate fibre $A = (p + lambda q)^2\/4$ are in
 `X24_degenerate`). The explicit map from III.12 to V.27 is a linear bijection that maps the
 projective closure of III.12 onto that of V.27, over every field of characteristic not 2
 containing $i$ and $sqrt(a)$ (`III12_iso_V27` in `lean/Arithmetica/X24.lean`). The six collinear
-triples of each set of seven points are `collinear_III12` and `collinear_V27`. The rationality of
-quintic del Pezzo surfaces is not formalized.
+triples of each set of seven points are `collinear_III12` and `collinear_V27`. The birational map
+to $PP^1 times PP^2$ is checked over every field of characteristic not 2 that contains $i$, and
+$sqrt(a)$ for V.27 (`V27_ratParam`, `III12_ratParam`, `III13_ratParam` in
+`lean/Arithmetica/X24Rat.lean`). On the plane through $ell_lambda$ with coordinates
+$v = (p, q, s)$, where $s = z - i t$, the quadrics are $Q_1 = Q_2 = s (c_1 dot v)$ and
+$Q_3 = s(c_3 dot v)$ for two vectors $c_1, c_3$. So the third point is $v = c_1 times c_3$, and
+any point of $X_(24)$ with $s != 0$ on the plane is a multiple of it, by the Binet--Cauchy
+identity. The rationality of quintic del Pezzo surfaces is not needed and not formalized.
 
 _Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
 give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
@@ -1213,8 +1232,8 @@ characteristic not 2, the point $(0, b)$ is a 3-torsion point in Mathlib's group
   [III.9], [the same with $-a$], [$x + y - a = u_1^2$, ...], [quadric threefold], [el.],
   [III.10], [$x y + a$ etc. squares ($a = 12$)], [$x y + a = u^2$, $y z + a = v^2$, $z x + a = w^2$], [rational over $QQ$], [L 3.2],
   [III.11], [$x y - a$ etc. ($a = 10$)], [$x y - a = u^2$ etc.], [rational over $QQ$], [L 3.2],
-  [III.12], [$x y + z$ etc.], [$x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$], [Fano $(2,2,2) subset PP^6$, 24 nodes; *rational*], [Cert. C, C 3.15],
-  [III.13], [$x y - z$ etc.], [signs changed], [Fano, 24 nodes ($tilde.equiv$ III.12); *rational*], [Cert. C, C 3.15],
+  [III.12], [$x y + z$ etc.], [$x y + z = u^2$, $y z + x = v^2$, $z x + y = w^2$], [Fano $(2,2,2) subset PP^6$, 24 nodes; *rational* over $QQ(i)$], [Cert. C, C 3.15],
+  [III.13], [$x y - z$ etc.], [signs changed], [Fano, 24 nodes ($tilde.equiv$ III.12); *rational* over $QQ(i)$], [Cert. C, C 3.15],
   [III.14], [$x y + z^2$ etc. (homogeneous)], [$x y + z^2 = u^2$, $y z + x^2 = v^2$, $z x + y^2 = w^2$], [*smooth K3*, degree 8 in $PP^5$], [Cert. A, L 3.16],
   [III.15], [$x y + x + y$ etc.], [$(x+1)(y+1) - 1 = u^2$ etc.], [rational over $QQ$ ($tilde.equiv$ III.11, $a = 1$)], [L 3.2],
   [III.16], [$x y - x - y$ etc.], [$(x-1)(y-1) - 1 = u^2$ etc.], [rational over $QQ$], [L 3.2],
@@ -1305,8 +1324,8 @@ characteristic not 2, the point $(0, b)$ is a 3-torsion point in Mathlib's group
   [V.24], [product of two plus 1], [$x^2 y^2 + 1 = sq$ etc.], [*Calabi--Yau* ($tilde.equiv$ V.21)], [L 3.3],
   [V.25], [product of two minus 1], [], [*Calabi--Yau* ($tilde.equiv$ V.22)], [L 3.3],
   [V.26], [1 minus product of two], [], [*Calabi--Yau* ($tilde.equiv$ V.23)], [L 3.3],
-  [V.27], [three squares, sum of two plus $a$ ($a = 15$)], [$x^2 + y^2 + a = u^2$ etc.], [Fano $(2,2,2) subset PP^6$, 24 nodes ($tilde.equiv$ III.12); *rational*], [Cert. C, C 3.15],
-  [V.28], [sum of two minus $a$ ($a = 13$)], [], [Fano, 24 nodes ($tilde.equiv$ V.27); *rational*], [Cert. C, C 3.15],
+  [V.27], [three squares, sum of two plus $a$ ($a = 15$)], [$x^2 + y^2 + a = u^2$ etc.], [Fano $(2,2,2) subset PP^6$, 24 nodes ($tilde.equiv$ III.12); *rational* over $QQ(i, sqrt(a))$], [Cert. C, C 3.15],
+  [V.28], [sum of two minus $a$ ($a = 13$)], [], [Fano, 24 nodes ($tilde.equiv$ V.27); *rational* over $QQ(i, sqrt(a))$], [Cert. C, C 3.15],
   [V.29], [three squares whose squares sum to a square], [$w^2 = x^4 + y^4 + z^4$], [dP2, smooth], [Pre, Cert. B],
   [V.30], [wine at 5 and 8 drachmas], [$x + y = n$, $8 x + 5 y = m^2$, $m^2 + 60 = n^2$, inequalities], [conic with inequalities], [el.],
 )
@@ -1357,8 +1376,8 @@ has a section, so there are no multiple fibres, and $chi(cal(O))$ decides the ty
   surfaces of Proposition 3.17, for the varieties of Lemma 3.2 (II.34, II.35, III.1--4, III.10,
   III.11, III.15, III.16, III.19, IV.6, IV.19, IV.38), for II.32 and II.33 (Computation 3.15) and
   for IV.7 (Proposition 3.18). Open over $QQ$: whether IV.7 is unirational, and whether III.12,
-  III.13, V.27 and V.28 are rational (the construction of Computation 3.15 uses $i$ and
-  $sqrt(a)$).
+  III.13, V.27 and V.28 are rational (Computation 3.15 shows that they are rational over $QQ(i)$,
+  resp. $QQ(i, sqrt(a))$).
 - The singularity computations use Diophantus' values of the parameters. For other values
   there is only Evidence (one further value for V.3 gives the same result), except where the
   parameter scales away over $overline(QQ)$ (V.1, V.2 and VI.3--5, Lemma 3.1) or is kept

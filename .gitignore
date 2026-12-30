@@ -8,3 +8,6 @@ sources/arithmetica-2022.pdf
 
 # LaTeX versions of the notes (generated, local only)
 tex/
+
+# Sage writes a preprocessed copy of each .sage script it runs
+*.sage.py
