@@ -11,3 +11,6 @@ import Arithmetica.IV7
 import Arithmetica.EllipticRuled
 import Arithmetica.Smoothness
 import Arithmetica.Identities
+import Arithmetica.PointCounts
+import Arithmetica.Lattices
+import Arithmetica.Torsion

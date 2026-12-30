@@ -1,8 +1,9 @@
-# Lean formalization of the inventory: explicit algebra
+# Lean formalization of the inventory: explicit algebra and finite computations
 
-Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventory.typ`: Tier 1 of
-`arithmetica-inventory-lean-plan.md`, items 1 to 8 (item 9 needs a data file of Diophantus'
-solutions). Lean v4.36.0, Mathlib v4.36.0.
+Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventory.typ`, from
+`arithmetica-inventory-lean-plan.md`: Tier 1, items 1 to 8 (item 9 needs a data file of
+Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12).
+Lean v4.36.0, Mathlib v4.36.0.
 
 ```sh
 cd lean
@@ -11,8 +12,9 @@ lake build                  # the library, about a minute after the cache
 lake env lean Axioms.lean   # the axioms of every theorem
 ```
 
-`Axioms.lean` prints `#print axioms` for every theorem of the library (138 in all). Each depends at
+`Axioms.lean` prints `#print axioms` for every theorem of the library (204 in all). Each depends at
 most on `propext`, `Classical.choice` and `Quot.sound`. Nothing uses `sorry` or `native_decide`.
+The point counts are evaluated by the kernel (`decide +kernel`), which adds no axiom.
 
 ## What "birational" means here
 
@@ -40,13 +42,27 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Lemma 3.5; V.29 | `Smoothness.lean` | `V15_iso`, `V16_iso`, `V17_iso`, `V15_smooth`, `V16_smooth`, `V17_smooth`, `point_V15_V16_V17`, `V29_smooth` |
 | Lemma 3.6 | `EllipticRuled.lean` | `LemI_VI12_birat`, `C_iso`, `C_disc`, `C_isElliptic` |
 | Proposition 3.18, first step | `IV7.lean` | `IV7_birat`, `three_torsion` |
+| Computation 3.12, remark: point counts over `𝔽₁₁`, `𝔽₅` (plan item 10) | `PointCounts.lean` | `V1_card_11`, `III17_card_11`, `V1_card_5`, `III17_card_5`; the models `V1_iff`, `III17_iff`; `card_cone` (affine cone vs. projective points), `card_III17cone` (counting by fibres) |
+| Computation 3.12, lattices (plan item 11) | `Lattices.lean` | `det_ne_one`, `det_ne_two`, `exists_reduced`, `det_eight`, `det_sixteen`, `not_isom_sixteen`, `disc_groups_ne`; `discQ_h`, `hPerp_quot`, `order_eight`; `height_cases`, `height_second_case`, `no_order_eight`; `mw_V1`, `mw_III17_le` |
+| Computation 3.12, torsion sections (plan item 12) | `Torsion.lean` | `V1_R_order`, `III17_P_order`, `III17_two_division`, `not_sq_ratfunc`; at the generic point `V1Hyp.ratFunc`, `III17Hyp.ratFunc` |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
 
-Two results go beyond the wording of the article:
+Some results go beyond the wording of the article:
 - `F3_sub`: near the nodes of V.3, `u² - v² = (r² - o²)(q² - a)` holds exactly, not only to first
   order.
 - `three_torsion`: the 3-torsion point of Proposition 3.18 is checked in Mathlib's group law on
   Weierstrass curves.
+- `V1_R_order`, `III17_P_order`: the `y`-coordinates, which the article only shows to lie in
+  `ℚ̄[l]` and `ℚ̄[m]`, are `y(R) = 864 l (l + 1)³ (l + 2)` and `y(P) = 54 i m² (m² - 1)²`.
+
+## Finite computations
+
+`PointCounts.lean` states the counts of Comp. G7 as numbers of points of projective varieties in
+Mathlib's `ℙ k V`, given by their affine cones. V.1 over `𝔽₁₁` is counted by enumerating `𝔽₁₁⁴`
+(about 20 s), III.17 by fibres over `(x, y, z)`, where the number of `(u, v, w)` is a product of
+numbers of square roots. `Lattices.lean` encodes the discriminant form of `D₅² + A₇ + A₁` with
+values in `(1/8)ℤ/ℤ` and `(1/8)ℤ/2ℤ` as multiples of `1/8`; the quotient `h^⊥/⟨h⟩` is identified
+by the first isomorphism theorem from a map whose kernel is checked over all 256 elements.
 
 ## Not formalized
 
@@ -54,6 +70,8 @@ Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
 - that the double covers are the quotients `E³/G`, `E³/{±1}` as varieties (the fibres of the
   quotient maps are formalized);
 - canonical classes, Kodaira dimension, Hodge numbers, singularity types;
-- unirationality and non-rationality, Brauer groups.
+- unirationality and non-rationality, Brauer groups;
+- Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which
+  connect the finite computations of Computation 3.12 to the surfaces.
 
 III.12 ≅ V.27 (Lemma 3.1, Computation 3.15) is Tier 2 (item 13).

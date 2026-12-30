@@ -178,8 +178,9 @@ better model where the closure is bad (§@sec-pitfall).
 Where the explicit algebra of a proof is checked in Lean 4 with Mathlib (folder `lean/` of the
 repository), a _Formalization_ paragraph after the proof names the file and the theorems
 (§@sec-repro). The formal statements hold over every field, under hypotheses such as
-$2 != 0$ or the existence of $i$; classifications (K3, Calabi--Yau, $kappa$, singularity types)
-are not formalized.
+$2 != 0$ or the existence of $i$. The exceptions are the finite computations behind
+Computation 3.12: point counts over $FF_5$ and $FF_(11)$, and binary lattices over $ZZ$.
+Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized.
 
 = Highlights <sec-high>
 
@@ -764,6 +765,24 @@ determinant 16, $chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$ and
 $chevron.l 4 chevron.r plus.o chevron.l 4 chevron.r$, only the first has this discriminant group.
 Hence $T("III.17") tilde.equiv chevron.l 2 chevron.r plus.o chevron.l 8 chevron.r$.
 
+_Formalization._ `lean/Arithmetica/Torsion.lean` checks the torsion sections in Mathlib's group
+law on Weierstrass curves, over every field of characteristic not 2 or 3. On the model of V.1, $R$
+has order 8, with $y(R) = 864 l (l + 1)^3 (l + 2)$ and $2R$, $4R$ explicit (`V1_R_order`). On the
+model of III.17, $P$ has order 4, with $y(P) = 54 i m^2 (m^2 - 1)^2$ (`III17_P_order`). Over
+$K(m)$ the 2-division polynomial of III.17 has the single root $x(2P)$, because the other factor
+has discriminant $-1296 (m^2 - 1)^3$, which is not a square (`III17_two_division`).
+`lean/Arithmetica/Lattices.lean` checks the lattice theory:
+- no even binary lattice has determinant 1 or 2 (`det_ne_one`, `det_ne_two`);
+- Gauss reduction and the classification in determinants 8 and 16 (`exists_reduced`, `det_eight`,
+  `det_sixteen`), with the two lattices of determinant 16 distinguished (`not_isom_sixteen`,
+  `disc_groups_ne`);
+- for $h = (1, 1, 2, 0)$: $h^perp \/ chevron.l h chevron.r tilde.equiv ZZ\/2 times ZZ\/8$, and the
+  image of $(1, 0, 1, 0)$ has order 8 (`hPerp_quot`, `order_eight`);
+- the two cases of the height formula (`height_cases`) and the component-group arguments that
+  follow (`height_second_case`, `no_order_eight`);
+- the arithmetic of $|M W|$ (`mw_V1`, `mw_III17_le`).
+Shioda--Tate, the height pairing and Nikulin's theory are not formalized.
+
 *A shorter proof by reduction modulo 11.* The non-isomorphism in Computation 3.12 can also be
 seen by counting points. Two caveats shape the argument. First, the surfaces are compared over
 $overline(QQ)$, so the point counts over one finite field may differ even for isomorphic
@@ -792,6 +811,11 @@ $\#"V.1"(FF_5) = 41 equiv 1$ and $\#"III.17"(FF_5) = 45 equiv 0 mod 5$. So III.1
 and V.1 is not. Counting modulo $p^k$ instead gives nothing
 new: for a smooth model Hensel's lemma gives $\#X(ZZ\/p^k) = p^(2(k - 1)) \#X(FF_p)$. For singular
 models the counts depend on the model (Igusa @igusa), so they are not invariants.
+
+_Formalization._ `lean/Arithmetica/PointCounts.lean` checks the four counts by computation in the
+Lean kernel (`V1_card_11`, `III17_card_11`, `V1_card_5`, `III17_card_5`). They are stated as
+numbers of points in Mathlib's projective space, and the models are the closures of the systems
+(`V1_iff`, `III17_iff`). Ekedahl's theorem and Matsusaka--Mumford are not formalized.
 
 *Computation 3.13 (IV.20).* IV.20 asks for four numbers with $x_i x_j + 1 = sq$ for all six
 pairs (Diophantine quadruples). It is birational to a Calabi--Yau fourfold $W'$: $W'$ has
@@ -1363,7 +1387,9 @@ triangle parametrization of the Conventions is checked too (`tri_pyth`, `tri_are
 `Conic.lean`; `tri_perim`, `tri_swap` in `Identities.lean`). What is
 formalized is the explicit algebra: the maps, their inverses and the identities, over every field
 with the stated hypotheses. That the excluded loci are proper closed subsets is read off the
-formulas.
+formulas. For Computation 3.12, finite computations are formalized as well: the point counts, by
+evaluation in the Lean kernel (`decide +kernel`, which adds no axiom), and the lattice and
+discriminant-form computations.
 
 *Singularity certificates (Cert. A--G, J).* `Singular -q arithmetica-inventory-types.sing` (a
 few seconds) writes `results/arithmetica-inventory-types-data.gp`, and
