@@ -3,11 +3,12 @@
 Suggestions for formalizing claims of `arithmetica-inventory.typ` in Lean 4 with Mathlib. Item
 numbers (Lemma 3.n, Computation 3.n, Proposition 3.n, Cert., Comp.) refer to the inventory.
 
-**Status (December 2026).** Tier 1, items 1–8, and Tier 2, items 10–13 (the finite computations
-of Computation 3.12, and III.12 ≅ V.27), are formalized in `lean/`. See `lean/README.md` for the
+**Status (December 2026).** Tier 1, items 1–8, and Tier 2, items 10–14 (the finite computations
+of Computation 3.12, III.12 ≅ V.27, and the explicit parametrizations of IV.7, IV.32 and
+VI.3–5, VI.12–15), are formalized in `lean/`, except X₂₄ in item 14. See `lean/README.md` for the
 map from article items to files and theorems. Item 9 needs a data file of Diophantus' solutions.
-Items 14–16 are not started, and Tier 3 is out of reach. The article has a *Formalization.* paragraph after each
-formalized item, and §11 gives the build command.
+Items 15 and 16 are not started, and Tier 3 is out of reach. The article has a *Formalization.*
+paragraph after each formalized item, and §11 gives the build command.
 
 ## What can be formalized
 

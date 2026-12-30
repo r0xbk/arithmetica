@@ -386,8 +386,11 @@ _What Diophantus did._ He forms the triangle from "similar plane numbers" $kappa
 double cover is ramified at $t = 0$ and $t = infinity$, and over $t = -1$ it has the place $kappa^2 + 1$ with residue field
 $QQ(i)$. It kills all three residues (Comp.). On the cover the conic has a section (his known value $z_0$), and the Lemma
 to VI.15 runs along it; that is his map of degree 2. Theorem 4 shows that here a birational parametrization does exist.
-Writing it down requires an explicit isomorphism between the two conics over $QQ(t)$, which exists but is not computed
-here. Such a parametrization goes beyond Diophantus (level M in the terms of the methods note).
+Writing it down requires an explicit isomorphism between the two conics over $QQ(t)$. It is given, with the
+resulting birational map from the plane to VI.14, in `lean/Arithmetica/Parametrizations.lean` (`VI14_ratParam`),
+where it is checked in Lean: a projectivity $M(t)$ of degree 3 in $t$ sends four conjugate sections of the conic bundle,
+defined over $QQ(sqrt(2), i)(t)$, to the four points $(plus.minus sqrt(2) : plus.minus i : 1)$. Such a
+parametrization goes beyond Diophantus (level M in the terms of the methods note).
 
 = Summary <sec-summary>
 

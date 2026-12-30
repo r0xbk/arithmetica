@@ -93,7 +93,7 @@ appear (§@sec-high):
   - complete intersections of three quadrics in $PP^6$ (II.32--35, III.1--4, III.10--13,
     III.15--16, IV.19, V.27--28), all rational (Lemma 3.2, Computation 3.15); those with isolated
     singularities are Fano threefolds of degree 8 with canonical singularities;
-  - IV.7, rational over $overline(QQ)$ but not even stably rational over $QQ$ (Lemma 3.8,
+  - IV.7, rational over $QQ(i)$ but not even stably rational over $QQ$ (Lemma 3.8,
     Proposition 3.18);
   - Calabi--Yau threefolds: $E^3 \/ (ZZ\/2)^2$ with $j(E) = 1728$ (V.21--26), a nodal
     $(ZZ\/2)^3$-cover of $(PP^1)^3$ (V.3, V.4), a $(ZZ\/2)^4$-cover of $PP^3$ (IV.16, IV.17), and
@@ -254,7 +254,7 @@ isomorphic to it, not even over $CC$ (Computation 3.12).
   [III.12, III.13, V.27, V.28], [one Fano $(2,2,2)$ over $overline(QQ)$, diagonal, with 24 nodes; rational (a fibration in quartic del Pezzo surfaces)], [Cert. C, C 3.15],
   [II.34, II.35, III.1], [rational over $QQ$; their $(2,2,2)$ models have 18 nodes and a point whose tangent cone is the cone over a quartic del Pezzo surface], [L 3.2, Cert. C, D],
   [III.2--4, III.10, III.11, III.15, III.16, IV.6, IV.19, IV.38], [rational over $QQ$], [L 3.2],
-  [IV.7], [rational over $overline(QQ)$ (isotrivial), but not stably rational over $QQ$], [L 3.8, P 3.18],
+  [IV.7], [rational over $QQ(i)$ (isotrivial), but not stably rational over $QQ$], [L 3.8, P 3.18],
   [IV.16, IV.17], [Calabi--Yau, $(2,2,2,2) subset PP^7$, a $(ZZ\/2)^4$-cover of $PP^3$; canonical, singular along a curve], [C 3.11],
   [IV.22, IV.23], [Calabi--Yau, sextic in $PP(1,1,1,1,2)$; canonical, singular along curves; K3-fibred], [C 3.10],
   [V.5, V.6], [general type: $(ZZ\/2)^8$- and $(ZZ\/2)^9$-covers of $(PP^1)^3$; V.5 fibred over $"Km"(E times E)$ in curves of genus 25], [C 3.14],
@@ -607,7 +607,17 @@ multiple of $K_(tilde(S))$ is effective: $kappa(tilde(S)) = -infinity$. With $q 
 criterion (@beauville, Thm. V.1) makes $tilde(S)$ rational. (With the action $(rho, rho^(-1))$ instead, $S$ would be a K3
 surface; the signs above matter.) #h(1fr) $square$
 
-Over $QQ$, IV.7 is not even stably rational (Proposition 3.18).
+Over $QQ$, IV.7 is not even stably rational (Proposition 3.18). Over $QQ(i)$ it is rational, by
+an elementary map. With $r = x\/c$, $D = d\/m$, $Y = y\/m$ and $w = m\/c$, IV.7 is birational over
+$QQ$ to $S times AA^1$, where $S$ is the surface $D^2 - 1 = r^3 (Y^2 + 1)$; the inverse is
+$c = (Y^2 + 1) w^2$, $m = (Y^2 + 1) w^3$, $x = r c$, $y = Y m$, $d = D m$. Over the line with coordinate $r$, $S$
+is a conic bundle with the section $(D, Y) = (1, i)$, so the lines through that section make $S$
+rational over $QQ(i)$.
+
+_Formalization._ The map to $S times AA^1$, its inverse and the parametrization of $S$ by the
+lines through the section are checked over every field of characteristic not 2 containing $i$
+(`IV7_ratParam` in `lean/Arithmetica/Parametrizations.lean`). This proves the lemma without
+Castelnuovo's criterion.
 
 *Computation 3.9 (VI.12--15).* In the coordinates $(p : b : h : z : u : v)$ the singular points
 are $8 A_1$ and the point $(0 : 0 : 0 : 1 : 0 : 0)$ (the degenerate triangle $p = b = h = 0$) for
@@ -623,6 +633,11 @@ $h^2(cal(O)_Y) = h^0(K_Y) = h^0(cal(O)_Y (-E)) = 0$), and the two middle terms
 $H^0(R^1 pi_* cal(O)_Y)$ and $H^2(cal(O)_X)$ are both one-dimensional. So the map between them is
 onto, hence an isomorphism, and $H^1(cal(O)_Y) = 0$. By Castelnuovo's criterion
 (@beauville, Thm. V.1) $Y$ is rational.
+
+_Formalization._ Explicit maps replace Castelnuovo's criterion here as well: VI.14 and VI.15 are
+rational over every field of characteristic not 2, and VI.12 and VI.13 over every such field
+containing $sqrt(-2)$ (Proposition 3.17 and its _Formalization_). The singularities and the
+resolution are not formalized.
 
 *Computation 3.10 (IV.22, IV.23).* IV.22 asks for $x y z + x = sq$ etc. Put $p = x y z$ and
 $x = a^2 - p$, $y = b^2 - p$, $z = c^2 - p$. Then the variety is
@@ -1062,6 +1077,26 @@ $QQ$. For IV.32, $"Br"(X)\/"Br"(QQ)$ can vanish (it does for $a = 6$). But over 
 $t = 0$ and $t = -1$ coincide, and $(-1, t(t + 1))$ is unramified and not constant (computed in
 `arithmetica-stable-rationality.gp`). #h(1fr) $square$
 
+_Formalization._ `lean/Arithmetica/Parametrizations.lean` proves the rationality statements by
+explicit birational maps from the plane, over every field (of characteristic not 2 where
+needed), instead of Iskovskikh's criterion:
+- (a), "if": IV.32 with $a = c^2 + 1$, with $a = -c^2 - 1$, and with $a^2 - 1 = c^2$
+  (`IV32_ratParam₁`, `IV32_ratParam₂`, `IV32_ratParam₃`);
+- (b), "if": VI.3 and VI.4 when $a$, resp. $-a$, is a square $c^2 != 0$, by the lines through the
+  point $(u, k) = (c, 0)$ of the conic over each shape (`VI3_ratParam_sq`), and VI.5
+  (`VI5_ratParam_sq`);
+- (c), the parenthesis: VI.12 and VI.13 over every field containing $s = sqrt(-2)$, by the lines
+  through the section $(U, V) = (s t, s(t^2 - 1)\/2)$ of the conic bundle
+  $2 t V^2 - (t^2 - 1) U^2 = -t(t^2 - 1)(t^2 - 2 t - 1)$ (`VI12_ratParam`, `VI13_ratParam`);
+- (d): VI.14 and VI.15 (`VI14_ratParam`, `VI15_ratParam`).
+In (a) and (d) the map identifies the conic bundle, over the second part resp. the shape, with
+the pencil of conics through four conjugate points: $(plus.minus sqrt(2) : plus.minus i : 1)$
+for VI.14, $(plus.minus i : plus.minus sqrt(a + 1) : 1)$, $(plus.minus i : plus.minus sqrt(1 - a) : 1)$
+and $(plus.minus i : plus.minus sqrt(2 r) : 1)$ with $r = a + c$ for the three cases of IV.32. The
+identification is a projectivity $M(t)$ of degree at most 3 in $t$ that sends four conjugate
+sections of the conic bundle to the four points; it was found by computer algebra and is checked
+in Lean. The statements "not rational" and (e) are not formalized.
+
 #thm[Proposition 3.18.][IV.7 is not stably rational over $QQ$; in particular it is not rational over $QQ$.]
 
 _Proof._ `arithmetica-rationality-threefolds.typ`, Theorem 2. Put $m = (t^2 + 1) s^3$, $c = (t^2 + 1) s^2$, $y = t m$,
@@ -1199,7 +1234,7 @@ characteristic not 2, the point $(0, b)$ is a 3-torsion point in Mathlib's group
   [IV.4], [$u^2 + m$ the square of $u + m$], [$u^2 + m = (u + m)^2$], [line $m = 1 - 2u$], [el.],
   [IV.5], [$u + m$ the square of $u^2 + m$], [$u + m = (u^2 + m)^2$], [conic $w^2 - w = u - u^2$ ($w = u^2 + m$)], [el.],
   [IV.6], [add $m^2$ to a cube and a square: cube, square], [$x^3 + m^2 = c^3$, $y^2 + m^2 = d^2$], [rational threefold], [L 3.2],
-  [IV.7], [the same, "opposite"], [$x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$], [rational over $overline(QQ)$; not stably rational over $QQ$], [L 3.8, P 3.18],
+  [IV.7], [the same, "opposite"], [$x^3 + m^2 = d^2$, $y^2 + m^2 = c^3$], [rational over $QQ(i)$; not stably rational over $QQ$], [L 3.8, P 3.18],
   [IV.8], [add $m$ to a cube and its side: "the same"], [$x^3 + m = (x + m)^3$], [conic $3x^2 + 3 x m + m^2 = 1$], [el.],
   [IV.9], ["opposite"], [$x^3 + m = c$, $x + m = c^3$], [conic $x^2 - x c + c^2 = 1$], [el.],
   [IV.10], [two cubes, sum = sum of sides], [$x^3 + y^3 = x + y$], [conic $x^2 - x y + y^2 = 1$], [el.],

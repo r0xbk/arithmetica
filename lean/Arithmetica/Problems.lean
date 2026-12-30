@@ -125,6 +125,10 @@ def IV26 (x y u v : R) : Prop := x * (y + 1) = u ^ 3 ∧ y * (x + 1) = v ^ 3
 /-- IV.27: `xy - x` and `xy - y` are cubes. -/
 def IV27 (x y u v : R) : Prop := x * (y - 1) = u ^ 3 ∧ y * (x - 1) = v ^ 3
 
+/-- IV.32 with given number `a` (Diophantus: `a = 6`): `x + y + z = a`, and `xy + z`, `xy - z`
+are squares. -/
+def IV32 (a x y z u v : R) : Prop := x + y + z = a ∧ x * y + z = u ^ 2 ∧ x * y - z = v ^ 2
+
 /-- IV.38: `s x` is a triangular number `n(n + 1)/2`, `s y` a square, `s z` a cube. The equation
 is multiplied by `2`, so that it makes sense over any ring. -/
 def IV38 (x y z n m k : R) : Prop :=
