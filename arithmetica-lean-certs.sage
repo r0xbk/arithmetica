@@ -18,6 +18,12 @@
 # identities then hold modulo p, which is what Lean checks. For a "grid" stratum (the data give a
 # polynomial in each coordinate that vanishes there) the certificate of the kind "points" is
 # computed here (points_cert).
+#
+# The other kinds (curvecerts, unioncerts, dimcerts, misscerts and the charts of V.3 and V.4) are
+# written with the certificate types of lean/Arithmetica/Cert/Loci.lean (gen_curves .. gen_chart).
+# For the naive models of IV.20, V.3 and V.4 the Veronese surface in the singular locus is added
+# (gen_surface, lean/Arithmetica/Cert/Surface.lean): a basis of the left kernel of the Jacobian
+# matrix along it, computed here, replaces the 6 x 6 minors.
 import sys, os, time, itertools
 
 ROOT = os.path.dirname(os.path.abspath(sys.argv[0]))
@@ -653,7 +659,49 @@ def gen_miss(R):
     assert [int(E[0]) - 1 for E in R[4]] == others
     certs = [mkpow(X[i], int(E[1]), [sp(x) for x in E[2]], dm, Ts, None, (name, i))
              for i, E in zip(others, R[4])]
-    return dict(kind='miss', name=name, vnames=vnames, n=n, F=F, Z=Z, certs=certs)
+    Mo = dict(kind='miss', name=name, vnames=vnames, n=n, F=F, Z=Z, certs=certs)
+    if name in VERONESE: Mo['surf'] = gen_surface(name, F, X)
+    return Mo
+
+# The Veronese surfaces in the singular loci of the naive models, as in surfinsing() of
+# arithmetica-inventory-types.gp (there in al8, be8, ga8; here in a, b, c).
+VERONESE = {
+    'IV.20 naive': 'a^2, b^2, c^2, 0, 0, a*b, a*c, 0, -b*c, 0, 0',
+    'V.3 naive': 'a^2, b^2, c^2, 0, 0, 0, 0, a*b, b*c, -c*a',
+    'V.4 naive': 'a^2, b^2, c^2, 0, 0, 0, 0, a*b, b*c, -c*a',
+}
+
+def gen_surface(name, F, X):
+    """The certificate that Sing V(F) contains the surface phi(P^2): F(phi) = 0, a basis of the
+    left kernel of J(phi) (denominators cleared), and for each parameter an entry +-x_i^e of one of
+    the vectors, so that some vector is nonzero at every point of P^2."""
+    Q = PolynomialRing(QQ, 'a,b,c'); A = Q.gens()
+    phi = [Q(t) for t in VERONESE[name].split(',')]
+    assert len(phi) == len(X)
+    for f in F: assert f(*phi) == 0, (name, 'F(phi) != 0', f)
+    J = matrix(Q, [[f.derivative(x)(*phi) for x in X] for f in F])
+    vecs = []
+    for v in matrix(Q.fraction_field(), J).left_kernel().basis():
+        d = lcm([e.denominator() for e in v])
+        w = [Q(e * d) for e in v]
+        g = gcd(w); w = [Q(e / g) for e in w]
+        g = gcd([ZZ(c) for e in w for c in e.coefficients()]); w = [e / g for e in w]
+        assert vector(Q, w) * J == 0
+        vecs.append(w)
+    nz = []
+    for i, x in enumerate(A):
+        hit = [(k, a, e.degree(), int(e.lc())) for k, v in enumerate(vecs) for a, e in enumerate(v)
+               if e != 0 and e.lc() in (1, -1) and e == e.lc() * x^e.degree()]
+        assert hit, (name, 'no entry +-x^e for parameter', x)
+        nz.append(hit[0])
+    # the coordinates of phi: 0, the square of a parameter, or +- a product of two
+    coords = []
+    for p in phi:
+        if p == 0: coords.append(None); continue
+        assert len(p.monomials()) == 1 and p.lc() in (1, -1) and p.degree() == 2
+        ex = p.exponents()[0]
+        coords.append((tuple(i for i in range(3) for _ in range(ex[i])), int(p.lc())))
+    return dict(phi=phi, vecs=vecs, nz=nz, coords=coords)
 
 def gen_chart(R):
     name = str(R[0]); vnames, P, X, sp = ring_of(R); n = len(X); c = int(R[3])
@@ -710,9 +758,9 @@ LREMARKS = {
              'weight 2); the statements are about the affine cone.',
 }
 
-def lheader(Mo, w, what, extra=None):
+def lheader(Mo, w, what, extra=None, imp="Loci"):
     n = Mo['n']; vn = Mo['vnames']
-    w("import Arithmetica.Cert.Loci\n")
+    w("import Arithmetica.Cert.%s\n" % imp)
     w("/-!")
     w("# %s (generated)\n" % what)
     eqs = ", ".join("`%s = 0`" % str(f) for f in Mo['F'])
@@ -733,6 +781,65 @@ def lmodel(Mo, w):
     w("  n := %d" % Mo['n'])
     w(wrap("F := %s" % wexprs(Mo['F'], list(range(Mo['n']))), "  "))
     w("")
+
+def write_surface(Mo, sf, w):
+    """The Veronese surface of a naive model: M, the point pt, the certificate S and the theorems
+    sing_surface and pt_inj. Returns the names of the main theorems."""
+    nm = Mo['name'].replace(' naive', ''); pidx = [0, 1, 2]; P3 = "abc"
+    def mon(ix): return " * ".join(P3[i] for i in sorted(set(ix))) if len(set(ix)) == 2 else "%s ^ 2" % P3[ix[0]]
+    ptc = ["0" if c is None else (mon(c[0]) if c[1] == 1 else "-(%s)" % mon(c[0])) for c in sf['coords']]
+    w("")
+    w("/-- The naive model of %s as a `Model` (the equations of `C`). -/" % nm)
+    w("noncomputable def M : Model where")
+    w("  n := C.n")
+    w("  F := C.F")
+    w("")
+    w("/-- The point `φ(a, b, c)` of the Veronese surface. -/")
+    w("def pt {K : Type*} [CommRing K] (a b c : K) : List K :=")
+    w(wrap(lst(ptc), "  "))
+    w("")
+    w(HBD)
+    w(wrap("/-- The certificate that the singular locus of the naive model of %s contains the Veronese "
+           "surface. -/" % nm, ""))
+    w("noncomputable def S : SurfCert where")
+    w("  m := 3")
+    w(wrap("phi := %s" % wexprs(sf['phi'], pidx), "  "))
+    w(wrap("vecs := %s" % lst([wexprs(v, pidx) for v in sf['vecs']]), "  "))
+    w("  nz := %s" % lst(["(%d, %d, %d, %d)" % q for q in sf['nz']]))
+    w("")
+    w(HB)
+    w("/-- The surface certificate checks. -/")
+    w("theorem S_ok : S.ok M = true := by decide +kernel\n")
+    w(wrap("/-- **The naive model of %s is singular along the Veronese surface**, over every field: for "
+           "`(a, b, c) ≠ 0`, the point `pt a b c` is a singular point. -/" % nm, ""))
+    w("theorem sing_surface {K : Type*} [Field K] (a b c : K) (h : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :")
+    w("    M.IsSingDet (ctxOf (pt a b c)) := by")
+    w("  have := S.isSingDet S_ok (l := [a, b, c]) rfl (by")
+    w("    rcases h with h | h | h")
+    w("    exacts [⟨0, by simp, h⟩, ⟨1, by simp, h⟩, ⟨2, by simp, h⟩])")
+    w("  convert this using 2")
+    w("  simp [S, pt, var_denote_ctxOf]\n")
+    w(wrap("/-- **The Veronese surface is a copy of `ℙ²`**: if `pt a b c` is a multiple of `pt a' b' c'` "
+           "and `(a, b, c) ≠ 0`, then `(a, b, c)` is a multiple of `(a', b', c')`. -/", ""))
+    w("theorem pt_inj {K : Type*} [Field K] {a b c a' b' c' t : K} (h0 : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0)")
+    w("    (h : pt a b c = (pt a' b' c').map (t * ·)) :")
+    w("    ∃ s : K, a = s * a' ∧ b = s * b' ∧ c = s * c' := by")
+    w("  simp only [pt, List.map_cons, List.map_nil, List.cons.injEq] at h")
+    names = {}
+    pat = []
+    for k, c in enumerate(sf['coords']):
+        if c is None: pat.append("-"); continue
+        key = tuple(sorted(c[0])); nmh = "e%d" % k; names[key] = (nmh, c[1]); pat.append(nmh)
+    w("  obtain ⟨%s, -⟩ := h" % ", ".join(pat))
+    need = [(0, 0), (1, 1), (2, 2), (0, 1), (1, 2), (0, 2)]
+    assert all(k in names for k in need), (nm, names)
+    args = []
+    for k in need:
+        h, sg = names[k]
+        args.append(h if (k[0] == k[1] and sg == 1) else
+                    "(by linear_combination %s%s)" % ("" if sg == 1 else "-", h))
+    w(wrap("exact veronese_inj h0 %s" % " ".join(args), "  ", cont="    "))
+    return ['sing_surface', 'pt_inj']
 
 def write_loci(Mo, path):
     n = Mo['n']; idx = list(range(n)); L = []; w = L.append; kind = Mo['kind']; nm = Mo['name']
@@ -824,9 +931,17 @@ def write_loci(Mo, path):
         main = ['line_sing', 'not_sing']
     elif kind == 'miss':
         zs = ", ".join(Mo['vnames'][z] for z in Mo['Z'])
-        lheader(Mo, w, "The naive model of %s misses a linear space" % nm.replace(' naive', ''),
-                "Part G: `V(F)` meets the linear space `%s = 0` only in `0`, so `dim X ≤ %d` for the "
-                "projective variety `X`." % (zs.replace(', ', ' = '), len(Mo['Z']) - 1))
+        sf = Mo.get('surf')
+        extra = ("Part G: `V(F)` meets the linear space `%s = 0` only in `0`, so `dim X ≤ %d` for the "
+                 "projective variety `X`." % (zs.replace(', ', ' = '), len(Mo['Z']) - 1))
+        if sf:
+            extra += (" Cert. G: the singular locus contains the Veronese surface, the image of "
+                      "`(α : β : γ) ↦ (%s)`, which is injective on `ℙ²` (`sing_surface`, `pt_inj`)."
+                      % ", ".join(str(p).replace('a', 'α').replace('b', 'β').replace('c', 'γ')
+                                  for p in sf['phi']))
+        lheader(Mo, w, ("The naive model of %s misses a linear space" % nm.replace(' naive', ''))
+                + (" and is singular along a surface" if sf else ""), extra,
+                imp="Surface" if sf else "Loci")
         w(HBD)
         w("/-- The certificate for the naive model of %s. -/" % nm.replace(' naive', ''))
         w("noncomputable def C : MissCert where")
@@ -846,6 +961,7 @@ def write_loci(Mo, path):
         w("    ∀ i (hi : i < l.length), l[i] = 0 :=")
         w("  MissCert.eq_zero_list C_ok hl hF hZ")
         main = ['misses']
+        if sf: main += write_surface(Mo, sf, w)
     elif kind == 'chart':
         zs = " = ".join(Mo['vnames'][z] for z in Mo['Z'])
         gdesc = []

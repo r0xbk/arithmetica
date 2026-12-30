@@ -19,8 +19,8 @@ lake env lean Axioms.lean   # the axioms of every theorem
 
 `Axioms.lean` prints `#print axioms` for every theorem of the library outside the generated
 certificate files, and for the main theorems (`smooth`, `sing_iff`, `line_sing`, `not_sing`,
-`misses`) of the 84 certificate files of the default build: 431 in all. `AxiomsLarge.lean` does the same for the
-eight large models. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. Nothing
+`misses`, `sing_surface`, `pt_inj`) of the 84 certificate files of the default build: 443 in all.
+`AxiomsLarge.lean` does the same for the eight large models. Each depends at most on `propext`, `Classical.choice` and `Quot.sound`. Nothing
 uses `sorry` or `native_decide`. The point counts and the certificates are evaluated by the kernel
 (`decide +kernel`), which adds no axiom.
 
@@ -58,7 +58,7 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Lemma 3.1 and Computation 3.15, III.12 ≅ V.27 (plan item 13) | `X24.lean` | `III12_iso_V27` (the explicit linear map `isoX24`, its inverse, and the projective closures `III12cone`, `V27cone`), `isoX24_quadrics`, `isoX24_add`, `isoX24_smul`, `III12_iff_cone`, `V27_iff_cone`; the seven associated points `collinear_III12`, `collinear_V27` |
 | Computation 3.14, V.6 (plan item 16) | `V6.lean` | given the discrepancies and lct's: `chain`, `gamma_le_of_lct`, `ord_ge_of_mult`, `gamma_lines`, `gamma_le_of_lc`; the monomial counts `card_sections`, `card_line`, `card_point`; the count `count_exact` (`P_{2j} ≥ (7/3)j³ - (27/2)j² - (41/6)j + 1`), `count_pos`, `count_ge_cube`, `count_lead` (`7/24`) |
 | Cert. A–C, the cones of Cert. D, V.15–17, Cert. J: finite singular loci (plan item 15) | `Cert/Basic.lean`, `Cert/Model.lean`, `Cert/Strata.lean`, `Cert/Models/*.lean` | `eq_of_idCheck`, `eq_of_idCheckP` (kernel-checked identities, modulo `p` for Cert. J), `Model.isSing_iff` (`Sing` via `Matrix.det`), `StratumCert.isSing_iff`, `Model.isSing_iff_of_certs`, `Model.not_isSing_of_certs`; for each model `Arithmetica.Cert.<model>.smooth` or `.sing_iff` |
-| Cert. D (curves), E (V.3, V.4), the dimension and union certificates, Part G: other loci (plan item 15) | `Cert/Ideal.lean`, `Cert/Loci.lean`, `Cert/Models/*.lean` | `PowCert.eq_zero`, `exists_forall_eq_zero_of_choices`, `CurveCert.isSing_iff`, `UnionCert.isSing_iff`, `DimCert.isSing_of`, `DimCert.not_isSing`, `MissCert.eq_zero_list`, `ChartCert.isSing_iff_list`; for each model `.sing_iff`, `.smooth`, `.line_sing` and `.not_sing`, or `.misses` |
+| Cert. D (curves), E (V.3, V.4), the dimension and union certificates, Part G and Cert. G: other loci (plan item 15) | `Cert/Ideal.lean`, `Cert/Loci.lean`, `Cert/Surface.lean`, `Cert/Models/*.lean` | `PowCert.eq_zero`, `exists_forall_eq_zero_of_choices`, `CurveCert.isSing_iff`, `UnionCert.isSing_iff`, `DimCert.isSing_of`, `DimCert.not_isSing`, `MissCert.eq_zero_list`, `ChartCert.isSing_iff_list`, `Model.isSingDet_of_vec`, `SurfCert.isSingDet`, `veronese_inj`; for each model `.sing_iff`, `.smooth`, `.line_sing` and `.not_sing`, or `.misses` (and `.sing_surface`, `.pt_inj`) |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
 
 The data of `Parametrizations.lean` and `X24Rat.lean` (sections, projectivities, the third point
@@ -124,6 +124,13 @@ vanishes, then all elements of one list vanish.
 - Cert. E, the eight charts of V.3 (`a = 5` and `a = 2`) and of V.4 (`a = 6`): `sing_iff`, the
   singular points of the chart with its coordinates at infinity set to `0` are the points of
   explicit grids `mᵢ(xᵢ) = 0`, or `smooth` (`ChartCert`). The grids have 24 points for each model.
+- Cert. G, the naive models of IV.20, V.3 and V.4 (`Cert/Surface.lean`): `sing_surface`, every
+  point of the Veronese surface is singular, and `pt_inj`, the surface is a copy of `ℙ²`
+  (`SurfCert`, `veronese_inj`). With six equations the `6 × 6` minors are not written out.
+  Singular points are stated with `Matrix.det` (`Model.IsSingDet`, the same as `IsSing` for
+  `c ≤ 4`), and a nonzero vector in the left kernel of the Jacobian matrix makes every minor
+  vanish (`Model.isSingDet_of_vec`, by Mathlib's `Matrix.exists_vecMul_eq_zero_iff`). Three
+  kernel vectors, one nonzero wherever `α`, `β` or `γ` is, cover the whole surface.
 
 The 84 smaller files take a few seconds each and are part of `lake build`. The eight large ones
 (II.34, II.35, III.1, III.12, III.13, V.8, V.27, V.28; 0.8–2.5 MB of Lean each) take 25–100 s
@@ -149,8 +156,8 @@ Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
 - canonical classes, Kodaira dimension, Hodge numbers, singularity types (the singular loci are
   formalized, the types are not), the discrepancies and lct's of Computation 3.14;
 - dimension itself: the certificates give its explicit content (a line in the singular locus, a
-  linear space of codimension 2 or a coordinate subspace that is missed), and the Veronese
-  surfaces in the singular loci of the naive models are checked in PARI/gp only;
+  linear space of codimension 2 or a coordinate subspace that is missed, a copy of `ℙ²` in the
+  singular locus); also Serre's criterion, which makes the naive models of V.3 and V.4 non-normal;
 - unirationality, non-rationality (the "only if" directions of Proposition 3.17, Proposition 3.18)
   and Brauer groups;
 - Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which

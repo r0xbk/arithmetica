@@ -182,7 +182,7 @@ $2 != 0$ or the existence of $i$. The exceptions are the finite computations beh
 Computation 3.12: point counts over $FF_5$ and $FF_(11)$, and binary lattices over $ZZ$.
 Classifications (K3, Calabi--Yau, $kappa$, singularity types) are not formalized. The
 singularity certificates (Cert. A--G and J) are formalized, checked by the Lean kernel
-(§@sec-repro), except the Veronese surfaces in the singular loci of the naive models (Cert. G).
+(§@sec-repro).
 
 = Highlights <sec-high>
 
@@ -559,6 +559,13 @@ infinity. So it is not normal, by Serre's criterion (Cert. G).
 In IV.20 (six quadrics in $PP^(10)$) adjunction gives $K = cal(O)(1)$, but the variety is a
 Calabi--Yau fourfold (Computation 3.13).
 For this reason V.3--V.8, IV.20 and IV.22--23 are classified on cover models.
+
+_Formalization._ `misses` in `lean/Arithmetica/Cert/Models/V3_naive.lean`, and in the files of
+the other naive models, gives the linear space that the closure misses. The dimension, and so the
+complete intersection, follow from it on paper. In the files of V.3, V.4 and IV.20,
+`sing_surface` shows that the singular locus contains the Veronese surface, and `pt_inj` that
+the surface is a copy of $PP^2$ (§@sec-repro). Adjunction and Serre's criterion are not
+formalized.
 
 == Computations with arguments <sec-comps>
 
@@ -1495,7 +1502,8 @@ lie in $(S)$: first a power of $t p$, which splits the singular locus into the p
 $p = 0$, and then within each piece the same for its three components. For the naive models of
 Part G, a power of every remaining variable lies in $(F, x_i : i in Z)$ for a set $Z$ of coordinates.
 So $X$ misses the linear space $V(x_i : i in Z)$, and $dim X <= |Z| - 1$, which is the expected
-dimension. The surfaces in the singular loci are Veronese surfaces, checked in PARI/gp alone. The
+dimension. The surfaces in the singular loci are Veronese surfaces, which only the PARI/gp checker
+(not Singular) certifies. The
 equations vanish on the parametrization, an explicit vector kills the Jacobian matrix along it,
 and the parametrization has a Jacobian of rank 3. At a singular point the checker works with exact truncated power series over
 $K$. It solves $c - 1$ of the equations by the implicit function theorem and splits off the
@@ -1508,8 +1516,8 @@ $p != 2$ and $p divides.not k + 1$. The checker also compares the equations of e
 own transcription, so that an error in reading them into Singular would be noticed. As a negative
 test, nine deliberately corrupted certificates are all rejected.
 
-_Formalization._ The certificates are also checked in Lean, for the same parameter values, all
-except the Veronese surfaces. Lean computes the polynomials $S$ itself: it differentiates $F$ and
+_Formalization._ The certificates are also checked in Lean, for the same parameter values. Lean
+computes the polynomials $S$ itself: it differentiates $F$ and
 writes out the minors. Each certificate becomes a set of identities over $ZZ$ in these polynomials.
 On a stratum with points, $L(x)$ is a root $alpha$ of some $q$ by the eliminant identity.
 Identities $D (d x_i - P_i (a))^e = sum c_j S_j + c (L - a) + q(a) R_i$ with integers $D, d != 0$
@@ -1530,7 +1538,7 @@ III.17 modulo 11 and modulo 5. For III.17 modulo 5 the generator replaces the tw
 certificates of the second kind. The other certificates consist of identities
 $D g^e = sum c_j S_j$, which make $g$ vanish on $V(S)$, and of one lemma: if every product of one
 element from each of several lists vanishes at a point, then all elements of one of the lists
-vanish there. In `lean/Arithmetica/Cert/Loci.lean` this gives:
+vanish there. In `lean/Arithmetica/Cert/Loci.lean` and `Surface.lean` this gives:
 - $"Sing" = union.big V(P_i)$ for the threefolds singular along curves;
 - the union of the $V(H_j + C_(j l))$ for IV.22 and IV.23, on the affine cone;
 - for IV.16 and IV.17, a line in the singular locus and a linear space of codimension 2 that it
@@ -1538,9 +1546,14 @@ vanish there. In `lean/Arithmetica/Cert/Loci.lean` this gives:
 - for the naive models, the linear spaces $V(x_i : i in Z)$ that they miss;
 - for the eight charts of V.3 and V.4, the singular points as grids $m_i (x_i) = 0$. On the
   pieces of a chart the $m_i^e$ lie in $(S)$, and every generator of $S$ lies in
-  $(m_1(x_1), dots, m_n(x_n))$. The grids have 24 points for each model.
+  $(m_1(x_1), dots, m_n(x_n))$. The grids have 24 points for each model;
+- for the naive models of IV.20, V.3 and V.4, the Veronese surface in the singular locus, as an
+  injective image of $PP^2$. These models have six equations, and their $6 times 6$ minors are
+  not written out. Instead, a nonzero vector $v$ with $v J = 0$ along the surface makes every
+  minor vanish there, with three such vectors covering the whole surface.
 
-The dimension bounds themselves are drawn from these statements on paper. `lake build` checks
+The dimension bounds themselves are drawn from these statements on paper, and so is
+non-normality by Serre's criterion. `lake build` checks
 84 of these files in about two minutes. The eight largest, II.34, II.35, III.1, III.12, III.13,
 V.8, V.27 and V.28, need up to 100 seconds and 21 GB each, so `lean/check-large-certs.sh` checks
 them one at a time (about 8 minutes). The local types are not formalized.

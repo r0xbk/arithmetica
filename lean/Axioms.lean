@@ -348,6 +348,12 @@ import Arithmetica
 #print axioms Arithmetica.Cert.MissCert.eq_zero_list
 #print axioms Arithmetica.Cert.ChartCert.isSing_iff
 #print axioms Arithmetica.Cert.ChartCert.isSing_iff_list
+#print axioms Arithmetica.Cert.Model.isSing_iff_isSingDet
+#print axioms Arithmetica.Cert.Model.isSingDet_of_vec
+#print axioms Arithmetica.Cert.denote_sumE
+#print axioms Arithmetica.Cert.sum_map_range
+#print axioms Arithmetica.Cert.SurfCert.isSingDet
+#print axioms Arithmetica.Cert.veronese_inj
 #print axioms Arithmetica.Cert.II20.smooth
 #print axioms Arithmetica.Cert.II21.smooth
 #print axioms Arithmetica.Cert.II22.sing_iff
@@ -429,8 +435,14 @@ import Arithmetica
 #print axioms Arithmetica.Cert.IV17.line_sing
 #print axioms Arithmetica.Cert.IV17.not_sing
 #print axioms Arithmetica.Cert.IV20_naive.misses
+#print axioms Arithmetica.Cert.IV20_naive.sing_surface
+#print axioms Arithmetica.Cert.IV20_naive.pt_inj
 #print axioms Arithmetica.Cert.V3_naive.misses
+#print axioms Arithmetica.Cert.V3_naive.sing_surface
+#print axioms Arithmetica.Cert.V3_naive.pt_inj
 #print axioms Arithmetica.Cert.III19_naive.misses
 #print axioms Arithmetica.Cert.V7_naive.misses
 #print axioms Arithmetica.Cert.V8_naive.misses
 #print axioms Arithmetica.Cert.V4_naive.misses
+#print axioms Arithmetica.Cert.V4_naive.sing_surface
+#print axioms Arithmetica.Cert.V4_naive.pt_inj
