@@ -14,3 +14,4 @@ import Arithmetica.Identities
 import Arithmetica.PointCounts
 import Arithmetica.Lattices
 import Arithmetica.Torsion
+import Arithmetica.X24

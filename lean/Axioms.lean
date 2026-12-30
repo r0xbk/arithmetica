@@ -207,3 +207,11 @@ import Arithmetica
 #print axioms Arithmetica.ratFunc_X_add_ne
 #print axioms Arithmetica.V1Hyp.ratFunc
 #print axioms Arithmetica.III17Hyp.ratFunc
+#print axioms Arithmetica.III12_iff_cone
+#print axioms Arithmetica.V27_iff_cone
+#print axioms Arithmetica.isoX24_add
+#print axioms Arithmetica.isoX24_smul
+#print axioms Arithmetica.isoX24_quadrics
+#print axioms Arithmetica.III12_iso_V27
+#print axioms Arithmetica.collinear_III12
+#print axioms Arithmetica.collinear_V27

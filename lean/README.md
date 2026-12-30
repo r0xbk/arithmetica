@@ -2,7 +2,8 @@
 
 Lean 4 proofs of the explicit algebra behind the claims of `arithmetica-inventory.typ`, from
 `arithmetica-inventory-lean-plan.md`: Tier 1, items 1 to 8 (item 9 needs a data file of
-Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12).
+Diophantus' solutions), and Tier 2, items 10 to 12 (the finite computations of Computation 3.12)
+and item 13 (III.12 ≅ V.27 by an explicit linear map).
 Lean v4.36.0, Mathlib v4.36.0.
 
 ```sh
@@ -12,7 +13,7 @@ lake build                  # the library, about a minute after the cache
 lake env lean Axioms.lean   # the axioms of every theorem
 ```
 
-`Axioms.lean` prints `#print axioms` for every theorem of the library (204 in all). Each depends at
+`Axioms.lean` prints `#print axioms` for every theorem of the library (212 in all). Each depends at
 most on `propext`, `Classical.choice` and `Quot.sound`. Nothing uses `sorry` or `native_decide`.
 The point counts are evaluated by the kernel (`decide +kernel`), which adds no axiom.
 
@@ -45,6 +46,7 @@ small (proper closed subsets of irreducible varieties). This can be read off the
 | Computation 3.12, remark: point counts over `𝔽₁₁`, `𝔽₅` (plan item 10) | `PointCounts.lean` | `V1_card_11`, `III17_card_11`, `V1_card_5`, `III17_card_5`; the models `V1_iff`, `III17_iff`; `card_cone` (affine cone vs. projective points), `card_III17cone` (counting by fibres) |
 | Computation 3.12, lattices (plan item 11) | `Lattices.lean` | `det_ne_one`, `det_ne_two`, `exists_reduced`, `det_eight`, `det_sixteen`, `not_isom_sixteen`, `disc_groups_ne`; `discQ_h`, `hPerp_quot`, `order_eight`; `height_cases`, `height_second_case`, `no_order_eight`; `mw_V1`, `mw_III17_le` |
 | Computation 3.12, torsion sections (plan item 12) | `Torsion.lean` | `V1_R_order`, `III17_P_order`, `III17_two_division`, `not_sq_ratfunc`; at the generic point `V1Hyp.ratFunc`, `III17Hyp.ratFunc` |
+| Lemma 3.1 and Computation 3.15, III.12 ≅ V.27 (plan item 13) | `X24.lean` | `III12_iso_V27` (the explicit linear map `isoX24`, its inverse, and the projective closures `III12cone`, `V27cone`), `isoX24_quadrics`, `isoX24_add`, `isoX24_smul`, `III12_iff_cone`, `V27_iff_cone`; the seven associated points `collinear_III12`, `collinear_V27` |
 | Computations 3.7, 3.13–3.15 | `Identities.lean` | `F3_sub`, `V3_node_point`, `V3_node_local`, `III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`, `X24_degenerate`, `IV20_x1sq`, `IV20_Dm`, `IV20_fibre`, `IV20_V3`, `IV20_lin`, `V5_PQR`, `tri_swap`, `tri_perim` |
 
 Some results go beyond the wording of the article:
@@ -73,5 +75,3 @@ Everything that needs theory Mathlib lacks (Tier 3 of the plan) stays on paper:
 - unirationality and non-rationality, Brauer groups;
 - Shioda–Tate, the height pairing, Nikulin's theory, Ekedahl's theorem and Matsusaka–Mumford, which
   connect the finite computations of Computation 3.12 to the surfaces.
-
-III.12 ≅ V.27 (Lemma 3.1, Computation 3.15) is Tier 2 (item 13).

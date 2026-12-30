@@ -291,7 +291,7 @@ $X = x plus.minus 1$ (`III15_iff_III10`, `III16_iff_III10`) hold over every comm
 others hold over every ring containing $i$ (`III1_iff_II35`, `VI5_iff_VI3`, `IV16_iff_IV17`),
 over every field containing $i$, resp. $i$ and $zeta_8$ (`V15_iff_V16`, `IV22_iff_IV23`), or over
 every field for a nonzero scaling factor (`III10_scale`, `V1_scale`, `V27_scale`, `VI3_scale`).
-III.12 $tilde.equiv$ V.27 is not formalized.
+III.12 $tilde.equiv$ V.27 is `III12_iso_V27` in `X24.lean` (Computation 3.15).
 
 So problems that differ only by "added to" and "subtracted from" usually define the same
 variety, up to isomorphism over $QQ$ or over $overline(QQ)$, and there are considerably fewer
@@ -964,7 +964,11 @@ acts by $"PGL"_3$, and rescaling a point rescales a coordinate. For III.12 and f
 these seven points have exactly six collinear triples. Four of the points lie on three triples and
 three lie on two (Comp. G8): they are the vertices and the diagonal points of a complete
 quadrangle, a configuration that is unique up to projective equivalence. So III.12
-$tilde.equiv$ V.27 over $overline(QQ)$. Dually, $X_(24)$ is a $(ZZ\/2)^6$-cover of $PP^3$ branched
+$tilde.equiv$ V.27 over $overline(QQ)$. Explicitly, matching the vertices $A, B, C, D$ with
+$t, u, v, w$ and the diagonal points $u, v, w$ with $z, y, x$ gives the linear map
+$(x', y', z', t', u', v', w') = (-2 i w, -2 i v, -2 i u, A\/sqrt(a), B, C, D)$, which takes the
+quadrics of V.27 to $4(Q_2 + Q_3)$, $4(Q_1 + Q_2)$, $4(Q_1 + Q_3)$, where
+$Q_1 = x y + z t - u^2$, $Q_2 = y z + x t - v^2$, $Q_3 = z x + y t - w^2$ are those of III.12. Dually, $X_(24)$ is a $(ZZ\/2)^6$-cover of $PP^3$ branched
 along seven planes with six quadruple points; the 24 nodes lie over these, four over each.
 
 _$X_(24)$ is rational._ Take V.27 with $a = 1$: $Q_1 = x^2 + y^2 + t^2 - u^2$,
@@ -990,8 +994,11 @@ _Formalization._ II.32 and II.33 are rational over every field, by the map above
 on $X$ (`II32_planes`). The diagonal form of III.12, the coordinates on $Lambda_lambda$, the planes
 of the cone and the degenerate fibre $A = (p + lambda q)^2\/4$ are in
 `lean/Arithmetica/Identities.lean` (`III12_diag`, `X24_Q12`, `X24_Lambda`, `X24_planes`,
-`X24_degenerate`). III.12 $tilde.equiv$ V.27 and the rationality of quintic del Pezzo surfaces are
-not formalized.
+`X24_degenerate`). The explicit map from III.12 to V.27 is a linear bijection that maps the
+projective closure of III.12 onto that of V.27, over every field of characteristic not 2
+containing $i$ and $sqrt(a)$ (`III12_iso_V27` in `lean/Arithmetica/X24.lean`). The six collinear
+triples of each set of seven points are `collinear_III12` and `collinear_V27`. The rationality of
+quintic del Pezzo surfaces is not formalized.
 
 _Evidence._ Point counts of III.12 over $FF_p$ for $p = 73, 97, 193, 241$ (all $equiv 1 mod 24$)
 give exactly $p^3 + 11 p^2 - 13 p + 1 = 1 + p^3 + 11(p^2 + p) - 24 p$
